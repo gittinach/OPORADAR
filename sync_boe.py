@@ -18,7 +18,6 @@ FIXED_NATIONAL_HOLIDAYS = {
     "01-01", "01-06", "05-01", "08-15", "10-12", "11-01", "12-06", "12-08", "12-25"
 }
 
-# Anuncios de la Sección II.B que NO son nuevas convocatorias abiertas
 EXCLUDE_PATTERN = re.compile(
     r"lista\s+(?:provisional\s+|definitiva\s+)?de\s+(?:personas\s+)?admitid|"
     r"relaci[oó]n\s+(?:provisional\s+|definitiva\s+)?de\s+(?:personas\s+)?admitid|"
@@ -32,7 +31,6 @@ EXCLUDE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
-# Mapa de provincias -> Comunidad Autónoma
 PROVINCE_TO_CCAA = {
     "Álava": "País Vasco", "Araba": "País Vasco", "Vitoria": "País Vasco",
     "Albacete": "Castilla-La Mancha",
@@ -151,21 +149,17 @@ def count_business_days_left(today: datetime.date, end_date: datetime.date) -> i
 
 
 def detect_territory(title: str, dep_name: str, ambito: str) -> tuple[str, str, str]:
-    """Devuelve (territorio_legible, ccaa, provincia)."""
-    # 1. Buscar provincia entre paréntesis al final del título: ej. "Ayuntamiento de X (Málaga)"
     paren_matches = re.findall(r"\(([^()]{2,40})\)", title)
     for chunk in reversed(paren_matches):
         for rx, prov, ccaa in PROVINCE_REGEXES:
             if rx.search(chunk):
                 return f"{prov} ({ccaa})", ccaa, prov
 
-    # 2. Buscar provincia o ciudad en el título o departamento
     combined = f"{title} — {dep_name}"
     for rx, prov, ccaa in PROVINCE_REGEXES:
         if rx.search(combined):
             return f"{prov} ({ccaa})", ccaa, prov
 
-    # 3. Buscar Comunidad Autónoma explícita
     for rx, ccaa in CCAA_KEYWORDS:
         if rx.search(combined):
             return ccaa, ccaa, "Varias / Autonómico"
@@ -215,7 +209,6 @@ def infer_group(title: str, is_laboral: bool) -> str:
 
 
 def infer_plazas(title: str) -> tuple[int, str]:
-    # 1. Cifra explícita: "125 plazas", "1.450 plazas", "1 plaza"
     m = re.search(r"(\d[\d.]*)\s+plazas?\b", title, re.IGNORECASE)
     if m:
         try:
@@ -225,7 +218,6 @@ def infer_plazas(title: str) -> tuple[int, str]:
         except ValueError:
             pass
 
-    # 2. Número escrito en español: "una plaza", "tres plazas", "veinte plazas"
     m_word = re.search(
         r"\b(" + "|".join(SPANISH_NUMBERS.keys()) + r")\s+plazas?\b",
         title,
@@ -329,4 +321,6 @@ def build_entry(
 
     return {
         "id": ident.lower(),
-        "regimen": "LABORAL" if is
+        "regimen": "LABORAL" if is_laboral else "FUNCIONARIO",
+        "tipoVinculo": "Personal laboral fijo" if is_laboral else "Funcionario de carrera",
+        "
