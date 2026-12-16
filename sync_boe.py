@@ -47,6 +47,19 @@ WORDS_NUM = {
     "quince": 15, "veinte": 20, "treinta": 30, "cincuenta": 50, "cien": 100,
 }
 
+GROUP_TO_TITULACION = {
+    "A1": ("Grado / Licenciatura", "Grado universitario, Licenciatura, Ingeniería o Arquitectura"),
+    "M3": ("Grado / Licenciatura", "Grado universitario, Licenciatura o Máster (Grupo M3)"),
+    "A2": ("Grado / Diplomatura", "Grado universitario, Diplomatura, Ing. Técnica o Arq. Técnica"),
+    "M2": ("Grado / Diplomatura", "Grado universitario, Diplomatura o Técnico Superior (Grupo M2)"),
+    "C1": ("Bachillerato / Técnico FP", "Bachillerato, Técnico de FP o equivalente"),
+    "M1": ("Bachillerato / Técnico FP", "Bachillerato, Técnico Superior/Medio FP (Grupo M1)"),
+    "C2": ("ESO / FP Básico", "Graduado en ESO, FP Básico o equivalente"),
+    "E2": ("ESO / FP Básico", "Graduado en ESO o Certificado de Profesionalidad (Grupo E2)"),
+    "AP": ("Sin titulación / Escolaridad", "Sin requisito de titulación académica (Agrup. Profesionales)"),
+    "E1": ("Sin titulación / Escolaridad", "Sin titulación académica o Certificado de Escolaridad (Grupo E1)"),
+}
+
 
 def add_business_days(pub_date: datetime.date, days: int = 20) -> datetime.date:
     cur = pub_date
@@ -109,8 +122,22 @@ def infer_group(title: str, is_laboral: bool) -> str:
     if re.search(r"Subalterno|Ordenanza|Conserje|Pe[oó]n|Operario|Celador", title, re.I):
         return "E1" if is_laboral else "AP"
     if re.search(r"Auxiliar", title, re.I):
-        return "E1" if is_laboral else "C2"
+        return "E2" if is_laboral else "C2"
     return "M1" if is_laboral else "C1"
+
+
+def infer_titulacion(title: str, grupo: str) -> tuple[str, str]:
+    if re.search(r"Doctorado|Licenciad|Grado\s+Universitario|M[eé]dic|Facultativo|Cuerpo\s+Superior", title, re.I):
+        return "Grado / Licenciatura", "Grado universitario, Licenciatura o equivalente (según bases)"
+    if re.search(r"Diplomad|Ingeniero\s+T[eé]cnico|Arquitecto\s+T[eé]cnico|Enfermer|Trabajador\s+Social", title, re.I):
+        return "Grado / Diplomatura", "Grado universitario, Diplomatura o Ing./Arq. Técnica"
+    if re.search(r"Bachiller|T[eé]cnico\s+Superior|T[eé]cnico\s+Especialista|Formaci[oó]n\s+Profesional\s+de\s+Grado", title, re.I):
+        return "Bachillerato / Técnico FP", "Bachillerato, Técnico FP o equivalente"
+    if re.search(r"Educaci[oó]n\s+Secundaria|Graduado\s+en\s+ESO|Auxiliar\s+Administrativo", title, re.I):
+        return "ESO / FP Básico", "Graduado en ESO, FP Básico o equivalente"
+    if re.search(r"sin\s+titulaci[oó]n|certificado\s+de\s+escolaridad|agrupaciones\s+profesionales", title, re.I):
+        return "Sin titulación / Escolaridad", "Sin requisito de titulación académica"
+    return GROUP_TO_TITULACION.get(grupo, ("Consultar bases oficiales", "Consultar requisitos de titulación en BOE"))
 
 
 def infer_plazas(title: str) -> tuple[int, str]:
@@ -157,6 +184,7 @@ def build_entry(ident: str, title: str, dep_name: str, pub_date: datetime.date, 
     territorio, ccaa = detect_geo(title, dep_name, ambito)
     area = detect_area(title, dep_name)
     grupo = infer_group(title, is_laboral)
+    nivel_titulacion, titulacion_desc = infer_titulacion(title, grupo)
     plazas, desglose = infer_plazas(title)
 
     is_promo = bool(re.search(r"promoci[oó]n\s+interna", title, re.I))
@@ -178,6 +206,8 @@ def build_entry(ident: str, title: str, dep_name: str, pub_date: datetime.date, 
         "ccaa": ccaa,
         "area": area,
         "grupo": grupo,
+        "nivelTitulacion": nivel_titulacion,
+        "titulacion": titulacion_desc,
         "plazas": plazas,
         "plazasLibres": 0 if (is_promo and not re.search(r"libre", title, re.I)) else plazas,
         "plazasInternas": plazas if is_promo else 0,
@@ -194,7 +224,6 @@ def build_entry(ident: str, title: str, dep_name: str, pub_date: datetime.date, 
         "tasa": "Consultar BOE",
         "tasaDetalle": "Consultar importe exacto y exenciones en BOE / IPS",
         "salarioAnual": "Según escala/convenio",
-        "titulacion": "Consultar bases oficiales",
         "numTemas": "Consultar programa BOE",
         "boletin": f"{ident} ({pub_date.strftime('%d/%m/%Y')})",
         "urlBoletin": boe_url,
@@ -267,3 +296,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
