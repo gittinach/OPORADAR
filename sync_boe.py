@@ -1,24 +1,15 @@
 #!/usr/bin/env python3
-"""
-Recolector oficial multi-día (últimos 30 días naturales) de la API Abierta del BOE
-(Sección II.B - Oposiciones y concursos: Personal Funcionario y Personal Laboral).
-Genera data/convocatorias.json listo para ser consumido por OpoRadar.
-"""
-
 import datetime
 import json
 import os
 import re
 import urllib.request
 import urllib.error
+import xml.etree.ElementTree as ET
 
 DAYS_BACK = 30
 OUTPUT_PATH = os.path.join("data", "convocatorias.json")
-
-# Festivos nacionales fijos (MM-DD) para el cálculo aproximado de 20 días hábiles
-FIXED_NATIONAL_HOLIDAYS = {
-    "01-01", "01-06", "05-01", "08-15", "10-12", "11-01", "12-06", "12-08", "12-25"
-}
+FIXED_NATIONAL_HOLIDAYS = {"01-01", "01-06", "05-01", "08-15", "10-12", "11-01", "12-06", "12-08", "12-25"}
 
 EXCLUDE_PATTERN = re.compile(
     r"lista\s+de\s+admitidos|relaci[oó]n\s+de\s+admitidos|relaci[oó]n\s+de\s+aprobados|"
@@ -26,26 +17,20 @@ EXCLUDE_PATTERN = re.compile(
     r"correcci[oó]n\s+de\s+errores|emplazamiento|recurso\s+contencioso|fecha\s+del\s+primer\s+ejercicio",
     re.IGNORECASE,
 )
-
 INCLUDE_PATTERN = re.compile(
     r"convoca|proceso\s+selectivo|pruebas\s+selectivas|proveer|oposici[oó]n|concurso|laboral",
     re.IGNORECASE,
 )
 
-
 def add_business_days(pub_date: datetime.date, business_days: int = 20) -> datetime.date:
-    """Calcula N días hábiles a partir del día siguiente a la publicación en el BOE."""
     cur = pub_date
     added = 0
     while added < business_days:
         cur += datetime.timedelta(days=1)
-        if cur.weekday() >= 5:  # Sábado (5) o Domingo (6)
-            continue
-        if cur.strftime("%m-%d") in FIXED_NATIONAL_HOLIDAYS:
+        if cur.weekday() >= 5 or cur.strftime("%m-%d") in FIXED_NATIONAL_HOLIDAYS:
             continue
         added += 1
     return cur
-
 
 def infer_group(title: str, is_laboral: bool) -> str:
     m = re.search(r"\b(A1|A2|C1|C2|AP|M3|M2|M1|E2|E1)\b", title, re.IGNORECASE)
@@ -59,7 +44,6 @@ def infer_group(title: str, is_laboral: bool) -> str:
         return "E1" if is_laboral else "C2"
     return "E2" if is_laboral else "C1"
 
-
 def infer_plazas(title: str) -> int:
     m = re.search(r"(\d[\d.]*)\s+plazas?\b", title, re.IGNORECASE)
     if m:
@@ -71,128 +55,152 @@ def infer_plazas(title: str) -> int:
             pass
     return 1
 
+def build_entry(ident: str, title: str, dep_name: str, target_date: datetime.date, url_html: str = "") -> dict | None:
+    if not ident or not title:
+        return None
+    if EXCLUDE_PATTERN.search(title) or not INCLUDE_PATTERN.search(title):
+        return None
+
+    iso_date = target_date.strftime("%Y-%m-%d")
+    es_date = target_date.strftime("%d/%m/%Y")
+    fecha_fin = add_business_days(target_date, 20).strftime("%Y-%m-%d")
+
+    full_text = f"{dep_name} {title}"
+    is_laboral = bool(re.search(r"personal\s+laboral|convenio\s+[uú]nico|convenio\s+colectivo", full_text, re.IGNORECASE))
+    is_local = bool(re.search(r"Administraci[oó]n\s+Local|Ayuntamiento|Diputaci[oó]n|Cabildo|Consell", full_text, re.IGNORECASE))
+    is_autonomica = bool(re.search(r"Comunidad|Xunta|Junta|Generalitat|Gobierno\s+de", full_text, re.IGNORECASE))
+    is_justicia = bool(re.search(r"Justicia|Auxilio\s+Judicial|Tramitaci[oó]n\s+Procesal|Gesti[oó]n\s+Procesal", full_text, re.IGNORECASE))
+
+    if is_laboral:
+        ambito = "Laboral CCAA/Local" if (is_local or is_autonomica) else "AGE Laboral"
+    elif is_local:
+        ambito = "Local"
+    elif is_autonomica:
+        ambito = "Autonómica"
+    elif is_justicia and not re.search(r"Penitenciarias", full_text, re.IGNORECASE):
+        ambito = "Justicia"
+    else:
+        ambito = "Estatal"
+
+    grupo = infer_group(title, is_laboral)
+    plazas = infer_plazas(title)
+    sistema = (
+        "Concurso-oposición"
+        if re.search(r"concurso[-\s]?oposici[oó]n", title, re.IGNORECASE)
+        else ("Concurso" if re.search(r"\bconcurso\b", title, re.IGNORECASE) else "Oposición libre")
+    )
+    boe_url = url_html or f"https://www.boe.es/diario_boe/txt.php?id={ident}"
+    apply_url = "https://ips.redsara.es/IPSC/secure/buscarConvocatorias?form=L" if (not is_local and not is_autonomica) else boe_url
+
+    return {
+        "id": ident.lower(),
+        "regimen": "LABORAL" if is_laboral else "FUNCIONARIO",
+        "tipoVinculo": "Personal laboral fijo" if is_laboral else "Funcionario de carrera",
+        "titulo": title[:200],
+        "organismo": dep_name,
+        "ambito": ambito,
+        "territorio": "Ver bases en BOE",
+        "grupo": grupo,
+        "plazas": plazas,
+        "plazasLibres": plazas,
+        "plazasInternas": 0,
+        "plazasReservadas": 0,
+        "desglosePlazas": f"{plazas} plaza(s) detectada(s) en sumario BOE",
+        "sistema": sistema,
+        "estadoManual": None,
+        "fechaPublicacion": iso_date,
+        "fechaFin": fecha_fin,
+        "fechaExamenEstimada": "Según calendario del tribunal",
+        "tasa": "Consultar BOE",
+        "tasaDetalle": "Consultar importe exacto en BOE / IPS",
+        "salarioAnual": "Según escala/convenio",
+        "titulacion": "Consultar bases oficiales",
+        "numTemas": "Consultar programa BOE",
+        "boletin": f"{ident} ({es_date})",
+        "urlBoletin": boe_url,
+        "urlSolicitud": apply_url,
+        "temario": "Consultar anexo de programa en el BOE.",
+        "ejercicios": ["Ver bases específicas en el documento BOE enlazado."],
+        "requisitos": ["Ver requisitos específicos en el documento BOE enlazado."],
+    }
 
 def fetch_boe_day(target_date: datetime.date) -> list:
     ymd = target_date.strftime("%Y%m%d")
-    iso_date = target_date.strftime("%Y-%m-%d")
-    es_date = target_date.strftime("%d/%m/%Y")
     url = f"https://www.boe.es/datosabiertos/api/boe/sumario/{ymd}"
-
     req = urllib.request.Request(
         url,
         headers={
-            "Accept": "application/json",
-            "User-Agent": "OpoRadar-Collector/1.0 (+https://www.boe.es/datosabiertos/)",
+            "Accept": "application/json, application/xml;q=0.9, */*;q=0.8",
+            "User-Agent": "Mozilla/5.0 (compatible; OpoRadar/1.0)",
         },
     )
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
-            if resp.status != 200:
-                return []
-            payload = json.loads(resp.read().decode("utf-8"))
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError):
+            raw = resp.read().decode("utf-8", errors="replace").strip()
+    except Exception as exc:
+        print(f"[{ymd}] Error HTTP/Red: {exc}")
         return []
-
-    secciones = (
-        payload.get("data", {})
-        .get("sumario", {})
-        .get("diario", [{}])[0]
-        .get("seccion", [])
-    )
-    sec2b = next(
-        (s for s in secciones if s.get("codigo") == "2B" or "Oposiciones" in str(s.get("nombre", ""))),
-        None,
-    )
-    if not sec2b:
-        return []
-
-    departamentos = sec2b.get("departamento", [])
-    if isinstance(departamentos, dict):
-        departamentos = [departamentos]
 
     results = []
-    fecha_fin = add_business_days(target_date, 20).strftime("%Y-%m-%d")
+    # 1) Intentar parseo JSON (maneja diario como dict o list)
+    if raw.startswith("{"):
+        try:
+            payload = json.loads(raw)
+            diario = payload.get("data", {}).get("sumario", {}).get("diario", [])
+            if isinstance(diario, dict):
+                diario = [diario]
+            for d_obj in diario:
+                secciones = d_obj.get("seccion", [])
+                if isinstance(secciones, dict):
+                    secciones = [secciones]
+                for sec in secciones:
+                    cod = str(sec.get("codigo") or sec.get("@codigo") or "")
+                    nom = str(sec.get("nombre") or sec.get("@nombre") or "")
+                    if cod != "2B" and "Oposiciones" not in nom:
+                        continue
+                    deps = sec.get("departamento", [])
+                    if isinstance(deps, dict):
+                        deps = [deps]
+                    for dep in deps:
+                        dep_name = dep.get("nombre") or dep.get("@nombre") or "Administración Pública"
+                        items = dep.get("item", [])
+                        if isinstance(items, dict):
+                            items = [items]
+                        for it in items:
+                            ident = str(it.get("identificador") or it.get("@identificador") or "").strip()
+                            title = str(it.get("titulo") or "").strip()
+                            url_html = str(it.get("url_html") or "").strip()
+                            entry = build_entry(ident, title, dep_name, target_date, url_html)
+                            if entry:
+                                results.append(entry)
+            return results
+        except Exception as exc:
+            print(f"[{ymd}] Error parseando JSON: {exc}")
 
-    for dep in departamentos:
-        dep_name = dep.get("nombre", "Administración Pública")
-        items = dep.get("item", [])
-        if isinstance(items, dict):
-            items = [items]
+    # 2) Fallback XML (formato nativo de sumarios del BOE)
+    if raw.startswith("<"):
+        try:
+            root = ET.fromstring(raw)
+            for sec in root.findall(".//seccion"):
+                cod = sec.attrib.get("codigo", "") or sec.attrib.get("num", "")
+                nom = sec.attrib.get("nombre", "")
+                if cod != "2B" and "Oposiciones" not in nom:
+                    continue
+                for dep in sec.findall(".//departamento"):
+                    dep_name = dep.attrib.get("nombre", "Administración Pública")
+                    for it in dep.findall(".//item"):
+                        ident = (it.attrib.get("id") or it.findtext("identificador") or "").strip()
+                        title = (it.findtext("titulo") or "").strip()
+                        url_html = (it.findtext("url_html") or it.findtext("urlHtm") or "").strip()
+                        entry = build_entry(ident, title, dep_name, target_date, url_html)
+                        if entry:
+                            results.append(entry)
+            return results
+        except Exception as exc:
+            print(f"[{ymd}] Error parseando XML: {exc}")
 
-        for it in items:
-            ident = str(it.get("identificador", "")).strip()
-            title = str(it.get("titulo", "")).strip()
-            if not ident or not title:
-                continue
-            if EXCLUDE_PATTERN.search(title):
-                continue
-            if not INCLUDE_PATTERN.search(title):
-                continue
-
-            full_text = f"{dep_name} {title}"
-            is_laboral = bool(re.search(r"personal\s+laboral|convenio\s+[uú]nico|convenio\s+colectivo", full_text, re.IGNORECASE))
-            is_local = bool(re.search(r"Administraci[oó]n\s+Local|Ayuntamiento|Diputaci[oó]n|Cabildo|Consell", full_text, re.IGNORECASE))
-            is_autonomica = bool(re.search(r"Comunidad|Xunta|Junta|Generalitat|Gobierno\s+de", full_text, re.IGNORECASE))
-            is_justicia = bool(re.search(r"Justicia|Auxilio\s+Judicial|Tramitaci[oó]n\s+Procesal|Gesti[oó]n\s+Procesal", full_text, re.IGNORECASE))
-
-            if is_laboral:
-                ambito = "Laboral CCAA/Local" if (is_local or is_autonomica) else "AGE Laboral"
-            elif is_local:
-                ambito = "Local"
-            elif is_autonomica:
-                ambito = "Autonómica"
-            elif is_justicia and not re.search(r"Penitenciarias", full_text, re.IGNORECASE):
-                ambito = "Justicia"
-            else:
-                ambito = "Estatal"
-
-            grupo = infer_group(title, is_laboral)
-            plazas = infer_plazas(title)
-            sistema = (
-                "Concurso-oposición"
-                if re.search(r"concurso[-\s]?oposici[oó]n", title, re.IGNORECASE)
-                else ("Concurso" if re.search(r"\bconcurso\b", title, re.IGNORECASE) else "Oposición libre")
-            )
-
-            boe_url = it.get("url_html") or f"https://www.boe.es/diario_boe/txt.php?id={ident}"
-            is_age_or_ips = not is_local and not is_autonomica
-            apply_url = "https://ips.redsara.es/IPSC/secure/buscarConvocatorias?form=L" if is_age_or_ips else boe_url
-
-            results.append(
-                {
-                    "id": ident.lower(),
-                    "regimen": "LABORAL" if is_laboral else "FUNCIONARIO",
-                    "tipoVinculo": "Personal laboral fijo" if is_laboral else "Funcionario de carrera",
-                    "titulo": title[:200],
-                    "organismo": dep_name,
-                    "ambito": ambito,
-                    "territorio": "Ver bases en BOE",
-                    "grupo": grupo,
-                    "plazas": plazas,
-                    "plazasLibres": plazas,
-                    "plazasInternas": 0,
-                    "plazasReservadas": 0,
-                    "desglosePlazas": f"{plazas} plaza(s) detectada(s) en sumario BOE · Verificar distribución por turno en PDF oficial",
-                    "sistema": sistema,
-                    "estadoManual": None,
-                    "fechaPublicacion": iso_date,
-                    "fechaFin": fecha_fin,
-                    "fechaExamenEstimada": "Según calendario del tribunal",
-                    "tasa": "Consultar BOE",
-                    "tasaDetalle": "Consultar importe exacto en la convocatoria oficial del BOE / IPS",
-                    "salarioAnual": "Según escala/convenio",
-                    "titulacion": "Consultar bases oficiales",
-                    "numTemas": "Consultar programa BOE",
-                    "boletin": f"{ident} ({es_date})",
-                    "urlBoletin": boe_url,
-                    "urlSolicitud": apply_url,
-                    "temario": "Consultar anexo de programa en el BOE.",
-                    "ejercicios": ["Ver bases específicas en el documento BOE enlazado."],
-                    "requisitos": ["Ver requisitos específicos en el documento BOE enlazado."],
-                }
-            )
-    return results
-
+    print(f"[{ymd}] Respuesta inesperada (inicio): {raw[:140]}")
+    return []
 
 def main():
     today = datetime.date.today()
@@ -201,7 +209,7 @@ def main():
 
     for offset in range(DAYS_BACK):
         d = today - datetime.timedelta(days=offset)
-        if d.weekday() == 6:  # El BOE no se publica los domingos
+        if d.weekday() == 6:
             continue
         day_items = fetch_boe_day(d)
         for item in day_items:
@@ -220,7 +228,6 @@ def main():
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
     print(f"[OK] Guardadas {len(collected)} convocatorias de los últimos {DAYS_BACK} días en {OUTPUT_PATH}")
-
 
 if __name__ == "__main__":
     main()
