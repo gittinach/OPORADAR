@@ -130,7 +130,6 @@
       background: #fff;
     }
 
-    /* Multi-select dropdown */
     .ms-box { position: relative; }
     .ms-trigger {
       width: 100%;
@@ -861,8 +860,7 @@
         x.plazas, x.sistema, x.fechaPublicacion, x.fechaFin,
         `"${(x.titulo || "").replace(/"/g, '""')}"`, x.urlBoletin
       ].join(";")));
-      const blob = new Blob(["﻿" + lines.join("
-")], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = `oporadar_${new Date().toISOString().slice(0, 10)}.csv`;
@@ -872,6 +870,7 @@
     async function loadFeed() {
       try {
         const res = await fetch(`data/convocatorias.json?v=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         STATE.all = (data.convocatorias || []).map(normalizeItem);
         $("feedStatus").textContent = `Feed BOE activo (${STATE.all.length} convocatorias)`;
@@ -879,7 +878,7 @@
           $("lastUpdatedInfo").textContent = `Última sincronización: ${new Date(data.updatedAt).toLocaleString("es-ES")}`;
         }
       } catch (e) {
-        $("feedStatus").textContent = "Error cargando data/convocatorias.json";
+        $("feedStatus").textContent = `Error cargando data/convocatorias.json (${e.message || e})`;
       }
       buildMultiSelects();
       renderPresets();
