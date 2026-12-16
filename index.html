@@ -1,0 +1,3404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpoRadar · Observatorio Oficial de Empleo Público 2026 (Funcionarios y Personal Laboral)</title>
+  <style>
+    :root {
+      --bg-app: #f4f6fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #eef2f7;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --brand-primary: #1d4ed8;
+      --brand-primary-hover: #1e40af;
+      --brand-primary-soft: #eff6ff;
+
+      --laboral-primary: #0f766e;
+      --laboral-hover: #115e59;
+      --laboral-soft: #f0fdfa;
+      --laboral-border: #99f6e4;
+
+      --status-open-bg: #ecfdf5;
+      --status-open-text: #065f46;
+      --status-open-border: #a7f3d0;
+
+      --status-closing-bg: #fffbeb;
+      --status-closing-text: #92400e;
+      --status-closing-border: #fde68a;
+
+      --status-upcoming-bg: #f0f9ff;
+      --status-upcoming-text: #075985;
+      --status-upcoming-border: #bae6fd;
+
+      --status-closed-bg: #f1f5f9;
+      --status-closed-text: #475569;
+      --status-closed-border: #cbd5e1;
+
+      --quota-free-bg: #eff6ff;
+      --quota-free-text: #1d4ed8;
+      --quota-free-border: #bfdbfe;
+
+      --quota-internal-bg: #f5f3ff;
+      --quota-internal-text: #6d28d9;
+      --quota-internal-border: #ddd6fe;
+
+      --quota-reserved-bg: #fffbeb;
+      --quota-reserved-text: #b45309;
+      --quota-reserved-border: #fde68a;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-full: 9999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+      transition: background 0.2s;
+    }
+
+    body.mode-laboral .brand-logo {
+      background: linear-gradient(135deg, #115e59, #0d9488);
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.3);
+    }
+
+    .brand-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .brand-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: var(--brand-primary-soft);
+      color: var(--brand-primary);
+      border: 1px solid #bfdbfe;
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    body.mode-laboral .brand-badge {
+      background: var(--laboral-soft);
+      color: var(--laboral-primary);
+      border-color: var(--laboral-border);
+    }
+
+    .brand-subtitle { font-size: 0.78rem; color: var(--text-muted); }
+
+    .topbar-actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+
+    .sync-status {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 0.38rem 0.75rem;
+      border-radius: var(--radius-full);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    /* REGIME SWITCHER BAR (FUNCIONARIOS vs PERSONAL LABORAL) */
+    .regime-bar {
+      background: #0f172a;
+      color: #fff;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .regime-bar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0.55rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .regime-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .regime-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.48rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .regime-tab:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .regime-tab.active[data-regime="FUNCIONARIO"] {
+      background: var(--brand-primary);
+      border-color: #60a5fa;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+    }
+
+    .regime-tab.active[data-regime="LABORAL"] {
+      background: var(--laboral-primary);
+      border-color: #2dd4bf;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.45);
+    }
+
+    .regime-tab.active[data-regime="ALL"] {
+      background: #334155;
+      border-color: #94a3b8;
+      color: #fff;
+    }
+
+    .regime-badge-count {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.08rem 0.45rem;
+      border-radius: var(--radius-full);
+      background: rgba(0, 0, 0, 0.28);
+      color: #fff;
+    }
+
+    .regime-hint {
+      font-size: 0.77rem;
+      color: #94a3b8;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--brand-primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--brand-primary-hover); }
+    body.mode-laboral .btn-primary { background: var(--laboral-primary); }
+    body.mode-laboral .btn-primary:hover:not(:disabled) { background: var(--laboral-hover); }
+    .btn-secondary { background: var(--bg-surface); color: var(--text-primary); border-color: var(--border-strong); }
+    .btn-secondary:hover:not(:disabled) { background: var(--bg-subtle); }
+    .btn-ghost { background: transparent; color: var(--text-secondary); border-color: transparent; }
+    .btn-ghost:hover:not(:disabled) { background: var(--bg-muted); color: var(--text-primary); }
+    .btn-sm { padding: 0.36rem 0.68rem; font-size: 0.78rem; }
+
+    /* CONTAINER */
+    .container { max-width: 1380px; margin: 0 auto; padding: 1.5rem; }
+
+    /* KPI STRIP */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .kpi-card--wide { grid-column: span 2; }
+    @media (max-width: 900px) { .kpi-card--wide { grid-column: span 1; } }
+
+    .kpi-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .kpi-foot { font-size: 0.77rem; color: var(--text-secondary); }
+
+    .kpi-quota-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.35rem;
+    }
+
+    .quota-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-full);
+      border: 1px solid transparent;
+    }
+
+    .quota-pill--free { background: var(--quota-free-bg); color: var(--quota-free-text); border-color: var(--quota-free-border); }
+    .quota-pill--internal { background: var(--quota-internal-bg); color: var(--quota-internal-text); border-color: var(--quota-internal-border); }
+    .quota-pill--reserved { background: var(--quota-reserved-bg); color: var(--quota-reserved-text); border-color: var(--quota-reserved-border); }
+
+    /* SCOPE TABS BAR */
+    .scope-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .scope-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+
+    .scope-tab:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .scope-tab.active {
+      background: var(--brand-primary);
+      color: #fff;
+      border-color: var(--brand-primary);
+    }
+
+    body.mode-laboral .scope-tab.active {
+      background: var(--laboral-primary);
+      border-color: var(--laboral-primary);
+    }
+
+    .scope-count {
+      font-size: 0.72rem;
+      padding: 0.08rem 0.42rem;
+      border-radius: var(--radius-full);
+      background: var(--bg-muted);
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+
+    .scope-tab.active .scope-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    /* TOOLBAR / FILTERS */
+    .filter-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .search-input-wrap { flex: 1 1 320px; position: relative; }
+
+    .search-input {
+      width: 100%;
+      padding: 0.6rem 0.9rem 0.6rem 2.35rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.78rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    .filter-group { display: flex; flex-direction: column; gap: 0.28rem; }
+
+    .filter-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .filter-select {
+      padding: 0.48rem 0.65rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      background: #fff;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .filter-select:focus { outline: none; border-color: var(--brand-primary); }
+
+    /* QUICK TABS + VIEW SWITCHER */
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .quick-pills { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+
+    .pill {
+      padding: 0.36rem 0.78rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill:hover { background: var(--bg-muted); color: var(--text-primary); }
+    .pill.active { background: var(--text-primary); color: #fff; border-color: var(--text-primary); }
+
+    .view-controls { display: flex; align-items: center; gap: 0.65rem; }
+    .results-count { font-size: 0.84rem; color: var(--text-secondary); font-weight: 600; }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-muted);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 0.32rem 0.68rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .segmented button.active {
+      background: #fff;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* CARDS GRID (SIMPLIFICADA Y ENFOCADA EN LOS 7 DATOS CLAVE) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(375px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .opo-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .opo-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .opo-card.selected-compare {
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.2);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .badges-row { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+
+    .badge {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-full);
+      border: 1px solid transparent;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-open { background: var(--status-open-bg); color: var(--status-open-text); border-color: var(--status-open-border); }
+    .badge-closing { background: var(--status-closing-bg); color: var(--status-closing-text); border-color: var(--status-closing-border); }
+    .badge-upcoming { background: var(--status-upcoming-bg); color: var(--status-upcoming-text); border-color: var(--status-upcoming-border); }
+    .badge-closed { background: var(--status-closed-bg); color: var(--status-closed-text); border-color: var(--status-closed-border); }
+
+    .badge-group { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+    .badge-group--laboral { background: var(--laboral-soft); color: var(--laboral-primary); border-color: var(--laboral-border); }
+    .badge-regime--laboral { background: #ccfbf1; color: #115e59; border-color: #5eead4; }
+    .badge-scope { background: var(--bg-muted); color: var(--text-secondary); border-color: var(--border-light); }
+    .badge-scope--autonomica { background: #ecfeff; color: #0e7490; border-color: #a5f3fc; }
+    .badge-scope--local { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .badge-scope--sanidad { background: #fce7f3; color: #9d174d; border-color: #fbcfe8; }
+    .badge-scope--justicia { background: #f3e8ff; color: #6b21a8; border-color: #e9d5ff; }
+    .badge-scope--empresa { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .icon-btn:hover { background: var(--bg-subtle); color: var(--text-primary); }
+    .icon-btn.fav-active { background: #fefce8; border-color: #fde047; color: #ca8a04; }
+
+    .card-title { font-size: 1.05rem; font-weight: 750; color: var(--text-primary); line-height: 1.32; }
+
+    /* HERO BOX: PLAZAS TURNO LIBRE + FECHA LÍMITE / DÍAS RESTANTES */
+    .card-hero-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .hero-box-free {
+      background: var(--quota-free-bg);
+      border: 1px solid var(--quota-free-border);
+      border-radius: var(--radius-md);
+      padding: 0.68rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-box-free--laboral {
+      background: var(--laboral-soft);
+      border-color: var(--laboral-border);
+    }
+
+    .hero-box-free--none {
+      background: var(--quota-internal-bg);
+      border-color: var(--quota-internal-border);
+    }
+
+    .hero-free-lbl {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--quota-free-text);
+    }
+
+    .hero-box-free--laboral .hero-free-lbl { color: var(--laboral-primary); }
+    .hero-box-free--none .hero-free-lbl { color: var(--quota-internal-text); }
+
+    .hero-free-num {
+      font-size: 1.48rem;
+      font-weight: 850;
+      line-height: 1.15;
+      color: var(--quota-free-text);
+      letter-spacing: -0.02em;
+      margin: 0.1rem 0;
+    }
+
+    .hero-box-free--laboral .hero-free-num { color: var(--laboral-primary); }
+
+    .hero-box-free--none .hero-free-num {
+      font-size: 1.05rem;
+      color: var(--quota-internal-text);
+    }
+
+    .hero-free-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .hero-box-deadline {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.68rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-box-deadline--closing {
+      background: var(--status-closing-bg);
+      border-color: var(--status-closing-border);
+    }
+
+    .hero-deadline-lbl {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .hero-deadline-date {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0.12rem 0;
+    }
+
+    .hero-deadline-days {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--status-open-text);
+    }
+
+    .hero-box-deadline--closing .hero-deadline-days { color: var(--status-closing-text); }
+    .hero-deadline-days--muted { color: var(--text-muted); }
+
+    /* 3-COLUMN COMPACT METRICS: SUELDO · TASA · TEMARIO */
+    .card-tri-metrics {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr 0.85fr;
+      gap: 0.5rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 0.72rem;
+    }
+
+    .tri-metric {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .tri-metric-lbl {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .tri-metric-val {
+      font-size: 0.82rem;
+      font-weight: 750;
+      color: var(--text-primary);
+      margin-top: 0.1rem;
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    /* TITULACIÓN LINE */
+    .card-titulacion {
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.7rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+    }
+
+    .card-titulacion-lbl {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .card-titulacion-val {
+      font-weight: 600;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .compare-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      font-weight: 600;
+    }
+
+    /* TABLE VIEW */
+    .table-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.71rem;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: 0.8rem 0.85rem;
+      border-bottom: 1px solid var(--border-light);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.8rem 0.85rem;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafcff; }
+
+    .num-cell { font-variant-numeric: tabular-nums; font-weight: 700; text-align: right; white-space: nowrap; }
+    .num-free { color: var(--quota-free-text); }
+    .num-internal { color: var(--quota-internal-text); }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-light);
+      animation: modalIn 0.16s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 1.15rem 1.4rem;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 5;
+    }
+
+    .modal-title { font-size: 1.15rem; font-weight: 800; color: var(--text-primary); }
+    .card-org { font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.2rem; font-weight: 500; }
+    .modal-body { padding: 1.35rem 1.4rem; display: flex; flex-direction: column; gap: 1.1rem; }
+
+    .modal-footer {
+      padding: 0.95rem 1.4rem;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .spec-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.8rem;
+    }
+
+    .spec-box-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .spec-box-val { font-size: 0.92rem; font-weight: 700; color: var(--text-primary); }
+
+    .quota-modal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+    }
+    @media (max-width: 640px) { .quota-modal-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .quota-modal-card {
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.85rem;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+    }
+    .quota-modal-card--free { background: var(--quota-free-bg); border-color: var(--quota-free-border); color: var(--quota-free-text); }
+    .quota-modal-card--internal { background: var(--quota-internal-bg); border-color: var(--quota-internal-border); color: var(--quota-internal-text); }
+    .quota-modal-card--reserved { background: var(--quota-reserved-bg); border-color: var(--quota-reserved-border); color: var(--quota-reserved-text); }
+
+    .quota-modal-lbl { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; opacity: 0.9; }
+    .quota-modal-num { font-size: 1.35rem; font-weight: 800; line-height: 1.2; margin: 0.15rem 0; }
+    .quota-modal-sub { font-size: 0.72rem; opacity: 0.85; font-weight: 600; }
+
+    .section-block h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      margin-bottom: 0.45rem;
+    }
+
+    .req-list { padding-left: 1.2rem; font-size: 0.88rem; color: var(--text-primary); }
+    .req-list li { margin-bottom: 0.3rem; }
+
+    /* FORM ELEMENTS IN PARSER */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .form-field { display: flex; flex-direction: column; gap: 0.25rem; }
+    .form-field label { font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+
+    .form-field textarea { min-height: 110px; resize: vertical; }
+
+    /* COMPARE BAR */
+    .compare-dock {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 0.7rem 1.2rem;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-lg);
+      display: none;
+      align-items: center;
+      gap: 1rem;
+      z-index: 60;
+      font-size: 0.84rem;
+    }
+
+    .compare-dock.visible { display: flex; }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: #1e293b;
+      color: #fff;
+      padding: 0.7rem 1.1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 120;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .empty-state {
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 640px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .card-hero-row { grid-template-columns: 1fr; }
+      .card-tri-metrics { grid-template-columns: 1fr; }
+      .topbar-inner, .regime-bar-inner { padding: 0.75rem 1rem; }
+      .container { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">OR</div>
+        <div>
+          <div class="brand-title">
+            OpoRadar <span class="brand-badge" id="brandBadge">FUNCIONARIOS · BOE</span>
+          </div>
+          <div class="brand-subtitle" id="brandSubtitle">Observatorio Oficial de Empleo Público · Cuerpos de Funcionarios y Personal Laboral</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="sync-status" id="syncStatus">
+          <span class="sync-dot"></span>
+          <span id="syncText">BOE · IV Convenio · Empresas Públicas</span>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btnSyncBoletin" title="Consultar nuevas resoluciones en la API Abierta del BOE">
+          ↻ Sincronizar BOE (30 días)
+        </button>
+        <button class="btn btn-secondary btn-sm" id="btnExportCsv" title="Descargar vista actual en CSV">
+          ↓ Exportar CSV
+        </button>
+        <button class="btn btn-primary btn-sm" id="btnOpenParser">
+          + Añadir / Extraer BOE
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- REGIME SWITCHER BAR -->
+  <div class="regime-bar">
+    <div class="regime-bar-inner">
+      <div class="regime-tabs" id="regimeTabs" role="tablist" aria-label="Régimen jurídico de acceso">
+        <button class="regime-tab" data-regime="FUNCIONARIO" role="tab" aria-selected="false">
+          🏛 Personal Funcionario <span class="regime-badge-count" id="cntRegimeFUNCIONARIO">0</span>
+        </button>
+        <button class="regime-tab" data-regime="LABORAL" role="tab" aria-selected="false">
+          🛠 Personal Laboral y Entidades Públicas <span class="regime-badge-count" id="cntRegimeLABORAL">0</span>
+        </button>
+        <button class="regime-tab active" data-regime="ALL" role="tab" aria-selected="true">
+          📋 Todo el Empleo Público <span class="regime-badge-count" id="cntRegimeALL">0</span>
+        </button>
+      </div>
+      <div class="regime-hint" id="regimeHint">
+        Mostrando cuerpos de funcionarios (Subgrupos A1, A2, C1, C2 y AP)
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container">
+
+    <!-- KPI METRICS -->
+    <section class="kpi-grid" aria-label="Resumen de convocatorias">
+      <div class="kpi-card">
+        <div class="kpi-label">Convocatorias Activas <span>●</span></div>
+        <div class="kpi-value" id="kpiActivas">0</div>
+        <div class="kpi-foot" id="kpiActivasSub">Con plazo de instancia abierto</div>
+      </div>
+      <div class="kpi-card kpi-card--wide">
+        <div class="kpi-label">Plazas Ofertadas (Vista Filtrada) <span>👥</span></div>
+        <div class="kpi-value" id="kpiPlazas">0</div>
+        <div class="kpi-quota-pills">
+          <span class="quota-pill quota-pill--free" id="kpiPlazasLibres">Libres: 0</span>
+          <span class="quota-pill quota-pill--internal" id="kpiPlazasInternas">Internas: 0</span>
+          <span class="quota-pill quota-pill--reserved" id="kpiPlazasReservadas">Reservadas: 0</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Cierre Inminente (≤ 7 días) <span>⏱</span></div>
+        <div class="kpi-value" id="kpiUrgentes">0</div>
+        <div class="kpi-foot">Requieren presentar instancia ya</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Mis Guardadas <span>★</span></div>
+        <div class="kpi-value" id="kpiFavoritas">0</div>
+        <div class="kpi-foot">Seguimiento personalizado</div>
+      </div>
+    </section>
+
+    <!-- DYNAMIC SCOPE TABS (SE ADAPTAN SEGÚN FUNCIONARIO O LABORAL) -->
+    <nav class="scope-tabs" id="scopeTabs" aria-label="Ámbito de administración"></nav>
+
+    <!-- FILTERS -->
+    <section class="filter-panel" aria-label="Filtros de búsqueda">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Buscar por puesto, convenio, empresa pública, titulación o código BOE (ej. IV Convenio, ADIF, Correos, E2, M1, C1...)"
+          />
+        </div>
+        <button class="btn btn-secondary" id="btnResetFilters">Limpiar filtros</button>
+      </div>
+
+      <div class="filters-grid">
+        <div class="filter-group">
+          <label class="filter-label" for="filterEstado">Estado del plazo</label>
+          <select id="filterEstado" class="filter-select">
+            <option value="ALL">Todos los estados</option>
+            <option value="OPEN">Abierta (en plazo)</option>
+            <option value="CLOSING">Cierre inminente (≤ 7d)</option>
+            <option value="UPCOMING">OEP / Próxima convocatoria</option>
+            <option value="CLOSED">Plazo cerrado</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="filterGrupo" id="labelFilterGrupo">Subgrupo / Nivel</label>
+          <select id="filterGrupo" class="filter-select"></select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="filterCupo">Vía de acceso / Cupo</label>
+          <select id="filterCupo" class="filter-select">
+            <option value="ALL">Todas las vías</option>
+            <option value="LIBRE">Con plazas libres (turno general)</option>
+            <option value="INTERNA">Con promoción interna</option>
+            <option value="RESERVADA">Con cupo reservado (discapacidad)</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="filterAmbito">Ámbito / Entidad</label>
+          <select id="filterAmbito" class="filter-select"></select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="filterSistema">Sistema Selectivo</label>
+          <select id="filterSistema" class="filter-select">
+            <option value="ALL">Todos los sistemas</option>
+            <option value="Oposición libre">Oposición libre (solo examen)</option>
+            <option value="Concurso-oposición">Concurso-oposición (examen + méritos)</option>
+            <option value="Concurso">Concurso de méritos</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="sortBy">Ordenar por</label>
+          <select id="sortBy" class="filter-select">
+            <option value="DEADLINE_ASC">Cierre más próximo</option>
+            <option value="PLAZAS_LIBRES_DESC">Más plazas libres</option>
+            <option value="PLAZAS_DESC">Más plazas totales</option>
+            <option value="TEMAS_ASC">Menor número de temas</option>
+            <option value="NEWEST">Publicación más reciente</option>
+            <option value="SALARIO_DESC">Mayor retribución estimada</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS TOOLBAR -->
+    <div class="results-bar">
+      <div class="quick-pills" id="quickPills">
+        <button class="pill active" data-quick="ALL">Todas</button>
+        <button class="pill" data-quick="OPEN_ONLY">Solo abiertas</button>
+        <button class="pill" data-quick="LIBRES_ONLY">Con turno libre</button>
+        <button class="pill" data-quick="INTERNA_ONLY">Con promoción interna</button>
+        <button class="pill" data-quick="NO_MERITOS">Sin fase de concurso</button>
+        <button class="pill" data-quick="FAVORITES">★ Mis guardadas</button>
+      </div>
+
+      <div class="view-controls">
+        <span class="results-count" id="resultsCount">0 convocatorias</span>
+        <div class="segmented" role="group" aria-label="Modo de visualización">
+          <button id="btnViewCards" class="active">Tarjetas</button>
+          <button id="btnViewTable">Tabla</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <section id="cardsContainer" class="cards-grid" aria-live="polite"></section>
+    <section id="tableContainer" class="table-wrap" style="display:none;" aria-live="polite"></section>
+    <div id="emptyState" class="empty-state" style="display:none;">
+      <h3>No hay convocatorias que coincidan con tus filtros</h3>
+      <p style="margin: 0.4rem 0 1rem;">Prueba a cambiar el ámbito, el grupo profesional o limpiar los filtros activos.</p>
+      <button class="btn btn-primary" id="btnEmptyReset">Restablecer filtros</button>
+    </div>
+
+  </main>
+
+  <!-- FLOATING COMPARE DOCK -->
+  <div class="compare-dock" id="compareDock">
+    <span id="compareCountText">0 seleccionadas para comparar</span>
+    <button class="btn btn-primary btn-sm" id="btnOpenCompare">Comparar ahora</button>
+    <button class="btn btn-ghost btn-sm" style="color:#cbd5e1;" id="btnClearCompare">Vaciar</button>
+  </div>
+
+  <!-- MODAL: DETAIL VIEW -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="badges-row" id="modalBadges" style="margin-bottom:0.4rem;"></div>
+          <h2 class="modal-title" id="modalTitle">Título de la convocatoria</h2>
+          <div class="card-org" id="modalOrg">Organismo</div>
+        </div>
+        <button class="icon-btn" id="btnCloseDetail" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btnModalFav">★ Guardar en seguimiento</button>
+        <a class="btn btn-secondary" id="btnModalBoe" href="#" target="_blank" rel="noopener noreferrer">Ver en Diario Oficial ↗</a>
+        <a class="btn btn-primary" id="btnModalApply" href="#" target="_blank" rel="noopener noreferrer">Tramitar Solicitud ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PARSER / ADD CONVOCATORIA -->
+  <div class="modal-backdrop" id="parserModal" role="dialog" aria-modal="true" aria-labelledby="parserModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="parserModalTitle">Extractor Inteligente (BOE · IV Convenio Único · Empresas Públicas)</h2>
+          <div class="card-org">Detecta automáticamente si es Personal Funcionario o Laboral, su grupo profesional (M3–E1 / A1–C2), temas y plazas</div>
+        </div>
+        <button class="icon-btn" id="btnCloseParser" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label for="rawBoeText">Texto del extracto del Boletín Oficial o Convocatoria (opcional — autocompleta campos)</label>
+          <textarea id="rawBoeText" placeholder="Ejemplo: Resolución por la que se convoca proceso selectivo para ingreso como personal laboral fijo en los grupos profesionales M1 y E2 sujetos al IV Convenio colectivo único de la AGE..."></textarea>
+        </div>
+        <div>
+          <button class="btn btn-secondary btn-sm" id="btnRunExtract">⚡ Extraer datos del texto pegado</button>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border-light);" />
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="fRegimen">Régimen Jurídico *</label>
+            <select id="fRegimen">
+              <option value="FUNCIONARIO">Personal Funcionario</option>
+              <option value="LABORAL">Personal Laboral / Empresa Pública</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="fTitulo">Cuerpo / Categoría Profesional *</label>
+            <input type="text" id="fTitulo" placeholder="Ej. Oficial de Mantenimiento (Grupo E2)" />
+          </div>
+          <div class="form-field">
+            <label for="fOrganismo">Organismo / Entidad Convocante *</label>
+            <input type="text" id="fOrganismo" placeholder="Ej. Ministerio / ADIF / Correos / Ayuntamiento..." />
+          </div>
+          <div class="form-field">
+            <label for="fGrupo">Subgrupo / Grupo Profesional *</label>
+            <select id="fGrupo">
+              <optgroup label="Funcionarios">
+                <option value="A1">A1 (Grado / Licenciatura)</option>
+                <option value="A2">A2 (Grado / Diplomatura)</option>
+                <option value="C1" selected>C1 (Bachiller / Técnico)</option>
+                <option value="C2">C2 (Graduado en ESO)</option>
+                <option value="AP">AP (Agrupación Profesional)</option>
+              </optgroup>
+              <optgroup label="Personal Laboral (IV Convenio / EPE)">
+                <option value="M3">M3 (Máster / Licenciatura)</option>
+                <option value="M2">M2 (Grado Universitario)</option>
+                <option value="M1">M1 (Técnico Superior FP)</option>
+                <option value="E2">E2 (Bachiller / Técnico Medio)</option>
+                <option value="E1">E1 (ESO / Nivel Básico)</option>
+                <option value="Operativo EPE">Operativo / Cuadros Empresa Pública</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="fAmbito">Ámbito / Sector *</label>
+            <select id="fAmbito">
+              <optgroup label="Funcionarios">
+                <option value="Estatal">Estatal (AGE)</option>
+                <option value="Autonómica">Autonómica (CCAA)</option>
+                <option value="Local">Local / Municipal</option>
+                <option value="Justicia">Justicia</option>
+                <option value="Sanidad">Sanidad</option>
+              </optgroup>
+              <optgroup label="Personal Laboral">
+                <option value="AGE Laboral">AGE · IV Convenio Único</option>
+                <option value="Empresa Pública">Empresa Pública (Correos, Adif, Renfe, Aena...)</option>
+                <option value="Laboral CCAA/Local">Laboral CCAA / Local</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="fPlazasLibres">Plazas Libres (Turno General) *</label>
+            <input type="number" id="fPlazasLibres" min="0" value="10" />
+          </div>
+          <div class="form-field">
+            <label for="fPlazasInternas">Plazas Promoción Interna</label>
+            <input type="number" id="fPlazasInternas" min="0" value="0" />
+          </div>
+          <div class="form-field">
+            <label for="fPlazasReservadas">Plazas Reservadas (Discapacidad)</label>
+            <input type="number" id="fPlazasReservadas" min="0" value="0" />
+          </div>
+          <div class="form-field">
+            <label for="fNumTemas">Número de Temas</label>
+            <input type="text" id="fNumTemas" placeholder="Ej. 20 temas" value="25 temas" />
+          </div>
+          <div class="form-field">
+            <label for="fSistema">Sistema Selectivo</label>
+            <select id="fSistema">
+              <option value="Oposición libre">Oposición libre</option>
+              <option value="Concurso-oposición">Concurso-oposición</option>
+              <option value="Concurso">Concurso</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="fFechaFin">Fin de Plazo de Instancias *</label>
+            <input type="date" id="fFechaFin" />
+          </div>
+          <div class="form-field">
+            <label for="fTasa">Tasa de Examen (€)</label>
+            <input type="text" id="fTasa" value="15,57 €" />
+          </div>
+          <div class="form-field">
+            <label for="fSalario">Retribución Anual Estimada</label>
+            <input type="text" id="fSalario" placeholder="Ej. 23.500 € – 27.000 €" />
+          </div>
+          <div class="form-field">
+            <label for="fBoletin">Referencia Boletín / Convocatoria</label>
+            <input type="text" id="fBoletin" placeholder="Ej. BOE-A-2026-..." />
+          </div>
+          <div class="form-field">
+            <label for="fUrl">Enlace Oficial (BOE / Portal Empleo)</label>
+            <input type="url" id="fUrl" placeholder="https://www.boe.es/..." />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btnCancelParser">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveConvocatoria">Publicar en OpoRadar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: COMPARE -->
+  <div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="modal" style="max-width:960px;">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="compareModalTitle">Comparativa Lado a Lado</h2>
+          <div class="card-org">Compara plazas turno libre, régimen, temas, tasas, titulación y retribuciones</div>
+        </div>
+        <button class="icon-btn" id="btnCloseCompare" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body" id="compareBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btnCloseCompareFooter">Cerrar comparativa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // DATOS OFICIALES VERIFICADOS (FUNCIONARIOS + PERSONAL LABORAL Y EPE)
+    // =========================================================================
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    const TODAY_STR = getTodayISO();
+
+    const INITIAL_CONVOCATORIAS = [
+      // =======================================================================
+      // BLOQUE 1: PERSONAL FUNCIONARIO
+      // =======================================================================
+      {
+        id: "age-c1-admin-2026",
+        regimen: "FUNCIONARIO",
+        tipoVinculo: "Funcionario de carrera",
+        titulo: "Cuerpo General Administrativo de la Administración del Estado",
+        organismo: "Secretaría de Estado de Función Pública · INAP",
+        ambito: "Estatal",
+        territorio: "Todo el territorio nacional",
+        grupo: "C1",
+        plazas: 6790,
+        plazasLibres: 2077,
+        plazasInternas: 4490,
+        plazasReservadas: 223,
+        desglosePlazas: "2.077 turno libre general + 223 reserva discapacidad turno libre (2.300 libre) + 4.490 promoción interna",
+        sistema: "Oposición libre",
+        estadoManual: null,
+        fechaPublicacion: "2026-11-26",
+        fechaFin: "2026-12-29",
+        fechaExamenEstimada: "Mayo 2027 (previsión oficial)",
+        tasa: "15,57 €",
+        tasaDetalle: "15,57 € turno libre (7,79 € P. Interna · Exenta demandantes/discapacidad)",
+        salarioAnual: "24.800 € – 28.400 €",
+        titulacion: "Título de Bachiller o Técnico (FP Grado Medio)",
+        numTemas: "45 temas",
+        boletin: "BOE núm. 294 (BOE-A-2026-24839)",
+        urlBoletin: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839",
+        urlSolicitud: "https://ips.redsara.es/IPSC/secure/buscarConvocatorias?form=L",
+        temario: "45 temas en turno libre (6 bloques: Organización Estado, Derecho Administrativo, Personal, Gestión Financiera e Informática Office 365).",
+        ejercicios: [
+          "Ejercicio único en dos partes eliminatorias (100 min): 70 preguntas test + supuesto práctico de 20 preguntas.",
+          "Sin fase de concurso en turno libre."
+        ],
+        requisitos: [
+          "Nacionalidad española o de un Estado miembro de la UE.",
+          "Título de Bachiller o Técnico, o en condiciones de obtenerlo antes del 29/12/2026."
+        ]
+      },
+      {
+        id: "age-c2-aux-2026",
+        regimen: "FUNCIONARIO",
+        tipoVinculo: "Funcionario de carrera",
+        titulo: "Cuerpo General Auxiliar de la Administración del Estado",
+        organismo: "Secretaría de Estado de Función Pública · INAP",
+        ambito: "Estatal",
+        territorio: "Todo el territorio nacional",
+        grupo: "C2",
+        plazas: 1925,
+        plazasLibres: 1309,
+        plazasInternas: 475,
+        plazasReservadas: 141,
+        desglosePlazas: "1.309 turno libre general + 141 reserva discapacidad turno libre (1.450 libre) + 475 promoción interna",
+        sistema: "Oposición libre",
+        estadoManual: null,
+        fechaPublicacion: "2026-11-26",
+        fechaFin: "2026-12-29",
+        fechaExamenEstimada: "Mayo 2027 (previsión oficial)",
+        tasa: "11,66 €",
+        tasaDetalle: "11,66 € turno libre (5,83 € P. Interna)",
+        salarioAnual: "21.200 € – 23.900 €",
+        titulacion: "Graduado en Educación Secundaria Obligatoria (ESO)",
+        numTemas: "28 temas",
+        boletin: "BOE núm. 294 (BOE-A-2026-24839 · Anexos I y II)",
+        urlBoletin: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839",
+        urlSolicitud: "https://ips.redsara.es/IPSC/secure/buscarConvocatorias?form=L",
+        temario: "28 temas (16 de Organización Pública y Derecho Administrativo + 12 de Actividad Administrativa y Ofimática Windows 11 / Microsoft 365).",
+        ejercicios: [
+          "Ejercicio único en dos partes eliminatorias (110 min): 60 preguntas legislación/psicotécnicos + 50 preguntas ofimática."
+        ],
+        requisitos: [
+          "Título de Graduado en Educación Secundaria Obligatoria (ESO) o equivalente."
+        ]
+      },
+      {
+        id: "age-c1-tai-2026",
+        regimen: "FUNCIONARIO",
+        tipoVinculo: "Funcionario de carrera",
+        titulo: "Cuerpo de Técnicos Auxiliares de Informática de la AGE (TAI)",
+        organismo: "Secretaría de Estado de Función Pública · CPS",
+        ambito: "Estatal",
+        territorio: "Todo el territorio nacional (alta concentración en Madrid)",
+        grupo: "C1",
+        plazas: 1413,
+        plazasLibres: 920,
+        plazasInternas: 310,
+        plazasReservadas: 183,
+        desglosePlazas: "920 turno libre general + 183 reserva discapacidad turno libre (1.103 libre) + 310 promoción interna",
+        sistema: "Oposición libre",
+        estadoManual: null,
+        fechaPublicacion: "2026-11-26",
+        fechaFin: "2026-12-29",
+        fechaExamenEstimada: "Mayo 2027 (previsión oficial)",
+        tasa: "15,57 €",
+        tasaDetalle: "15,57 € turno libre (7,79 € P. Interna)",
+        salarioAnual: "26.500 € – 31.200 €",
+        titulacion: "Bachiller o Técnico (sin requisito de rama informática)",
+        numTemas: "34 temas",
+        boletin: "BOE núm. 294 (BOE-A-2026-24839 · Anexos V y VI)",
+        urlBoletin: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839",
+        urlSolicitud: "https://ips.redsara.es/IPSC/secure/buscarConvocatorias?form=L",
+        temario: "34 temas en turno libre (Organización del Estado, Tecnología Básica, Desarrollo de Sistemas, Sistemas y Comunicaciones).",
+        ejercicios: [
+          "Ejercicio único de 120 minutos: 80 preguntas tipo test + supuesto práctico de 20 preguntas (Desarrollo o Sistemas)."
+        ],
+        requisitos: ["Título de Bachiller o Técnico."]
+      },
+      {
+        id: "age-a2-gace-2026",
+        regimen: "FUNCIONARIO",
+        tipoVinculo: "Funcionario de carrera",
+        titulo: "Cuerpo de Gestión de la Administración Civil del Estado (GACE)",
+        organismo: "Secretaría de Estado de Función Pública · INAP",
+        ambito: "Estatal",
+        territorio: "Todo el territorio nacional",
+        grupo: "A2",
+        plazas: 3455,
+        plazasLibres: 1133,
+        plazasInternas: 2200,
+        plazasReservadas: 122,
+        desglosePlazas: "1.133 turno libre general + 122 reserva discapacidad (1.255 libre) + 2.200 promoción interna",
+        sistema: "Oposición libre",
+        estadoManual: null,
+        fechaPublicacion: "2026-11-26",
+        fechaFin: "2026-12-29",
+        fechaExamenEstimada: "Mayo 2027 (previsión oficial)",
+        tasa: "23,33 €",
+        tasaDetalle: "23,33 € turno libre (11,67 € P. Interna)",
+        salarioAnual: "31.500 € – 36.800 €",
+        titulacion: "Grado Universitario, Diplomatura, Ingeniería Técnica o Arquitectura Técnica",
+        numTemas: "58 temas",
+        boletin: "BOE núm. 294 (BOE-A-2026-24839 · Anexos VII y VIII)",
+        urlBoletin: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839",
+        urlSolicitud: "https://ips.redsara.es/IPSC/secure/buscarConvocatorias?form=L",
+        temario: "58 temas (Organización Estado y UE, Derecho Administrativo, Políticas Públicas, RRHH y Gestión Financiera).",
+        ejercicios: [
+          "1º Ejercicio test 100 preguntas + 2º Ejercicio supuesto práctico de 5 cuestiones + curso selectivo INAP."
+        ],
+        requisitos: ["Título universitario de Grado, Diplomado, Ingeniero Técnico o Arquitecto Técnico."]
+      },
+      {
+        id: "aeat-c1-agentes-2026",
+        regimen: "FUNCIONARIO",
+        tipoVinculo: "Funcionario de carrera",
+        titulo: "Cuerpo General Administrativo · Especialidad Agentes de la Hacienda Pública",
+        organismo: "Agencia Estatal de Administración Tributaria (AEAT)",
+        ambito: "Estatal",
+        territorio: "Todo el territorio nacional (Delegaciones AEAT)",
+        grupo: "C1",
+        plazas: 1300,
+        plazasLibres: 920,
+        plazasInternas: 300,
+        plazasReservadas: 80,
+        desglosePlazas: "920 turno libre general + 80 reserva discapacidad (1.000 libre) + 300 promoción interna",
+        sistema: "Oposición libre",
+        estadoManual: "UPCOMING",
+        fechaPublicacion: "2026-05-07",
+        fechaFin: "2027-01-29",
+        fechaExamenEstimada: "Marzo 2027 (estimación)",
+        tasa: "15,57 €",
+        tasaDetalle: "15,57 € turno libre",
+        salarioAnual: "26.200 € – 31.800 €",
+        titulacion: "Bachiller o Técnico (FP Grado Medio)",
+        numTemas: "34 temas",
+        boletin: "OEP 2026 RD 387/2026 (Publicación BOE límite 31/12/2026)",
+        urlBoletin: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-9946",
+        urlSolicitud: "https://sede.agenciatributaria.gob.es/",
+        temario: "34 temas (Organización del Estado, Derecho Administrativo y Derecho Tributario).",
+        ejercicios: ["1º Ejercicio test 80 preguntas + 2º Ejercicio supuesto práctico tributario."],
+        requisitos: ["Título de Bachiller o Técnico."]
+      },
+      {
+        id: "xunta-c2-aux-2026",
+        regimen: "FUNCIONARIO",
+        tipoVinculo: "Funcionario de carrera",
+        titulo: "Cuerpo Auxiliar de la Administración General de la Xunta de Galicia",
+        organismo: "Consellería de Facenda e Administración Pública · Xunta de Galicia",
+        ambito: "Autonómica",
+        territorio: "Galicia (A Coruña, Lugo, Ourense, Pontevedra)",
+        grupo: "C2",
+        plazas: 64,
+        plazasLibres: 54,
+        plazasInternas: 0,
+        plazasReservadas: 10,
+        desglosePlazas: "54 plazas turno de acceso libre general + 10 plazas reservadas discapacidad",
+        sistema: "Oposición libre",
+        estadoManual: null,
+        fechaPublicacion: "2026-12-11",
+        fechaFin: "2027-01-12",
+        fechaExamenEstimada: "A partir de junio 2027",
+        tasa: "27,54 €",
+        tasaDetalle: "27,54 € (exención discapacidad y parados ≥6 meses)",
+        salarioAnual: "21.800 € – 24.500 €",
+        titulacion: "Graduado en Educación Secundaria Obligatoria (ESO)",
+        numTemas: "22 temas",
+        boletin: "DOG núm. 237 · Resolución 04/12/2026",
+        urlBoletin: "https://www.xunta.gal/dog/Publicados/2026/20261211/AnuncioG0597-041226-0018_es.html",
+        urlSolicitud: "https://www.xunta.gal/funcion-publica/procesos-selectivos",
+        temario: "22 temas de organización autonómica de Galicia, derecho administrativo y ofimática.",
+        ejercicios: ["1º Ejercicio test 100 preguntas + 2º Ejercicio ofimática + Celga 3."],
+        requisitos: ["Título de Graduado en ESO o equivalente."]
+      },
+      {
+        id: "ayto-valdepenas-c1-admin-2026",
+        regimen: "FUNCIONARIO",
+        tipoVinculo: "Funcionario de carrera",
+        titulo: "Administrativo/a de Administración General · Ayuntamiento de Valdepeñas",
+        organismo: "Ayuntamiento de Valdepeñas (Ciudad Real)",
+        ambito: "Local",
+        territorio: "Valdepeñas (Ciudad Real · Castilla-La Mancha)",
+        grupo: "C1",
+        plazas: 2,
+        plazasLibres: 2,
+        plazasInternas: 0,
+        plazasReservadas: 0,
+        desglosePlazas: "2 plazas de Administrativo/a, escala Administración General, turno libre",
+        sistema: "Oposición libre",
+        estadoManual: null,
+        fechaPublicacion: "2026-12-16",
+        fechaFin: "2027-01-18",
+        fechaExamenEstimada: "Marzo / Abril 2027",
+        tasa: "Consultar BOP",
+        tasaDetalle: "Consultar ordenanza fiscal en bases BOP Ciudad Real",
+        salarioAnual: "24.200 € – 27.500 €",
+        titulacion: "Título de Bachiller o Técnico",
+        numTemas: "40 temas",
+        boletin: "BOE núm. 311 · 16/12/2026 (BOE-A-2026-26394)",
+        urlBoletin: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26394",
+        urlSolicitud: "https://sedeelectronica.valdepenas.es/",
+        temario: "40 temas de Derecho Constitucional, Régimen Local, Procedimiento Administrativo y Haciendas Locales.",
+        ejercicios: ["1º Ejercicio test + 2º Ejercicio supuesto práctico municipal."],
+        requisitos: ["Título de Bachiller o Técnico."]
+      },
+      {
+        id: "ayto-madrid-varias-2026",
+        regimen: "FUNCIONARIO",
+        tipoVinculo: "Funcionario de carrera",
+        titulo: "Ingeniero/a Técnico/a Industrial, Obras Públicas (A2) y Oficios (AP)",
+        organismo: "Ayuntamiento de Madrid · Área de Gobierno de Hacienda y Personal",
+        ambito: "Local",
+        territorio: "Madrid capital",
+        grupo: "A2",
+        plazas: 81,
+        plazasLibres: 81,
+        plazasInternas: 0,
+        plazasReservadas: 0,
+        desglosePlazas: "45 Ingeniero/a Técnico/a Industrial (A2) + 19 Obras Públicas (A2) + 17 Personal Oficios (AP)",
+        sistema: "Oposición libre",
+        estadoManual: null,
+        fechaPublicacion: "2026-12-14",
+        fechaFin: "2027-01-14",
+        fechaExamenEstimada: "Abril / Mayo 2027",
+        tasa: "27,70 €",
+        tasaDetalle: "27,70 € (Subgrupo A2) · 13,85 € (AP)",
+        salarioAnual: "33.500 € – 38.200 €",
+        titulacion: "Grado / Ingeniería Técnica Industrial u Obras Públicas",
+        numTemas: "60 temas",
+        boletin: "BOE núm. 309 · 14/12/2026 (BOE-A-2026-26192)",
+        urlBoletin: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26192",
+        urlSolicitud: "https://sede.madrid.es/",
+        temario: "60 temas con materias comunes de organización municipal y específicas técnicas.",
+        ejercicios: ["1º Ejercicio test + 2º Ejercicio supuesto práctico técnico."],
+        requisitos: ["Titulación habilitante según especialidad."]
+      },
+      {
+        id: "justicia-a1-iipp-2026",
+        regimen: "FUNCIONARIO",
+        tipoVinculo: "Funcionario de carrera",
+        titulo: "Cuerpo Superior de Técnicos de Instituciones Penitenciarias",
+        organismo: "Ministerio del Interior · Secretaría General de Instituciones Penitenciarias",
+        ambito: "Estatal",
+        territorio: "Establecimientos penitenciarios y Servicios Centrales (IPS form=L)",
+        grupo: "A1",
+        plazas: 1,
+        plazasLibres: 1,
+        plazasInternas: 0,
+        plazasReservadas: 0,
+        desglosePlazas: "Convocatoria activa en IPS (form=L) · Consultar distribución exacta por turno y cupo en la resolución del BOE",
+        sistema: "Oposición libre",
+        estadoManual: null,
+        fechaPublicacion: "2026-12-08",
+        fechaFin: "2027-01-13",
+        fechaExamenEstimada: "Según calendario oficial del tribunal",
+        tasa: "Consultar BOE",
+        tasaDetalle: "Consultar importe exacto en la convocatoria oficial del BOE / IPS",
+        salarioAnual: "Según escala A1",
+        titulacion: "Grado, Licenciatura, Ingeniería o Arquitectura",
+        numTemas: "Consultar programa BOE",
+        boletin: "BOE (diciembre 2026) · IPS (buscarConvocatorias?form=L)",
+        urlBoletin: "https://ips.redsara.es/IPSC/secure/buscarConvocatorias?form=L",
+        urlSolicitud: "https://ips.redsara.es/IPSC/secure/buscarConvocatorias?form=L",
+        temario: "Programa oficial publicado en las bases de la convocatoria en el BOE.",
+        ejercicios: ["Ver estructura de ejercicios y puntuaciones en las bases del BOE."],
+        requisitos: ["Titulación universitaria oficial de Grado, Licenciatura, Ingeniería o Arquitectura y demás requisitos de las bases."]
+      },
+      {
+        id: "justicia-c2-auxilio-2026",
+        regimen: "FUNCIONARIO",
+        tipoVinculo: "Funcionario de carrera",
+        titulo: "Cuerpo de Auxilio Judicial de la Administración de Justicia",
+        organismo: "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes",
+        ambito: "Justicia",
+        territorio: "Ámbito Ministerio y CCAA con competencias transferidas",
+        grupo: "C2",
+        plazas: 335,
+        plazasLibres: 301,
+        plazasInternas: 0,
+        plazasReservadas: 34,
+        desglosePlazas: "301 turno libre general + 34 reserva discapacidad ≥33%",
+        sistema: "Oposición libre",
+        estadoManual: "UPCOMING",
+        fechaPublicacion: "2026-05-07",
+        fechaFin: "2027-01-31",
+        fechaExamenEstimada: "Primavera 2027",
+        tasa: "11,66 €",
+        tasaDetalle: "11,66 € turno libre",
+        salarioAnual: "23.400 € – 27.600 €",
+        titulacion: "Graduado en Educación Secundaria Obligatoria (ESO)",
+        numTemas: "26 temas",
+        boletin: "OEP 2026 RD 387/2026 (Publicación BOE límite 31/12/2026)",
+        urlBoletin: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-9946",
+        urlSolicitud: "https://ips.redsara.es/IPSC/secure/buscarConvocatorias?form=L",
+        temario: "26 temas (Constitución, Organización Judicial, Procedimientos Civil, Penal, Contencioso y Social).",
+        ejercicios: ["1º Ejercicio test 100 preguntas + 2º Ejercicio caso práctico de 40 preguntas."],
+        requisitos: ["Título de Graduado en ESO o equivalente."]
+      },
+      {
+        id: "sermas-c1-admin-2026",
+        regimen: "FUNCIONARIO",
+        tipoVinculo: "Personal estatutario fijo",
+        titulo: "Grupo Administrativo de la Función Administrativa · SERMAS",
+        organismo: "Servicio Madrileño de Salud (SERMAS) · Consejería de Sanidad",
+        ambito: "Sanidad",
+        territorio: "Hospitales y Centros de Salud de la Comunidad de Madrid",
+        grupo: "C1",
+        plazas: 263,
+        plazasLibres: 244,
+        plazasInternas: 0,
+        plazasReservadas: 19,
+        desglosePlazas: "244 plazas acceso libre cupo general + 19 plazas cupo de discapacidad",
+        sistema: "Concurso-oposición",
+        estadoManual: null,
+        fechaPublicacion: "2026-11-06",
+        fechaFin: "2026-12-09",
+        fechaExamenEstimada: "Segundo semestre 2027",
+        tasa: "18,54 €",
+        tasaDetalle: "18,54 €",
+        salarioAnual: "24.600 € – 28.200 €",
+        titulacion: "Título de Bachiller o Técnico",
+        numTemas: "35 temas",
+        boletin: "BOCM · Convocatoria Estatutaria SERMAS 2026",
+        urlBoletin: "https://www.comunidad.madrid/salud/pruebas-selectivas-grupo-administrativo-funcion-administrativa-2026",
+        urlSolicitud: "https://sede.comunidad.madrid/",
+        temario: "35 temas de legislación sanitaria, Derecho Administrativo y Gestión Hospitalaria.",
+        ejercicios: ["Fase de oposición tipo test + fase de concurso de méritos."],
+        requisitos: ["Título de Bachiller o Técnico."]
+      },
+
+      // =======================================================================
+      // BLOQUE 2: PERSONAL LABORAL Y ENTIDADES PÚBLICAS EMPRESARIALES
+      // =======================================================================
+      {
+        id: "lab-age-ivconv-e2-m1-2026",
+        regimen: "LABORAL",
+        tipoVinculo: "Personal laboral fijo",
+        titulo: "Personal Laboral Fijo AGE · Grupos Profesionales M1 y E2 (IV Convenio Único)",
+        organismo: "Ministerio de Defensa / Subsecretaría · IV Convenio Único AGE",
+        ambito: "AGE Laboral",
+        territorio: "Todo el territorio nacional (centros ministeriales)",
+        grupo: "E2",
+        plazas: 412,
+        plazasLibres: 325,
+        plazasInternas: 55,
+        plazasReservadas: 32,
+        desglosePlazas: "325 plazas acceso libre general + 32 reserva discapacidad + 55 promoción interna en especialidades técnicas y mantenimiento (Grupos M1 y E2)",
+        sistema: "Concurso-oposición",
+        estadoManual: null,
+        fechaPublicacion: "2026-12-05",
+        fechaFin: "2027-01-08",
+        fechaExamenEstimada: "Abril 2027 (previsión tribunal)",
+        tasa: "15,57 €",
+        tasaDetalle: "15,57 € Grupo E2 · 23,33 € Grupo M1 (Exenta demandantes/discapacidad)",
+        salarioAnual: "22.900 € – 27.800 €",
+        titulacion: "Bachiller, Técnico FP Grado Medio (E2) o Técnico Superior (M1)",
+        numTemas: "24 temas",
+        boletin: "BOE · IV Convenio Único AGE (OEP 2025/2026)",
+        urlBoletin: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21115",
+        urlSolicitud: "https://ips.redsara.es/IPSC/secure/buscarConvocatorias?form=L",
+        temario: "24 temas (8 comunes de Constitución, IV Convenio Único AGE e Igualdad + 16 específicos de la especialidad técnica).",
+        ejercicios: [
+          "Fase de oposición (60 puntos): cuestionario tipo test teórico-práctico sobre el programa de la especialidad.",
+          "Fase de concurso (40 puntos): valoración de experiencia profesional en la categoría y formación acreditada."
+        ],
+        requisitos: [
+          "Nacionalidad española, UE o residencia legal en España con autorización de trabajo (art. 57 TREBEP para personal laboral).",
+          "Poseer la titulación de Técnico/Bachiller (E2) o Técnico Superior (M1) requerida para la especialidad."
+        ]
+      },
+      {
+        id: "lab-age-ivconv-m3-m2-2026",
+        regimen: "LABORAL",
+        tipoVinculo: "Personal laboral fijo",
+        titulo: "Titulados Superiores y Medios · Grupos M3 y M2 (IV Convenio Único AGE)",
+        organismo: "Ministerio de Ciencia, Innovación y Universidades / Organismos Públicos de Investigación",
+        ambito: "AGE Laboral",
+        territorio: "Madrid, Barcelona, Sevilla, Valencia y centros OPI",
+        grupo: "M2",
+        plazas: 285,
+        plazasLibres: 245,
+        plazasInternas: 20,
+        plazasReservadas: 20,
+        desglosePlazas: "245 plazas acceso libre general + 20 reserva discapacidad + 20 promoción interna (Investigación, Ingeniería y Gestión de Proyectos)",
+        sistema: "Concurso-oposición",
+        estadoManual: null,
+        fechaPublicacion: "2026-12-09",
+        fechaFin: "2027-01-11",
+        fechaExamenEstimada: "Mayo 2027 (estimación)",
+        tasa: "31,10 €",
+        tasaDetalle: "31,10 € Grupo M3 · 23,33 € Grupo M2",
+        salarioAnual: "30.800 € – 39.500 €",
+        titulacion: "Grado Universitario (M2) o Máster / Licenciatura (M3)",
+        numTemas: "35 temas",
+        boletin: "BOE · Convocatoria Personal Laboral Fijo OPIs 2026",
+        urlBoletin: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-15062",
+        urlSolicitud: "https://ips.redsara.es/IPSC/secure/buscarConvocatorias?form=L",
+        temario: "35 temas (Organización de la Ciencia y Administración General + materias técnicas de especialidad).",
+        ejercicios: [
+          "Fase de oposición: cuestionario tipo test + memoria o supuesto práctico de la especialidad.",
+          "Fase de concurso: méritos profesionales y académicos."
+        ],
+        requisitos: [
+          "Título universitario de Grado (M2) o Máster/Licenciatura (M3).",
+          "Inscripción electrónica mediante Modelo 790 en IPS."
+        ]
+      },
+      {
+        id: "lab-correos-operativo-2026",
+        regimen: "LABORAL",
+        tipoVinculo: "Personal laboral fijo",
+        titulo: "Personal Laboral Fijo de Correos · Reparto, Agente Clasificación y Atención Cliente",
+        organismo: "Sociedad Estatal Correos y Telégrafos, S.A., S.M.E.",
+        ambito: "Empresa Pública",
+        territorio: "Todas las provincias de España",
+        grupo: "Operativo EPE",
+        plazas: 4055,
+        plazasLibres: 4055,
+        plazasInternas: 0,
+        plazasReservadas: 0,
+        desglosePlazas: "4.055 puestos de personal laboral fijo operativo (Reparto motorizado y a pie, Agente de Clasificación y Atención al Cliente en oficinas)",
+        sistema: "Concurso-oposición",
+        estadoManual: "UPCOMING",
+        fechaPublicacion: "2026-11-15",
+        fechaFin: "2027-02-15",
+        fechaExamenEstimada: "Primer semestre 2027 (Acuerdo Marco 2025–2028)",
+        tasa: "15,65 €",
+        tasaDetalle: "15,65 € por prueba (reparto/clasificación o atención al cliente)",
+        salarioAnual: "21.500 € – 24.800 €",
+        titulacion: "Graduado en ESO, Graduado Escolar o titulación equivalente",
+        numTemas: "12 temas",
+        boletin: "Portal Empleo Correos · Acuerdo Marco 2025–2028",
+        urlBoletin: "https://www.correos.com/personas-y-talento/",
+        urlSolicitud: "https://empleo.correos.com/",
+        temario: "12 temas oficiales (Productos y servicios postales, Paquetería, Procesos de admisión, clasificación y entrega, Herramientas corporativas e Igualdad).",
+        ejercicios: [
+          "Fase de oposición (60 puntos): prueba tipo test de 100 preguntas en 110 minutos (sin penalización por errores en bases habituales).",
+          "Fase de concurso (40 puntos): antigüedad en Correos, cursos de formación, titulaciones y permisos de conducir (A1/B)."
+        ],
+        requisitos: [
+          "Título de Educación Secundaria Obligatoria (ESO) o equivalente.",
+          "Permiso de conducir moto (A1/A) o coche (B) únicamente para puestos de reparto motorizado."
+        ]
+      },
+      {
+        id: "lab-adif-operativo-2026",
+        regimen: "LABORAL",
+        tipoVinculo: "Personal laboral fijo",
+        titulo: "Personal Operativo Fijo ADIF · Factor de Circulación, Ayudante Ferroviario y Técnicos",
+        organismo: "Administrador de Infraestructuras Ferroviarias (ADIF)",
+        ambito: "Empresa Pública",
+        territorio: "Red Ferroviaria Nacional (sedes examen Madrid, Barcelona, León, Sevilla)",
+        grupo: "Operativo EPE",
+        plazas: 1079,
+        plazasLibres: 1036,
+        plazasInternas: 0,
+        plazasReservadas: 43,
+        desglosePlazas: "524 Factor de Circulación + 164 Ayudante Ferroviario + 268 Montador Eléctrico + 57 Telecomunicaciones + 66 otras categorías (43 reserva discapacidad)",
+        sistema: "Concurso-oposición",
+        estadoManual: null,
+        fechaPublicacion: "2026-07-14",
+        fechaFin: "2026-08-04",
+        fechaExamenEstimada: "Examen realizado 12/12/2026 · Baremo méritos en curso",
+        tasa: "15,57 €",
+        tasaDetalle: "15,57 € por categoría",
+        salarioAnual: "26.800 € – 33.400 €",
+        titulacion: "Bachiller o Técnico de FP de Grado Medio / Superior según categoría",
+        numTemas: "18 temas",
+        boletin: "Convocatoria Pública Ingreso ADIF PNI26/01",
+        urlBoletin: "https://www.adif.es/w/pni26-01-personal-operativo",
+        urlSolicitud: "https://www.adif.es/oferta-empleo-publico",
+        temario: "18 temas (Reglamento de Circulación Ferroviaria, Seguridad en la Circulación, Normativa ADIF, Prevención de Riesgos e Igualdad).",
+        ejercicios: [
+          "Fase de oposición (200 puntos): conocimientos teóricos + prueba psicotécnica eliminatoria.",
+          "Fase de concurso: valoración de experiencia ferroviaria, idiomas y titulaciones."
+        ],
+        requisitos: [
+          "Título de Bachiller o Técnico de FP.",
+          "Superar reconocimiento médico psicofísico para habilitación ferroviaria (Orden FOM/2872/2010)."
+        ]
+      },
+      {
+        id: "lab-local-educadores-oficios-2026",
+        regimen: "LABORAL",
+        tipoVinculo: "Personal laboral fijo",
+        titulo: "Personal Laboral Fijo Municipal · Oficiales de Oficios y Educadores/as Infantiles",
+        organismo: "Ayuntamientos y Diputaciones Provinciales (Consolidación y Turno Libre BOE)",
+        ambito: "Laboral CCAA/Local",
+        territorio: "Varios municipios (Madrid, Sevilla, Zaragoza, Valencia)",
+        grupo: "E2",
+        plazas: 94,
+        plazasLibres: 86,
+        plazasInternas: 0,
+        plazasReservadas: 8,
+        desglosePlazas: "86 plazas personal laboral fijo turno libre + 8 reserva discapacidad en escuelas infantiles y brigadas municipales",
+        sistema: "Concurso-oposición",
+        estadoManual: null,
+        fechaPublicacion: "2026-12-15",
+        fechaFin: "2027-01-16",
+        fechaExamenEstimada: "Mayo 2027",
+        tasa: "14,20 €",
+        tasaDetalle: "14,20 € según ordenanza municipal",
+        salarioAnual: "22.400 € – 26.900 €",
+        titulacion: "Técnico Superior en Educación Infantil (M1) o Técnico FP / ESO (E2/E1)",
+        numTemas: "20 temas",
+        boletin: "BOE núm. 310 · Extractos Administración Local",
+        urlBoletin: "https://www.boe.es/diario_boe/",
+        urlSolicitud: "https://administracion.gob.es/empleopublico/resultados-empleo",
+        temario: "20 temas de régimen local básico, prevención de riesgos laborales y materias prácticas del puesto.",
+        ejercicios: [
+          "Ejercicio teórico tipo test + prueba práctica profesional de oficio o supuesto educativo + valoración de méritos."
+        ],
+        requisitos: [
+          "Titulación exigida según la plaza convocada y certificado negativo de delitos sexuales (en plazas educativas)."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // CONFIGURACIÓN DINÁMICA POR RÉGIMEN (FUNCIONARIO vs PERSONAL LABORAL)
+    // =========================================================================
+    const REGIME_CONFIG = {
+      FUNCIONARIO: {
+        badge: "FUNCIONARIOS · BOE",
+        subtitle: "Cuerpos de Funcionarios · Administración Estatal, Autonómica, Local, Justicia y Sanidad",
+        hint: "Mostrando cuerpos de funcionarios (Subgrupos A1, A2, C1, C2 y AP)",
+        scopes: [
+          { value: "ALL", label: "Todas" },
+          { value: "Estatal", label: "Estatal (AGE)" },
+          { value: "Autonómica", label: "Autonómica (CCAA)" },
+          { value: "Local", label: "Municipal / Local" },
+          { value: "Justicia", label: "Justicia" },
+          { value: "Sanidad", label: "Sanidad" }
+        ],
+        groupLabel: "Subgrupo Funcionarial",
+        groups: [
+          { value: "ALL", label: "Todos los subgrupos" },
+          { value: "A1", label: "Subgrupo A1 (Grado / Licenciatura)" },
+          { value: "A2", label: "Subgrupo A2 (Grado / Diplomatura)" },
+          { value: "C1", label: "Subgrupo C1 (Bachiller / Técnico)" },
+          { value: "C2", label: "Subgrupo C2 (ESO / Graduado Escolar)" },
+          { value: "AP", label: "Agrupaciones Profesionales" }
+        ]
+      },
+      LABORAL: {
+        badge: "PERSONAL LABORAL · EPE",
+        subtitle: "Personal Laboral Fijo · IV Convenio Único AGE, Correos, ADIF, Renfe, Aena, CCAA y Local",
+        hint: "Mostrando personal laboral fijo y empresas públicas (Grupos M3, M2, M1, E2, E1 y EPE)",
+        scopes: [
+          { value: "ALL", label: "Todas (Laboral)" },
+          { value: "AGE Laboral", label: "AGE · IV Convenio Único" },
+          { value: "Empresa Pública", label: "Empresas Públicas (Correos, Adif, Renfe, Aena)" },
+          { value: "Laboral CCAA/Local", label: "Laboral CCAA y Local" }
+        ],
+        groupLabel: "Grupo Profesional / Convenio",
+        groups: [
+          { value: "ALL", label: "Todos los grupos profesionales" },
+          { value: "M3", label: "Grupo M3 (Máster / Licenciatura)" },
+          { value: "M2", label: "Grupo M2 (Grado Universitario)" },
+          { value: "M1", label: "Grupo M1 (Técnico Superior FP)" },
+          { value: "E2", label: "Grupo E2 (Bachiller / Técnico Medio)" },
+          { value: "E1", label: "Grupo E1 (ESO / Nivel Básico)" },
+          { value: "Operativo EPE", label: "Operativo / Cuadros Empresa Pública" }
+        ]
+      },
+      ALL: {
+        badge: "EMPLEO PÚBLICO TOTAL",
+        subtitle: "Vista Unificada · Personal Funcionario y Personal Laboral del Sector Público",
+        hint: "Mostrando conjuntamente plazas de funcionario y de personal laboral",
+        scopes: [
+          { value: "ALL", label: "Todos los ámbitos" },
+          { value: "Estatal", label: "Estatal (AGE)" },
+          { value: "Autonómica", label: "Autonómica (CCAA)" },
+          { value: "Local", label: "Municipal / Local" },
+          { value: "Justicia", label: "Justicia" },
+          { value: "Sanidad", label: "Sanidad" },
+          { value: "AGE Laboral", label: "AGE · IV Convenio Único" },
+          { value: "Empresa Pública", label: "Empresas Públicas" },
+          { value: "Laboral CCAA/Local", label: "Laboral CCAA/Local" }
+        ],
+        groupLabel: "Subgrupo / Grupo Profesional",
+        groups: [
+          { value: "ALL", label: "Todos los grupos" },
+          { value: "A1", label: "A1 (Funcionario)" },
+          { value: "A2", label: "A2 (Funcionario)" },
+          { value: "C1", label: "C1 (Funcionario)" },
+          { value: "C2", label: "C2 (Funcionario)" },
+          { value: "AP", label: "AP (Funcionario)" },
+          { value: "M3", label: "M3 (Laboral)" },
+          { value: "M2", label: "M2 (Laboral)" },
+          { value: "M1", label: "M1 (Laboral)" },
+          { value: "E2", label: "E2 (Laboral)" },
+          { value: "E1", label: "E1 (Laboral)" },
+          { value: "Operativo EPE", label: "Operativo EPE (Laboral)" }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // ESTADO DE LA APLICACIÓN
+    // =========================================================================
+    const PURGED_IDS = new Set([
+      "lab-renfe-operadores-2026",
+      "lab-aena-aeropuertos-2026"
+    ]);
+    const STORAGE_KEY = "oporadar_convocatorias_v8";
+    const FAVS_KEY = "oporadar_favs_v8";
+
+    let convocatorias = loadConvocatorias();
+    let favorites = loadFavorites();
+    let compareSet = new Set();
+    let currentView = "cards";
+    let currentRegime = "ALL";
+    let quickFilter = "ALL";
+    let activeDetailId = null;
+
+    function normalizeConvocatoria(item) {
+      const libres = Math.max(0, Number(item.plazasLibres ?? 0) || 0);
+      const internas = Math.max(0, Number(item.plazasInternas ?? 0) || 0);
+      const reservadas = Math.max(0, Number(item.plazasReservadas ?? 0) || 0);
+      const sumQuotas = libres + internas + reservadas;
+      const explicitTotal = Math.max(0, Number(item.plazas ?? 0) || 0);
+      const total = sumQuotas > 0 ? sumQuotas : explicitTotal;
+      const isLaboral = item.regimen === "LABORAL" || ["AGE Laboral", "Empresa Pública", "Laboral CCAA/Local"].includes(item.ambito);
+
+      return {
+        ...item,
+        regimen: isLaboral ? "LABORAL" : "FUNCIONARIO",
+        tipoVinculo: item.tipoVinculo || (isLaboral ? "Personal laboral fijo" : "Funcionario de carrera"),
+        plazasLibres: libres,
+        plazasInternas: internas,
+        plazasReservadas: reservadas,
+        plazas: total,
+        tasa: item.tasa || "Consultar bases",
+        tasaDetalle: item.tasaDetalle || item.tasa || "Consultar bases",
+        salarioAnual: item.salarioAnual || "Según escala",
+        numTemas: item.numTemas || "Ver bases"
+      };
+    }
+
+    function loadConvocatorias() {
+      const base = INITIAL_CONVOCATORIAS.map(normalizeConvocatoria);
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const baseMap = new Map(base.map(x => [x.id, x]));
+            const seen = new Set();
+            const merged = [];
+
+            parsed.forEach(raw => {
+              if (!raw || PURGED_IDS.has(raw.id)) return;
+              const norm = normalizeConvocatoria(raw);
+              if (baseMap.has(norm.id)) {
+                merged.push(normalizeConvocatoria({ ...baseMap.get(norm.id), ...norm, ...baseMap.get(norm.id) }));
+              } else {
+                merged.push(norm);
+              }
+              seen.add(norm.id);
+            });
+
+            base.forEach(item => {
+              if (!seen.has(item.id)) merged.push(item);
+            });
+            return merged;
+          }
+        }
+      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(base)); } catch (e) {}
+      return base;
+    }
+
+    function saveConvocatorias() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(convocatorias)); } catch (e) {}
+    }
+
+    function loadFavorites() {
+      try {
+        const saved = localStorage.getItem(FAVS_KEY);
+        if (saved) return new Set(JSON.parse(saved));
+      } catch (e) {}
+      return new Set(["age-c1-admin-2026", "lab-age-ivconv-e2-m1-2026"]);
+    }
+
+    function saveFavorites() {
+      try { localStorage.setItem(FAVS_KEY, JSON.stringify([...favorites])); } catch (e) {}
+    }
+
+    // =========================================================================
+    // UTILIDADES DE FECHAS Y ESTADOS
+    // =========================================================================
+    function daysBetween(startStr, endStr) {
+      const a = new Date(startStr + "T00:00:00");
+      const b = new Date(endStr + "T00:00:00");
+      return Math.round((b - a) / (1000 * 60 * 60 * 24));
+    }
+
+    function computeStatus(item) {
+      if (item.estadoManual === "UPCOMING") {
+        return {
+          code: "UPCOMING",
+          label: "OEP / Próxima",
+          daysText: "Pendiente apertura",
+          badgeClass: "badge-upcoming",
+          daysLeft: null
+        };
+      }
+      if (!item.fechaFin) {
+        return {
+          code: "UPCOMING",
+          label: "Plazo pendiente",
+          daysText: "Sin fecha límite",
+          badgeClass: "badge-upcoming",
+          daysLeft: null
+        };
+      }
+      const diff = daysBetween(TODAY_STR, item.fechaFin);
+      if (diff < 0) {
+        return {
+          code: "CLOSED",
+          label: "Plazo cerrado",
+          daysText: `Cerrada hace ${Math.abs(diff)}d`,
+          badgeClass: "badge-closed",
+          daysLeft: diff
+        };
+      }
+      if (diff <= 7) {
+        return {
+          code: "CLOSING",
+          label: diff === 0 ? "¡Cierra hoy!" : `Cierra en ${diff}d`,
+          daysText: diff === 0 ? "Último día" : `Quedan ${diff} ${diff === 1 ? "día" : "días"}`,
+          badgeClass: "badge-closing",
+          daysLeft: diff
+        };
+      }
+      return {
+        code: "OPEN",
+        label: `Abierta · ${diff}d`,
+        daysText: `Quedan ${diff} días`,
+        badgeClass: "badge-open",
+        daysLeft: diff
+      };
+    }
+
+    function formatDateES(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return "Pendiente BOE";
+      const [y, m, d] = isoStr.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function parseSalaryNumber(salaryStr) {
+      if (!salaryStr) return 0;
+      const clean = salaryStr.replace(/\./g, "");
+      const m = clean.match(/(\d{4,6})/);
+      return m ? parseInt(m[1], 10) : 0;
+    }
+
+    function parseTemasNumber(temasStr) {
+      if (!temasStr) return 9999;
+      const m = String(temasStr).match(/(\d+)/);
+      return m ? parseInt(m[1], 10) : 9999;
+    }
+
+    function formatNum(n) {
+      return Number(n || 0).toLocaleString("es-ES");
+    }
+
+    function getScopeBadgeClass(ambito) {
+      if (ambito === "Autonómica") return "badge-scope--autonomica";
+      if (ambito === "Local" || ambito === "Laboral CCAA/Local") return "badge-scope--local";
+      if (ambito === "Sanidad") return "badge-scope--sanidad";
+      if (ambito === "Justicia") return "badge-scope--justicia";
+      if (ambito === "Empresa Pública") return "badge-scope--empresa";
+      if (ambito === "AGE Laboral") return "badge-regime--laboral";
+      return "badge-scope";
+    }
+
+    function sanitizeUrl(url) {
+      if (!url) return "#";
+      const trimmed = String(url).trim();
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return "#";
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 3600);
+    }
+
+    // =========================================================================
+    // CAMBIO DE RÉGIMEN (FUNCIONARIO / PERSONAL LABORAL / TODO)
+    // =========================================================================
+    function setRegime(newRegime) {
+      currentRegime = newRegime;
+      const cfg = REGIME_CONFIG[currentRegime];
+
+      document.body.classList.toggle("mode-laboral", currentRegime === "LABORAL");
+      document.getElementById("brandBadge").textContent = cfg.badge;
+      document.getElementById("brandSubtitle").textContent = cfg.subtitle;
+      document.getElementById("regimeHint").textContent = cfg.hint;
+
+      document.querySelectorAll("#regimeTabs .regime-tab").forEach(btn => {
+        const isAct = btn.dataset.regime === currentRegime;
+        btn.classList.toggle("active", isAct);
+        btn.setAttribute("aria-selected", isAct ? "true" : "false");
+      });
+
+      // Reconstruir desplegable de grupos y ámbitos para el régimen activo
+      document.getElementById("labelFilterGrupo").textContent = cfg.groupLabel;
+      const selGrupo = document.getElementById("filterGrupo");
+      selGrupo.innerHTML = cfg.groups.map(g => `<option value="${g.value}">${g.label}</option>`).join("");
+
+      const selAmbito = document.getElementById("filterAmbito");
+      selAmbito.innerHTML = cfg.scopes.map(s => `<option value="${s.value}">${s.label}</option>`).join("");
+
+      // Preseleccionar régimen en el modal de alta
+      document.getElementById("fRegimen").value = currentRegime === "LABORAL" ? "LABORAL" : "FUNCIONARIO";
+      if (currentRegime === "LABORAL") {
+        document.getElementById("fGrupo").value = "E2";
+        document.getElementById("fAmbito").value = "AGE Laboral";
+      } else {
+        document.getElementById("fGrupo").value = "C1";
+        document.getElementById("fAmbito").value = "Estatal";
+      }
+
+      render();
+    }
+
+    // =========================================================================
+    // FILTRADO Y ORDENACIÓN
+    // =========================================================================
+    function getRegimeBaseList() {
+      if (currentRegime === "ALL") return convocatorias;
+      return convocatorias.filter(c => c.regimen === currentRegime);
+    }
+
+    function getFilteredList() {
+      const baseList = getRegimeBaseList();
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const fEstado = document.getElementById("filterEstado").value;
+      const fGrupo = document.getElementById("filterGrupo").value;
+      const fCupo = document.getElementById("filterCupo").value;
+      const fAmbito = document.getElementById("filterAmbito").value;
+      const fSistema = document.getElementById("filterSistema").value;
+      const sortBy = document.getElementById("sortBy").value;
+
+      let list = baseList.filter(item => {
+        const st = computeStatus(item);
+
+        if (quickFilter === "OPEN_ONLY" && !(st.code === "OPEN" || st.code === "CLOSING")) return false;
+        if (quickFilter === "LIBRES_ONLY" && item.plazasLibres <= 0) return false;
+        if (quickFilter === "INTERNA_ONLY" && item.plazasInternas <= 0) return false;
+        if (quickFilter === "NO_MERITOS" && item.sistema !== "Oposición libre") return false;
+        if (quickFilter === "FAVORITES" && !favorites.has(item.id)) return false;
+
+        if (fEstado !== "ALL") {
+          if (fEstado === "OPEN" && !(st.code === "OPEN" || st.code === "CLOSING")) return false;
+          if (fEstado !== "OPEN" && st.code !== fEstado) return false;
+        }
+
+        if (fGrupo !== "ALL" && item.grupo !== fGrupo) return false;
+
+        if (fCupo !== "ALL") {
+          if (fCupo === "LIBRE" && item.plazasLibres <= 0) return false;
+          if (fCupo === "INTERNA" && item.plazasInternas <= 0) return false;
+          if (fCupo === "RESERVADA" && item.plazasReservadas <= 0) return false;
+        }
+
+        if (fAmbito !== "ALL" && item.ambito !== fAmbito) return false;
+        if (fSistema !== "ALL" && item.sistema !== fSistema) return false;
+
+        if (query) {
+          const hay = [
+            item.titulo,
+            item.organismo,
+            item.ambito,
+            item.territorio,
+            item.grupo,
+            item.tipoVinculo,
+            item.boletin,
+            item.titulacion,
+            item.numTemas,
+            item.tasa,
+            item.salarioAnual,
+            item.desglosePlazas
+          ].join(" ").toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+
+        return true;
+      });
+
+      list.sort((a, b) => {
+        const stA = computeStatus(a);
+        const stB = computeStatus(b);
+
+        if (sortBy === "PLAZAS_LIBRES_DESC") return b.plazasLibres - a.plazasLibres;
+        if (sortBy === "PLAZAS_DESC") return b.plazas - a.plazas;
+        if (sortBy === "TEMAS_ASC") return parseTemasNumber(a.numTemas) - parseTemasNumber(b.numTemas);
+        if (sortBy === "NEWEST") return (b.fechaPublicacion || "").localeCompare(a.fechaPublicacion || "");
+        if (sortBy === "SALARIO_DESC") return parseSalaryNumber(b.salarioAnual) - parseSalaryNumber(a.salarioAnual);
+
+        const rank = { CLOSING: 1, OPEN: 2, UPCOMING: 3, CLOSED: 4 };
+        if (rank[stA.code] !== rank[stB.code]) return rank[stA.code] - rank[stB.code];
+        return (a.fechaFin || "9999").localeCompare(b.fechaFin || "9999");
+      });
+
+      return list;
+    }
+
+    // =========================================================================
+    // RENDERIZADO DE KPIS, PESTAÑAS DE ÁMBITO, TARJETAS Y TABLA
+    // =========================================================================
+    function updateCountsAndScopes() {
+      document.getElementById("cntRegimeFUNCIONARIO").textContent = convocatorias.filter(c => c.regimen === "FUNCIONARIO").length;
+      document.getElementById("cntRegimeLABORAL").textContent = convocatorias.filter(c => c.regimen === "LABORAL").length;
+      document.getElementById("cntRegimeALL").textContent = convocatorias.length;
+
+      const baseList = getRegimeBaseList();
+      const cfg = REGIME_CONFIG[currentRegime];
+      const activeAmbito = document.getElementById("filterAmbito").value;
+
+      const scopeContainer = document.getElementById("scopeTabs");
+      scopeContainer.innerHTML = cfg.scopes.map(sc => {
+        const count = sc.value === "ALL"
+          ? baseList.length
+          : baseList.filter(c => c.ambito === sc.value).length;
+        const activeClass = activeAmbito === sc.value ? "active" : "";
+        return `<button class="scope-tab ${activeClass}" data-scope="${sc.value}">${sc.label} <span class="scope-count">${count}</span></button>`;
+      }).join("");
+    }
+
+    function updateKPIs(filteredList) {
+      const baseList = getRegimeBaseList();
+      let activas = 0;
+      let urgentes = 0;
+      let totalPlazas = 0;
+      let totalLibres = 0;
+      let totalInternas = 0;
+      let totalReservadas = 0;
+
+      baseList.forEach(item => {
+        const st = computeStatus(item);
+        if (st.code === "OPEN" || st.code === "CLOSING") activas++;
+        if (st.code === "CLOSING") urgentes++;
+      });
+
+      filteredList.forEach(item => {
+        totalPlazas += item.plazas;
+        totalLibres += item.plazasLibres;
+        totalInternas += item.plazasInternas;
+        totalReservadas += item.plazasReservadas;
+      });
+
+      document.getElementById("kpiActivas").textContent = activas;
+      document.getElementById("kpiPlazas").textContent = formatNum(totalPlazas);
+      document.getElementById("kpiPlazasLibres").textContent = `Libres: ${formatNum(totalLibres)}`;
+      document.getElementById("kpiPlazasInternas").textContent = `Internas: ${formatNum(totalInternas)}`;
+      document.getElementById("kpiPlazasReservadas").textContent = `Reservadas: ${formatNum(totalReservadas)}`;
+      document.getElementById("kpiUrgentes").textContent = urgentes;
+      document.getElementById("kpiFavoritas").textContent = favorites.size;
+    }
+
+    function render() {
+      updateCountsAndScopes();
+      const list = getFilteredList();
+      updateKPIs(list);
+
+      document.getElementById("resultsCount").textContent =
+        `${list.length} ${list.length === 1 ? "convocatoria encontrada" : "convocatorias encontradas"}`;
+
+      const cardsEl = document.getElementById("cardsContainer");
+      const tableEl = document.getElementById("tableContainer");
+      const emptyEl = document.getElementById("emptyState");
+
+      if (list.length === 0) {
+        cardsEl.style.display = "none";
+        tableEl.style.display = "none";
+        emptyEl.style.display = "block";
+        return;
+      }
+
+      emptyEl.style.display = "none";
+
+      if (currentView === "cards") {
+        cardsEl.style.display = "grid";
+        tableEl.style.display = "none";
+        renderCards(list, cardsEl);
+      } else {
+        cardsEl.style.display = "none";
+        tableEl.style.display = "block";
+        renderTable(list, tableEl);
+      }
+    }
+
+    function renderCards(list, container) {
+      container.innerHTML = list.map(item => {
+        const st = computeStatus(item);
+        const isFav = favorites.has(item.id);
+        const isComp = compareSet.has(item.id);
+        const safeSolicitar = sanitizeUrl(item.urlSolicitud);
+        const hasLibres = item.plazasLibres > 0;
+        const isLaboral = item.regimen === "LABORAL";
+
+        const freeSubText = hasLibres
+          ? (item.plazas > item.plazasLibres ? `de ${formatNum(item.plazas)} plazas totales` : "100% turno libre")
+          : `${formatNum(item.plazasInternas)} promoción interna`;
+
+        const deadlineDateText = st.code === "UPCOMING" ? "Pendiente apertura" : formatDateES(item.fechaFin);
+        const daysClass = st.code === "CLOSED" || st.code === "UPCOMING" ? "hero-deadline-days hero-deadline-days--muted" : "hero-deadline-days";
+        const heroFreeClass = !hasLibres ? "hero-box-free--none" : (isLaboral ? "hero-box-free--laboral" : "");
+
+        return `
+          <article class="opo-card ${isComp ? "selected-compare" : ""}">
+            <div class="card-top">
+              <div class="badges-row">
+                <span class="badge ${st.badgeClass}">${st.label}</span>
+                <span class="badge ${isLaboral ? "badge-group--laboral" : "badge-group"}">${isLaboral ? escapeHtml(item.grupo) : `Grupo ${item.grupo}`}</span>
+                <span class="badge ${getScopeBadgeClass(item.ambito)}">${escapeHtml(item.ambito)}</span>
+              </div>
+              <button class="icon-btn ${isFav ? "fav-active" : ""}" data-action="fav" data-id="${item.id}" title="Guardar en favoritos" aria-label="Guardar en favoritos">
+                ${isFav ? "★" : "☆"}
+              </button>
+            </div>
+
+            <h3 class="card-title">${escapeHtml(item.titulo)}</h3>
+
+            <!-- BLOQUE 1: PLAZAS TURNO LIBRE + FECHA LÍMITE Y DÍAS RESTANTES -->
+            <div class="card-hero-row">
+              <div class="hero-box-free ${heroFreeClass}">
+                <span class="hero-free-lbl">${hasLibres ? "Plazas turno libre" : "Acceso restringido"}</span>
+                <span class="hero-free-num">${hasLibres ? formatNum(item.plazasLibres) : "Solo P. Interna"}</span>
+                <span class="hero-free-sub">${freeSubText}</span>
+              </div>
+
+              <div class="hero-box-deadline ${st.code === "CLOSING" ? "hero-box-deadline--closing" : ""}">
+                <span class="hero-deadline-lbl">Fecha límite</span>
+                <span class="hero-deadline-date">${deadlineDateText}</span>
+                <span class="${daysClass}">${st.daysText}</span>
+              </div>
+            </div>
+
+            <!-- BLOQUE 2: SUELDO · TASA DE EXAMEN · NÚMERO DE TEMAS -->
+            <div class="card-tri-metrics">
+              <div class="tri-metric">
+                <span class="tri-metric-lbl">Sueldo est./año</span>
+                <span class="tri-metric-val">${escapeHtml(item.salarioAnual)}</span>
+              </div>
+              <div class="tri-metric">
+                <span class="tri-metric-lbl">Tasa examen</span>
+                <span class="tri-metric-val">${escapeHtml(item.tasa)}</span>
+              </div>
+              <div class="tri-metric">
+                <span class="tri-metric-lbl">Temario</span>
+                <span class="tri-metric-val">${escapeHtml(item.numTemas)}</span>
+              </div>
+            </div>
+
+            <!-- BLOQUE 3: TITULACIÓN REQUERIDA -->
+            <div class="card-titulacion" title="${escapeHtml(item.titulacion)}">
+              <span class="card-titulacion-lbl">Titulación</span>
+              <span class="card-titulacion-val">${escapeHtml(item.titulacion)}</span>
+            </div>
+
+            <div class="card-footer">
+              <label class="compare-check">
+                <input type="checkbox" data-action="compare" data-id="${item.id}" ${isComp ? "checked" : ""} />
+                Comparar
+              </label>
+
+              <div style="display:flex; gap:0.45rem;">
+                <button class="btn btn-secondary btn-sm" data-action="detail" data-id="${item.id}">
+                  Ver ficha
+                </button>
+                <a class="btn btn-primary btn-sm" href="${safeSolicitar}" target="_blank" rel="noopener noreferrer">
+                  Solicitar ↗
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderTable(list, container) {
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Estado</th>
+              <th>Régimen / Ámbito</th>
+              <th>Puesto / Cuerpo</th>
+              <th>Grupo</th>
+              <th style="text-align:right;">Libres</th>
+              <th style="text-align:right;">Totales</th>
+              <th>Temario</th>
+              <th>Tasa</th>
+              <th>Sueldo est.</th>
+              <th>Fecha Límite</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(item => {
+              const st = computeStatus(item);
+              const isFav = favorites.has(item.id);
+              const isLaboral = item.regimen === "LABORAL";
+              const safeSolicitar = sanitizeUrl(item.urlSolicitud);
+              return `
+                <tr>
+                  <td><span class="badge ${st.badgeClass}">${st.daysText}</span></td>
+                  <td>
+                    <span class="badge ${getScopeBadgeClass(item.ambito)}">${escapeHtml(item.ambito)}</span>
+                    <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(item.tipoVinculo)}</div>
+                  </td>
+                  <td>
+                    <div style="font-weight:700; color:var(--text-primary);">${escapeHtml(item.titulo)}</div>
+                    <div style="font-size:0.75rem; color:var(--text-muted);">${escapeHtml(item.titulacion)}</div>
+                  </td>
+                  <td><span class="badge ${isLaboral ? "badge-group--laboral" : "badge-group"}">${escapeHtml(item.grupo)}</span></td>
+                  <td class="num-cell num-free">${formatNum(item.plazasLibres)}</td>
+                  <td class="num-cell">${formatNum(item.plazas)}</td>
+                  <td>${escapeHtml(item.numTemas)}</td>
+                  <td>${escapeHtml(item.tasa)}</td>
+                  <td>${escapeHtml(item.salarioAnual)}</td>
+                  <td>${st.code === "UPCOMING" ? "Pendiente apertura" : formatDateES(item.fechaFin)}</td>
+                  <td style="white-space:nowrap;">
+                    <button class="icon-btn ${isFav ? "fav-active" : ""}" data-action="fav" data-id="${item.id}" title="Favorito" aria-label="Favorito">${isFav ? "★" : "☆"}</button>
+                    <button class="btn btn-secondary btn-sm" data-action="detail" data-id="${item.id}">Ficha</button>
+                    <a class="btn btn-primary btn-sm" href="${safeSolicitar}" target="_blank" rel="noopener noreferrer">Sede ↗</a>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // FICHA DETALLADA (MODAL CON TODA LA INFORMACIÓN COMPLETA)
+    // =========================================================================
+    function openDetailModal(id) {
+      const item = convocatorias.find(c => c.id === id);
+      if (!item) return;
+      activeDetailId = id;
+
+      const st = computeStatus(item);
+      const isFav = favorites.has(item.id);
+      const isLaboral = item.regimen === "LABORAL";
+      const pct = (n) => item.plazas > 0 ? `${((n / item.plazas) * 100).toFixed(1)}% del total` : "0%";
+
+      document.getElementById("modalBadges").innerHTML = `
+        <span class="badge ${st.badgeClass}">${st.label} · ${st.daysText}</span>
+        <span class="badge ${isLaboral ? "badge-regime--laboral" : "badge-group"}">${escapeHtml(item.tipoVinculo)}</span>
+        <span class="badge ${isLaboral ? "badge-group--laboral" : "badge-group"}">${isLaboral ? escapeHtml(item.grupo) : `Subgrupo ${item.grupo}`}</span>
+        <span class="badge ${getScopeBadgeClass(item.ambito)}">${escapeHtml(item.ambito)}</span>
+      `;
+      document.getElementById("modalTitle").textContent = item.titulo;
+      document.getElementById("modalOrg").textContent = item.organismo;
+
+      document.getElementById("modalBody").innerHTML = `
+        <div class="section-block">
+          <h4>Distribución Oficial de Plazas Ofertadas</h4>
+          <div class="quota-modal-grid">
+            <div class="quota-modal-card">
+              <div class="quota-modal-lbl">Total Convocadas</div>
+              <div class="quota-modal-num">${formatNum(item.plazas)}</div>
+              <div class="quota-modal-sub">100% oferta</div>
+            </div>
+            <div class="quota-modal-card quota-modal-card--free">
+              <div class="quota-modal-lbl">Plazas Libres</div>
+              <div class="quota-modal-num">${formatNum(item.plazasLibres)}</div>
+              <div class="quota-modal-sub">${pct(item.plazasLibres)} · General</div>
+            </div>
+            <div class="quota-modal-card quota-modal-card--internal">
+              <div class="quota-modal-lbl">Promoción Interna</div>
+              <div class="quota-modal-num">${formatNum(item.plazasInternas)}</div>
+              <div class="quota-modal-sub">${pct(item.plazasInternas)} · Interna</div>
+            </div>
+            <div class="quota-modal-card quota-modal-card--reserved">
+              <div class="quota-modal-lbl">Cupo Reservado</div>
+              <div class="quota-modal-num">${formatNum(item.plazasReservadas)}</div>
+              <div class="quota-modal-sub">${pct(item.plazasReservadas)} · Discapacidad</div>
+            </div>
+          </div>
+          ${item.desglosePlazas ? `<p style="font-size:0.83rem; color:var(--text-secondary); margin-top:0.55rem; background:var(--bg-subtle); padding:0.55rem 0.75rem; border-radius:var(--radius-sm); border:1px solid var(--border-light);"><strong>Desglose Oficial:</strong> ${escapeHtml(item.desglosePlazas)}</p>` : ""}
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-box">
+            <div class="spec-box-label">Vínculo / Régimen</div>
+            <div class="spec-box-val">${escapeHtml(item.tipoVinculo)}</div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-box-label">Sistema Selectivo</div>
+            <div class="spec-box-val">${escapeHtml(item.sistema)}</div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-box-label">Fin de Solicitudes</div>
+            <div class="spec-box-val">${st.code === "UPCOMING" ? "Pendiente apertura oficial" : `${formatDateES(item.fechaFin)} (${st.daysText})`}</div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-box-label">Extensión del Temario</div>
+            <div class="spec-box-val">${escapeHtml(item.numTemas)}</div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-box-label">Tasa de Examen</div>
+            <div class="spec-box-val">${escapeHtml(item.tasaDetalle || item.tasa)}</div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-box-label">Retribución Estimada</div>
+            <div class="spec-box-val">${escapeHtml(item.salarioAnual)} brutos/año</div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-box-label">Fecha Examen Estimada</div>
+            <div class="spec-box-val">${escapeHtml(item.fechaExamenEstimada)}</div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-box-label">Ámbito Geográfico</div>
+            <div class="spec-box-val">${escapeHtml(item.territorio)}</div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-box-label">Referencia Oficial</div>
+            <div class="spec-box-val">${escapeHtml(item.boletin)}</div>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h4>Titulación Exigida y Requisitos Principales</h4>
+          <ul class="req-list">
+            <li><strong>Titulación:</strong> ${escapeHtml(item.titulacion)}</li>
+            ${(item.requisitos || []).map(r => `<li>${escapeHtml(r)}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h4>Estructura del Proceso Selectivo</h4>
+          <ul class="req-list">
+            ${(item.ejercicios || []).map(ej => `<li>${escapeHtml(ej)}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="section-block">
+          <h4>Programa / Temario Oficial (${escapeHtml(item.numTemas)})</h4>
+          <p style="font-size:0.88rem; color:var(--text-primary);">${escapeHtml(item.temario)}</p>
+        </div>
+      `;
+
+      document.getElementById("btnModalFav").textContent = isFav ? "★ Guardada en seguimiento" : "☆ Guardar en seguimiento";
+      document.getElementById("btnModalBoe").href = sanitizeUrl(item.urlBoletin);
+      document.getElementById("btnModalApply").href = sanitizeUrl(item.urlSolicitud);
+
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    // =========================================================================
+    // COMPARADOR
+    // =========================================================================
+    function updateCompareDock() {
+      const dock = document.getElementById("compareDock");
+      if (compareSet.size > 0) {
+        dock.classList.add("visible");
+        document.getElementById("compareCountText").textContent =
+          `${compareSet.size} ${compareSet.size === 1 ? "convocatoria seleccionada" : "convocatorias seleccionadas"}`;
+      } else {
+        dock.classList.remove("visible");
+      }
+    }
+
+    function openCompareModal() {
+      const selected = convocatorias.filter(c => compareSet.has(c.id));
+      if (selected.length < 2) {
+        showToast("Selecciona al menos 2 convocatorias para comparar.");
+        return;
+      }
+
+      const rows = [
+        { label: "Régimen", fn: c => `<strong>${escapeHtml(c.tipoVinculo)}</strong>` },
+        { label: "Ámbito", fn: c => `<span class="badge ${getScopeBadgeClass(c.ambito)}">${escapeHtml(c.ambito)}</span>` },
+        { label: "Grupo", fn: c => `<strong>${escapeHtml(c.grupo)}</strong>` },
+        { label: "Plazas Turno Libre", fn: c => `<span class="num-free" style="font-weight:800;">${formatNum(c.plazasLibres)}</span>` },
+        { label: "Plazas Totales", fn: c => `<strong>${formatNum(c.plazas)}</strong>` },
+        { label: "Número de Temas", fn: c => `<strong>${escapeHtml(c.numTemas)}</strong>` },
+        { label: "Titulación", fn: c => escapeHtml(c.titulacion) },
+        { label: "Fecha Límite", fn: c => computeStatus(c).code === "UPCOMING" ? "Pendiente apertura" : `${formatDateES(c.fechaFin)} (${computeStatus(c).daysText})` },
+        { label: "Tasa Examen", fn: c => escapeHtml(c.tasa) },
+        { label: "Sueldo Estimado", fn: c => escapeHtml(c.salarioAnual) },
+        { label: "Sistema Selectivo", fn: c => escapeHtml(c.sistema) }
+      ];
+
+      document.getElementById("compareBody").innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Criterio</th>
+                ${selected.map(c => `<th>${escapeHtml(c.titulo)}</th>`).join("")}
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr>
+                  <td style="font-weight:700; color:var(--text-secondary);">${r.label}</td>
+                  ${selected.map(c => `<td>${r.fn(c)}</td>`).join("")}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById("compareModal").classList.add("open");
+    }
+
+    // =========================================================================
+    // EXTRACTOR INTELIGENTE DE TEXTO BOE / PERSONAL LABORAL / EPE
+    // =========================================================================
+    function extractFromRawBoe() {
+      const text = document.getElementById("rawBoeText").value.trim();
+      if (!text) {
+        showToast("Pega primero un extracto de texto del BOE o convocatoria.");
+        return;
+      }
+
+      const isLaboralText = /personal\s+laboral|convenio\s+colectivo|convenio\s+[uú]nico|correos|adif|renfe|aena|rtve|tragsa|\b(M3|M2|M1|E2|E1)\b/i.test(text);
+
+      if (isLaboralText) {
+        document.getElementById("fRegimen").value = "LABORAL";
+        const gpMatch = text.match(/\b(M3|M2|M1|E2|E1)\b/i);
+        if (gpMatch) {
+          document.getElementById("fGrupo").value = gpMatch[1].toUpperCase();
+        } else if (/correos|adif|renfe|aena|rtve/i.test(text)) {
+          document.getElementById("fGrupo").value = "Operativo EPE";
+        }
+
+        if (/correos|adif|renfe|aena|rtve|tragsa|paradores/i.test(text)) {
+          document.getElementById("fAmbito").value = "Empresa Pública";
+        } else if (/Ayuntamiento|Diputaci[oó]n|Xunta|Junta|Generalitat|Comunidad/i.test(text)) {
+          document.getElementById("fAmbito").value = "Laboral CCAA/Local";
+        } else {
+          document.getElementById("fAmbito").value = "AGE Laboral";
+        }
+      } else {
+        document.getElementById("fRegimen").value = "FUNCIONARIO";
+        const grupoMatch = text.match(/\b(A1|A2|C1|C2)\b/i);
+        if (grupoMatch) document.getElementById("fGrupo").value = grupoMatch[1].toUpperCase();
+
+        if (/Ayuntamiento|Diputaci[oó]n|Cabildo|Consell\s+Insular|Administraci[oó]n\s+Local/i.test(text)) {
+          document.getElementById("fAmbito").value = "Local";
+        } else if (/Xunta|Junta\s+de|Generalitat|Comunidad\s+de\s+Madrid|DOG|BOJA|BOCM/i.test(text)) {
+          document.getElementById("fAmbito").value = "Autonómica";
+        } else if (/Servicio\s+.*Salud|SERMAS|SAS|SACYL|Estatutario/i.test(text)) {
+          document.getElementById("fAmbito").value = "Sanidad";
+        } else if (/Justicia|Auxilio\s+Judicial/i.test(text)) {
+          document.getElementById("fAmbito").value = "Justicia";
+        } else {
+          document.getElementById("fAmbito").value = "Estatal";
+        }
+      }
+
+      const libresMatch = text.match(/([\d.]+)\s*(?:plazas?\s+(?:de\s+)?)?(?:acceso\s+libre|turno\s+libre|ingreso\s+libre)/i);
+      const internasMatch = text.match(/([\d.]+)\s*(?:plazas?\s+(?:de\s+)?)?promoci[oó]n\s+interna/i);
+      const reservadasMatch = text.match(/([\d.]+)\s*(?:plazas?\s+)?reservadas?\s+(?:para\s+)?(?:personas\s+con\s+)?discapacidad/i);
+      const totalMatch = text.match(/(?:convocan|total\s+de)\s+([\d.]+)\s+plazas/i);
+
+      if (libresMatch) {
+        document.getElementById("fPlazasLibres").value = parseInt(libresMatch[1].replace(/\./g, ""), 10);
+      } else if (totalMatch) {
+        document.getElementById("fPlazasLibres").value = parseInt(totalMatch[1].replace(/\./g, ""), 10);
+      }
+
+      if (internasMatch) {
+        document.getElementById("fPlazasInternas").value = parseInt(internasMatch[1].replace(/\./g, ""), 10);
+      }
+
+      if (reservadasMatch) {
+        document.getElementById("fPlazasReservadas").value = parseInt(reservadasMatch[1].replace(/\./g, ""), 10);
+      }
+
+      const temasMatch = text.match(/(\d{1,3})\s+temas\b/i);
+      if (temasMatch) {
+        document.getElementById("fNumTemas").value = `${temasMatch[1]} temas`;
+      }
+
+      if (/concurso[-\s]?oposici[oó]n/i.test(text)) {
+        document.getElementById("fSistema").value = "Concurso-oposición";
+      } else if (/oposici[oó]n\s+libre/i.test(text)) {
+        document.getElementById("fSistema").value = "Oposición libre";
+      }
+
+      const tasaMatch = text.match(/(?:tasa|derechos\s+de\s+examen)[^0-9]{0,25}([\d.,]+\s*€)/i);
+      if (tasaMatch) {
+        document.getElementById("fTasa").value = tasaMatch[1].trim();
+      }
+
+      const orgMatch = text.match(/((?:Ministerio|Subsecretar[ií]a|Ayuntamiento|Diputaci[oó]n|Xunta|Junta|Generalitat|Comunidad|Correos|ADIF|Renfe|Aena)[^,.;\n]+)/i);
+      if (orgMatch) {
+        document.getElementById("fOrganismo").value = orgMatch[1].trim();
+      }
+
+      const cuerpoMatch = text.match(/(?:Cuerpo\s+[A-ZÁÉÍÓÚÑa-záéíóúñ\s,]+?|plazas?\s+de\s+[A-ZÁÉÍÓÚÑa-záéíóúñ/\s]+?)(?:\(|,|\.|Subgrupo|Grupo|perteneciente)/);
+      if (cuerpoMatch) {
+        document.getElementById("fTitulo").value = cuerpoMatch[0].replace(/^plazas?\s+de\s+/i, "").replace(/[,(.]+$/, "").trim();
+      }
+
+      const boeCode = text.match(/BOE-A-\d{4}-\d+/i);
+      if (boeCode) {
+        document.getElementById("fBoletin").value = boeCode[0].toUpperCase();
+        document.getElementById("fUrl").value = `https://www.boe.es/diario_boe/txt.php?id=${boeCode[0].toUpperCase()}`;
+      }
+
+      const d = new Date(TODAY_STR + "T00:00:00");
+      d.setDate(d.getDate() + 28);
+      document.getElementById("fFechaFin").value = d.toISOString().slice(0, 10);
+
+      showToast(`Datos extraídos (${isLaboralText ? "Personal Laboral" : "Personal Funcionario"}). Revisa antes de guardar.`);
+    }
+
+    function saveNewConvocatoria() {
+      const titulo = document.getElementById("fTitulo").value.trim();
+      const organismo = document.getElementById("fOrganismo").value.trim();
+      const fechaFin = document.getElementById("fFechaFin").value;
+
+      if (!titulo || !organismo || !fechaFin) {
+        showToast("Completa al menos Puesto/Cuerpo, Organismo y Fecha fin de plazo.");
+        return;
+      }
+
+      const libres = Math.max(0, parseInt(document.getElementById("fPlazasLibres").value || "0", 10));
+      const internas = Math.max(0, parseInt(document.getElementById("fPlazasInternas").value || "0", 10));
+      const reservadas = Math.max(0, parseInt(document.getElementById("fPlazasReservadas").value || "0", 10));
+      const total = libres + internas + reservadas;
+
+      if (total <= 0) {
+        showToast("El número total de plazas debe ser mayor que 0.");
+        return;
+      }
+
+      const regimen = document.getElementById("fRegimen").value;
+      const grupo = document.getElementById("fGrupo").value;
+      const titulacionMap = {
+        A1: "Grado Universitario / Licenciatura",
+        A2: "Grado Universitario / Diplomatura",
+        C1: "Bachiller o Técnico",
+        C2: "Graduado en ESO",
+        AP: "Certificado de Escolaridad / Sin requisito académico",
+        M3: "Máster Universitario / Licenciatura",
+        M2: "Grado Universitario",
+        M1: "Técnico Superior de FP",
+        E2: "Bachiller o Técnico de FP Grado Medio",
+        E1: "Graduado en ESO / Nivel Básico",
+        "Operativo EPE": "ESO / Bachiller según categoría"
+      };
+      const salarioDefaultMap = {
+        A1: "38.000 € – 46.500 €",
+        A2: "31.500 € – 36.800 €",
+        C1: "24.800 € – 28.400 €",
+        C2: "21.200 € – 23.900 €",
+        AP: "18.500 € – 21.500 €",
+        M3: "34.000 € – 41.000 €",
+        M2: "29.500 € – 35.000 €",
+        M1: "24.500 € – 28.900 €",
+        E2: "22.500 € – 26.800 €",
+        E1: "19.800 € – 22.800 €",
+        "Operativo EPE": "22.000 € – 27.500 €"
+      };
+
+      const salarioInput = document.getElementById("fSalario").value.trim();
+      const numTemasInput = document.getElementById("fNumTemas").value.trim() || "Ver bases";
+      const tasaInput = document.getElementById("fTasa").value.trim() || "Consultar bases";
+      const rawUrl = document.getElementById("fUrl").value.trim();
+      const safeUrl = sanitizeUrl(rawUrl) !== "#" ? sanitizeUrl(rawUrl) : "https://www.boe.es/";
+
+      const nueva = {
+        id: "custom-" + Date.now(),
+        regimen,
+        tipoVinculo: regimen === "LABORAL" ? "Personal laboral fijo" : "Funcionario de carrera",
+        titulo,
+        organismo,
+        ambito: document.getElementById("fAmbito").value,
+        territorio: "Según bases de la convocatoria",
+        grupo,
+        plazas: total,
+        plazasLibres: libres,
+        plazasInternas: internas,
+        plazasReservadas: reservadas,
+        desglosePlazas: `${formatNum(libres)} libres + ${formatNum(internas)} promoción interna + ${formatNum(reservadas)} cupo reservado`,
+        sistema: document.getElementById("fSistema").value,
+        estadoManual: null,
+        fechaPublicacion: TODAY_STR,
+        fechaFin,
+        fechaExamenEstimada: "Por determinar según lista de admitidos",
+        tasa: tasaInput,
+        tasaDetalle: tasaInput,
+        salarioAnual: salarioInput || salarioDefaultMap[grupo] || "Según convenio",
+        titulacion: titulacionMap[grupo] || "Consultar bases",
+        numTemas: numTemasInput,
+        boletin: document.getElementById("fBoletin").value.trim() || "Boletín Oficial",
+        urlBoletin: safeUrl,
+        urlSolicitud: safeUrl,
+        temario: `Programa oficial (${numTemasInput}) publicado en el anexo de la convocatoria.`,
+        ejercicios: ["Según bases específicas de la convocatoria."],
+        requisitos: ["Cumplir los requisitos generales del TREBEP y titulación exigida."]
+      };
+
+      convocatorias.unshift(nueva);
+      saveConvocatorias();
+      document.getElementById("parserModal").classList.remove("open");
+      document.getElementById("fTitulo").value = "";
+      document.getElementById("fOrganismo").value = "";
+      document.getElementById("rawBoeText").value = "";
+
+      if (currentRegime !== "ALL" && currentRegime !== regimen) {
+        setRegime(regimen);
+      } else {
+        render();
+      }
+      showToast(`Convocatoria de ${regimen === "LABORAL" ? "Personal Laboral" : "Personal Funcionario"} añadida.`);
+    }
+
+    // =========================================================================
+    // SINCRONIZACIÓN MULTI-DÍA (30 DÍAS) + CARGA DE DATA/CONVOCATORIAS.JSON
+    // =========================================================================
+    function addBusinessDaysISO(pubIsoStr, businessDays = 20) {
+      const fixedHolidays = new Set(["01-01", "01-06", "05-01", "08-15", "10-12", "11-01", "12-06", "12-08", "12-25"]);
+      const d = new Date(pubIsoStr + "T00:00:00");
+      let added = 0;
+      while (added < businessDays) {
+        d.setDate(d.getDate() + 1);
+        const wd = d.getDay();
+        if (wd === 0 || wd === 6) continue;
+        const mmdd = `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        if (fixedHolidays.has(mmdd)) continue;
+        added++;
+      }
+      return d.toISOString().slice(0, 10);
+    }
+
+    function parseBoeItemsFromPayload(data, pubIsoStr, existingIds) {
+      const secciones = data?.data?.sumario?.diario?.[0]?.seccion || [];
+      const sec2 = secciones.find(s => s.codigo === "2B" || (s.nombre && s.nombre.includes("Oposiciones")));
+      if (!sec2 || !sec2.departamento) return [];
+
+      const deps = Array.isArray(sec2.departamento) ? sec2.departamento : [sec2.departamento];
+      const fechaFin = addBusinessDaysISO(pubIsoStr, 20);
+      const added = [];
+
+      deps.forEach(dep => {
+        const depName = dep.nombre || "Administración Pública";
+        const items = Array.isArray(dep.item) ? dep.item : (dep.item ? [dep.item] : []);
+        items.forEach(it => {
+          const id = (it.identificador || "").toLowerCase();
+          const title = (it.titulo || "").trim();
+          if (!id || !title || existingIds.has(id)) return;
+          if (/lista\s+de\s+admitidos|relaci[oó]n\s+de\s+admitidos|relaci[oó]n\s+de\s+aprobados|tribunal\s+calificador|composici[oó]n\s+del\s+tribunal|nombramiento|adjudicaci[oó]n\s+de\s+puestos|correcci[oó]n\s+de\s+errores|emplazamiento|recurso\s+contencioso|fecha\s+del\s+primer\s+ejercicio/i.test(title)) return;
+          if (!/convoca|proceso\s+selectivo|pruebas\s+selectivas|proveer|oposici[oó]n|concurso|laboral/i.test(title)) return;
+
+          const fullText = depName + " " + title;
+          const isLaboral = /personal\s+laboral|convenio\s+[uú]nico|convenio\s+colectivo/i.test(fullText);
+          const isLocal = /Administraci[oó]n Local|Ayuntamiento|Diputaci[oó]n|Cabildo|Consell/i.test(fullText);
+          const isAutonomica = /Comunidad|Xunta|Junta|Generalitat|Gobierno\s+de/i.test(fullText);
+          const isJusticia = /Justicia|Auxilio\s+Judicial|Tramitaci[oó]n\s+Procesal|Gesti[oó]n\s+Procesal/i.test(fullText);
+
+          let ambito = "Estatal";
+          if (isLaboral) {
+            ambito = (isLocal || isAutonomica) ? "Laboral CCAA/Local" : "AGE Laboral";
+          } else if (isLocal) {
+            ambito = "Local";
+          } else if (isAutonomica) {
+            ambito = "Autonómica";
+          } else if (isJusticia && !/Penitenciarias/i.test(fullText)) {
+            ambito = "Justicia";
+          }
+
+          let grupo = isLaboral ? "E2" : "C1";
+          const grpMatch = title.match(/\b(A1|A2|C1|C2|AP|M3|M2|M1|E2|E1)\b/i);
+          if (grpMatch) {
+            grupo = grpMatch[1].toUpperCase();
+          } else if (/Cuerpo\s+Superior|Escala\s+Superior|Facultativo|T[eé]cnico\s+Superior/i.test(title)) {
+            grupo = isLaboral ? "M3" : "A1";
+          } else if (/Gesti[oó]n|Ingeniero\s+T[eé]cnico|Diplomado|Enfermer/i.test(title)) {
+            grupo = isLaboral ? "M2" : "A2";
+          } else if (/Auxiliar|Subalterno|Ordenanza/i.test(title)) {
+            grupo = isLaboral ? "E1" : "C2";
+          }
+
+          const plazasMatch = title.match(/(\d[\d.]*)\s+plazas?\b/i);
+          const plazas = plazasMatch ? Math.max(1, parseInt(plazasMatch[1].replace(/\./g, ""), 10) || 1) : 1;
+
+          const boeUrl = sanitizeUrl(it.url_html) !== "#" ? sanitizeUrl(it.url_html) : `https://www.boe.es/diario_boe/txt.php?id=${encodeURIComponent(it.identificador)}`;
+          const isAgeOrIps = !isLocal && !isAutonomica;
+          const applyUrl = isAgeOrIps ? "https://ips.redsara.es/IPSC/secure/buscarConvocatorias?form=L" : boeUrl;
+
+          existingIds.add(id);
+          added.push({
+            id,
+            regimen: isLaboral ? "LABORAL" : "FUNCIONARIO",
+            tipoVinculo: isLaboral ? "Personal laboral fijo" : "Funcionario de carrera",
+            titulo: title.slice(0, 200),
+            organismo: depName,
+            ambito,
+            territorio: "Ver bases en BOE",
+            grupo,
+            plazas,
+            plazasLibres: plazas,
+            plazasInternas: 0,
+            plazasReservadas: 0,
+            desglosePlazas: `${plazas} plaza(s) detectada(s) en sumario BOE · Consultar distribución exacta en PDF oficial`,
+            sistema: /concurso[-\s]?oposici[oó]n/i.test(title) ? "Concurso-oposición" : (/\bconcurso\b/i.test(title) ? "Concurso" : "Oposición libre"),
+            estadoManual: null,
+            fechaPublicacion: pubIsoStr,
+            fechaFin,
+            fechaExamenEstimada: "Según calendario del tribunal",
+            tasa: "Consultar BOE",
+            tasaDetalle: "Consultar importe exacto en la convocatoria oficial del BOE / IPS",
+            salarioAnual: "Según escala/convenio",
+            titulacion: "Consultar bases oficiales",
+            numTemas: "Consultar programa BOE",
+            boletin: `${it.identificador} (${formatDateES(pubIsoStr)})`,
+            urlBoletin: boeUrl,
+            urlSolicitud: applyUrl,
+            temario: "Consultar anexo de programa en el BOE.",
+            ejercicios: ["Ver bases específicas en el documento BOE enlazado."],
+            requisitos: ["Ver requisitos específicos en el documento BOE enlazado."]
+          });
+        });
+      });
+      return added;
+    }
+
+    async function loadExternalJsonFeed() {
+      try {
+        const res = await fetch("data/convocatorias.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const payload = await res.json();
+        const remoteList = Array.isArray(payload?.convocatorias) ? payload.convocatorias : [];
+        if (!remoteList.length) return;
+
+        const existingIds = new Set(convocatorias.map(c => c.id));
+        let addedCount = 0;
+        remoteList.forEach(raw => {
+          const norm = normalizeConvocatoria(raw);
+          if (!norm.id || existingIds.has(norm.id)) return;
+          existingIds.add(norm.id);
+          convocatorias.unshift(norm);
+          addedCount++;
+        });
+
+        if (addedCount > 0) {
+          saveConvocatorias();
+          render();
+          document.getElementById("syncText").textContent = `Feed BOE sincronizado (+${addedCount} convocatorias)`;
+        }
+      } catch (e) {
+        // En ejecución local sin servidor HTTP (file://) continúa con el catálogo embebido
+      }
+    }
+
+    async function syncBoletinFromApi() {
+      const btn = document.getElementById("btnSyncBoletin");
+      btn.disabled = true;
+
+      const DAYS_WINDOW = 28;
+      const datesToFetch = [];
+      for (let i = 0; i < DAYS_WINDOW; i++) {
+        const d = new Date(TODAY_STR + "T00:00:00");
+        d.setDate(d.getDate() - i);
+        if (d.getDay() === 0) continue; // Domingo sin BOE
+        datesToFetch.push(d.toISOString().slice(0, 10));
+      }
+
+      const existingIds = new Set(convocatorias.map(c => c.id));
+      let totalAdded = 0;
+      let successfulDays = 0;
+
+      // Consultar en lotes de 6 días para no saturar el navegador
+      for (let i = 0; i < datesToFetch.length; i += 6) {
+        const batch = datesToFetch.slice(i, i + 6);
+        btn.textContent = `↻ BOE (${Math.min(i + 6, datesToFetch.length)}/${datesToFetch.length}d)...`;
+
+        const results = await Promise.all(
+          batch.map(async pubIsoStr => {
+            const ymd = pubIsoStr.replace(/-/g, "");
+            const apiUrl = `https://www.boe.es/datosabiertos/api/boe/sumario/${ymd}`;
+            try {
+              const res = await fetch(apiUrl, { headers: { Accept: "application/json" } });
+              if (!res.ok) return [];
+              const data = await res.json();
+              successfulDays++;
+              return parseBoeItemsFromPayload(data, pubIsoStr, existingIds);
+            } catch (e) {
+              return [];
+            }
+          })
+        );
+
+        results.forEach(items => {
+          if (items.length > 0) {
+            convocatorias.unshift(...items);
+            totalAdded += items.length;
+          }
+        });
+      }
+
+      if (totalAdded > 0) {
+        saveConvocatorias();
+        render();
+        document.getElementById("syncText").textContent = `BOE 30d: +${totalAdded} convocatorias`;
+        showToast(`Importadas ${totalAdded} convocatorias abiertas de los últimos ${DAYS_WINDOW} días del BOE.`);
+      } else if (successfulDays > 0) {
+        document.getElementById("syncText").textContent = `BOE 30d verificado (${successfulDays} boletines)`;
+        showToast(`Revisados ${successfulDays} boletines recientes del BOE: todo al día.`);
+      } else {
+        document.getElementById("syncText").textContent = "Usando catálogo local + data/convocatorias.json";
+        showToast("No se pudo conectar directamente desde el navegador (CORS/red). Usa sync_boe.py / GitHub Actions para generar data/convocatorias.json.");
+      }
+
+      btn.disabled = false;
+      btn.textContent = "↻ Sincronizar BOE (30 días)";
+    }
+
+    // =========================================================================
+    // EXPORTAR CSV
+    // =========================================================================
+    function exportFilteredCsv() {
+      const list = getFilteredList();
+      if (!list.length) {
+        showToast("No hay registros para exportar.");
+        return;
+      }
+
+      const headers = [
+        "Regimen",
+        "Vinculo",
+        "Cuerpo_Puesto",
+        "Organismo",
+        "Ambito",
+        "Grupo",
+        "Plazas_Turno_Libre",
+        "Plazas_Totales",
+        "Plazas_Promocion_Interna",
+        "Plazas_Reservadas",
+        "Numero_Temas",
+        "Titulacion",
+        "Tasa_Examen",
+        "Salario_Estimado",
+        "Fecha_Limite",
+        "Dias_Restantes",
+        "Boletin",
+        "URL_Solicitud"
+      ];
+
+      const rows = list.map(c => {
+        const st = computeStatus(c);
+        return [
+          c.regimen,
+          c.tipoVinculo,
+          c.titulo,
+          c.organismo,
+          c.ambito,
+          c.grupo,
+          c.plazasLibres,
+          c.plazas,
+          c.plazasInternas,
+          c.plazasReservadas,
+          c.numTemas,
+          c.titulacion,
+          c.tasa,
+          c.salarioAnual,
+          c.fechaFin,
+          st.daysText,
+          c.boletin,
+          c.urlSolicitud
+        ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";");
+      });
+
+      const csv = "\uFEFF" + [headers.join(";"), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `oporadar_${currentRegime.toLowerCase()}_${TODAY_STR}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exportadas ${list.length} convocatorias a CSV.`);
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      // Conmutador principal de Régimen (Funcionario / Personal Laboral / Todo)
+      document.getElementById("regimeTabs").addEventListener("click", e => {
+        const tab = e.target.closest(".regime-tab");
+        if (!tab) return;
+        setRegime(tab.dataset.regime);
+      });
+
+      ["searchInput", "filterEstado", "filterGrupo", "filterCupo", "filterAmbito", "filterSistema", "sortBy"].forEach(id => {
+        document.getElementById(id).addEventListener("input", render);
+        document.getElementById(id).addEventListener("change", render);
+      });
+
+      document.getElementById("scopeTabs").addEventListener("click", e => {
+        const tab = e.target.closest(".scope-tab");
+        if (!tab) return;
+        document.getElementById("filterAmbito").value = tab.dataset.scope;
+        render();
+      });
+
+      document.getElementById("quickPills").addEventListener("click", e => {
+        const pill = e.target.closest(".pill");
+        if (!pill) return;
+        document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        quickFilter = pill.dataset.quick;
+        render();
+      });
+
+      document.getElementById("btnViewCards").addEventListener("click", () => {
+        currentView = "cards";
+        document.getElementById("btnViewCards").classList.add("active");
+        document.getElementById("btnViewTable").classList.remove("active");
+        render();
+      });
+
+      document.getElementById("btnViewTable").addEventListener("click", () => {
+        currentView = "table";
+        document.getElementById("btnViewTable").classList.add("active");
+        document.getElementById("btnViewCards").classList.remove("active");
+        render();
+      });
+
+      function resetAllFilters() {
+        document.getElementById("searchInput").value = "";
+        document.getElementById("filterEstado").value = "ALL";
+        document.getElementById("filterGrupo").value = "ALL";
+        document.getElementById("filterCupo").value = "ALL";
+        document.getElementById("filterAmbito").value = "ALL";
+        document.getElementById("filterSistema").value = "ALL";
+        document.getElementById("sortBy").value = "DEADLINE_ASC";
+        quickFilter = "ALL";
+        document.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p.dataset.quick === "ALL"));
+        render();
+      }
+
+      document.getElementById("btnResetFilters").addEventListener("click", resetAllFilters);
+      document.getElementById("btnEmptyReset").addEventListener("click", resetAllFilters);
+
+      document.body.addEventListener("click", e => {
+        const actionEl = e.target.closest("[data-action]");
+        if (!actionEl) return;
+        const action = actionEl.dataset.action;
+        const id = actionEl.dataset.id;
+
+        if (action === "fav") {
+          if (favorites.has(id)) {
+            favorites.delete(id);
+            showToast("Eliminada de tus convocatorias guardadas.");
+          } else {
+            favorites.add(id);
+            showToast("Guardada en tu seguimiento.");
+          }
+          saveFavorites();
+          render();
+        } else if (action === "detail") {
+          openDetailModal(id);
+        }
+      });
+
+      document.body.addEventListener("change", e => {
+        if (e.target.matches('input[data-action="compare"]')) {
+          const id = e.target.dataset.id;
+          if (e.target.checked) {
+            if (compareSet.size >= 4) {
+              e.target.checked = false;
+              showToast("Puedes comparar hasta 4 convocatorias a la vez.");
+              return;
+            }
+            compareSet.add(id);
+          } else {
+            compareSet.delete(id);
+          }
+          updateCompareDock();
+          render();
+        }
+      });
+
+      document.getElementById("btnCloseDetail").addEventListener("click", () => {
+        document.getElementById("detailModal").classList.remove("open");
+      });
+
+      document.getElementById("btnModalFav").addEventListener("click", () => {
+        if (!activeDetailId) return;
+        if (favorites.has(activeDetailId)) {
+          favorites.delete(activeDetailId);
+        } else {
+          favorites.add(activeDetailId);
+        }
+        saveFavorites();
+        openDetailModal(activeDetailId);
+        render();
+      });
+
+      document.getElementById("btnOpenParser").addEventListener("click", () => {
+        document.getElementById("parserModal").classList.add("open");
+      });
+      document.getElementById("btnCloseParser").addEventListener("click", () => {
+        document.getElementById("parserModal").classList.remove("open");
+      });
+      document.getElementById("btnCancelParser").addEventListener("click", () => {
+        document.getElementById("parserModal").classList.remove("open");
+      });
+      document.getElementById("btnRunExtract").addEventListener("click", extractFromRawBoe);
+      document.getElementById("btnSaveConvocatoria").addEventListener("click", saveNewConvocatoria);
+
+      document.getElementById("btnOpenCompare").addEventListener("click", openCompareModal);
+      document.getElementById("btnClearCompare").addEventListener("click", () => {
+        compareSet.clear();
+        updateCompareDock();
+        render();
+      });
+      document.getElementById("btnCloseCompare").addEventListener("click", () => {
+        document.getElementById("compareModal").classList.remove("open");
+      });
+      document.getElementById("btnCloseCompareFooter").addEventListener("click", () => {
+        document.getElementById("compareModal").classList.remove("open");
+      });
+
+      document.getElementById("btnExportCsv").addEventListener("click", exportFilteredCsv);
+      document.getElementById("btnSyncBoletin").addEventListener("click", syncBoletinFromApi);
+
+      document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+        backdrop.addEventListener("click", e => {
+          if (e.target === backdrop) backdrop.classList.remove("open");
+        });
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+        }
+      });
+
+      // Inicializar vista por defecto (Personal Funcionario)
+      setRegime("ALL");
+      loadExternalJsonFeed();
+    });
+  </script>
+</body>
+</html>
