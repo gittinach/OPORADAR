@@ -4,7 +4,6 @@ import json
 import os
 import re
 import urllib.request
-import urllib.error
 import xml.etree.ElementTree as ET
 
 DAYS_BACK = 30
@@ -14,11 +13,7 @@ FIXED_NATIONAL_HOLIDAYS = {"01-01", "01-06", "05-01", "08-15", "10-12", "11-01",
 EXCLUDE_PATTERN = re.compile(
     r"lista\s+de\s+admitidos|relaci[oó]n\s+de\s+admitidos|relaci[oó]n\s+de\s+aprobados|"
     r"tribunal\s+calificador|composici[oó]n\s+del\s+tribunal|nombramiento|adjudicaci[oó]n\s+de\s+puestos|"
-    r"correcci[oó]n\s+de\s+errores|emplazamiento|recurso\s+contencioso|fecha\s+del\s+primer\s+ejercicio",
-    re.IGNORECASE,
-)
-INCLUDE_PATTERN = re.compile(
-    r"convoca|proceso\s+selectivo|pruebas\s+selectivas|proveer|oposici[oó]n|concurso|laboral",
+    r"emplazamiento|recurso\s+contencioso",
     re.IGNORECASE,
 )
 
@@ -58,7 +53,7 @@ def infer_plazas(title: str) -> int:
 def build_entry(ident: str, title: str, dep_name: str, target_date: datetime.date, url_html: str = "") -> dict | None:
     if not ident or not title:
         return None
-    if EXCLUDE_PATTERN.search(title) or not INCLUDE_PATTERN.search(title):
+    if EXCLUDE_PATTERN.search(title):
         return None
 
     iso_date = target_date.strftime("%Y-%m-%d")
@@ -124,25 +119,51 @@ def build_entry(ident: str, title: str, dep_name: str, target_date: datetime.dat
         "requisitos": ["Ver requisitos específicos en el documento BOE enlazado."],
     }
 
-def fetch_boe_day(target_date: datetime.date) -> list:
+def fetch_boe_day(target_date: datetime.date, debug_first: bool = False) -> list:
     ymd = target_date.strftime("%Y%m%d")
     url = f"https://www.boe.es/datosabiertos/api/boe/sumario/{ymd}"
     req = urllib.request.Request(
         url,
         headers={
-            "Accept": "application/json, application/xml;q=0.9, */*;q=0.8",
+            "Accept": "application/xml, application/json;q=0.9, */*;q=0.8",
             "User-Agent": "Mozilla/5.0 (compatible; OpoRadar/1.0)",
         },
     )
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
+            status = getattr(resp, "status", 200)
             raw = resp.read().decode("utf-8", errors="replace").strip()
+            if debug_first:
+                print(f"[DEBUG {ymd}] HTTP {status}, bytes={len(raw)}, inicio={raw[:120]!r}")
     except Exception as exc:
         print(f"[{ymd}] Error HTTP/Red: {exc}")
         return []
 
     results = []
-    # 1) Intentar parseo JSON (maneja diario como dict o list)
+    if raw.startswith("<"):
+        try:
+            root = ET.fromstring(raw)
+            secciones = root.findall(".//seccion")
+            if debug_first:
+                print(f"[DEBUG {ymd}] Secciones encontradas: {[(s.attrib.get('codigo'), s.attrib.get('nombre')) for s in secciones]}")
+            for sec in secciones:
+                cod = (sec.attrib.get("codigo") or sec.attrib.get("num") or "").strip()
+                nom = sec.attrib.get("nombre") or ""
+                if cod != "2B" and "Oposiciones" not in nom:
+                    continue
+                for dep in sec.findall(".//departamento"):
+                    dep_name = dep.attrib.get("nombre") or "Administración Pública"
+                    for it in dep.findall(".//item"):
+                        ident = (it.attrib.get("id") or it.findtext("identificador") or "").strip()
+                        title = (it.findtext("titulo") or "").strip()
+                        url_html = (it.findtext("url_html") or it.findtext("urlHtm") or "").strip()
+                        entry = build_entry(ident, title, dep_name, target_date, url_html)
+                        if entry:
+                            results.append(entry)
+            return results
+        except Exception as exc:
+            print(f"[{ymd}] Error parseando XML: {exc}")
+
     if raw.startswith("{"):
         try:
             payload = json.loads(raw)
@@ -177,29 +198,7 @@ def fetch_boe_day(target_date: datetime.date) -> list:
         except Exception as exc:
             print(f"[{ymd}] Error parseando JSON: {exc}")
 
-    # 2) Fallback XML (formato nativo de sumarios del BOE)
-    if raw.startswith("<"):
-        try:
-            root = ET.fromstring(raw)
-            for sec in root.findall(".//seccion"):
-                cod = sec.attrib.get("codigo", "") or sec.attrib.get("num", "")
-                nom = sec.attrib.get("nombre", "")
-                if cod != "2B" and "Oposiciones" not in nom:
-                    continue
-                for dep in sec.findall(".//departamento"):
-                    dep_name = dep.attrib.get("nombre", "Administración Pública")
-                    for it in dep.findall(".//item"):
-                        ident = (it.attrib.get("id") or it.findtext("identificador") or "").strip()
-                        title = (it.findtext("titulo") or "").strip()
-                        url_html = (it.findtext("url_html") or it.findtext("urlHtm") or "").strip()
-                        entry = build_entry(ident, title, dep_name, target_date, url_html)
-                        if entry:
-                            results.append(entry)
-            return results
-        except Exception as exc:
-            print(f"[{ymd}] Error parseando XML: {exc}")
-
-    print(f"[{ymd}] Respuesta inesperada (inicio): {raw[:140]}")
+    print(f"[{ymd}] Respuesta no reconocida: {raw[:140]!r}")
     return []
 
 def main():
@@ -211,7 +210,7 @@ def main():
         d = today - datetime.timedelta(days=offset)
         if d.weekday() == 6:
             continue
-        day_items = fetch_boe_day(d)
+        day_items = fetch_boe_day(d, debug_first=(offset == 0))
         for item in day_items:
             if item["id"] not in seen_ids:
                 seen_ids.add(item["id"])
