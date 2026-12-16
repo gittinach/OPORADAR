@@ -1,5 +1,4 @@
-YAML
-name: Sincronizar Convocatorias BOE (30 días)
+name: Sincronizar Convocatorias BOE (30 dias)
 
 on:
   schedule:
@@ -21,7 +20,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Ejecutar recolector BOE (últimos 30 días)
+      - name: Ejecutar recolector BOE
         run: python sync_boe.py
 
       - name: Publicar cambios en data/convocatorias.json
@@ -32,6 +31,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "Sin cambios nuevos en el BOE."
           else
-            git commit -m "chore(data): actualizar convocatorias BOE (ventana 30 días)"
+            git commit -m "chore(data): actualizar convocatorias BOE"
             git push
           fi
