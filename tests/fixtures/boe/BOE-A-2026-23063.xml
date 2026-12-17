@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento>
+<metadatos>
+<identificador>BOE-A-2026-23063</identificador>
+<origen_legislativo codigo="1">Estatal</origen_legislativo>
+<departamento codigo="310">Universidades</departamento>
+<titulo>Resolución de 27 de octubre de 2026, de la Universidad Nacional de Educación a Distancia, por la que se aprueba la relación provisional de personas admitidas y excluidas a las pruebas selectivas para la provisión, por el sistema general de acceso libre, de plaza de personal laboral, Grupo III, Nivel B, convocadas por Resolución de 16 de septiembre de 2026.</titulo>
+<fecha_publicacion>20261103</fecha_publicacion>
+</metadatos>
+<analisis>
+<notas/>
+<referencias>
+<anteriores>
+<anterior referencia="BOE-A-2026-19822" orden="4100">
+<palabra codigo="420">APRUEBA</palabra>
+<texto>la relación provisional de personas admitidas y excluidas a las pruebas selectivas convocadas por Resolución de 16 de septiembre de 2026</texto>
+</anterior>
+</anteriores>
+</referencias>
+<alertas>
+<alerta codigo="140" orden="1">Oposiciones</alerta>
+</alertas>
+</analisis>
+<texto>
+<p>Por Resolución del Rectorado de esta Universidad, de 16 de septiembre de 2026 («Boletín Oficial del Estado» de 24 de septiembre), se anuncia convocatoria de concurso-oposición libre para acceder a una plaza vacante en la plantilla de Personal Técnico, de Gestión y de Administración y Servicios.</p>
+</texto>
+</documento>

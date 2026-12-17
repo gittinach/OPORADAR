@@ -20,14 +20,17 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Tests del extractor con XML reales
+        run: python -m unittest discover -s tests
+
       - name: Ejecutar recolector BOE
         run: python sync_boe.py
 
-      - name: Publicar cambios en data/convocatorias.json
+      - name: Publicar cambios en data/
         run: |
           git config user.name "OpoRadar Bot"
           git config user.email "bot@oporadar.local"
-          git add data/convocatorias.json
+          git add data/convocatorias.json data/descartadas.json
           if git diff --staged --quiet; then
             echo "Sin cambios nuevos en el BOE."
           else
