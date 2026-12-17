@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpoRadar · Radar Inteligente de Empleo Público</title>
+  <title>OpoRadar · Oposiciones de acceso libre abiertas</title>
+  <meta name="description" content="Plazas de empleo público de acceso libre publicadas en el BOE, filtradas por tu titulación y tu provincia." />
   <style>
     :root {
       --bg: #f1f5f9;
       --surface: #ffffff;
       --surface-2: #f8fafc;
       --ink: #0f172a;
-      --muted: #475569;
+      --muted: #64748b;
       --border: #e2e8f0;
       --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
       --primary-soft: #dbeafe;
       --ok: #15803d;
       --ok-soft: #dcfce7;
@@ -21,1144 +21,837 @@
       --warn-soft: #fef3c7;
       --danger: #b91c1c;
       --danger-soft: #fee2e2;
-      --purple: #6d28d9;
-      --purple-soft: #ede9fe;
       --radius: 12px;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.45;
     }
+    a { color: var(--primary); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1rem; }
+
+    /* Cabecera */
     header {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: #fff;
-      padding: 1.25rem 1.5rem 1.5rem;
+      padding: 1rem 0 1.1rem;
     }
-    .wrap { max-width: 1280px; margin: 0 auto; }
-    .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
+    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .brand h1 { margin: 0; font-size: 1.4rem; letter-spacing: -0.02em; }
+    .brand p { margin: 0.1rem 0 0; font-size: 0.85rem; color: #cbd5e1; }
+    .profile-btn {
+      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px; padding: 0.45rem 0.9rem; font-size: 0.85rem; cursor: pointer;
     }
-    .brand h1 { margin: 0; font-size: 1.55rem; letter-spacing: -0.02em; }
-    .brand p { margin: 0.2rem 0 0; font-size: 0.88rem; color: #cbd5e1; }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 0.4rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
-    .regimen-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1.1rem;
-    }
-    .tab-btn {
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
-      padding: 0.5rem 0.95rem;
-      border-radius: 999px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.88rem;
-      transition: 0.15s;
-    }
-    .tab-btn.active { background: #fff; color: #0f172a; border-color: #fff; }
-    .stats-row {
-      display: grid;
+    .profile-btn:hover { background: rgba(255,255,255,0.2); }
+    .stats { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 0.8rem; font-size: 0.9rem; color: #cbd5e1; }
+    .stats strong { color: #fff; font-size: 1.15rem; margin-right: 0.25rem; }
+
+    /* Filtros */
+    .filters {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 0.9rem; margin: 1rem 0 0.75rem;
+      display: grid; gap: 0.75rem;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 0.75rem;
-      margin-top: 1rem;
+      align-items: end;
     }
-    .stat-card {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 0.65rem 0.9rem;
+    .filters-box > summary {
+      display: none; cursor: pointer; list-style: none; margin: 1rem 0 0; padding: 0.6rem 0.9rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); font-weight: 600;
     }
-    .stat-card span { display: block; font-size: 0.75rem; color: #cbd5e1; }
-    .stat-card strong { font-size: 1.3rem; }
+    .filters-box > summary::-webkit-details-marker { display: none; }
+    .filters-box > summary::after { content: " ▾"; color: var(--muted); }
+    .filters-box[open] > summary::after { content: " ▴"; }
+    #activeCount { color: var(--primary); font-weight: 500; }
+    @media (max-width: 700px) {
+      .filters-box > summary { display: block; }
+      .filters-box .filters { margin-top: 0.4rem; }
+    }
+    .field label, .field .label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    select, input[type="search"] {
+      width: 100%; font: inherit; font-size: 0.92rem; padding: 0.5rem 0.6rem;
+      border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--ink);
+    }
+    .seg { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .seg button {
+      font: inherit; font-size: 0.85rem; padding: 0.42rem 0.65rem; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); cursor: pointer;
+    }
+    .seg button.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .check { display: flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; }
 
-    main { padding: 1.25rem 1.5rem 4.5rem; }
-    .filter-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem 1.15rem;
-      box-shadow: var(--shadow);
-      margin-bottom: 1.15rem;
-    }
-    .filter-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.75rem;
-    }
-    .field { position: relative; }
-    .field label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 0.25rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-    .field input[type="search"], .field select {
-      width: 100%;
-      padding: 0.52rem 0.65rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.88rem;
-      background: var(--surface-2);
-      color: var(--ink);
-    }
-    .field input[type="search"]:focus, .field select:focus {
-      outline: 2px solid var(--primary-soft);
-      border-color: var(--primary);
-      background: #fff;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
+    .toolbar .search { flex: 1 1 260px; max-width: 420px; }
+    .summary { font-size: 0.88rem; color: var(--muted); }
+    .reset { background: none; border: none; color: var(--primary); cursor: pointer; font: inherit; font-size: 0.88rem; padding: 0; }
 
-    .ms-box { position: relative; }
-    .ms-trigger {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem;
-      padding: 0.52rem 0.65rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface-2);
-      color: var(--ink);
-      font-size: 0.88rem;
-      cursor: pointer;
-      text-align: left;
-      min-height: 37px;
-    }
-    .ms-trigger.has-selection {
-      background: var(--primary-soft);
-      border-color: #93c5fd;
-      color: var(--primary-dark);
-      font-weight: 600;
-    }
-    .ms-trigger-text {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      flex: 1;
-    }
-    .ms-clear-mini {
-      background: rgba(30, 58, 138, 0.14);
-      border: none;
-      color: var(--primary-dark);
-      border-radius: 999px;
-      width: 18px;
-      height: 18px;
-      font-size: 0.78rem;
-      line-height: 1;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .ms-arrow { font-size: 0.7rem; color: var(--muted); flex-shrink: 0; }
-    .ms-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 4px);
-      left: 0;
-      right: 0;
-      min-width: 245px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
-      z-index: 60;
-      padding: 0.45rem;
-    }
-    .ms-menu.open { display: block; }
-    .ms-search {
-      width: 100%;
-      padding: 0.38rem 0.55rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.82rem;
-      margin-bottom: 0.35rem;
-    }
-    .ms-actions {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.74rem;
-      padding: 0.15rem 0.25rem 0.35rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 0.3rem;
-    }
-    .ms-actions button {
-      background: none;
-      border: none;
-      color: var(--primary);
-      font-weight: 600;
-      cursor: pointer;
-      padding: 0;
-      font-size: 0.75rem;
-    }
-    .ms-list {
-      max-height: 220px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-    }
-    .ms-opt {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.34rem 0.45rem;
-      border-radius: 6px;
-      font-size: 0.83rem;
-      cursor: pointer;
-      user-select: none;
-    }
-    .ms-opt:hover { background: var(--surface-2); }
-    .ms-opt input[type="checkbox"] {
-      accent-color: var(--primary);
-      width: 15px;
-      height: 15px;
-      margin: 0;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .ms-opt-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .ms-opt-count { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
-
-    .quick-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      margin-top: 0.85rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border);
-    }
-    .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .chip {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--ink);
-      padding: 0.36rem 0.72rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .chip.featured.active { background: #c2410c; border-color: #c2410c; }
-    .chip.urgent.active { background: var(--danger); border-color: var(--danger); }
-    .actions-inline { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .btn-sec {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--ink);
-      padding: 0.4rem 0.75rem;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .btn-sec:hover { background: var(--surface-2); }
-    .saved-presets {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-      margin-top: 0.65rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .preset-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .preset-tag button {
-      border: none;
-      background: none;
-      color: var(--primary-dark);
-      font-weight: 700;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .results-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.85rem;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 0.95rem;
-    }
+    /* Tarjetas */
+    .list { display: grid; gap: 0.75rem; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.75rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 0.9rem 1rem;
     }
-    .card.featured-card { border-left: 4px solid var(--primary); }
-    .card.closed { opacity: 0.72; }
-    .badges { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
-    .badge {
-      font-size: 0.73rem;
-      font-weight: 700;
-      padding: 0.2rem 0.52rem;
-      border-radius: 6px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .badge.grupo { background: var(--primary-soft); color: var(--primary-dark); border-color: #bfdbfe; }
-    .badge.open { background: var(--ok-soft); color: var(--ok); border-color: #bbf7d0; }
-    .badge.urgent { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
-    .badge.new { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
-    .badge.bop { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
-    .badge.promo { background: var(--purple-soft); color: var(--purple); border-color: #ddd6fe; }
-    .star-btn {
-      margin-left: auto;
-      border: none;
-      background: none;
-      font-size: 1.25rem;
-      cursor: pointer;
-      color: #94a3b8;
-      line-height: 1;
-    }
-    .star-btn.fav { color: #eab308; }
-    .card h3 { margin: 0.35rem 0 0.2rem; font-size: 0.98rem; line-height: 1.35; }
-    .org { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
-    .meta-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.4rem 0.65rem;
-      font-size: 0.8rem;
-      background: var(--surface-2);
-      padding: 0.6rem 0.7rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-    .meta-list div span { display: block; font-size: 0.7rem; color: var(--muted); }
-    .card-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.45rem;
-      padding-top: 0.5rem;
-      border-top: 1px solid var(--border);
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 0.44rem 0.8rem;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .cmp-label { font-size: 0.78rem; color: var(--muted); display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer; }
+    .card.closed { opacity: 0.65; }
+    .card-head { display: flex; justify-content: space-between; gap: 0.75rem; align-items: flex-start; }
+    .card h3 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+    .card .org { color: var(--muted); font-size: 0.88rem; margin-top: 0.15rem; }
+    .deadline { flex: none; font-size: 0.8rem; font-weight: 600; border-radius: 999px; padding: 0.25rem 0.6rem; white-space: nowrap; }
+    .deadline.ok { background: var(--ok-soft); color: var(--ok); }
+    .deadline.soon { background: var(--warn-soft); color: var(--warn); }
+    .deadline.today { background: var(--danger-soft); color: var(--danger); }
+    .deadline.closed { background: #e2e8f0; color: var(--muted); }
 
-    .compare-bar {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: #0f172a;
-      color: #fff;
-      padding: 0.75rem 1.5rem;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      z-index: 40;
-      box-shadow: 0 -4px 16px rgba(0,0,0,0.2);
-    }
-    .compare-bar.show { display: flex; }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.5rem 1rem; margin-top: 0.75rem; }
+    .fact span { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .fact strong { font-size: 0.93rem; font-weight: 600; }
+    .fact .big { font-size: 1.25rem; }
+    .fact small { color: var(--muted); font-weight: 400; }
+    .verbases { font-weight: 500; }
+    .tag-est { font-size: 0.7rem; font-weight: 600; color: var(--warn); background: var(--warn-soft); border-radius: 4px; padding: 0 0.3rem; margin-left: 0.25rem; vertical-align: middle; }
 
-    dialog {
-      border: none;
-      border-radius: 14px;
-      max-width: 780px;
-      width: 94%;
-      padding: 0;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.3);
+    details.more { margin-top: 0.75rem; border-top: 1px solid var(--border); padding-top: 0.5rem; }
+    details.more summary { cursor: pointer; color: var(--primary); font-size: 0.88rem; font-weight: 600; list-style: none; }
+    details.more summary::-webkit-details-marker { display: none; }
+    details.more summary::after { content: " ▾"; }
+    details.more[open] summary::after { content: " ▴"; }
+    .more-body { display: grid; gap: 0.6rem; margin-top: 0.6rem; font-size: 0.9rem; }
+    .more-body dl { margin: 0; display: grid; grid-template-columns: minmax(120px, 170px) 1fr; gap: 0.35rem 0.75rem; }
+    .more-body dt { color: var(--muted); font-size: 0.82rem; }
+    .more-body dd { margin: 0; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .btn {
+      display: inline-block; text-decoration: none; font-size: 0.85rem; font-weight: 600;
+      padding: 0.45rem 0.75rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
     }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .official { font-size: 0.8rem; color: var(--muted); }
+
+    /* Vista agrupada */
+    .group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .group > summary { cursor: pointer; padding: 0.8rem 1rem; list-style: none; display: flex; justify-content: space-between; gap: 0.75rem; align-items: center; }
+    .group > summary::-webkit-details-marker { display: none; }
+    .group h3 { margin: 0; font-size: 1rem; }
+    .group .gmeta { color: var(--muted); font-size: 0.85rem; }
+    .group .gcount { flex: none; font-weight: 700; color: var(--primary); }
+    .group .list { padding: 0 0.75rem 0.75rem; }
+    .group .card { box-shadow: none; }
+
+    .more-btn { display: block; margin: 1rem auto; font: inherit; padding: 0.6rem 1.2rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; }
+    .empty { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 1.5rem; text-align: center; color: var(--muted); }
+    footer { color: var(--muted); font-size: 0.8rem; padding: 1.5rem 0 2rem; }
+
+    /* Bienvenida */
+    dialog { border: none; border-radius: 16px; padding: 0; max-width: 520px; width: calc(100% - 2rem); box-shadow: 0 20px 50px rgba(15,23,42,0.3); }
     dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
-    .modal-head {
-      padding: 1rem 1.25rem;
-      background: #0f172a;
-      color: #fff;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-    .modal-body { padding: 1.25rem; max-height: 75vh; overflow-y: auto; font-size: 0.9rem; }
-    .modal-close { background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; }
-    .notice-bop {
-      background: var(--warn-soft);
-      border: 1px solid #fde68a;
-      color: #92400e;
-      padding: 0.65rem 0.85rem;
-      border-radius: 8px;
-      font-size: 0.83rem;
-      margin-bottom: 0.9rem;
-    }
-    table.cmp-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    table.cmp-table th, table.cmp-table td { border: 1px solid var(--border); padding: 0.55rem; text-align: left; vertical-align: top; }
-    table.cmp-table th { background: var(--surface-2); width: 24%; }
-    .empty-box {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      padding: 2.2rem 1rem;
-      text-align: center;
-      color: var(--muted);
+    .welcome { padding: 1.4rem; }
+    .welcome h2 { margin: 0 0 0.3rem; font-size: 1.25rem; }
+    .welcome p { margin: 0 0 1rem; color: var(--muted); font-size: 0.92rem; }
+    .welcome fieldset { border: none; padding: 0; margin: 0 0 1rem; }
+    .welcome legend { font-weight: 600; margin-bottom: 0.4rem; }
+    .opt { display: flex; gap: 0.5rem; align-items: center; padding: 0.45rem 0.6rem; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.35rem; cursor: pointer; font-size: 0.92rem; }
+    .opt:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); }
+    .welcome .actions { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 1rem; }
+    .welcome button { font: inherit; cursor: pointer; }
+    .welcome .go { background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1.1rem; font-weight: 600; }
+    .welcome .skip { background: none; border: none; color: var(--muted); text-decoration: underline; }
+
+    @media (max-width: 560px) {
+      .card-head { flex-direction: column; }
+      .facts { grid-template-columns: 1fr 1fr; }
+      .more-body dl { grid-template-columns: 1fr; }
+      .more-body dt { margin-top: 0.3rem; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap">
-      <div class="top-bar">
+      <div class="top">
         <div class="brand">
-          <h1>OpoRadar · Empleo Público BOE</h1>
-          <p>Convocatorias reales de Personal Funcionario y Laboral con filtrado por relevancia, provincia, titulación y plazos</p>
+          <h1>OpoRadar</h1>
+          <p>Plazas de acceso libre publicadas en el BOE</p>
         </div>
-        <div class="status-pill">
-          <span class="dot"></span>
-          <span id="feedStatus">Cargando feed BOE...</span>
-        </div>
+        <button class="profile-btn" id="btnProfile" type="button">Mi perfil: <span id="profileLabel">sin definir</span></button>
       </div>
-
-      <div class="regimen-tabs" id="regimenTabs">
-        <button class="tab-btn active" data-regimen="ALL">📋 Todo el Empleo Público</button>
-        <button class="tab-btn" data-regimen="FUNCIONARIO">🏛 Personal Funcionario</button>
-        <button class="tab-btn" data-regimen="LABORAL">🛠 Personal Laboral</button>
-      </div>
-
-      <div class="stats-row">
-        <div class="stat-card"><span>Convocatorias visibles</span><strong id="statVisible">0</strong></div>
-        <div class="stat-card"><span>Plazo abierto hoy</span><strong id="statOpen">0</strong></div>
-        <div class="stat-card"><span>Cierran en ≤ 5 días</span><strong id="statUrgent">0</strong></div>
-        <div class="stat-card"><span>Plazas especificadas</span><strong id="statPlazas">0</strong></div>
+      <div class="stats" aria-live="polite">
+        <div><strong id="statPuestos">0</strong>puestos</div>
+        <div><strong id="statPlazas">0</strong>plazas libres</div>
+        <div><strong id="statSemana">0</strong>cierran en 7 días</div>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="filter-panel">
-      <div class="filter-grid">
-        <div class="field">
-          <label for="fSearch">Buscar palabra clave</label>
-          <input id="fSearch" type="search" placeholder="Ej. Administrativo, Madrid, Celador, BOE-A..." />
-        </div>
-
-        <div class="field">
-          <label>Titulación exigida</label>
-          <div class="ms-box" data-ms="titulacion"></div>
-        </div>
-
-        <div class="field">
-          <label>Comunidad Autónoma</label>
-          <div class="ms-box" data-ms="ccaa"></div>
-        </div>
-
-        <div class="field">
-          <label>Provincia</label>
-          <div class="ms-box" data-ms="provincia"></div>
-        </div>
-
-        <div class="field">
-          <label>Área profesional</label>
-          <div class="ms-box" data-ms="area"></div>
-        </div>
-
-        <div class="field">
-          <label>Grupo / Subgrupo</label>
-          <div class="ms-box" data-ms="grupo"></div>
-        </div>
-
-        <div class="field">
-          <label>Ámbito administrativo</label>
-          <div class="ms-box" data-ms="ambito"></div>
-        </div>
-
-        <div class="field">
-          <label>Sistema selectivo</label>
-          <div class="ms-box" data-ms="sistema"></div>
-        </div>
-
-        <div class="field">
-          <label for="fSort">Ordenar por</label>
-          <select id="fSort">
-            <option value="relevance">Relevancia y cierre próximo</option>
-            <option value="deadline">Cierre más próximo (abiertas primero)</option>
-            <option value="newest">Publicación más reciente</option>
-            <option value="plazas">Mayor número de plazas</option>
-          </select>
-        </div>
+    <details class="filters-box" id="filtersBox">
+    <summary>Filtros <span id="activeCount"></span></summary>
+    <section class="filters" aria-label="Filtros">
+      <div class="field">
+        <label for="fTit">Tu titulación</label>
+        <select id="fTit"></select>
+        <label class="check"><input type="checkbox" id="fTitUnknown" checked /> Incluir si no consta</label>
       </div>
-
-      <div class="quick-bar">
-        <div class="chips">
-          <button class="chip active" id="chipOpen" type="button">✅ Solo abiertas hoy</button>
-          <button class="chip featured active" id="chipFeatured" type="button" title="Estatal, CCAA, Justicia o procesos locales con 5 o más plazas">🔥 Solo relevantes (Estatal/CCAA o ≥5 pl.)</button>
-          <button class="chip active" id="chipLibre" type="button">🎯 Turno libre</button>
-          <button class="chip urgent" id="chipUrgent" type="button">⚡ Cierran en ≤ 5 días</button>
-          <button class="chip" id="chipNew" type="button">🆕 Últimos 7 días</button>
-          <button class="chip" id="chipFav" type="button">★ Mis guardadas</button>
-        </div>
-        <div class="actions-inline">
-          <button class="btn-sec" id="btnSavePreset" type="button">💾 Guardar búsqueda</button>
-          <button class="btn-sec" id="btnExportCsv" type="button">↓ Exportar CSV</button>
-          <button class="btn-sec" id="btnReset" type="button">↺ Limpiar filtros</button>
-        </div>
+      <div class="field">
+        <label for="fTer">Territorio</label>
+        <select id="fTer"></select>
       </div>
-
-      <div class="saved-presets" id="presetsBar"></div>
+      <div class="field">
+        <span class="label">Ámbito</span>
+        <div class="seg" id="fAmb"></div>
+      </div>
+      <div class="field">
+        <label for="fMin">Mínimo de plazas</label>
+        <select id="fMin">
+          <option value="0">Cualquiera</option>
+          <option value="2">2 o más</option>
+          <option value="5">5 o más</option>
+          <option value="10">10 o más</option>
+          <option value="50">50 o más</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fPlazo">Plazo</label>
+        <select id="fPlazo">
+          <option value="abiertas">Abiertas</option>
+          <option value="semana">Cierran en 7 días</option>
+          <option value="nuevas">Publicadas en los últimos 7 días</option>
+          <option value="todas">Todas, también cerradas</option>
+        </select>
+      </div>
     </section>
+    </details>
 
-    <div class="results-header">
-      <div id="resultsSummary">Mostrando 0 convocatorias</div>
-      <div id="lastUpdatedInfo"></div>
+    <div class="toolbar">
+      <div class="search">
+        <input type="search" id="fQ" placeholder="Buscar puesto, organismo o municipio" aria-label="Buscar" />
+      </div>
+      <div class="seg" id="fVista" role="group" aria-label="Vista">
+        <button type="button" data-vista="lista">Lista por cierre</button>
+        <button type="button" data-vista="puesto">Agrupar por puesto</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="summary" id="summary">Cargando convocatorias…</div>
+      <button class="reset" id="btnReset" type="button">Quitar filtros</button>
     </div>
 
-    <section class="cards-grid" id="cardsGrid"></section>
+    <section id="results"></section>
   </main>
 
-  <div class="compare-bar" id="compareBar">
-    <span id="compareCount">0 convocatorias seleccionadas para comparar</span>
-    <div style="display:flex;gap:0.5rem;">
-      <button class="btn-sec" id="btnClearCompare" type="button">Vaciar</button>
-      <button class="btn-primary" id="btnOpenCompare" type="button">Comparar ahora</button>
-    </div>
-  </div>
+  <footer class="wrap">
+    <p id="updated"></p>
+    <p>Los datos salen del BOE. Cuando un dato no se publica en el BOE (tasa, temario, funciones del puesto, a veces la titulación), la tarjeta enlaza a las bases. El sueldo es orientativo: es un rango típico de retribución bruta anual para el grupo, y el real depende de los complementos de cada puesto (<a href="https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf" target="_blank" rel="noopener">retribuciones 2026 del Ministerio de Hacienda</a>). Comprueba siempre las bases antes de presentarte.</p>
+  </footer>
 
-  <dialog id="detailModal">
-    <div class="modal-head">
-      <strong id="modalTitle">Detalle de convocatoria</strong>
-      <button class="modal-close" id="closeModal" type="button">×</button>
-    </div>
-    <div class="modal-body" id="modalBody"></div>
+  <dialog id="welcome">
+    <form class="welcome" method="dialog" id="welcomeForm">
+      <h2>¿A qué oposiciones puedes presentarte?</h2>
+      <p>Dinos tu titulación y dónde quieres trabajar. Te enseñamos solo las plazas abiertas que encajan contigo. Puedes cambiarlo cuando quieras.</p>
+      <fieldset>
+        <legend>Tu titulación más alta</legend>
+        <div id="welcomeTit"></div>
+      </fieldset>
+      <fieldset>
+        <legend><label for="welcomeTer">¿Dónde quieres trabajar?</label></legend>
+        <select id="welcomeTer"></select>
+      </fieldset>
+      <div class="actions">
+        <button type="button" class="skip" id="welcomeSkip">Ver todas</button>
+        <button type="submit" class="go">Ver mis convocatorias</button>
+      </div>
+    </form>
   </dialog>
 
   <script>
-    const MS_CONFIG = {
-      titulacion: { field: "nivelTitulacion", placeholder: "Todas las titulaciones", searchable: false },
-      ccaa:       { field: "ccaa",            placeholder: "Todas las CCAA",         searchable: true  },
-      provincia:  { field: "provincia",       placeholder: "Todas las provincias",   searchable: true  },
-      area:       { field: "area",            placeholder: "Todas las áreas",        searchable: true  },
-      grupo:      { field: "grupo",           placeholder: "Todos los grupos",       searchable: false },
-      ambito:     { field: "ambito",          placeholder: "Todos los ámbitos",      searchable: false },
-      sistema:    { field: "sistema",         placeholder: "Todos los sistemas",     searchable: false }
+    /* ---------- Tablas de referencia ---------- */
+
+    // Niveles de titulación que elige el usuario y grupos a los que dan acceso (TREBEP, art. 76).
+    const TITULACIONES = [
+      { id: "",      label: "Cualquier titulación",               grupos: null },
+      { id: "sin",   label: "Sin titulación", short: "Sin titulación",                      grupos: ["AP", "E1"] },
+      { id: "eso",   label: "ESO o FP Básica", short: "ESO",                     grupos: ["AP", "E1", "C2"] },
+      { id: "bach",  label: "Bachillerato o FP de Grado Medio o Superior", short: "Bachillerato o FP", grupos: ["AP", "E1", "C2", "C1", "M1"] },
+      { id: "grado", label: "Grado universitario o superior", short: "Universidad",      grupos: ["AP", "E1", "C2", "C1", "M1", "A2", "A1"] }
+    ];
+
+    // Titulación exigida por grupo (texto que se muestra en la tarjeta).
+    const TITULACION_GRUPO = {
+      A1: "Grado universitario",
+      A2: "Grado universitario o Diplomatura",
+      C1: "Bachillerato o Técnico de FP",
+      M1: "Bachillerato o Técnico de FP",
+      C2: "Graduado en ESO",
+      AP: "Sin titulación específica",
+      E1: "Sin titulación específica"
     };
 
-    const STATE = {
-      all: [],
-      regimen: "ALL",
-      selected: {
-        titulacion: new Set(),
-        ccaa: new Set(),
-        provincia: new Set(),
-        area: new Set(),
-        grupo: new Set(),
-        ambito: new Set(),
-        sistema: new Set()
-      },
-      msSearch: { titulacion: "", ccaa: "", provincia: "", area: "", grupo: "", ambito: "", sistema: "" },
-      onlyOpen: true,
-      onlyFeatured: true,
-      onlyLibre: true,
-      onlyUrgent: false,
-      onlyNew: false,
-      onlyFav: false,
-      favs: new Set(JSON.parse(localStorage.getItem("oporadar_favs") || "[]")),
-      presets: JSON.parse(localStorage.getItem("oporadar_presets_v2") || "[]"),
-      compare: new Set()
+    // Retribución bruta anual orientativa por grupo (sueldo base, pagas extra y complementos habituales).
+    const SUELDO_GRUPO = {
+      A1: "30.000–45.000 €",
+      A2: "25.000–35.000 €",
+      C1: "21.000–28.000 €",
+      C2: "18.000–23.000 €",
+      AP: "16.000–19.000 €",
+      E1: "16.000–19.000 €"
     };
+
+    const PROVINCIA_CCAA = {
+      "Álava": "País Vasco", "Albacete": "Castilla-La Mancha", "Alicante": "Comunitat Valenciana",
+      "Almería": "Andalucía", "Asturias": "Principado de Asturias", "Ávila": "Castilla y León",
+      "Badajoz": "Extremadura", "Barcelona": "Cataluña", "Burgos": "Castilla y León",
+      "Cáceres": "Extremadura", "Cádiz": "Andalucía", "Cantabria": "Cantabria",
+      "Castellón": "Comunitat Valenciana", "Ceuta": "Ceuta", "Ciudad Real": "Castilla-La Mancha",
+      "Córdoba": "Andalucía", "Cuenca": "Castilla-La Mancha", "Girona": "Cataluña",
+      "Granada": "Andalucía", "Guadalajara": "Castilla-La Mancha", "Gipuzkoa": "País Vasco",
+      "Huelva": "Andalucía", "Huesca": "Aragón", "Illes Balears": "Illes Balears",
+      "Jaén": "Andalucía", "A Coruña": "Galicia", "La Rioja": "La Rioja",
+      "Las Palmas": "Canarias", "León": "Castilla y León", "Lleida": "Cataluña",
+      "Lugo": "Galicia", "Madrid": "Comunidad de Madrid", "Málaga": "Andalucía",
+      "Melilla": "Melilla", "Murcia": "Región de Murcia", "Navarra": "Comunidad Foral de Navarra",
+      "Ourense": "Galicia", "Palencia": "Castilla y León", "Pontevedra": "Galicia",
+      "Salamanca": "Castilla y León", "Santa Cruz de Tenerife": "Canarias", "Segovia": "Castilla y León",
+      "Sevilla": "Andalucía", "Soria": "Castilla y León", "Tarragona": "Cataluña",
+      "Teruel": "Aragón", "Toledo": "Castilla-La Mancha", "Valencia": "Comunitat Valenciana",
+      "Valladolid": "Castilla y León", "Bizkaia": "País Vasco", "Zamora": "Castilla y León",
+      "Zaragoza": "Aragón"
+    };
+
+    const AMBITOS = ["Estatal", "Autonómica", "Local", "Universidad"];
+    const PAGE = 40;
+    const DAY = 86400000;
+
+    /* ---------- Utilidades ---------- */
 
     const $ = (id) => document.getElementById(id);
+    const collator = new Intl.Collator("es");
+    const fmt = (n) => Number(n).toLocaleString("es-ES");
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
-    function formatPlazas(plazas) {
-      const n = Number(plazas) || 0;
-      if (n <= 0) return "Ver bases";
-      return n === 1 ? "1 plaza" : `${n.toLocaleString("es-ES")} plazas`;
+    function fold(str) {
+      return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     }
 
-    function computeDaysLeft(fechaFin) {
-      if (!fechaFin) return 0;
-      const end = new Date(fechaFin + "T23:59:59");
-      const diffMs = end - new Date();
-      return diffMs < 0 ? -1 : Math.ceil(diffMs / 86400000);
+    function today() {
+      const d = new Date();
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate());
     }
 
-    function normalizeItem(raw) {
-      const daysLeft = typeof raw.diasRestantes === "number" ? raw.diasRestantes : computeDaysLeft(raw.fechaFin);
-      const pubDate = raw.fechaPublicacion ? new Date(raw.fechaPublicacion + "T00:00:00") : null;
-      const isNew = typeof raw.esNovedad7d === "boolean"
-        ? raw.esNovedad7d
-        : (pubDate ? ((new Date() - pubDate) / 86400000) <= 7 : false);
-      const plazas = Number(raw.plazas) || 0;
-      const esTurnoLibre = typeof raw.esTurnoLibre === "boolean"
-        ? raw.esTurnoLibre
-        : ((raw.plazasInternas || 0) === 0 || (raw.plazasLibres || 0) > 0);
-      const esDestacada = typeof raw.esDestacada === "boolean"
-        ? raw.esDestacada
-        : (["Estatal", "AGE Laboral", "Justicia", "Autonómica"].includes(raw.ambito) || plazas >= 5);
+    function parseDate(iso) {
+      if (!iso) return null;
+      const [y, m, d] = iso.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
 
+    // Días naturales que quedan hasta la fecha de cierre (0 = hoy es el último día, -1 = cerrada).
+    function daysLeft(fechaFin) {
+      const end = parseDate(fechaFin);
+      if (!end) return null;
+      const diff = Math.round((end - today()) / DAY);
+      return diff < 0 ? -1 : diff;
+    }
+
+    function shortDate(iso) {
+      const d = parseDate(iso);
+      return d ? d.toLocaleDateString("es-ES", { day: "numeric", month: "short" }) : "";
+    }
+
+    // Clave para agrupar denominaciones equivalentes («Auxiliar Administrativo/a» = «Auxiliar administrativo»).
+    function puestoKey(name) {
+      let k = fold(name)
+        .replace(/\/(a|as|os|es|o)\b/g, "")
+        .replace(/[^a-z0-9 ]+/g, " ")
+        .replace(/\b(de|del|la|el|los|las|en|y)\b/g, " ")
+        .replace(/\s+/g, " ").trim();
+      if (/\bpolicia local\b/.test(k)) k = "policia local";
+      if (/\bbomber/.test(k)) k = "bombero";
+      k = k.replace(/^plaza(s)? /, "").replace(/s\b/g, "");
+      return k;
+    }
+
+    function ambitoDe(conv) {
+      if (/(^|· )Univers/i.test(conv.organismo || "")) return "Universidad";
+      if (conv.ambito === "Estatal" || conv.ambito === "AGE Laboral") return "Estatal";
+      if (conv.ambito === "Autonómica") return "Autonómica";
+      if (conv.ambito === "Local") return "Local";
+      // «Laboral CCAA/Local»: es local si lo convoca una entidad local.
+      if (conv.municipio || /ayuntamiento|diputaci|cabildo|consell|consejo (insular|comarcal)|mancomun|comarca|consorcio/i.test(conv.organismo || "")) return "Local";
+      return "Autonómica";
+    }
+
+    /* ---------- Modelo: una tarjeta por puesto de acceso libre ---------- */
+
+    function grupoUnico(conv) {
+      const g = conv.grupos || [];
+      return g.length === 1 ? g[0] : "";
+    }
+
+    // Nombre legible del puesto. Si el BOE no da denominación, lo saca del título oficial y nunca se lo inventa.
+    function nombreDe(conv, p) {
+      const limpia = (t) => String(t || "").replace(/^(las?|los?) categor[ií]as? de /i, "").replace(/^(en |de )?(la |el |los |las |del )/i, "").trim();
+      if (p.denominacion) return limpia(p.denominacion);
+      if (conv.puesto && !/^resoluci[oó]n/i.test(conv.puesto)) return limpia(conv.puesto);
+      const t = conv.tituloOficial || conv.titulo || "";
+      let m = t.match(/\b(?:Escala|Cuerpo|Categor[ií]a)\b[^.;,]*/i);
+      if (m) return m[0].trim();
+      m = t.match(/personal laboral fijo,? ([^.;]+?)\.?$/i);
+      if (m) return m[1].replace(/^en los /i, "").replace(/, sujetos? .*$/i, "").trim().replace(/^./, (c) => c.toUpperCase());
+      return `Proceso selectivo de ${conv.organismo.split(" · ").pop()}`;
+    }
+
+    function buildPuestos(conv) {
+      const libres = (conv.puestos || []).filter(p => ["libre", "discapacidad", ""].includes(p.turno));
+      // Une libre y reserva de discapacidad del mismo puesto en una sola tarjeta.
+      const byName = new Map();
+      libres.forEach(p => {
+        const key = fold(p.denominacion) + "|" + (p.grupo || "");
+        if (!byName.has(key)) byName.set(key, { denominacion: p.denominacion, grupo: p.grupo, grupoOrigen: p.grupoOrigen, sistema: p.sistema, escala: p.escala, subescala: p.subescala, clase: p.clase, regimen: p.regimen, plazas: null, discapacidad: 0 });
+        const acc = byName.get(key);
+        if (typeof p.plazas === "number") acc.plazas = (acc.plazas || 0) + p.plazas;
+        if (p.turno === "discapacidad" && typeof p.plazas === "number") acc.discapacidad += p.plazas;
+        acc.sistema = acc.sistema || p.sistema;
+      });
+      let list = [...byName.values()];
+      if (!list.length) {
+        list = [{ denominacion: "", grupo: "", grupoOrigen: "", sistema: "", escala: "", subescala: "", clase: "", regimen: "", plazas: conv.plazasLibres || null, discapacidad: conv.plazasDiscapacidad || 0 }];
+      }
+      // Si solo hay un puesto sin cifra, usa el recuento total de plazas libres.
+      if (list.length === 1 && list[0].plazas == null && conv.plazasLibres) list[0].plazas = conv.plazasLibres;
+
+      const ambito = ambitoDe(conv);
+      const lugar = conv.municipio
+        ? (conv.municipio === conv.provincia ? conv.municipio : `${conv.municipio} (${conv.provincia})`)
+        : (conv.ccaa === "Nacional" ? "Toda España" : conv.territorio || conv.provincia);
+      const dias = daysLeft(conv.fechaFin);
+      const pub = parseDate(conv.fechaPublicacion);
+      const nueva = pub ? (today() - pub) / DAY <= 7 : false;
+
+      return list.map((p, i) => {
+        const grupo = p.grupo || grupoUnico(conv) || "";
+        const nombre = nombreDe(conv, p);
+        let titulacion = TITULACION_GRUPO[grupo] || "";
+        if (!titulacion && grupo === "" && conv.grupo !== "Varios" && conv.titulacion && !/consultar|depende/i.test(conv.titulacion)) titulacion = conv.titulacion;
+        const grupoEstimado = grupo && (p.grupoOrigen === "estimado" || (!p.grupo && conv.fiabilidad?.grupo === "estimado"));
+        return {
+          id: `${conv.id}#${i}`,
+          conv,
+          nombre,
+          key: puestoKey(nombre),
+          grupo,
+          grupoEstimado,
+          titulacion,
+          sueldo: SUELDO_GRUPO[grupo] || "",
+          plazas: typeof p.plazas === "number" && p.plazas > 0 ? p.plazas : null,
+          discapacidad: p.discapacidad || 0,
+          sistema: p.sistema || (conv.sistema && !/consultar/i.test(conv.sistema) ? conv.sistema : ""),
+          escala: [p.escala, p.subescala, p.clase].filter(Boolean).join(" · "),
+          regimen: (p.regimen || conv.regimen) === "LABORAL" ? "Personal laboral" : "Funcionario/a",
+          ambito,
+          lugar,
+          dias,
+          nueva,
+          hermanos: list.length,
+          texto: fold(`${nombre} ${conv.organismo} ${conv.municipio} ${conv.provincia} ${conv.ccaa}`)
+        };
+      });
+    }
+
+    /* ---------- Estado ---------- */
+
+    const DEFAULTS = { tit: "", unk: true, ter: "", amb: [], min: 0, plazo: "abiertas", vista: "lista", q: "" };
+    const STATE = { all: [], f: { ...DEFAULTS }, shown: PAGE, openGroups: new Set() };
+
+    function readHash() {
+      const h = new URLSearchParams(location.hash.slice(1));
+      if (![...h.keys()].length) return null;
       return {
-        ...raw,
-        plazas,
-        ccaa: raw.ccaa || "Sin especificar",
-        provincia: raw.provincia || raw.ccaa || "Sin especificar",
-        area: raw.area || "Administración General",
-        grupo: raw.grupo || "Sin especificar",
-        nivelTitulacion: raw.nivelTitulacion || "Consultar bases oficiales",
-        titulacion: raw.titulacion || "Consultar bases oficiales",
-        sistema: raw.sistema || "Consultar bases",
-        esTurnoLibre,
-        esExtractoLocal: Boolean(raw.esExtractoLocal),
-        esDestacada,
-        diasRestantes: daysLeft,
-        esNovedad7d: isNew,
-        urgente5d: daysLeft >= 0 && daysLeft <= 5
+        tit: h.get("tit") || "",
+        unk: h.get("unk") !== "0",
+        ter: h.get("ter") || "",
+        amb: (h.get("amb") || "").split(",").filter(a => AMBITOS.includes(a)),
+        min: Number(h.get("min")) || 0,
+        plazo: h.get("plazo") || "abiertas",
+        vista: h.get("vista") === "puesto" ? "puesto" : "lista",
+        q: h.get("q") || ""
       };
     }
 
-    function buildMultiSelects() {
-      const base = STATE.all.filter(x => {
-        if (STATE.regimen !== "ALL" && x.regimen !== STATE.regimen) return false;
-        if (STATE.onlyOpen && x.diasRestantes < 0) return false;
-        if (STATE.onlyFeatured && !x.esDestacada) return false;
-        if (STATE.onlyLibre && !x.esTurnoLibre) return false;
+    function writeHash() {
+      const f = STATE.f;
+      const h = new URLSearchParams();
+      if (f.tit) h.set("tit", f.tit);
+      if (!f.unk) h.set("unk", "0");
+      if (f.ter) h.set("ter", f.ter);
+      if (f.amb.length) h.set("amb", f.amb.join(","));
+      if (f.min) h.set("min", f.min);
+      if (f.plazo !== "abiertas") h.set("plazo", f.plazo);
+      if (f.vista !== "lista") h.set("vista", f.vista);
+      if (f.q) h.set("q", f.q);
+      const str = h.toString();
+      history.replaceState(null, "", str ? `#${str}` : location.pathname + location.search);
+    }
+
+    function loadProfile() {
+      try { return JSON.parse(localStorage.getItem("oporadar_perfil") || "null"); } catch { return null; }
+    }
+
+    function saveProfile(tit, ter) {
+      localStorage.setItem("oporadar_perfil", JSON.stringify({ tit, ter }));
+    }
+
+    /* ---------- Filtros ---------- */
+
+    function matchTerritorio(item, ter) {
+      if (!ter) return true;
+      const c = item.conv;
+      if (c.ccaa === "Nacional") return true;
+      const [tipo, valor] = [ter.slice(0, 1), ter.slice(2)];
+      if (tipo === "C") return c.ccaa === valor;
+      if (c.provincia === valor) return true;
+      // Convocatorias de ámbito autonómico (sin provincia concreta) de la comunidad de esa provincia.
+      return c.ccaa === PROVINCIA_CCAA[valor] && !(c.provincia in PROVINCIA_CCAA);
+    }
+
+    function filtered() {
+      const f = STATE.f;
+      const tit = TITULACIONES.find(t => t.id === f.tit);
+      const words = fold(f.q).split(/\s+/).filter(Boolean);
+      return STATE.all.filter(it => {
+        if (f.plazo === "abiertas" && !(it.dias >= 0)) return false;
+        if (f.plazo === "semana" && !(it.dias >= 0 && it.dias <= 7)) return false;
+        if (f.plazo === "nuevas" && !it.nueva) return false;
+        if (tit && tit.grupos) {
+          if (!it.grupo || !TITULACION_GRUPO[it.grupo]) { if (!f.unk) return false; }
+          else if (!tit.grupos.includes(it.grupo)) return false;
+        }
+        if (!matchTerritorio(it, f.ter)) return false;
+        if (f.amb.length && !f.amb.includes(it.ambito)) return false;
+        if (f.min > 1 && !(it.plazas >= f.min)) return false;
+        if (words.length && !words.every(w => it.texto.includes(w))) return false;
         return true;
-      });
-
-      Object.entries(MS_CONFIG).forEach(([key, cfg]) => {
-        const container = document.querySelector(`[data-ms="${key}"]`);
-        if (!container) return;
-
-        const wasOpen = container.querySelector(".ms-menu")?.classList.contains("open");
-        const counts = {};
-        base.forEach(item => {
-          const val = item[cfg.field] || "Sin especificar";
-          counts[val] = (counts[val] || 0) + 1;
-        });
-
-        STATE.selected[key].forEach(selVal => {
-          if (!(selVal in counts)) counts[selVal] = 0;
-        });
-
-        const sortedKeys = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, "es"));
-        const selArr = [...STATE.selected[key]];
-        const filterTxt = (STATE.msSearch[key] || "").toLowerCase();
-        const visibleKeys = filterTxt
-          ? sortedKeys.filter(k => k.toLowerCase().includes(filterTxt))
-          : sortedKeys;
-
-        let triggerLabel = cfg.placeholder;
-        if (selArr.length === 1) triggerLabel = selArr[0];
-        else if (selArr.length > 1) triggerLabel = `${selArr[0]} (+${selArr.length - 1} más)`;
-
-        container.innerHTML = `
-          <button type="button" class="ms-trigger ${selArr.length ? "has-selection" : ""}" data-ms-toggle="${key}">
-            <span class="ms-trigger-text" title="${escapeHtml(selArr.join(", "))}">${escapeHtml(triggerLabel)}</span>
-            ${selArr.length ? `<span class="ms-clear-mini" data-ms-clear="${key}" title="Limpiar filtro">×</span>` : ""}
-            <span class="ms-arrow">▾</span>
-          </button>
-          <div class="ms-menu ${wasOpen ? "open" : ""}" data-ms-menu="${key}">
-            ${cfg.searchable ? `<input type="text" class="ms-search" data-ms-search="${key}" placeholder="Filtrar opciones..." value="${escapeHtml(STATE.msSearch[key])}" />` : ""}
-            <div class="ms-actions">
-              <button type="button" data-ms-all="${key}">Marcar todas</button>
-              <button type="button" data-ms-clear="${key}">Limpiar (${selArr.length})</button>
-            </div>
-            <div class="ms-list">
-              ${visibleKeys.map(k => `
-                <label class="ms-opt">
-                  <input type="checkbox" data-ms-opt="${key}" value="${escapeHtml(k)}" ${STATE.selected[key].has(k) ? "checked" : ""} />
-                  <span class="ms-opt-label" title="${escapeHtml(k)}">${escapeHtml(k)}</span>
-                  <span class="ms-opt-count">${counts[k]}</span>
-                </label>
-              `).join("") || `<div style="padding:0.4rem;font-size:0.8rem;color:var(--muted);">Sin coincidencias</div>`}
-            </div>
-          </div>
-        `;
       });
     }
 
-    function getFiltered() {
-      const q = $("fSearch").value.trim().toLowerCase();
-      const sort = $("fSort").value;
+    function byDeadline(a, b) {
+      const da = a.dias < 0 ? 1e6 - a.dias : (a.dias ?? 1e5);
+      const db = b.dias < 0 ? 1e6 - b.dias : (b.dias ?? 1e5);
+      return da - db || (b.plazas || 0) - (a.plazas || 0) || collator.compare(a.nombre, b.nombre);
+    }
 
-      let list = STATE.all.filter(item => {
-        if (STATE.regimen !== "ALL" && item.regimen !== STATE.regimen) return false;
-        if (STATE.onlyOpen && item.diasRestantes < 0) return false;
-        if (STATE.onlyFeatured && !item.esDestacada) return false;
-        if (STATE.onlyLibre && !item.esTurnoLibre) return false;
-        if (STATE.onlyUrgent && !item.urgente5d) return false;
-        if (STATE.onlyNew && !item.esNovedad7d) return false;
-        if (STATE.onlyFav && !STATE.favs.has(item.id)) return false;
+    /* ---------- Render ---------- */
 
-        for (const [key, cfg] of Object.entries(MS_CONFIG)) {
-          const set = STATE.selected[key];
-          if (set.size > 0 && !set.has(item[cfg.field])) return false;
-        }
+    function verBases(item, label = "Ver bases") {
+      return `<a class="verbases" href="${esc(item.conv.urlBoletin)}" target="_blank" rel="noopener">${label} ↗</a>`;
+    }
 
-        if (q) {
-          const hay = `${item.titulo} ${item.organismo} ${item.territorio} ${item.provincia} ${item.area} ${item.titulacion} ${item.boletin}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
+    function deadlineBadge(item) {
+      const c = item.conv;
+      const approx = c.plazoIncierto ? "≈ " : "";
+      const fecha = shortDate(c.fechaFin);
+      if (item.dias == null) return `<span class="deadline closed">Plazo: ver bases</span>`;
+      if (item.dias < 0) return `<span class="deadline closed">Cerrada el ${esc(fecha)}</span>`;
+      if (item.dias === 0) return `<span class="deadline today">${approx}Último día: hoy</span>`;
+      const cls = item.dias <= 5 ? "soon" : "ok";
+      const txt = item.dias === 1 ? "1 día" : `${item.dias} días`;
+      return `<span class="deadline ${cls}" title="Fin de plazo: ${esc(c.fechaFin)}${c.plazoIncierto ? " (estimado)" : ""}">${approx}Quedan ${txt} · ${esc(fecha)}</span>`;
+    }
+
+    function cardHtml(item, { compact = false } = {}) {
+      const c = item.conv;
+      const plazas = item.plazas
+        ? `<strong class="big">${fmt(item.plazas)}</strong>${item.discapacidad ? ` <small>(${fmt(item.discapacidad)} discap.)</small>` : ""}`
+        : `<strong>${verBases(item)}</strong>`;
+      const titulacion = item.titulacion
+        ? `<strong>${esc(item.titulacion)}</strong>${item.grupoEstimado ? `<span class="tag-est" title="El grupo se ha deducido de la escala o del cuerpo">estimado</span>` : ""}`
+        : `<strong>${verBases(item)}</strong>`;
+      const sueldo = item.sueldo
+        ? `<strong>${esc(item.sueldo)}</strong> <small>brutos/año · orientativo</small>`
+        : `<strong>${verBases(item)}</strong>`;
+      const grupoTxt = item.grupo ? ` · ${esc(item.grupo)}` : "";
+
+      const bases = c.basesEn
+        ? `Publicadas en ${esc(c.basesEn)}. ${verBases(item, "El anuncio del BOE las cita")}`
+        : verBases(item, "Ver el anuncio del BOE");
+      const inscripcion = c.urlSolicitud && c.urlSolicitud !== c.urlBoletin
+        ? `<a href="${esc(c.urlSolicitud)}" target="_blank" rel="noopener">Portal de inscripción ↗</a>`
+        : `En la sede electrónica de ${esc(c.organismo)}. ${verBases(item, "Ver bases")}`;
+      const otros = item.hermanos > 1 ? `<dt>Misma convocatoria</dt><dd>Este anuncio convoca ${item.hermanos} puestos distintos de acceso libre.</dd>` : "";
+      const plazoNota = c.plazoIncierto ? " La fecha de cierre es aproximada: compruébala en las bases." : "";
+
+      return `
+        <article class="card ${item.dias < 0 ? "closed" : ""}">
+          <div class="card-head">
+            <div>
+              <h3>${esc(item.nombre)}</h3>
+              <div class="org">${esc(c.organismo)} · ${esc(item.lugar)}</div>
+            </div>
+            ${deadlineBadge(item)}
+          </div>
+          <div class="facts">
+            <div class="fact"><span>Plazas libres</span>${plazas}</div>
+            <div class="fact"><span>Titulación</span>${titulacion}</div>
+            <div class="fact"><span>Ámbito</span><strong>${esc(item.ambito)}</strong> <small>${esc(item.regimen)}${grupoTxt}</small></div>
+            <div class="fact"><span>Tasa</span><strong>${verBases(item)}</strong></div>
+            <div class="fact"><span>Sueldo</span>${sueldo}</div>
+          </div>
+          <details class="more">
+            <summary>Más información</summary>
+            <div class="more-body">
+              <dl>
+                <dt>Temario</dt><dd>${verBases(item)}</dd>
+                <dt>Funciones del puesto</dt><dd>${verBases(item)}</dd>
+                <dt>Requisitos</dt><dd>${item.titulacion ? esc(item.titulacion) + ". " : ""}Edad, nacionalidad y demás requisitos: ${verBases(item)}</dd>
+                <dt>Sistema selectivo</dt><dd>${item.sistema ? esc(item.sistema) : verBases(item)}</dd>
+                ${item.escala ? `<dt>Escala</dt><dd>${esc(item.escala)}</dd>` : ""}
+                <dt>Plazo</dt><dd>Publicado en el BOE el ${esc(shortDate(c.fechaPublicacion))}; cierra el ${esc(shortDate(c.fechaFin))}.${plazoNota}</dd>
+                <dt>Bases</dt><dd>${bases}</dd>
+                <dt>Inscripción</dt><dd>${inscripcion}</dd>
+                ${otros}
+              </dl>
+              <div class="links">
+                <a class="btn primary" href="${esc(c.urlBoletin)}" target="_blank" rel="noopener">Anuncio en el BOE ↗</a>
+                ${c.urlSolicitud && c.urlSolicitud !== c.urlBoletin ? `<a class="btn" href="${esc(c.urlSolicitud)}" target="_blank" rel="noopener">Inscribirme ↗</a>` : ""}
+              </div>
+              <div class="official">${esc(c.boletin)} · ${esc(c.tituloOficial)}</div>
+            </div>
+          </details>
+        </article>`;
+    }
+
+    function renderLista(list) {
+      const shown = list.slice(0, STATE.shown);
+      return `<div class="list">${shown.map(it => cardHtml(it)).join("")}</div>` +
+        (list.length > shown.length ? `<button class="more-btn" data-more type="button">Ver ${Math.min(PAGE, list.length - shown.length)} más (quedan ${fmt(list.length - shown.length)})</button>` : "");
+    }
+
+    function renderGrupos(list) {
+      const groups = new Map();
+      list.forEach(it => {
+        if (!groups.has(it.key)) groups.set(it.key, []);
+        groups.get(it.key).push(it);
       });
+      const arr = [...groups.entries()].map(([key, items]) => {
+        items.sort(byDeadline);
+        const names = new Map();
+        items.forEach(i => names.set(i.nombre, (names.get(i.nombre) || 0) + 1));
+        const nombre = [...names.entries()].sort((a, b) => b[1] - a[1])[0][0];
+        const plazas = items.reduce((s, i) => s + (i.plazas || 0), 0);
+        const provincias = new Set(items.map(i => i.conv.ccaa === "Nacional" ? "Toda España" : i.conv.provincia));
+        return { key, nombre, items, plazas, provincias };
+      }).sort((a, b) => b.plazas - a.plazas || b.items.length - a.items.length || collator.compare(a.nombre, b.nombre));
 
-      list.sort((a, b) => {
-        if (sort === "newest") return (b.fechaPublicacion || "").localeCompare(a.fechaPublicacion || "");
-        if (sort === "plazas") return (b.plazas || 0) - (a.plazas || 0);
-        const aClosed = a.diasRestantes < 0 ? 1 : 0;
-        const bClosed = b.diasRestantes < 0 ? 1 : 0;
-        if (aClosed !== bClosed) return aClosed - bClosed;
-        if (sort === "relevance") {
-          const aFeat = a.esDestacada ? 0 : 1;
-          const bFeat = b.esDestacada ? 0 : 1;
-          if (aFeat !== bFeat) return aFeat - bFeat;
-        }
-        return (a.fechaFin || "").localeCompare(b.fechaFin || "");
-      });
-
-      return list;
+      const shown = arr.slice(0, STATE.shown);
+      return `<div class="list">${shown.map(g => {
+        const open = STATE.openGroups.has(g.key);
+        const lugares = g.provincias.size === 1 ? [...g.provincias][0] : `${g.provincias.size} provincias`;
+        return `<details class="group" data-group="${esc(g.key)}" ${open ? "open" : ""}>
+          <summary>
+            <div>
+              <h3>${esc(g.nombre)}</h3>
+              <div class="gmeta">${g.items.length === 1 ? "1 convocatoria" : `${g.items.length} convocatorias`} · ${esc(lugares)} · primer cierre: ${esc(shortDate(g.items[0].conv.fechaFin))}</div>
+            </div>
+            <div class="gcount">${g.plazas ? `${fmt(g.plazas)} plazas` : "Ver bases"}</div>
+          </summary>
+          ${open ? `<div class="list">${g.items.map(it => cardHtml(it)).join("")}</div>` : ""}
+        </details>`;
+      }).join("")}</div>` +
+        (arr.length > shown.length ? `<button class="more-btn" data-more type="button">Ver ${Math.min(PAGE, arr.length - shown.length)} puestos más (quedan ${fmt(arr.length - shown.length)})</button>` : "");
     }
 
     function render() {
-      const list = getFiltered();
-      const openCount = list.filter(x => x.diasRestantes >= 0).length;
-      const urgentCount = list.filter(x => x.urgente5d).length;
-      const plazasCount = list.reduce((acc, x) => acc + (x.plazas > 0 ? x.plazas : 0), 0);
+      const list = filtered().sort(byDeadline);
+      const plazas = list.reduce((s, i) => s + (i.plazas || 0), 0);
+      $("statPuestos").textContent = fmt(list.length);
+      $("statPlazas").textContent = fmt(plazas);
+      $("statSemana").textContent = fmt(list.filter(i => i.dias >= 0 && i.dias <= 7).length);
 
-      $("statVisible").textContent = list.length;
-      $("statOpen").textContent = openCount;
-      $("statUrgent").textContent = urgentCount;
-      $("statPlazas").textContent = plazasCount.toLocaleString("es-ES");
-      $("resultsSummary").textContent = `Mostrando ${list.length} de ${STATE.all.length} convocatorias`;
+      const convs = new Set(list.map(i => i.conv.id)).size;
+      const orden = STATE.f.vista === "puesto" ? "agrupados por puesto, de más a menos plazas" : "ordenados por fecha de cierre";
+      $("summary").textContent = list.length
+        ? `${fmt(list.length)} puestos en ${fmt(convs)} convocatorias, ${orden}`
+        : "";
+      const f = STATE.f;
+      const activos = [f.tit, f.ter, f.amb.length, f.min, f.plazo !== "abiertas", !f.unk].filter(Boolean).length;
+      $("activeCount").textContent = activos ? `(${activos} activos)` : "";
 
-      const grid = $("cardsGrid");
+      const res = $("results");
       if (!list.length) {
-        grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">
-          <strong>No hay convocatorias con esta combinación de filtros.</strong>
-          <p>Si buscas convocatorias municipales pequeñas, prueba a desactivar <strong>🔥 Solo relevantes</strong> o pulsa «Limpiar filtros».</p>
-        </div>`;
-        return;
+        res.innerHTML = `<div class="empty"><strong>No hay plazas con estos filtros.</strong><p>Prueba a ampliar el territorio, bajar el mínimo de plazas o incluir los puestos cuya titulación no consta.</p></div>`;
+      } else {
+        res.innerHTML = STATE.f.vista === "puesto" ? renderGrupos(list) : renderLista(list);
       }
 
-      grid.innerHTML = list.map(item => {
-        const isClosed = item.diasRestantes < 0;
-        const statusBadge = isClosed
-          ? `<span class="badge">Plazo cerrado</span>`
-          : item.urgente5d
-            ? `<span class="badge urgent">⚡ Quedan ${item.diasRestantes} día(s) hábiles</span>`
-            : `<span class="badge open">Abierta · ~${item.diasRestantes} días hábiles</span>`;
+      document.querySelectorAll("#fVista button").forEach(b => b.classList.toggle("on", b.dataset.vista === STATE.f.vista));
+      document.querySelectorAll("#fAmb button").forEach(b => b.classList.toggle("on", b.dataset.amb ? STATE.f.amb.includes(b.dataset.amb) : !STATE.f.amb.length));
+      const tit = TITULACIONES.find(t => t.id === STATE.f.tit);
+      $("profileLabel").textContent = [tit && tit.id ? tit.short : "", terLabel(STATE.f.ter)].filter(Boolean).join(" · ") || "sin definir";
+      writeHash();
+    }
 
-        const newBadge = item.esNovedad7d ? `<span class="badge new">🆕 Nueva</span>` : "";
-        const bopBadge = item.esExtractoLocal
-          ? `<span class="badge bop" title="Anuncio breve en el BOE; las bases completas se publican en el BOP o sede local">📄 Extracto BOP</span>`
-          : "";
-        const promoBadge = !item.esTurnoLibre
-          ? `<span class="badge promo">🔒 Promoción interna</span>`
-          : "";
+    function terLabel(ter) {
+      if (!ter) return "";
+      return ter.slice(2);
+    }
 
-        const isFav = STATE.favs.has(item.id);
-        const isCmp = STATE.compare.has(item.id);
-
-        return `
-          <article class="card ${item.esDestacada ? "featured-card" : ""} ${isClosed ? "closed" : ""}">
-            <div>
-              <div class="badges">
-                <span class="badge grupo">${escapeHtml(item.grupo)}</span>
-                <span class="badge">${escapeHtml(item.ambito)}</span>
-                ${statusBadge}
-                ${newBadge}
-                ${bopBadge}
-                ${promoBadge}
-                <button class="star-btn ${isFav ? "fav" : ""}" data-fav="${escapeHtml(item.id)}" title="Guardar favorita">${isFav ? "★" : "☆"}</button>
-              </div>
-              <h3>${escapeHtml(item.titulo)}</h3>
-              <div class="org">${escapeHtml(item.organismo)}</div>
-            </div>
-
-            <div class="meta-list">
-              <div><span>Titulación exigida</span><strong>${escapeHtml(item.nivelTitulacion)}</strong></div>
-              <div><span>Territorio</span><strong>${escapeHtml(item.territorio)}</strong></div>
-              <div><span>Área profesional</span><strong>${escapeHtml(item.area)}</strong></div>
-              <div><span>Plazas · Sistema</span><strong>${escapeHtml(formatPlazas(item.plazas))} · ${escapeHtml(item.sistema)}</strong></div>
-              <div><span>Publicación BOE</span><strong>${escapeHtml(item.fechaPublicacion)}</strong></div>
-              <div><span>Fin plazo</span><strong>${escapeHtml(item.fechaFin)}</strong></div>
-            </div>
-
-            <div class="card-footer">
-              <label class="cmp-label">
-                <input type="checkbox" data-cmp="${escapeHtml(item.id)}" ${isCmp ? "checked" : ""} />
-                Comparar
-              </label>
-              <div style="display:flex;gap:0.4rem;">
-                <button class="btn-sec" data-detail="${escapeHtml(item.id)}" type="button">Ver ficha</button>
-                <a class="btn-primary" href="${escapeHtml(item.urlBoletin)}" target="_blank" rel="noopener">BOE ↗</a>
-              </div>
-            </div>
-          </article>
-        `;
+    function territorioOptions() {
+      const byCcaa = {};
+      Object.entries(PROVINCIA_CCAA).forEach(([p, c]) => (byCcaa[c] = byCcaa[c] || []).push(p));
+      const ccaas = Object.keys(byCcaa).sort(collator.compare);
+      return `<option value="">Toda España</option>` + ccaas.map(c => {
+        const provs = byCcaa[c].sort(collator.compare);
+        if (provs.length === 1) return `<option value="P:${esc(provs[0])}">${esc(provs[0] === c ? c : `${provs[0]} (${c})`)}</option>`;
+        return `<optgroup label="${esc(c)}"><option value="C:${esc(c)}">Toda la comunidad: ${esc(c)}</option>${provs.map(p => `<option value="P:${esc(p)}">${esc(p)}</option>`).join("")}</optgroup>`;
       }).join("");
     }
 
-    function openDetail(id) {
-      const item = STATE.all.find(x => x.id === id);
-      if (!item) return;
-      $("modalTitle").textContent = item.boletin || item.id.toUpperCase();
-      const bopNotice = item.esExtractoLocal
-        ? `<div class="notice-bop"><strong>Aviso de extracto local:</strong> El BOE solo publica el anuncio breve que abre el plazo de solicitud. Consulta las bases completas, temario y requisitos en el Boletín Oficial de la Provincia (BOP) o en la sede electrónica de la entidad.</div>`
-        : "";
-
-      $("modalBody").innerHTML = `
-        <h3 style="margin-top:0;">${escapeHtml(item.titulo)}</h3>
-        <p style="color:var(--muted);font-weight:600;">${escapeHtml(item.organismo)}</p>
-        ${bopNotice}
-        <table class="cmp-table">
-          <tr><th>Régimen y Grupo</th><td>${escapeHtml(item.tipoVinculo)} · Grupo <strong>${escapeHtml(item.grupo)}</strong></td></tr>
-          <tr><th>Tipo de acceso</th><td>${item.esTurnoLibre ? "Acceso libre (o mixto)" : "Promoción interna"} · ${escapeHtml(item.sistema)}</td></tr>
-          <tr><th>Titulación exigida</th><td><strong>${escapeHtml(item.nivelTitulacion)}</strong> — ${escapeHtml(item.titulacion)}</td></tr>
-          <tr><th>Territorio y Ámbito</th><td>${escapeHtml(item.territorio)} (${escapeHtml(item.ambito)})</td></tr>
-          <tr><th>Área profesional</th><td>${escapeHtml(item.area)}</td></tr>
-          <tr><th>Plazas y Plazo</th><td>${escapeHtml(item.desglosePlazas)}</td></tr>
-          <tr><th>Fechas</th><td>Publicado el <strong>${escapeHtml(item.fechaPublicacion)}</strong> · Fin de plazo: <strong>${escapeHtml(item.fechaFin)}</strong></td></tr>
-        </table>
-        <div style="display:flex;gap:0.6rem;margin-top:1rem;flex-wrap:wrap;">
-          <a class="btn-primary" href="${escapeHtml(item.urlBoletin)}" target="_blank" rel="noopener">Abrir disposición en BOE ↗</a>
-          <a class="btn-sec" href="${escapeHtml(item.urlSolicitud)}" target="_blank" rel="noopener">Portal de inscripción / Sede ↗</a>
-        </div>
-      `;
-      $("detailModal").showModal();
+    function syncControls() {
+      const f = STATE.f;
+      $("fTit").value = f.tit;
+      $("fTitUnknown").checked = f.unk;
+      $("fTer").value = f.ter;
+      $("fMin").value = String(f.min);
+      $("fPlazo").value = f.plazo;
+      $("fQ").value = f.q;
     }
 
-    function openCompareModal() {
-      const selected = STATE.all.filter(x => STATE.compare.has(x.id));
-      if (!selected.length) return;
-      $("modalTitle").textContent = `Comparativa de ${selected.length} convocatorias`;
-      const rows = [
-        ["Cuerpo / Título", item => `<strong>${escapeHtml(item.titulo)}</strong>`],
-        ["Organismo", item => escapeHtml(item.organismo)],
-        ["Régimen / Grupo", item => `${escapeHtml(item.regimen)} · ${escapeHtml(item.grupo)}`],
-        ["Titulación exigida", item => escapeHtml(item.titulacion)],
-        ["Territorio", item => escapeHtml(item.territorio)],
-        ["Área", item => escapeHtml(item.area)],
-        ["Plazas", item => escapeHtml(formatPlazas(item.plazas))],
-        ["Sistema", item => escapeHtml(item.sistema)],
-        ["Cierre estimado", item => `${escapeHtml(item.fechaFin)} (${item.diasRestantes >= 0 ? item.diasRestantes + " d. hábiles" : "Cerrada"})`],
-        ["Enlace", item => `<a class="btn-primary" href="${escapeHtml(item.urlBoletin)}" target="_blank" rel="noopener">BOE ↗</a>`]
-      ];
-      $("modalBody").innerHTML = `<table class="cmp-table">
-        ${rows.map(([label, fn]) => `<tr><th>${label}</th>${selected.map(s => `<td>${fn(s)}</td>`).join("")}</tr>`).join("")}
-      </table>`;
-      $("detailModal").showModal();
+    function setFilter(patch) {
+      Object.assign(STATE.f, patch);
+      STATE.shown = PAGE;
+      render();
     }
 
-    function renderPresets() {
-      const bar = $("presetsBar");
-      if (!STATE.presets.length) {
-        bar.innerHTML = `<span>💡 Consejo: combina tus filtros (ej. Provincia + Titulación) y pulsa <strong>Guardar búsqueda</strong> para reutilizarla en 1 clic.</span>`;
-        return;
+    /* ---------- Bienvenida ---------- */
+
+    function openWelcome() {
+      const f = STATE.f;
+      $("welcomeTit").innerHTML = TITULACIONES.filter(t => t.id).map(t =>
+        `<label class="opt"><input type="radio" name="tit" value="${t.id}" ${f.tit === t.id ? "checked" : ""} required /> ${esc(t.label)}</label>`
+      ).join("");
+      $("welcomeTer").innerHTML = territorioOptions();
+      $("welcomeTer").value = f.ter;
+      $("welcome").showModal();
+    }
+
+    $("welcomeForm").addEventListener("submit", () => {
+      const tit = document.querySelector('#welcomeTit input:checked')?.value || "";
+      const ter = $("welcomeTer").value;
+      saveProfile(tit, ter);
+      STATE.f = { ...DEFAULTS, vista: STATE.f.vista, tit, ter };
+      syncControls();
+      STATE.shown = PAGE;
+      render();
+    });
+    $("welcomeSkip").addEventListener("click", () => {
+      saveProfile("", "");
+      $("welcome").close();
+      render();
+    });
+
+    /* ---------- Eventos ---------- */
+
+    $("fTit").addEventListener("change", e => setFilter({ tit: e.target.value }));
+    $("fTitUnknown").addEventListener("change", e => setFilter({ unk: e.target.checked }));
+    $("fTer").addEventListener("change", e => setFilter({ ter: e.target.value }));
+    $("fMin").addEventListener("change", e => setFilter({ min: Number(e.target.value) }));
+    $("fPlazo").addEventListener("change", e => setFilter({ plazo: e.target.value }));
+    let qTimer;
+    $("fQ").addEventListener("input", e => {
+      clearTimeout(qTimer);
+      qTimer = setTimeout(() => setFilter({ q: e.target.value.trim() }), 200);
+    });
+    $("btnProfile").addEventListener("click", openWelcome);
+    $("btnReset").addEventListener("click", () => {
+      STATE.f = { ...DEFAULTS, vista: STATE.f.vista };
+      syncControls();
+      setFilter({});
+    });
+
+    document.addEventListener("click", e => {
+      const amb = e.target.closest("#fAmb button");
+      if (amb) {
+        const a = amb.dataset.amb;
+        if (!a) return setFilter({ amb: [] });
+        const set = new Set(STATE.f.amb);
+        set.has(a) ? set.delete(a) : set.add(a);
+        return setFilter({ amb: [...set] });
       }
-      bar.innerHTML = `<span><strong>Búsquedas guardadas:</strong></span>` + STATE.presets.map((p, idx) => `
-        <span class="preset-tag" data-apply-preset="${idx}">
-          ${escapeHtml(p.name)}
-          <button type="button" data-del-preset="${idx}" title="Eliminar">×</button>
-        </span>
-      `).join("");
+      const vista = e.target.closest("#fVista button");
+      if (vista) return setFilter({ vista: vista.dataset.vista });
+      if (e.target.closest("[data-more]")) {
+        STATE.shown += PAGE;
+        return render();
+      }
+    });
+
+    // Despliega las convocatorias de un grupo solo al abrirlo (evita pintar cientos de tarjetas).
+    document.addEventListener("toggle", e => {
+      const g = e.target.closest?.("details.group");
+      if (!g || e.target !== g) return;
+      const key = g.dataset.group;
+      if (g.open && !STATE.openGroups.has(key)) {
+        STATE.openGroups.add(key);
+        const y = window.scrollY;
+        render();
+        window.scrollTo(0, y);
+      } else if (!g.open && STATE.openGroups.has(key)) {
+        STATE.openGroups.delete(key);
+        const y = window.scrollY;
+        render();
+        window.scrollTo(0, y);
+      }
+    }, true);
+
+    // Un enlace compartido con filtros en el #hash se aplica también sin recargar.
+    window.addEventListener("hashchange", () => {
+      const h = readHash();
+      if (!h) return;
+      STATE.f = { ...DEFAULTS, ...h };
+      STATE.shown = PAGE;
+      syncControls();
+      render();
+    });
+
+    /* ---------- Arranque ---------- */
+
+    function initControls() {
+      $("fTit").innerHTML = TITULACIONES.map(t => `<option value="${t.id}">${esc(t.label)}</option>`).join("");
+      $("fTer").innerHTML = territorioOptions();
+      $("fAmb").innerHTML = `<button type="button" data-amb="">Todos</button>` + AMBITOS.map(a => `<button type="button" data-amb="${a}">${a}</button>`).join("");
     }
 
-    function exportCsv() {
-      const list = getFiltered();
-      const headers = ["ID", "Regimen", "Grupo", "Titulacion", "CCAA", "Provincia", "Area", "Ambito", "Plazas", "Sistema", "TurnoLibre", "Relevante", "ExtractoBOP", "Publicacion", "FinPlazo", "Titulo", "URL_BOE"];
-      const lines = [headers.join(";")].concat(list.map(x => [
-        x.id, x.regimen, x.grupo, x.nivelTitulacion, x.ccaa, x.provincia, x.area, x.ambito,
-        x.plazas || "", x.sistema, x.esTurnoLibre ? "SI" : "NO", x.esDestacada ? "SI" : "NO",
-        x.esExtractoLocal ? "SI" : "NO", x.fechaPublicacion, x.fechaFin,
-        `"${(x.titulo || "").replace(/"/g, '""')}"`, x.urlBoletin
-      ].join(";")));
-      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `oporadar_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-    }
+    async function load() {
+      initControls();
+      if (window.matchMedia("(min-width: 701px)").matches) $("filtersBox").open = true;
+      const fromHash = readHash();
+      const profile = loadProfile();
+      if (fromHash) STATE.f = { ...DEFAULTS, ...fromHash };
+      else if (profile) STATE.f = { ...DEFAULTS, tit: profile.tit || "", ter: profile.ter || "" };
+      syncControls();
 
-    async function loadFeed() {
       try {
-        const res = await fetch(`data/convocatorias.json?v=${Date.now()}`);
+        // no-cache: el navegador revalida con el servidor y reutiliza la copia si no ha cambiado.
+        const res = await fetch("data/convocatorias.json", { cache: "no-cache" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        STATE.all = (data.convocatorias || []).map(normalizeItem);
-        $("feedStatus").textContent = `Feed BOE activo (${STATE.all.length} convocatorias)`;
-        if (data.updatedAt) {
-          $("lastUpdatedInfo").textContent = `Última sincronización: ${new Date(data.updatedAt).toLocaleString("es-ES")}`;
-        }
-      } catch (e) {
-        $("feedStatus").textContent = `Error cargando data/convocatorias.json (${e.message || e})`;
+        STATE.all = (data.convocatorias || []).filter(c => c.esTurnoLibre !== false).flatMap(buildPuestos);
+        if (data.updatedAt) $("updated").textContent = `Datos del BOE actualizados el ${new Date(data.updatedAt).toLocaleString("es-ES", { dateStyle: "long", timeStyle: "short" })}.`;
+      } catch (err) {
+        $("summary").textContent = `No se han podido cargar las convocatorias (${err.message || err}).`;
+        return;
       }
-      buildMultiSelects();
-      renderPresets();
       render();
+      if (!fromHash && !profile) openWelcome();
     }
 
-    document.addEventListener("click", (e) => {
-      const clearKey = e.target.closest("[data-ms-clear]")?.dataset.msClear;
-      if (clearKey) {
-        e.stopPropagation();
-        STATE.selected[clearKey].clear();
-        STATE.msSearch[clearKey] = "";
-        buildMultiSelects();
-        render();
-        return;
-      }
-
-      const allKey = e.target.closest("[data-ms-all]")?.dataset.msAll;
-      if (allKey) {
-        e.stopPropagation();
-        const cfg = MS_CONFIG[allKey];
-        const base = STATE.all.filter(x => STATE.regimen === "ALL" || x.regimen === STATE.regimen);
-        base.forEach(item => STATE.selected[allKey].add(item[cfg.field] || "Sin especificar"));
-        buildMultiSelects();
-        render();
-        return;
-      }
-
-      const toggleKey = e.target.closest("[data-ms-toggle]")?.dataset.msToggle;
-      if (toggleKey) {
-        e.stopPropagation();
-        document.querySelectorAll(".ms-menu").forEach(m => {
-          if (m.dataset.msMenu === toggleKey) m.classList.toggle("open");
-          else m.classList.remove("open");
-        });
-        return;
-      }
-
-      if (!e.target.closest(".ms-box")) {
-        document.querySelectorAll(".ms-menu.open").forEach(m => m.classList.remove("open"));
-      }
-
-      const tab = e.target.closest(".tab-btn");
-      if (tab) {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        tab.classList.add("active");
-        STATE.regimen = tab.dataset.regimen;
-        buildMultiSelects();
-        render();
-        return;
-      }
-
-      if (e.target.dataset.fav) {
-        const id = e.target.dataset.fav;
-        STATE.favs.has(id) ? STATE.favs.delete(id) : STATE.favs.add(id);
-        localStorage.setItem("oporadar_favs", JSON.stringify([...STATE.favs]));
-        render();
-        return;
-      }
-
-      if (e.target.dataset.detail) {
-        openDetail(e.target.dataset.detail);
-        return;
-      }
-
-      if (e.target.dataset.delPreset !== undefined) {
-        e.stopPropagation();
-        STATE.presets.splice(Number(e.target.dataset.delPreset), 1);
-        localStorage.setItem("oporadar_presets_v2", JSON.stringify(STATE.presets));
-        renderPresets();
-        return;
-      }
-
-      const presetEl = e.target.closest("[data-apply-preset]");
-      if (presetEl) {
-        const p = STATE.presets[Number(presetEl.dataset.applyPreset)];
-        if (p) {
-          $("fSearch").value = p.q || "";
-          Object.keys(MS_CONFIG).forEach(k => {
-            STATE.selected[k] = new Set((p.selected && p.selected[k]) || []);
-          });
-          STATE.onlyOpen = !!p.onlyOpen;
-          STATE.onlyFeatured = p.onlyFeatured !== undefined ? !!p.onlyFeatured : false;
-          STATE.onlyLibre = !!p.onlyLibre;
-          STATE.onlyUrgent = !!p.onlyUrgent;
-          STATE.onlyNew = !!p.onlyNew;
-          $("chipOpen").classList.toggle("active", STATE.onlyOpen);
-          $("chipFeatured").classList.toggle("active", STATE.onlyFeatured);
-          $("chipLibre").classList.toggle("active", STATE.onlyLibre);
-          $("chipUrgent").classList.toggle("active", STATE.onlyUrgent);
-          $("chipNew").classList.toggle("active", STATE.onlyNew);
-          buildMultiSelects();
-          render();
-        }
-      }
-    });
-
-    document.addEventListener("change", (e) => {
-      const msKey = e.target.dataset.msOpt;
-      if (msKey) {
-        const val = e.target.value;
-        if (e.target.checked) STATE.selected[msKey].add(val);
-        else STATE.selected[msKey].delete(val);
-        buildMultiSelects();
-        render();
-        return;
-      }
-
-      if (e.target.dataset.cmp) {
-        const id = e.target.dataset.cmp;
-        if (e.target.checked) {
-          if (STATE.compare.size >= 4) {
-            e.target.checked = false;
-            alert("Puedes comparar hasta 4 convocatorias a la vez.");
-            return;
-          }
-          STATE.compare.add(id);
-        } else {
-          STATE.compare.delete(id);
-        }
-        $("compareCount").textContent = `${STATE.compare.size} convocatoria(s) seleccionada(s) para comparar`;
-        $("compareBar").classList.toggle("show", STATE.compare.size > 0);
-      }
-    });
-
-    document.addEventListener("input", (e) => {
-      const searchKey = e.target.dataset.msSearch;
-      if (searchKey) {
-        STATE.msSearch[searchKey] = e.target.value;
-        const pos = e.target.selectionStart;
-        buildMultiSelects();
-        const freshInput = document.querySelector(`[data-ms-search="${searchKey}"]`);
-        if (freshInput) {
-          freshInput.focus();
-          freshInput.setSelectionRange(pos, pos);
-        }
-      }
-    });
-
-    $("fSearch").addEventListener("input", render);
-    $("fSort").addEventListener("change", render);
-
-    const toggleChip = (btnId, key) => {
-      $(btnId).addEventListener("click", () => {
-        STATE[key] = !STATE[key];
-        $(btnId).classList.toggle("active", STATE[key]);
-        buildMultiSelects();
-        render();
-      });
-    };
-    toggleChip("chipOpen", "onlyOpen");
-    toggleChip("chipFeatured", "onlyFeatured");
-    toggleChip("chipLibre", "onlyLibre");
-    toggleChip("chipUrgent", "onlyUrgent");
-    toggleChip("chipNew", "onlyNew");
-    toggleChip("chipFav", "onlyFav");
-
-    $("btnSavePreset").addEventListener("click", () => {
-      const name = prompt("Nombre para esta búsqueda guardada (ej. Bachillerato + ESO en Madrid):");
-      if (!name) return;
-      const serializedSelected = {};
-      Object.keys(MS_CONFIG).forEach(k => serializedSelected[k] = [...STATE.selected[k]]);
-      STATE.presets.push({
-        name: name.trim(),
-        q: $("fSearch").value,
-        selected: serializedSelected,
-        onlyOpen: STATE.onlyOpen,
-        onlyFeatured: STATE.onlyFeatured,
-        onlyLibre: STATE.onlyLibre,
-        onlyUrgent: STATE.onlyUrgent,
-        onlyNew: STATE.onlyNew
-      });
-      localStorage.setItem("oporadar_presets_v2", JSON.stringify(STATE.presets));
-      renderPresets();
-    });
-
-    $("btnReset").addEventListener("click", () => {
-      $("fSearch").value = "";
-      $("fSort").value = "relevance";
-      Object.keys(MS_CONFIG).forEach(k => {
-        STATE.selected[k].clear();
-        STATE.msSearch[k] = "";
-      });
-      STATE.onlyOpen = true;
-      STATE.onlyFeatured = true;
-      STATE.onlyLibre = true;
-      STATE.onlyUrgent = false;
-      STATE.onlyNew = false;
-      STATE.onlyFav = false;
-      $("chipOpen").classList.add("active");
-      $("chipFeatured").classList.add("active");
-      $("chipLibre").classList.add("active");
-      ["chipUrgent", "chipNew", "chipFav"].forEach(id => $(id).classList.remove("active"));
-      buildMultiSelects();
-      render();
-    });
-
-    $("btnExportCsv").addEventListener("click", exportCsv);
-    $("btnOpenCompare").addEventListener("click", openCompareModal);
-    $("btnClearCompare").addEventListener("click", () => {
-      STATE.compare.clear();
-      $("compareBar").classList.remove("show");
-      render();
-    });
-    $("closeModal").addEventListener("click", () => $("detailModal").close());
-
-    loadFeed();
+    load();
   </script>
 </body>
 </html>
