@@ -8,7 +8,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from motor import calendario, citas, evaluar, registro, textos  # noqa: E402
+from motor import calendario, catalogo, citas, evaluar, registro, textos  # noqa: E402
 from motor.citas import Campo  # noqa: E402
 from motor.extractores import boe  # noqa: E402
 
@@ -114,6 +114,24 @@ class TestExtractorBOE(unittest.TestCase):
         cuenta, detalle = evaluar.evaluar()
         errores = [d for d in detalle if d[2] == "error"]
         self.assertEqual(errores, [])
+
+
+class TestCatalogo(unittest.TestCase):
+    def test_variantes_del_mismo_cuerpo(self):
+        for n in ("Auxiliar Administrativo/a", "Aux. administrativo", "Auxiliar de Administración General"):
+            self.assertEqual(catalogo.cuerpo_de(n).clave, "auxiliar-administrativo", n)
+        self.assertEqual(catalogo.cuerpo_de("Administrativo/a").clave, "administrativo")
+        self.assertEqual(catalogo.cuerpo_de("Agente de la Policía Local").clave, "policia-local")
+        self.assertEqual(catalogo.cuerpo_de("Cuerpo de Tramitación Procesal y Administrativa").clave,
+                         "tramitacion-procesal")
+
+    def test_lo_especifico_gana_a_lo_general(self):
+        self.assertEqual(catalogo.cuerpo_de("Arquitecto/a Técnico/a").clave, "arquitecto-tecnico")
+        self.assertEqual(catalogo.cuerpo_de("Técnico/a medio ingeniero/a").clave, "tecnico-medio")
+
+    def test_titulacion_orientativa(self):
+        self.assertEqual(catalogo.titulacion_orientativa("C2"), "Graduado en ESO")
+        self.assertIsNone(catalogo.cuerpo_de("Dato sin sentido"))
 
 
 class TestRegistro(unittest.TestCase):
