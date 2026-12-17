@@ -226,6 +226,21 @@ class TestDiario(unittest.TestCase):
         self.assertEqual(papeles, ["extracto", "ampliacion"])
         self.assertEqual(conn.execute("SELECT COUNT(*) FROM revision WHERE motivo LIKE 'acto posterior%'").fetchone()[0], 1)
 
+    def test_genera_web_estatica(self):
+        import datetime, json, os, tempfile
+        from motor import exportar, web
+        conn, _ = self._recoger({"BOE-A-2026-23040": xml("BOE-A-2026-23040")})
+        with tempfile.TemporaryDirectory() as tmp:
+            fj = os.path.join(tmp, "fichas.json")
+            exportar.exportar(conn, fj, datetime.date(2026, 11, 1))
+            slug = json.load(open(fj, encoding="utf-8"))["fichas"][0]["slug"]
+            n = web.generar(fj, os.path.join(tmp, "web"), datetime.date(2026, 11, 1))
+            self.assertEqual(n, 1)
+            pagina = open(os.path.join(tmp, "web", "o", slug + ".html"), encoding="utf-8").read()
+            self.assertIn("BOE-A-2026-23040", pagina)
+            self.assertIn("Orientativo", pagina)
+            self.assertIn(slug, open(os.path.join(tmp, "web", "index.html"), encoding="utf-8").read())
+
     def test_tasa_solo_con_un_importe(self):
         from motor import diario
         self.assertEqual(diario.extraer_tasa("abonar los derechos de examen, que se estipulan en 36 euros").valor, 36.0)

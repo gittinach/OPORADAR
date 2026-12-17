@@ -101,8 +101,9 @@ def nombre_de(res: boe.Resultado, doc: dict) -> str:
     return sync_boe.puesto_desde_titulo(doc["titulo"]) or "Convocatoria"
 
 
-def grupo_de(denominacion: str, texto: str, un_solo_puesto: bool) -> tuple[str, str]:
-    """(grupo, cómo se sabe). El grupo explícito del boletín manda; si no, el del catálogo."""
+def grupo_de(denominacion: str, texto: str, un_solo_puesto: bool, parrafo: str = "") -> tuple[str, str]:
+    """(grupo, cita). El grupo explícito del boletín manda (con cita); si no, el del catálogo y, en
+    la Administración local, el que corresponde a su escala, subescala y clase (sin cita: orientativo)."""
     if un_solo_puesto:
         m = GRUPO_RX.search(texto)
         if m:
@@ -111,6 +112,11 @@ def grupo_de(denominacion: str, texto: str, un_solo_puesto: bool) -> tuple[str, 
     c = catalogo.cuerpo_de(denominacion)
     if c and c.grupo:
         return c.grupo, ""
+    if parrafo:
+        e = sync_boe.parse_escala(parrafo)
+        g, _ = sync_boe.grupo_por_escala(e["escala"], e["subescala"], e["clase"], denominacion)
+        if g in catalogo.TITULACION_GRUPO:
+            return g, ""
     return "", ""
 
 
@@ -140,8 +146,10 @@ def guardar_nuevo(conn, res: boe.Resultado, doc: dict, url: str) -> int:
     doc_id = conn.execute("SELECT id FROM documento WHERE fuente='BOE' AND referencia=?",
                           (res.referencia,)).fetchone()["id"]
     texto = "\n".join([doc["titulo"], *doc["notas"], *doc["parrafos"]])
+    parrafos = {p.denominacion: p.libre.cita for p in res.puestos}
     for fila in conn.execute("SELECT id, denominacion FROM puesto WHERE proceso_id=?", (pid,)).fetchall():
-        grupo, cita = grupo_de(fila["denominacion"], texto, len(res.puestos) == 1)
+        grupo, cita = grupo_de(fila["denominacion"], texto, len(res.puestos) == 1,
+                               parrafos.get(fila["denominacion"], ""))
         cuerpo = catalogo.cuerpo_de(fila["denominacion"])
         conn.execute("UPDATE puesto SET grupo=?, cuerpo=? WHERE id=?",
                      (grupo, cuerpo.clave if cuerpo else "", fila["id"]))

@@ -1,0 +1,322 @@
+"""Genera la web nueva a partir de data/fichas.json.
+
+    python -m motor.web                     # escribe web/
+    python -m motor.web --fichas otra.json --salida /tmp/web --hoy 2026-10-01
+
+Salida estática, sin servidor:
+- web/index.html: lista con buscador y filtros (los datos van dentro de la página);
+- web/o/<slug>.html: una página por oposición, legible sin JavaScript (buena para buscadores);
+- web/estilo.css: estilos compartidos.
+
+Cada dato lleva su sello: «BOE» si sale del boletín (con la frase exacta en la ficha),
+«Orientativo» si es una tabla general (titulación y sueldo base del grupo) y «Consultar bases»
+si el BOE no lo dice.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import html
+import json
+import os
+import shutil
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FICHAS = os.path.join(RAIZ, "data", "fichas.json")
+SALIDA = os.path.join(RAIZ, "web")
+
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
+         "octubre", "noviembre", "diciembre"]
+NOMBRE_PAPEL = {"extracto": "Convocatoria", "convocatoria": "Convocatoria", "bases": "Bases",
+                "correccion": "Corrección", "ampliacion": "Ampliación", "listas": "Listas",
+                "fechas_examen": "Fecha de examen", "nombramiento": "Nombramientos", "otro": "Otro anuncio",
+                "oferta": "Oferta de empleo"}
+
+CSS = """
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1e2023);--ink:light-dark(#0d0e10,#f1f2f4);--mute:light-dark(#5d626b,#a0a5ae);--line:light-dark(#d6d8dc,#2f3237);--acc:#ff4f00;--accs:light-dark(#fff1ea,#3a1f12)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{background:#0d0e10;color:#f1f2f4;padding:14px max(4vw,16px)}
+.top{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;text-decoration:none}
+.note{margin-left:auto;font-size:13px;color:#a0a5ae}
+.hero{background:#0d0e10;color:#f1f2f4;padding:8px max(4vw,16px) 28px}.hero>div{max-width:1180px;margin:auto}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin:8px 0 6px;font-weight:600;letter-spacing:-.025em}
+.hero p{margin:0 0 18px;color:#c4c8cf;max-width:62ch}
+.search{display:flex;gap:8px;flex-wrap:wrap}
+.search input{flex:1 1 260px;height:50px;border-radius:12px;border:0;padding:0 16px;font-size:16px;background:#f1f2f4;color:#0d0e10}
+.search select{height:50px;border-radius:12px;border:0;padding:0 12px;background:#f1f2f4;color:#0d0e10}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{height:40px;padding:0 14px;border-radius:999px;border:1px solid #3a3d43;background:transparent;color:#f1f2f4;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+main{max-width:1180px;margin:auto;padding:20px max(4vw,16px) 56px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.bar .n{font-weight:600}
+.bar label{display:flex;gap:6px;align-items:center;font-size:15px}
+.bar select{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;margin-left:auto;font-size:15px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{text-decoration:none;color:inherit;background:var(--card);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;border:1px solid transparent}
+.card:hover{border-color:var(--line)}
+.meta{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.tag{padding:2px 9px;border-radius:999px;background:var(--bg);color:var(--mute)}.tag.amb{background:var(--ink);color:var(--card)}
+.card h3{margin:0;font-size:19px;line-height:1.2;font-weight:600;letter-spacing:-.01em}
+.org{color:var(--mute);font-size:14px;margin-top:2px}
+.big{display:flex;gap:10px}.big>div{flex:1;border-radius:12px;padding:10px 12px;background:var(--bg)}
+.big .v{font-size:26px;font-weight:600;line-height:1.1;letter-spacing:-.02em}.big .l{font-size:13px;color:var(--mute)}
+.big .hot{background:var(--accs)}.big .hot .v{color:var(--acc)}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:14.5px}
+dt{color:var(--mute)}dd{margin:0;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.c{font-size:12px;padding:0 6px;border-radius:6px;white-space:nowrap}
+.c.ver{background:var(--ink);color:var(--card)}.c.ori{border:1px dashed var(--mute);color:var(--mute)}.c.bas{border:1px solid var(--acc);color:var(--acc)}
+.closed{opacity:.55}
+.empty{padding:40px;text-align:center;color:var(--mute);background:var(--card);border-radius:16px}
+.back{display:inline-block;margin-bottom:12px;color:var(--mute);text-decoration:none}
+.dhead{background:var(--card);border-radius:18px;padding:22px;display:grid;gap:14px}
+.dhead h2{margin:0;font-size:clamp(26px,3.6vw,36px);line-height:1.08;letter-spacing:-.02em;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.kpi{border-radius:12px;padding:12px 14px;background:var(--bg);display:grid;gap:4px;align-content:start}
+.kpi .v{font-size:22px;font-weight:600;line-height:1.15}.kpi .l{font-size:13px;color:var(--mute)}
+.kpi.hot{background:var(--accs)}.kpi.hot .v{color:var(--acc)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:14px}
+.box{background:var(--card);border-radius:18px;padding:20px}.box h3{margin:0 0 12px;font-size:17px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:13px}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.proof{display:grid;gap:12px;font-size:14.5px}.proof q{quotes:none;display:block;border-left:3px solid var(--acc);padding-left:10px;margin-top:4px}
+.proof small{color:var(--mute)}
+ol.tl{list-style:none;margin:0;padding:0}
+ol.tl li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;padding-bottom:14px;position:relative}
+ol.tl li:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--ink);margin-top:5px}
+ol.tl li:not(:last-child):after{content:"";position:absolute;left:6px;top:20px;bottom:0;width:2px;background:var(--line)}
+ol.tl small{display:block;color:var(--mute)}
+.links{display:grid;gap:8px}
+.links a{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;background:var(--bg);text-decoration:none;font-weight:500}
+.links a.main{background:var(--acc);color:#fff}
+.foot{font-size:13px;color:var(--mute);margin-top:22px;max-width:80ch}
+.aviso{background:var(--accs);border-radius:12px;padding:10px 14px;font-size:14px}
+"""
+
+LOGO = ('<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" '
+        'fill="none" stroke="#f1f2f4" stroke-width="1.5"/><circle cx="13" cy="13" r="6" fill="none" stroke="#5d626b" '
+        'stroke-width="1.5"/><path d="M13 13L22 6" stroke="#ff4f00" stroke-width="2.2" stroke-linecap="round"/>'
+        '<circle cx="13" cy="13" r="2" fill="#ff4f00"/></svg>')
+
+e = html.escape
+
+
+def fecha_larga(iso: str) -> str:
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
+
+
+def euros(v: float, decimales: bool = False) -> str:
+    s = f"{v:,.2f}" if decimales else f"{v:,.0f}"
+    return s.replace(",", "X").replace(".", ",").replace("X", ".") + " €"
+
+
+def sello(d: dict | None, calculada: bool = False) -> str:
+    if not d:
+        return '<span class="c bas">Consultar bases</span>'
+    if d["confianza"] == "orientativo":
+        return '<span class="c ori">Orientativo</span>'
+    if calculada and d["confianza"] == "calculado":
+        return '<span class="c ori">Calculada</span>'
+    return '<span class="c ver">BOE</span>'
+
+
+def resumen(f: dict, hoy: datetime.date) -> dict:
+    """Lo que la lista necesita de cada ficha, ya calculado."""
+    p0 = f["puestos"][0] if f["puestos"] else {}
+    grupos = sorted({p["grupo"]["valor"] for p in f["puestos"] if p.get("grupo")})
+    sueldos = [p["sueldo_base"]["valor"] for p in f["puestos"] if p.get("sueldo_base")]
+    nombre = f.get("nombre") or f["titulo"]
+    fl = f["fecha_limite"]["valor"] if f["fecha_limite"] else ""
+    dias = (datetime.date.fromisoformat(fl) - hoy).days if fl else None
+    return {
+        "s": f["slug"], "n": nombre, "o": f["organismo"], "a": f["ambito"], "p": f["provincia"], "r": f["ccaa"],
+        "l": f["plazas_libre"]["valor"] if f["plazas_libre"] else None,
+        "f": fl, "d": dias, "g": grupos, "t": (p0.get("titulacion") or {}).get("valor", ""),
+        "su": min(sueldos) if sueldos else None, "ta": f["tasa"]["valor"] if f["tasa"] else None,
+        "pu": f["publicado"], "x": f["estado"] == "cerrado",
+    }
+
+
+def cabecera(titulo: str, descripcion: str, raiz: str, canonical: str = "") -> str:
+    can = f'<link rel="canonical" href="{e(canonical)}">' if canonical else ""
+    return f"""<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(titulo)}</title><meta name="description" content="{e(descripcion)}">{can}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{raiz}estilo.css"></head><body>
+<header><div class="top"><a class="logo" href="{raiz}index.html">{LOGO}OPORADAR</a>
+<span class="note">Datos del BOE · cada dato con su fuente</span></div></header>"""
+
+
+PIE = ('<p class="foot">Los datos salen del Boletín Oficial del Estado y se actualizan cada día. «BOE» indica que el dato '
+       'aparece literalmente en el boletín; «Orientativo», que sale de tablas generales por grupo (titulación mínima y '
+       'sueldo base 2026 sin complementos, según Hacienda); «Consultar bases», que el BOE no lo publica. Comprueba '
+       'siempre las bases oficiales antes de inscribirte.</p>')
+
+
+def pagina_ficha(f: dict, hoy: datetime.date) -> str:
+    r = resumen(f, hoy)
+    titulo = r["n"]
+    lugar = ", ".join(x for x in (f["provincia"], f["ccaa"]) if x)
+    desc = (f"{r['l']} plazas de turno libre. " if r["l"] else "") + f"{f['organismo']}. " + \
+        (f"Inscripción hasta el {fecha_larga(r['f'])}." if r["f"] else "Plazo según bases.")
+    fl = f["fecha_limite"]
+    if fl:
+        cierre = fecha_larga(fl["valor"])
+        if r["d"] is not None and r["d"] < 0:
+            cierre_l = "Plazo cerrado"
+        elif r["d"] == 0:
+            cierre_l = "Cierra hoy"
+        else:
+            queda = "queda 1 día" if r["d"] == 1 else f"quedan {r['d']} días"
+            cierre_l = f"Fecha límite · {queda}"
+    else:
+        cierre, cierre_l = "Consultar bases", "Fecha límite"
+    plazo_txt = ""
+    if f["plazo"] and isinstance(f["plazo"]["valor"], dict) and "dias" in f["plazo"]["valor"]:
+        pz = f["plazo"]["valor"]
+        plazo_txt = f"{pz['dias']} días {pz['tipo']} desde la publicación en el {'BOE' if pz['desde'] == 'BOE' else 'otro boletín'}"
+    tasa = euros(f["tasa"]["valor"], True) if f["tasa"] else "Consultar bases"
+    sueldo = euros(r["su"]) if r["su"] else "Consultar bases"
+
+    filas = []
+    for p in f["puestos"]:
+        g = p.get("grupo")
+        filas.append(
+            f"<tr><td>{e(p['denominacion'])}{'<br><small>' + e(p['cuerpo']) + '</small>' if p['cuerpo'] and p['cuerpo'] != p['denominacion'] else ''}</td>"
+            f"<td class=n>{p['libre']['valor'] if p.get('libre') else '—'}</td>"
+            f"<td class=n>{p['discapacidad']['valor'] if p.get('discapacidad') else '—'}</td>"
+            f"<td>{e(g['valor']) if g else '—'} {sello(g) if g else ''}</td>"
+            f"<td>{e(p['titulacion']['valor']) if p.get('titulacion') else 'Consultar bases'}</td>"
+            f"<td class=n>{euros(p['sueldo_base']['valor']) if p.get('sueldo_base') else '—'}</td></tr>")
+    tabla = ("<table><thead><tr><th>Puesto</th><th>Libre</th><th>Discap.</th><th>Grupo</th><th>Titulación mínima</th>"
+             "<th>Sueldo base/año</th></tr></thead><tbody>" + "".join(filas) + "</tbody></table>") if filas else \
+        '<p>El BOE no detalla los puestos. <span class="c bas">Consultar bases</span></p>'
+
+    pruebas = []
+    vistos = set()
+    for nombre, d in [("Plazas de turno libre", p.get("libre")) for p in f["puestos"]] + \
+            [("Plazo de inscripción", f["plazo"]), ("Tasa", f["tasa"])]:
+        if d and d.get("cita") and d["cita"] not in vistos:
+            vistos.add(d["cita"])
+            pruebas.append(f"<div><b>{nombre}</b> <small>{e(d.get('documento', ''))}</small><q>{e(d['cita'])}</q></div>")
+    if fl and fl["confianza"] == "calculado":
+        pruebas.append("<div><b>Fecha límite</b><small> calculada desde la fecha de publicación con los festivos "
+                       "nacionales; un festivo local o autonómico puede moverla un día.</small></div>")
+
+    docs = "".join(
+        f"<li><span><b>{NOMBRE_PAPEL.get(d['papel'], d['papel'])}</b> · {fecha_larga(d['fecha_pub'])}"
+        f"<small><a href=\"{e(d['url'] or 'https://www.boe.es/diario_boe/txt.php?id=' + d['referencia'])}\" rel=\"noopener\">{e(d['referencia'])}</a></small></span></li>"
+        for d in f["documentos"])
+    ultimo = f["documentos"][0] if f["documentos"] else None
+    enlace_boe = ultimo["url"] if ultimo and ultimo["url"] else (
+        f"https://www.boe.es/diario_boe/txt.php?id={ultimo['referencia']}" if ultimo else "https://www.boe.es")
+    aviso = ('<p class="aviso">Esta convocatoria tiene correcciones o ampliaciones publicadas después. Revisa los '
+             'anuncios de la derecha.</p>') if f["avisos"] else ""
+    tags = f'<span class="tag amb">{e(f["ambito"])}</span>' + (f'<span class="tag">{e(lugar)}</span>' if lugar else "") + \
+        (f'<span class="tag">{e(f["regimen"])}</span>' if f["regimen"] else "") + \
+        ('<span class="tag">Plazo cerrado</span>' if r["x"] else "")
+
+    return cabecera(f"{titulo} · {f['organismo']} | OPORADAR", desc, "../") + f"""
+<main><a class="back" href="../index.html">← Todas las convocatorias</a>
+<section class="dhead"><div class="meta">{tags}</div><h2>{e(titulo)}</h2><div class="org">{e(f['organismo'])}</div>{aviso}
+<div class="kpis">
+<div class="kpi hot"><span class="v">{r['l'] if r['l'] is not None else '—'}</span><span class="l">Plazas de turno libre {sello(f['plazas_libre'])}</span></div>
+<div class="kpi"><span class="v">{cierre}</span><span class="l">{cierre_l} {sello(fl, calculada=True)}</span></div>
+<div class="kpi"><span class="v">{tasa}</span><span class="l">Tasa de examen {sello(f['tasa'])}</span></div>
+<div class="kpi"><span class="v">{sueldo}</span><span class="l">Sueldo base anual {sello({'confianza': 'orientativo'} if r['su'] else None)}</span></div>
+</div>{'<small>' + e(plazo_txt) + '</small>' if plazo_txt else ''}</section>
+<div class="cols">
+<section class="box" style="grid-column:1/-1"><h3>Puestos</h3>{tabla}</section>
+<section class="box"><h3>De dónde sale cada dato</h3><div class="proof">{''.join(pruebas) or '<p>Sin citas.</p>'}</div></section>
+<section class="box"><h3>Anuncios publicados</h3><ol class="tl">{docs}</ol>
+<div class="links"><a class="main" href="{e(enlace_boe)}" rel="noopener">Ver en el BOE <span>→</span></a></div></section>
+</div>{PIE}</main></body></html>"""
+
+
+def pagina_lista(resumenes: list[dict], hoy: datetime.date) -> str:
+    datos = json.dumps(resumenes, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return cabecera("OPORADAR · Oposiciones y empleo público abiertos hoy",
+                    "Oposiciones y plazas de empleo público del BOE en fichas claras: plazas de turno libre, fecha "
+                    "límite, tasa, titulación y sueldo, con la fuente de cada dato.", "") + f"""
+<section class="hero"><div><h1>Oposiciones y empleo público abiertos hoy</h1>
+<p>Cada ficha muestra las plazas de turno libre, la fecha límite, la tasa, la titulación y el sueldo, con la frase del boletín de la que sale cada dato.</p>
+<form class="search" onsubmit="return false"><input id="q" type="search" placeholder="Busca un puesto, organismo o provincia" aria-label="Buscar">
+<select id="tit" aria-label="Titulación"><option value="">Cualquier titulación</option></select>
+<select id="prov" aria-label="Provincia"><option value="">Toda España</option></select></form>
+<div class="chips" id="chips"></div></div></section>
+<main><div class="bar"><span class="n" id="count"></span>
+<label><input type="checkbox" id="cerr"> Ver también las cerradas</label>
+<select id="sort" aria-label="Ordenar"><option value="cierre">Cierran antes</option><option value="plazas">Más plazas</option><option value="recientes">Más recientes</option></select></div>
+<div class="legend"><span><span class="c ver">BOE</span> sale literal del boletín</span><span><span class="c ori">Orientativo</span> según el grupo</span><span><span class="c bas">Consultar bases</span> el BOE no lo dice</span></div>
+<div class="grid" id="grid"></div>{PIE}</main>
+<script>
+const D={datos};
+const AMB=["Todas","Estatal","Autonómico","Local","Justicia","Universidades"];
+let amb="Todas";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}})[c]);
+const eur=v=>v==null?"":Math.round(v).toLocaleString("es-ES")+" €";
+const fecha=s=>s?new Date(s+"T12:00").toLocaleDateString("es-ES",{{day:"numeric",month:"short"}}):"";
+const norm=s=>String(s||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
+for(const t of [...new Set(D.map(x=>x.t).filter(Boolean))].sort()) $("tit").add(new Option(t,t));
+for(const p of [...new Set(D.map(x=>x.p).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"))) $("prov").add(new Option(p,p));
+$("chips").innerHTML=AMB.map(a=>`<button type="button" class="chip" aria-pressed="${{a===amb}}">${{a}}</button>`).join("");
+$("chips").onclick=ev=>{{const b=ev.target.closest(".chip");if(!b)return;amb=b.textContent;[...$("chips").children].forEach(c=>c.setAttribute("aria-pressed",c===b));pinta();}};
+["q","tit","prov","cerr","sort"].forEach(id=>$(id).addEventListener("input",pinta));
+function cierre(x){{if(!x.f)return['—','Fecha límite <span class="c bas">Consultar bases</span>',''];
+ if(x.d<0)return[fecha(x.f),'Plazo cerrado',''];if(x.d===0)return['Hoy','Cierra hoy','hot'];
+ return[x.d+(x.d===1?' día':' días'),(x.d===1?'Queda':'Quedan')+' · hasta el '+fecha(x.f),x.d<=5?'hot':''];}}
+function tarjeta(x){{const [cv,cl,ch]=cierre(x);
+ return `<a class="card${{x.x?' closed':''}}" href="o/${{x.s}}.html"><div><div class="meta"><span class="tag amb">${{esc(x.a)}}</span>${{x.p?`<span class="tag">${{esc(x.p)}}</span>`:''}}</div>
+ <h3 style="margin-top:8px">${{esc(x.n)}}</h3><div class="org">${{esc(x.o)}}</div></div>
+ <div class="big"><div class="hot"><div class="v">${{x.l??'—'}}</div><div class="l">plazas libres</div></div><div class="${{ch}}"><div class="v">${{cv}}</div><div class="l">${{cl}}</div></div></div>
+ <dl><dt>Titulación</dt><dd>${{x.t?esc(x.t)+' <span class="c ori">Orientativo</span>':'<span class="c bas">Consultar bases</span>'}}</dd>
+ <dt>Sueldo base</dt><dd>${{x.su?eur(x.su)+'/año <span class="c ori">Orientativo</span>':'<span class="c bas">Consultar bases</span>'}}</dd>
+ <dt>Tasa</dt><dd>${{x.ta!=null?x.ta.toLocaleString("es-ES",{{minimumFractionDigits:2}})+' € <span class="c ver">BOE</span>':'<span class="c bas">Consultar bases</span>'}}</dd></dl></a>`;}}
+function pinta(){{const q=norm($("q").value).split(/\\s+/).filter(Boolean),t=$("tit").value,p=$("prov").value,c=$("cerr").checked;
+ let L=D.filter(x=>(amb==="Todas"||x.a===amb)&&(!t||x.t===t)&&(!p||x.p===p)&&(c||!x.x)&&q.every(w=>norm(x.n+" "+x.o+" "+x.p+" "+x.r).includes(w)));
+ const s=$("sort").value;
+ L.sort(s==="plazas"?(a,b)=>(b.l??0)-(a.l??0):s==="recientes"?(a,b)=>b.pu.localeCompare(a.pu):(a,b)=>(a.x-b.x)||((a.d??999)-(b.d??999)));
+ $("count").textContent=L.length+(L.length===1?" convocatoria":" convocatorias");
+ $("grid").innerHTML=L.map(tarjeta).join("")||'<div class="empty">No hay convocatorias con estos filtros.</div>';}}
+pinta();
+</script></body></html>"""
+
+
+def generar(fichas_json: str = FICHAS, salida: str = SALIDA, hoy: datetime.date | None = None) -> int:
+    with open(fichas_json, encoding="utf-8") as f:
+        datos = json.load(f)
+    hoy = hoy or datetime.date.today()
+    fichas = datos["fichas"]
+    if os.path.isdir(os.path.join(salida, "o")):
+        shutil.rmtree(os.path.join(salida, "o"))
+    os.makedirs(os.path.join(salida, "o"), exist_ok=True)
+    with open(os.path.join(salida, "estilo.css"), "w", encoding="utf-8") as f:
+        f.write(CSS.strip() + "\n")
+    for fi in fichas:
+        with open(os.path.join(salida, "o", f"{fi['slug']}.html"), "w", encoding="utf-8") as f:
+            f.write(pagina_ficha(fi, hoy))
+    with open(os.path.join(salida, "index.html"), "w", encoding="utf-8") as f:
+        f.write(pagina_lista([resumen(fi, hoy) for fi in fichas], hoy))
+    return len(fichas)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Genera la web nueva desde data/fichas.json")
+    ap.add_argument("--fichas", default=FICHAS)
+    ap.add_argument("--salida", default=SALIDA)
+    ap.add_argument("--hoy", type=datetime.date.fromisoformat)
+    a = ap.parse_args(argv)
+    n = generar(a.fichas, a.salida, a.hoy)
+    print(f"{n} fichas → {a.salida}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

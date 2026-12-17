@@ -1,7 +1,8 @@
 # Motor de OPORADAR (fase 0)
 
 Base del nuevo sistema descrito en la propuesta «OPORADAR: propuesta desde cero». Convive con
-`sync_boe.py` y la web actual sin cambiarlas: nada de esta carpeta se publica todavía.
+`sync_boe.py` y la web actual sin cambiarlas. La web nueva se genera en `web/` y, con GitHub Pages,
+queda en `/web/` junto a la actual hasta que se decida sustituirla.
 
 ## Qué hay
 
@@ -21,12 +22,14 @@ Base del nuevo sistema descrito en la propuesta «OPORADAR: propuesta desde cero
 | `evaluar.py` | Compara el extractor con el conjunto de prueba. |
 | `diario.py` | Recolector diario: lee el sumario del BOE (II.B), crea las fichas nuevas, engancha correcciones y ampliaciones a su ficha y anota los descartes. |
 | `exportar.py` | Escribe `data/fichas.json` para la web: cada dato con su confianza, su cita y su documento. |
+| `web.py` | Genera la web nueva en `web/`: listado con buscador y filtros, y una página estática por ficha (`web/o/<slug>.html`) con la cita de cada dato. Sin dependencias ni JavaScript externo. |
 
 ## Ejecución diaria
 
 GitHub Actions (`.github/workflows/sync-boe.yml`) ejecuta `python -m motor.diario` dos veces al
 día después del recolector antiguo. Lee los últimos 7 días (45 la primera vez, cuando aún no
-existe `datos/registro.sqlite`) y publica `datos/registro.sqlite` y `data/fichas.json`. Si el
+existe `datos/registro.sqlite`), genera la web con `python -m motor.web` y publica
+`datos/registro.sqlite`, `data/fichas.json` y `web/`. Si el
 motor nuevo falla, el paso no bloquea la web actual.
 
 El registro guarda el texto útil de cada documento (título, notas y párrafos), no el XML

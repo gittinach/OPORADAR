@@ -9,8 +9,10 @@ from __future__ import annotations
 import datetime
 import json
 import os
+import re
 
 from . import catalogo, registro
+from .extractores.boe import sync_boe
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SALIDA = os.path.join(RAIZ, "data", "fichas.json")
@@ -28,6 +30,25 @@ def _dato(conn, pid: int, nombre: str, puesto_id: int | None = None) -> dict | N
         d["documento"] = conn.execute("SELECT referencia FROM documento WHERE id=?",
                                       (c["documento_id"],)).fetchone()["referencia"]
     return d
+
+
+NOMBRE_TITULO_RX = (
+    re.compile(r"\ben\s+(?:la|el)\s+((?:Escala|Cuerpo)\s+[^,.]+)", re.I),
+    re.compile(r"personal\s+laboral\s+fijo,?\s+(?:en\s+(?:la|el)\s+)?([^,.]{4,80})\.?$", re.I),
+    re.compile(r"\b(?:ingreso|acceso)\s+(?:y\s+acceso\s+)?a\s+la\s+(funci[oó]n\s+p[uú]blica\s+docente)", re.I),
+)
+
+
+def nombre_desde_titulo(titulo: str) -> str:
+    n = sync_boe.puesto_desde_titulo(titulo)
+    if n:
+        return n
+    for rx in NOMBRE_TITULO_RX:
+        m = rx.search(titulo)
+        if m:
+            t = m.group(1).strip()
+            return t[0].upper() + t[1:]
+    return "Proceso selectivo"
 
 
 def estado(fecha_limite: dict | None, hoy: datetime.date) -> str:
@@ -58,14 +79,19 @@ def ficha(conn, p, hoy: datetime.date) -> dict:
     fecha_limite = _dato(conn, pid, "fecha_limite")
     pendientes = conn.execute("SELECT COUNT(*) n FROM revision WHERE proceso_id=? AND resuelta=0",
                               (pid,)).fetchone()["n"]
+    titulo = docs[0]["titulo"] if docs else ""
+    nombre = " · ".join(q["denominacion"] for q in puestos[:3])
+    if len(puestos) > 3:
+        nombre += f" y {len(puestos) - 3} más"
     return {
         "slug": p["slug"],
+        "nombre": nombre or nombre_desde_titulo(titulo),
         "organismo": p["organismo"],
         "ambito": p["ambito"],
         "provincia": p["provincia"],
         "ccaa": p["ccaa"],
         "regimen": p["regimen"],
-        "titulo": docs[0]["titulo"] if docs else "",
+        "titulo": titulo,
         "publicado": docs[0]["fecha_pub"] if docs else "",
         "puestos": puestos,
         "plazas_libre": _dato(conn, pid, "plazas_libre"),
