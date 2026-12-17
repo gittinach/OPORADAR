@@ -1,0 +1,269 @@
+"""Recolector diario: lee la sección II.B del BOE y mantiene el registro de procesos selectivos.
+
+    python -m motor.diario                      # últimos 3 días (lo normal cada mañana)
+    python -m motor.diario --dias 45            # carga inicial
+    python -m motor.diario --desde 2026-09-01 --hasta 2026-10-31
+
+Por cada disposición del sumario:
+- si ya está en el registro (o ya se descartó), no se vuelve a descargar;
+- si es una convocatoria abierta, crea su ficha (proceso, puestos y campos con su cita);
+- si es un acto posterior (corrección, ampliación, modificación) de una ficha que ya existe, se
+  enlaza a esa ficha, se guarda el plazo nuevo si lo trae y se deja aviso en la cola de revisión:
+  una oposición es una sola ficha aunque el BOE publique varias veces sobre ella;
+- en otro caso se anota como descartada con su motivo.
+
+Después exporta las fichas a JSON para la web (motor/exportar.py).
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import os
+import re
+import sys
+from typing import Callable
+
+from . import catalogo, exportar, registro
+from .citas import Campo
+from .extractores import boe
+
+sync_boe = boe.sync_boe
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REGISTRO = os.path.join(RAIZ, "datos", "registro.sqlite")
+
+PAPEL_POR_PALABRA = (
+    (r"corrige", "correccion"),
+    (r"ampl[ií]a", "ampliacion"),
+    (r"modifica|rectifica|sustituye", "correccion"),
+    (r"anula|deja sin efecto|suspende", "otro"),
+)
+
+DESCARTADO_SQL = """
+CREATE TABLE IF NOT EXISTS descartado (
+    referencia  TEXT PRIMARY KEY,
+    fecha_pub   TEXT NOT NULL,
+    titulo      TEXT NOT NULL DEFAULT '',
+    motivo      TEXT NOT NULL
+);
+"""
+
+GRUPO_RX = re.compile(r"\b(?:sub)?grupo\s+(?:profesional\s+)?(A1|A2|B|C1|C2|AP|E)\b", re.I)
+JUSTICIA_RX = re.compile(r"administraci[oó]n\s+de\s+justicia|poder\s+judicial|carrera\s+(?:judicial|fiscal)|"
+                         r"letrad[oa]s?\s+de\s+la\s+administraci[oó]n\s+de\s+justicia|gesti[oó]n\s+procesal|"
+                         r"tramitaci[oó]n\s+procesal|auxilio\s+judicial", re.I)
+
+
+def abrir(ruta: str = REGISTRO):
+    if ruta != ":memory:":
+        os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    conn = registro.abrir(ruta)
+    conn.executescript(DESCARTADO_SQL)
+    return conn
+
+
+def ya_visto(conn, referencia: str) -> bool:
+    return bool(conn.execute("SELECT 1 FROM documento WHERE fuente='BOE' AND referencia=?", (referencia,)).fetchone()
+                or conn.execute("SELECT 1 FROM descartado WHERE referencia=?", (referencia,)).fetchone())
+
+
+def ambito(doc: dict) -> str:
+    texto = f"{doc['titulo']} {doc['departamento']}"
+    if JUSTICIA_RX.search(texto):
+        return "Justicia"
+    if doc["origen"] == "Local" or re.search(r"administraci[oó]n\s+local", doc["departamento"], re.I):
+        return "Local"
+    if re.search(r"\buniversi(?:dad|tat|dade)\b", texto, re.I):
+        return "Universidades"
+    if doc["origen"] == "Autonómico" or re.search(r"comunidad\s+aut[oó]noma", doc["departamento"], re.I):
+        return "Autonómico"
+    return "Estatal"
+
+
+def organismo_y_lugar(doc: dict) -> tuple[str, str, str]:
+    """(organismo, provincia, ccaa) a partir del título y de las notas sobre las bases."""
+    ent = sync_boe.parse_entidad(doc["titulo"])
+    organismo = ent["entidad"] or doc["departamento"]
+    if ent["parentesis"] and ent["entidad"]:
+        organismo = f"{ent['entidad']} ({ent['parentesis']})"
+    bases = sync_boe.parse_bases(doc["notas"], doc["parrafos"])
+    provincia, ccaa, _ = sync_boe.detect_geo_local(doc["titulo"], ent, bases)
+    if not ccaa and doc["origen"] == "Autonómico":
+        ccaa = sync_boe.ccaa_from_text(f"{doc['departamento']} {doc['titulo']}")
+    return organismo, provincia, ccaa
+
+
+def nombre_de(res: boe.Resultado, doc: dict) -> str:
+    if len(res.puestos) == 1:
+        return res.puestos[0].denominacion
+    if res.puestos:
+        return f"{res.puestos[0].denominacion} y {len(res.puestos) - 1} más"
+    return sync_boe.puesto_desde_titulo(doc["titulo"]) or "Convocatoria"
+
+
+def grupo_de(denominacion: str, texto: str, un_solo_puesto: bool, parrafo: str = "") -> tuple[str, str]:
+    """(grupo, cita). El grupo explícito del boletín manda (con cita); si no, el del catálogo y, en
+    la Administración local, el que corresponde a su escala, subescala y clase (sin cita: orientativo)."""
+    if un_solo_puesto:
+        m = GRUPO_RX.search(texto)
+        if m:
+            g = m.group(1).upper()
+            return ("AP" if g == "E" else g), m.group(0)
+    c = catalogo.cuerpo_de(denominacion)
+    if c and c.grupo:
+        return c.grupo, ""
+    if parrafo:
+        e = sync_boe.parse_escala(parrafo)
+        g, _ = sync_boe.grupo_por_escala(e["escala"], e["subescala"], e["clase"], denominacion)
+        if g in catalogo.TITULACION_GRUPO:
+            return g, ""
+    return "", ""
+
+
+TASA_RX = re.compile(r"(?:derechos\s+de\s+(?:examen|participaci[oó]n)|tasa)[^.]{0,160}?"
+                     r"(\d{1,3}(?:\.\d{3})*,\d{2}|\d{1,3}(?:,\d{2})?)\s*(?:euros|€)", re.I)
+
+
+def extraer_tasa(texto: str) -> Campo:
+    """Tasa de examen solo si el documento da un único importe; si da varios (por grupo, reducciones), sin dato."""
+    hallazgos = list(TASA_RX.finditer(texto))
+    importes = {m.group(1) for m in hallazgos}
+    if len(importes) != 1:
+        motivo = "no aparece en el BOE" if not importes else "varios importes; ver bases"
+        return Campo.vacio("tasa", motivo, boe.VERSION)
+    m = hallazgos[0]
+    valor = float(m.group(1).replace(".", "").replace(",", "."))
+    return Campo("tasa", valor, "verificado", m.group(0), boe.VERSION)
+
+
+def guardar_nuevo(conn, res: boe.Resultado, doc: dict, url: str) -> int:
+    organismo, provincia, ccaa = organismo_y_lugar(doc)
+    pid = registro.guardar_extraccion(conn, res, organismo, ambito(doc), nombre_de(res, doc))
+    conn.execute("UPDATE proceso SET provincia=?, ccaa=?, regimen=? WHERE id=?",
+                 (provincia, ccaa, "Laboral" if any(p.regimen == "laboral" for p in res.puestos) else "", pid))
+    conn.execute("UPDATE documento SET titulo=?, url=? WHERE fuente='BOE' AND referencia=?",
+                 (doc["titulo"], url, res.referencia))
+    doc_id = conn.execute("SELECT id FROM documento WHERE fuente='BOE' AND referencia=?",
+                          (res.referencia,)).fetchone()["id"]
+    texto = "\n".join([doc["titulo"], *doc["notas"], *doc["parrafos"]])
+    parrafos = {p.denominacion: p.libre.cita for p in res.puestos}
+    for fila in conn.execute("SELECT id, denominacion FROM puesto WHERE proceso_id=?", (pid,)).fetchall():
+        grupo, cita = grupo_de(fila["denominacion"], texto, len(res.puestos) == 1,
+                               parrafos.get(fila["denominacion"], ""))
+        cuerpo = catalogo.cuerpo_de(fila["denominacion"])
+        conn.execute("UPDATE puesto SET grupo=?, cuerpo=? WHERE id=?",
+                     (grupo, cuerpo.clave if cuerpo else "", fila["id"]))
+        if grupo:
+            conf = "verificado" if cita else "orientativo"
+            registro.guardar_campo(conn, pid, Campo("grupo", grupo, conf, cita, boe.VERSION),
+                                   doc_id if cita else None, fila["id"])
+            tit = catalogo.titulacion_orientativa(grupo)
+            if tit:
+                registro.guardar_campo(conn, pid, Campo("titulacion", tit, "orientativo", "", "catalogo@1"),
+                                       None, fila["id"])
+            sueldo = catalogo.sueldo_base_orientativo(grupo)
+            if sueldo:
+                registro.guardar_campo(conn, pid, Campo("sueldo", sueldo, "orientativo", "", "catalogo@1"),
+                                       None, fila["id"])
+    tasa = extraer_tasa(texto)
+    registro.guardar_campo(conn, pid, tasa, doc_id if tasa.confianza == "verificado" else None)
+    return pid
+
+
+def enlazar_posterior(conn, res: boe.Resultado, doc: dict, url: str) -> int | None:
+    """Engancha una corrección o ampliación a la ficha que modifica. None si esa ficha no existe."""
+    refs = [a["referencia"] for a in doc["anteriores"] if a["referencia"]]
+    fila = None
+    for ref in refs:
+        fila = conn.execute(
+            "SELECT a.proceso_id FROM anuncio a JOIN documento d ON d.id=a.documento_id "
+            "WHERE d.fuente='BOE' AND d.referencia=? LIMIT 1", (ref,)).fetchone()
+        if fila:
+            break
+    if not fila:
+        return None
+    pid = fila["proceso_id"]
+    palabras = " ".join(a["palabra"] for a in doc["anteriores"]).lower()
+    papel = next((p for rx, p in PAPEL_POR_PALABRA if re.search(rx, palabras)), "otro")
+    doc_id = registro.guardar_documento(conn, "BOE", res.referencia, res.fecha_pub.isoformat(), res.texto,
+                                        titulo=doc["titulo"], url=url)
+    conn.execute("INSERT OR IGNORE INTO anuncio (proceso_id, documento_id, papel) VALUES (?,?,?)",
+                 (pid, doc_id, papel))
+    # Una ampliación o corrección puede abrir un plazo nuevo: si lo trae, pasa a ser el vigente.
+    boe.extraer_plazo(doc, res)
+    if res.plazo is not None and res.plazo.confianza != "sin_dato":
+        registro.guardar_campo(conn, pid, res.plazo, doc_id)
+        if res.fecha_limite is not None:
+            registro.guardar_campo(conn, pid, res.fecha_limite, doc_id if res.fecha_limite.cita else None)
+    conn.execute("INSERT INTO revision (proceso_id, documento_id, motivo, detalle) VALUES (?,?,?,?)",
+                 (pid, doc_id, f"acto posterior: {papel}", doc["titulo"][:300]))
+    conn.execute("UPDATE proceso SET actualizado=datetime('now') WHERE id=?", (pid,))
+    return pid
+
+
+def procesar(conn, raw_xml: str, url: str = "") -> tuple[str, str]:
+    """Procesa una disposición. Devuelve (resultado, referencia): nuevo, posterior o descartado."""
+    res = boe.extraer(raw_xml)
+    doc = boe.leer(raw_xml)
+    if res.abierta:
+        guardar_nuevo(conn, res, doc, url)
+        return "nuevo", res.referencia
+    if doc["anteriores"] and enlazar_posterior(conn, res, doc, url):
+        return "posterior", res.referencia
+    motivo = res.motivo if not doc["anteriores"] else f"{res.motivo}; la ficha original no está en el registro"
+    conn.execute("INSERT OR REPLACE INTO descartado (referencia, fecha_pub, titulo, motivo) VALUES (?,?,?,?)",
+                 (res.referencia, res.fecha_pub.isoformat(), doc["titulo"], motivo))
+    return "descartado", res.referencia
+
+
+def recolectar(conn, desde: datetime.date, hasta: datetime.date,
+               sumario: Callable[[datetime.date], tuple[list[dict], bool]] = sync_boe.fetch_summary_day,
+               descargar: Callable[[str], str] = sync_boe.fetch_url) -> dict:
+    """Recorre los sumarios en orden de fecha (las correcciones llegan después que su convocatoria)."""
+    cuenta = {"nuevo": 0, "posterior": 0, "descartado": 0, "ya": 0, "fallo": 0, "dias_fallidos": 0}
+    dia = desde
+    while dia <= hasta:
+        items, ok = sumario(dia)
+        if not ok:
+            cuenta["dias_fallidos"] += 1
+        for it in items:
+            if ya_visto(conn, it["id"]):
+                cuenta["ya"] += 1
+                continue
+            url = sync_boe.detail_url(it["id"], it.get("url_xml", ""))
+            try:
+                raw = descargar(url)
+                r, _ = procesar(conn, raw, f"https://www.boe.es/diario_boe/txt.php?id={it['id']}")
+                cuenta[r] += 1
+            except Exception as exc:  # noqa: BLE001 - un documento roto no para la recogida
+                print(f"[{it['id']}] {exc}")
+                cuenta["fallo"] += 1
+        conn.commit()
+        dia += datetime.timedelta(days=1)
+    return cuenta
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--dias", type=int, default=3)
+    ap.add_argument("--desde", type=datetime.date.fromisoformat)
+    ap.add_argument("--hasta", type=datetime.date.fromisoformat)
+    ap.add_argument("--registro", default=REGISTRO)
+    ap.add_argument("--salida", default=exportar.SALIDA)
+    a = ap.parse_args(argv)
+    hasta = a.hasta or datetime.date.today()
+    desde = a.desde or hasta - datetime.timedelta(days=a.dias - 1)
+    conn = abrir(a.registro)
+    cuenta = recolectar(conn, desde, hasta)
+    print(f"{desde} → {hasta}: {cuenta}")
+    n = exportar.exportar(conn, a.salida)
+    print(f"{n} fichas exportadas a {a.salida}")
+    conn.execute("VACUUM")
+    conn.close()
+    # Si fallan más de la mitad de los días, mejor no publicar un registro a medias.
+    dias = (hasta - desde).days + 1
+    return 1 if cuenta["dias_fallidos"] > dias / 2 else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

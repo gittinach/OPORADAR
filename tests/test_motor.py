@@ -177,3 +177,73 @@ class TestRegistro(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestDiario(unittest.TestCase):
+    """Recolector diario sin red: sumarios y XML salen de los fixtures."""
+
+    def _recoger(self, xmls: dict[str, str]):
+        import datetime
+        from motor import diario
+        fechas = {}
+        for ident, raw in xmls.items():
+            f = datetime.datetime.strptime(boe.leer(raw)["fecha_publicacion"], "%Y%m%d").date()
+            fechas.setdefault(f, []).append({"id": ident, "url_xml": ident})
+        conn = diario.abrir(":memory:")
+        cuenta = diario.recolectar(conn, min(fechas), max(fechas),
+                                   lambda d: (fechas.get(d, []), True), lambda u: xmls[u])
+        return conn, cuenta
+
+    def test_crea_ficha_con_datos_orientativos(self):
+        conn, cuenta = self._recoger({"BOE-A-2026-23040": xml("BOE-A-2026-23040")})
+        self.assertEqual(cuenta["nuevo"], 1)
+        from motor import exportar
+        f = exportar.ficha(conn, conn.execute("SELECT * FROM proceso").fetchone(),
+                           __import__("datetime").date(2026, 11, 1))
+        self.assertEqual(f["plazas_libre"]["valor"], 10)
+        self.assertEqual(f["puestos"][0]["grupo"]["valor"], "A1")
+        self.assertEqual(f["puestos"][0]["sueldo_base"]["confianza"], "orientativo")
+        self.assertEqual(f["estado"], "abierto")
+
+    def test_no_se_descarga_dos_veces(self):
+        from motor import diario
+        conn, _ = self._recoger({"BOE-A-2026-23040": xml("BOE-A-2026-23040")})
+        self.assertTrue(diario.ya_visto(conn, "BOE-A-2026-23040"))
+
+    def test_correccion_actualiza_la_misma_ficha(self):
+        original = xml("BOE-A-2026-23040")
+        doc = boe.leer(original)
+        correccion = original.replace(doc["id"], "BOE-A-2026-99999").replace(
+            "<anteriores/>", "").replace(
+            "<referencias>", '<referencias><anteriores><anterior referencia="BOE-A-2026-23040">'
+            '<palabra>AMPLÍA</palabra><texto>el plazo</texto></anterior></anteriores>', 1)
+        correccion = correccion.replace(doc["fecha_publicacion"], "20261201", 1)
+        self.assertIn('referencia="BOE-A-2026-23040"', correccion)
+        conn, cuenta = self._recoger({"BOE-A-2026-23040": original, "BOE-A-2026-99999": correccion})
+        self.assertEqual((cuenta["nuevo"], cuenta["posterior"]), (1, 1))
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM proceso").fetchone()[0], 1)
+        papeles = [r[0] for r in conn.execute("SELECT papel FROM anuncio ORDER BY documento_id")]
+        self.assertEqual(papeles, ["extracto", "ampliacion"])
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM revision WHERE motivo LIKE 'acto posterior%'").fetchone()[0], 1)
+
+    def test_genera_web_estatica(self):
+        import datetime, json, os, tempfile
+        from motor import exportar, web
+        conn, _ = self._recoger({"BOE-A-2026-23040": xml("BOE-A-2026-23040")})
+        with tempfile.TemporaryDirectory() as tmp:
+            fj = os.path.join(tmp, "fichas.json")
+            exportar.exportar(conn, fj, datetime.date(2026, 11, 1))
+            slug = json.load(open(fj, encoding="utf-8"))["fichas"][0]["slug"]
+            n = web.generar(fj, os.path.join(tmp, "web"), datetime.date(2026, 11, 1))
+            self.assertEqual(n, 1)
+            pagina = open(os.path.join(tmp, "web", "o", slug + ".html"), encoding="utf-8").read()
+            self.assertIn("BOE-A-2026-23040", pagina)
+            self.assertIn("Orientativo", pagina)
+            self.assertIn(slug, open(os.path.join(tmp, "web", "index.html"), encoding="utf-8").read())
+
+    def test_tasa_solo_con_un_importe(self):
+        from motor import diario
+        self.assertEqual(diario.extraer_tasa("abonar los derechos de examen, que se estipulan en 36 euros").valor, 36.0)
+        self.assertEqual(diario.extraer_tasa("tasa de 15,57 euros. Para el grupo C2 la tasa será de 11,67 euros").confianza,
+                         "sin_dato")
+        self.assertEqual(diario.extraer_tasa("sin importes").confianza, "sin_dato")

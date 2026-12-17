@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "15 8,14 * * *"
   workflow_dispatch:
+    inputs:
+      dias:
+        description: "Días del BOE que lee el motor nuevo (45 para la carga inicial)"
+        default: "7"
 
 permissions:
   contents: write
@@ -26,11 +30,25 @@ jobs:
       - name: Ejecutar recolector BOE
         run: python sync_boe.py
 
+      # Si el motor nuevo falla, la web actual se sigue actualizando con sync_boe.py.
+      - name: Motor nuevo (registro de procesos y fichas)
+        continue-on-error: true
+        env:
+          DIAS: ${{ github.event.inputs.dias }}
+        run: |
+          case "$DIAS" in ''|*[!0-9]*) DIAS=7 ;; esac
+          if [ ! -f datos/registro.sqlite ]; then DIAS=45; fi
+          python -m motor.diario --dias "$DIAS"
+          python -m motor.web
+
       - name: Publicar cambios en data/
         run: |
           git config user.name "OpoRadar Bot"
           git config user.email "bot@oporadar.local"
           git add data/convocatorias.json data/descartadas.json
+          for f in data/fichas.json datos/registro.sqlite web; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
           if git diff --staged --quiet; then
             echo "Sin cambios nuevos en el BOE."
           else

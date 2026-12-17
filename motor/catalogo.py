@@ -25,6 +25,22 @@ TITULACION_GRUPO = {
     "AP": "Sin titulación específica",
 }
 
+# Sueldo base anual 2026 por grupo: 12 mensualidades + la parte de sueldo de las 2 pagas extra.
+# Fuente: Ministerio de Hacienda, «Retribuciones del personal funcionario 2026» (Real
+# Decreto-ley 14/2025). Sin trienios ni complementos (destino, específico), que dependen del
+# puesto: el sueldo real es mayor. Siempre se muestra como «orientativo».
+SUELDO_BASE_2026 = {
+    "A1": 18358.98,
+    "A2": 16143.90,
+    "B": 14395.12,
+    "C1": 12364.40,
+    "C2": 10480.46,
+    "AP": 9604.98,
+}
+FUENTE_SUELDO = ("https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/"
+                 "Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20"
+                 "Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf")
+
 
 @dataclass(frozen=True)
 class Cuerpo:
@@ -108,3 +124,8 @@ def cuerpo_de(denominacion: str) -> Cuerpo | None:
 
 def titulacion_orientativa(grupo: str) -> str:
     return TITULACION_GRUPO.get(grupo, "")
+
+
+def sueldo_base_orientativo(grupo: str) -> float | None:
+    """Sueldo base anual del grupo en 2026 (sin complementos), o None si no se conoce el grupo."""
+    return SUELDO_BASE_2026.get(grupo)
