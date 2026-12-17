@@ -48,6 +48,29 @@ PLAZO_FECHAS_RX = re.compile(
 )
 ACCESO_LIBRE_RX = re.compile(rf"acceso\s+libre\s+de\s+(?P<num>{NUM})\s+plazas?", re.I)
 
+# Títulos que sync_boe deja pasar y no son convocatorias abiertas a cualquiera (muestra de 100, dic 2026).
+NO_ABIERTA_TITULO = (
+    (re.compile(r"\baprueba(?:n)?\s+(?:el|los)\s+temarios?\b", re.I), "aprobación de temario"),
+    (re.compile(r"acceso\s+a\s+(?:los\s+)?cuerpos?\s+de\s+catedr[aá]tic", re.I),
+     "acceso a catedráticos, reservado a funcionarios docentes"),
+    (re.compile(r"acceso\s+al?\s+(?:los\s+)?cuerpos?\s+de\s+inspector(?:es|as)?\s+de\s+educaci[oó]n", re.I),
+     "acceso a la inspección educativa, reservado a funcionarios docentes"),
+    (re.compile(r"provisi[oó]n\s+de\s+(?:la\s+)?plazas?\s+de\s+magistrad", re.I),
+     "plaza judicial de nombramiento discrecional"),
+)
+PROMOCION_INTERNA_RX = re.compile(r"\bpor\s+(?:el\s+sistema\s+de\s+|el\s+turno\s+de\s+)?promoci[oó]n\s+interna\b", re.I)
+LIBRE_EN_TITULO_RX = re.compile(r"acceso\s+libre|turno\s+libre|oposici[oó]n\s+libre", re.I)
+
+
+def descartar_por_titulo(titulo: str) -> str | None:
+    """Motivo para no tratar como abierta una convocatoria que sync_boe acepta, o None."""
+    for rx, motivo in NO_ABIERTA_TITULO:
+        if rx.search(titulo):
+            return motivo
+    if PROMOCION_INTERNA_RX.search(titulo) and not LIBRE_EN_TITULO_RX.search(titulo):
+        return "solo promoción interna"
+    return None
+
 
 def turno(texto: str) -> str:
     t = normalizar(texto)
@@ -204,6 +227,10 @@ def extraer(raw_xml: str) -> Resultado:
     doc = leer(raw_xml)
     pub = datetime.datetime.strptime(doc["fecha_publicacion"], "%Y%m%d").date()
     abierta, motivo = sync_boe.classify(doc, doc["titulo"])
+    if abierta:
+        descarte = descartar_por_titulo(doc["titulo"])
+        if descarte:
+            abierta, motivo = False, descarte
     res = Resultado(doc["id"], pub, doc["texto"], abierta, motivo)
     if not abierta:
         return res
