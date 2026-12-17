@@ -58,18 +58,18 @@ del alcance actual.
 
 | campo | aciertos | vacíos | errores |
 | --- | ---: | ---: | ---: |
-| abierta | 94 | 0 | 6 |
+| abierta | 94 → 100 | 0 | 6 → 0 |
 | plazas_libre | 28 | 5 | 0 |
 | puestos | 28 | 5 | 0 |
 | plazo | 31 | 2 | 0 |
 | fecha_limite | 31 | 2 | 0 |
 
-Ningún dato equivocado y ninguna convocatoria abierta perdida. Los 6 errores son documentos
-que el sistema da por abiertos y no lo son; ninguno tiene plazas extraídas, así que la ficha
-saldría vacía. Pendiente:
+Ningún dato equivocado y ninguna convocatoria abierta perdida. Los 6 errores de «abierta» eran
+documentos que el sistema daba por abiertos y no lo son (temario, catedráticos, inspección,
+plaza del Supremo y dos de promoción interna). Se corrigieron con `descartar_por_titulo` en
+`extractores/boe.py`; desde entonces esos 6 documentos ya no cuentan como prueba independiente
+para el clasificador, y la próxima muestra nueva dirá si las reglas generalizan. Pendiente:
 
-- Clasificador: descartar aprobación de temarios, acceso a catedráticos e inspección, plazas
-  judiciales discrecionales y la promoción interna que solo aparece en el título.
 - Extractor: convocatorias del Estado y de universidades que no siguen la plantilla local
   («Es objeto de la presente convocatoria…», «Número de plazas convocadas: 1») y el plazo
   redactado como «La presentación de solicitudes… en el plazo de veinte días hábiles».

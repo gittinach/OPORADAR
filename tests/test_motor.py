@@ -120,10 +120,20 @@ class TestExtractorBOE(unittest.TestCase):
         ni una convocatoria abierta descartada."""
         cuenta, detalle = evaluar.evaluar(evaluar.MUESTRA, evaluar.MUESTRA_DOCS)
         self.assertEqual(sum(cuenta["abierta"].values()), 100)
-        datos_mal = [d for d in detalle if d[2] == "error" and d[1] != "abierta"]
-        self.assertEqual(datos_mal, [])
-        abiertas_perdidas = [d for d in detalle if d[1] == "abierta" and d[4] is True]
-        self.assertEqual(abiertas_perdidas, [])
+        self.assertEqual([d for d in detalle if d[2] == "error"], [])
+
+    def test_descartes_por_titulo(self):
+        d = boe.descartar_por_titulo
+        self.assertEqual(d("Orden EFD/968/2026, por la que se aprueba el temario de la fase de oposición"),
+                         "aprobación de temario")
+        self.assertIsNotNone(d("convocatoria de procedimiento selectivo para el acceso a los Cuerpos de Catedráticos de Enseñanza Secundaria"))
+        self.assertIsNotNone(d("procedimiento selectivo de acceso al Cuerpo de Inspectores de Educación"))
+        self.assertIsNotNone(d("se convoca la provisión de plaza de Magistrado/a de la Sala Cuarta del Tribunal Supremo"))
+        self.assertEqual(d("proceso selectivo para ingreso, por promoción interna, en el grupo I2"), "solo promoción interna")
+        # Mixtas y abiertas siguen pasando.
+        self.assertIsNone(d("proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en la Escala"))
+        self.assertIsNone(d("referente a la convocatoria para proveer varias plazas."))
+        self.assertIsNone(d("proceso selectivo para ingreso en el Cuerpo de Profesores de Enseñanza Secundaria"))
 
 
 class TestCatalogo(unittest.TestCase):
