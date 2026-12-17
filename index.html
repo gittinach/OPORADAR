@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OpoRadar · Radar Inteligente de Oposiciones BOE</title>
+  <title>OpoRadar · Radar Inteligente de Empleo Público</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -21,6 +21,8 @@
       --warn-soft: #fef3c7;
       --danger: #b91c1c;
       --danger-soft: #fee2e2;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
       --radius: 12px;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
@@ -266,6 +268,7 @@
       cursor: pointer;
     }
     .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .chip.featured.active { background: #c2410c; border-color: #c2410c; }
     .chip.urgent.active { background: var(--danger); border-color: var(--danger); }
     .actions-inline { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .btn-sec {
@@ -277,6 +280,7 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
     }
     .btn-sec:hover { background: var(--surface-2); }
     .saved-presets {
@@ -334,6 +338,7 @@
       justify-content: space-between;
       gap: 0.75rem;
     }
+    .card.featured-card { border-left: 4px solid var(--primary); }
     .card.closed { opacity: 0.72; }
     .badges { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
     .badge {
@@ -349,6 +354,8 @@
     .badge.open { background: var(--ok-soft); color: var(--ok); border-color: #bbf7d0; }
     .badge.urgent { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
     .badge.new { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
+    .badge.bop { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .badge.promo { background: var(--purple-soft); color: var(--purple); border-color: #ddd6fe; }
     .star-btn {
       margin-left: auto;
       border: none;
@@ -430,9 +437,18 @@
     }
     .modal-body { padding: 1.25rem; max-height: 75vh; overflow-y: auto; font-size: 0.9rem; }
     .modal-close { background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; }
+    .notice-bop {
+      background: var(--warn-soft);
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      margin-bottom: 0.9rem;
+    }
     table.cmp-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     table.cmp-table th, table.cmp-table td { border: 1px solid var(--border); padding: 0.55rem; text-align: left; vertical-align: top; }
-    table.cmp-table th { background: var(--surface-2); width: 22%; }
+    table.cmp-table th { background: var(--surface-2); width: 24%; }
     .empty-box {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -449,7 +465,7 @@
       <div class="top-bar">
         <div class="brand">
           <h1>OpoRadar · Empleo Público BOE</h1>
-          <p>Seguimiento automatizado de la Sección II.B del BOE con filtros multiselección por titulación, territorio y plazos</p>
+          <p>Convocatorias reales de Personal Funcionario y Laboral con filtrado por relevancia, provincia, titulación y plazos</p>
         </div>
         <div class="status-pill">
           <span class="dot"></span>
@@ -467,7 +483,7 @@
         <div class="stat-card"><span>Convocatorias visibles</span><strong id="statVisible">0</strong></div>
         <div class="stat-card"><span>Plazo abierto hoy</span><strong id="statOpen">0</strong></div>
         <div class="stat-card"><span>Cierran en ≤ 5 días</span><strong id="statUrgent">0</strong></div>
-        <div class="stat-card"><span>Plazas sumadas</span><strong id="statPlazas">0</strong></div>
+        <div class="stat-card"><span>Plazas especificadas</span><strong id="statPlazas">0</strong></div>
       </div>
     </div>
   </header>
@@ -486,8 +502,13 @@
         </div>
 
         <div class="field">
-          <label>Comunidad Autónoma / Territorio</label>
+          <label>Comunidad Autónoma</label>
           <div class="ms-box" data-ms="ccaa"></div>
+        </div>
+
+        <div class="field">
+          <label>Provincia</label>
+          <div class="ms-box" data-ms="provincia"></div>
         </div>
 
         <div class="field">
@@ -513,6 +534,7 @@
         <div class="field">
           <label for="fSort">Ordenar por</label>
           <select id="fSort">
+            <option value="relevance">Relevancia y cierre próximo</option>
             <option value="deadline">Cierre más próximo (abiertas primero)</option>
             <option value="newest">Publicación más reciente</option>
             <option value="plazas">Mayor número de plazas</option>
@@ -523,9 +545,10 @@
       <div class="quick-bar">
         <div class="chips">
           <button class="chip active" id="chipOpen" type="button">✅ Solo abiertas hoy</button>
+          <button class="chip featured active" id="chipFeatured" type="button" title="Estatal, CCAA, Justicia o procesos locales con 5 o más plazas">🔥 Solo relevantes (Estatal/CCAA o ≥5 pl.)</button>
+          <button class="chip active" id="chipLibre" type="button">🎯 Turno libre</button>
           <button class="chip urgent" id="chipUrgent" type="button">⚡ Cierran en ≤ 5 días</button>
           <button class="chip" id="chipNew" type="button">🆕 Últimos 7 días</button>
-          <button class="chip" id="chipLibre" type="button">🎯 Turno libre</button>
           <button class="chip" id="chipFav" type="button">★ Mis guardadas</button>
         </div>
         <div class="actions-inline">
@@ -565,7 +588,8 @@
   <script>
     const MS_CONFIG = {
       titulacion: { field: "nivelTitulacion", placeholder: "Todas las titulaciones", searchable: false },
-      ccaa:       { field: "ccaa",            placeholder: "Todo el territorio",     searchable: true  },
+      ccaa:       { field: "ccaa",            placeholder: "Todas las CCAA",         searchable: true  },
+      provincia:  { field: "provincia",       placeholder: "Todas las provincias",   searchable: true  },
       area:       { field: "area",            placeholder: "Todas las áreas",        searchable: true  },
       grupo:      { field: "grupo",           placeholder: "Todos los grupos",       searchable: false },
       ambito:     { field: "ambito",          placeholder: "Todos los ámbitos",      searchable: false },
@@ -578,16 +602,18 @@
       selected: {
         titulacion: new Set(),
         ccaa: new Set(),
+        provincia: new Set(),
         area: new Set(),
         grupo: new Set(),
         ambito: new Set(),
         sistema: new Set()
       },
-      msSearch: { titulacion: "", ccaa: "", area: "", grupo: "", ambito: "", sistema: "" },
+      msSearch: { titulacion: "", ccaa: "", provincia: "", area: "", grupo: "", ambito: "", sistema: "" },
       onlyOpen: true,
+      onlyFeatured: true,
+      onlyLibre: true,
       onlyUrgent: false,
       onlyNew: false,
-      onlyLibre: false,
       onlyFav: false,
       favs: new Set(JSON.parse(localStorage.getItem("oporadar_favs") || "[]")),
       presets: JSON.parse(localStorage.getItem("oporadar_presets_v2") || "[]"),
@@ -604,6 +630,12 @@
         .replace(/"/g, "&quot;");
     }
 
+    function formatPlazas(plazas) {
+      const n = Number(plazas) || 0;
+      if (n <= 0) return "Ver bases";
+      return n === 1 ? "1 plaza" : `${n.toLocaleString("es-ES")} plazas`;
+    }
+
     function computeDaysLeft(fechaFin) {
       if (!fechaFin) return 0;
       const end = new Date(fechaFin + "T23:59:59");
@@ -617,14 +649,27 @@
       const isNew = typeof raw.esNovedad7d === "boolean"
         ? raw.esNovedad7d
         : (pubDate ? ((new Date() - pubDate) / 86400000) <= 7 : false);
+      const plazas = Number(raw.plazas) || 0;
+      const esTurnoLibre = typeof raw.esTurnoLibre === "boolean"
+        ? raw.esTurnoLibre
+        : ((raw.plazasInternas || 0) === 0 || (raw.plazasLibres || 0) > 0);
+      const esDestacada = typeof raw.esDestacada === "boolean"
+        ? raw.esDestacada
+        : (["Estatal", "AGE Laboral", "Justicia", "Autonómica"].includes(raw.ambito) || plazas >= 5);
 
       return {
         ...raw,
+        plazas,
         ccaa: raw.ccaa || "Sin especificar",
+        provincia: raw.provincia || raw.ccaa || "Sin especificar",
         area: raw.area || "Administración General",
+        grupo: raw.grupo || "Sin especificar",
         nivelTitulacion: raw.nivelTitulacion || "Consultar bases oficiales",
         titulacion: raw.titulacion || "Consultar bases oficiales",
-        sistema: raw.sistema || "Oposición libre",
+        sistema: raw.sistema || "Consultar bases",
+        esTurnoLibre,
+        esExtractoLocal: Boolean(raw.esExtractoLocal),
+        esDestacada,
         diasRestantes: daysLeft,
         esNovedad7d: isNew,
         urgente5d: daysLeft >= 0 && daysLeft <= 5
@@ -632,7 +677,13 @@
     }
 
     function buildMultiSelects() {
-      const base = STATE.all.filter(x => STATE.regimen === "ALL" || x.regimen === STATE.regimen);
+      const base = STATE.all.filter(x => {
+        if (STATE.regimen !== "ALL" && x.regimen !== STATE.regimen) return false;
+        if (STATE.onlyOpen && x.diasRestantes < 0) return false;
+        if (STATE.onlyFeatured && !x.esDestacada) return false;
+        if (STATE.onlyLibre && !x.esTurnoLibre) return false;
+        return true;
+      });
 
       Object.entries(MS_CONFIG).forEach(([key, cfg]) => {
         const container = document.querySelector(`[data-ms="${key}"]`);
@@ -649,7 +700,7 @@
           if (!(selVal in counts)) counts[selVal] = 0;
         });
 
-        const sortedKeys = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+        const sortedKeys = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, "es"));
         const selArr = [...STATE.selected[key]];
         const filterTxt = (STATE.msSearch[key] || "").toLowerCase();
         const visibleKeys = filterTxt
@@ -693,9 +744,10 @@
       let list = STATE.all.filter(item => {
         if (STATE.regimen !== "ALL" && item.regimen !== STATE.regimen) return false;
         if (STATE.onlyOpen && item.diasRestantes < 0) return false;
+        if (STATE.onlyFeatured && !item.esDestacada) return false;
+        if (STATE.onlyLibre && !item.esTurnoLibre) return false;
         if (STATE.onlyUrgent && !item.urgente5d) return false;
         if (STATE.onlyNew && !item.esNovedad7d) return false;
-        if (STATE.onlyLibre && (item.plazasLibres || 0) <= 0) return false;
         if (STATE.onlyFav && !STATE.favs.has(item.id)) return false;
 
         for (const [key, cfg] of Object.entries(MS_CONFIG)) {
@@ -704,7 +756,7 @@
         }
 
         if (q) {
-          const hay = `${item.titulo} ${item.organismo} ${item.territorio} ${item.area} ${item.titulacion} ${item.boletin}`.toLowerCase();
+          const hay = `${item.titulo} ${item.organismo} ${item.territorio} ${item.provincia} ${item.area} ${item.titulacion} ${item.boletin}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -716,6 +768,11 @@
         const aClosed = a.diasRestantes < 0 ? 1 : 0;
         const bClosed = b.diasRestantes < 0 ? 1 : 0;
         if (aClosed !== bClosed) return aClosed - bClosed;
+        if (sort === "relevance") {
+          const aFeat = a.esDestacada ? 0 : 1;
+          const bFeat = b.esDestacada ? 0 : 1;
+          if (aFeat !== bFeat) return aFeat - bFeat;
+        }
         return (a.fechaFin || "").localeCompare(b.fechaFin || "");
       });
 
@@ -726,7 +783,7 @@
       const list = getFiltered();
       const openCount = list.filter(x => x.diasRestantes >= 0).length;
       const urgentCount = list.filter(x => x.urgente5d).length;
-      const plazasCount = list.reduce((acc, x) => acc + (Number(x.plazas) || 0), 0);
+      const plazasCount = list.reduce((acc, x) => acc + (x.plazas > 0 ? x.plazas : 0), 0);
 
       $("statVisible").textContent = list.length;
       $("statOpen").textContent = openCount;
@@ -738,7 +795,7 @@
       if (!list.length) {
         grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">
           <strong>No hay convocatorias con esta combinación de filtros.</strong>
-          <p>Prueba a desmarcar alguna casilla o pulsa «Limpiar filtros» para ver todo el catálogo.</p>
+          <p>Si buscas convocatorias municipales pequeñas, prueba a desactivar <strong>🔥 Solo relevantes</strong> o pulsa «Limpiar filtros».</p>
         </div>`;
         return;
       }
@@ -752,17 +809,26 @@
             : `<span class="badge open">Abierta · ~${item.diasRestantes} días hábiles</span>`;
 
         const newBadge = item.esNovedad7d ? `<span class="badge new">🆕 Nueva</span>` : "";
+        const bopBadge = item.esExtractoLocal
+          ? `<span class="badge bop" title="Anuncio breve en el BOE; las bases completas se publican en el BOP o sede local">📄 Extracto BOP</span>`
+          : "";
+        const promoBadge = !item.esTurnoLibre
+          ? `<span class="badge promo">🔒 Promoción interna</span>`
+          : "";
+
         const isFav = STATE.favs.has(item.id);
         const isCmp = STATE.compare.has(item.id);
 
         return `
-          <article class="card ${isClosed ? "closed" : ""}">
+          <article class="card ${item.esDestacada ? "featured-card" : ""} ${isClosed ? "closed" : ""}">
             <div>
               <div class="badges">
                 <span class="badge grupo">${escapeHtml(item.grupo)}</span>
                 <span class="badge">${escapeHtml(item.ambito)}</span>
                 ${statusBadge}
                 ${newBadge}
+                ${bopBadge}
+                ${promoBadge}
                 <button class="star-btn ${isFav ? "fav" : ""}" data-fav="${escapeHtml(item.id)}" title="Guardar favorita">${isFav ? "★" : "☆"}</button>
               </div>
               <h3>${escapeHtml(item.titulo)}</h3>
@@ -771,11 +837,11 @@
 
             <div class="meta-list">
               <div><span>Titulación exigida</span><strong>${escapeHtml(item.nivelTitulacion)}</strong></div>
-              <div><span>Territorio</span><strong>${escapeHtml(item.ccaa)}</strong></div>
+              <div><span>Territorio</span><strong>${escapeHtml(item.territorio)}</strong></div>
               <div><span>Área profesional</span><strong>${escapeHtml(item.area)}</strong></div>
-              <div><span>Plazas · Sistema</span><strong>${item.plazas} · ${escapeHtml(item.sistema)}</strong></div>
+              <div><span>Plazas · Sistema</span><strong>${escapeHtml(formatPlazas(item.plazas))} · ${escapeHtml(item.sistema)}</strong></div>
               <div><span>Publicación BOE</span><strong>${escapeHtml(item.fechaPublicacion)}</strong></div>
-              <div><span>Fin plazo estimado</span><strong>${escapeHtml(item.fechaFin)}</strong></div>
+              <div><span>Fin plazo</span><strong>${escapeHtml(item.fechaFin)}</strong></div>
             </div>
 
             <div class="card-footer">
@@ -797,16 +863,22 @@
       const item = STATE.all.find(x => x.id === id);
       if (!item) return;
       $("modalTitle").textContent = item.boletin || item.id.toUpperCase();
+      const bopNotice = item.esExtractoLocal
+        ? `<div class="notice-bop"><strong>Aviso de extracto local:</strong> El BOE solo publica el anuncio breve que abre el plazo de solicitud. Consulta las bases completas, temario y requisitos en el Boletín Oficial de la Provincia (BOP) o en la sede electrónica de la entidad.</div>`
+        : "";
+
       $("modalBody").innerHTML = `
         <h3 style="margin-top:0;">${escapeHtml(item.titulo)}</h3>
         <p style="color:var(--muted);font-weight:600;">${escapeHtml(item.organismo)}</p>
+        ${bopNotice}
         <table class="cmp-table">
           <tr><th>Régimen y Grupo</th><td>${escapeHtml(item.tipoVinculo)} · Grupo <strong>${escapeHtml(item.grupo)}</strong></td></tr>
+          <tr><th>Tipo de acceso</th><td>${item.esTurnoLibre ? "Acceso libre (o mixto)" : "Promoción interna"} · ${escapeHtml(item.sistema)}</td></tr>
           <tr><th>Titulación exigida</th><td><strong>${escapeHtml(item.nivelTitulacion)}</strong> — ${escapeHtml(item.titulacion)}</td></tr>
           <tr><th>Territorio y Ámbito</th><td>${escapeHtml(item.territorio)} (${escapeHtml(item.ambito)})</td></tr>
           <tr><th>Área profesional</th><td>${escapeHtml(item.area)}</td></tr>
-          <tr><th>Plazas y Sistema</th><td>${escapeHtml(item.desglosePlazas)} · ${escapeHtml(item.sistema)}</td></tr>
-          <tr><th>Plazo de solicitud</th><td>Publicado el <strong>${escapeHtml(item.fechaPublicacion)}</strong> · Fin estimado: <strong>${escapeHtml(item.fechaFin)}</strong></td></tr>
+          <tr><th>Plazas y Plazo</th><td>${escapeHtml(item.desglosePlazas)}</td></tr>
+          <tr><th>Fechas</th><td>Publicado el <strong>${escapeHtml(item.fechaPublicacion)}</strong> · Fin de plazo: <strong>${escapeHtml(item.fechaFin)}</strong></td></tr>
         </table>
         <div style="display:flex;gap:0.6rem;margin-top:1rem;flex-wrap:wrap;">
           <a class="btn-primary" href="${escapeHtml(item.urlBoletin)}" target="_blank" rel="noopener">Abrir disposición en BOE ↗</a>
@@ -823,11 +895,11 @@
       const rows = [
         ["Cuerpo / Título", item => `<strong>${escapeHtml(item.titulo)}</strong>`],
         ["Organismo", item => escapeHtml(item.organismo)],
-        ["Grupo", item => escapeHtml(item.grupo)],
+        ["Régimen / Grupo", item => `${escapeHtml(item.regimen)} · ${escapeHtml(item.grupo)}`],
         ["Titulación exigida", item => escapeHtml(item.titulacion)],
         ["Territorio", item => escapeHtml(item.territorio)],
         ["Área", item => escapeHtml(item.area)],
-        ["Plazas", item => String(item.plazas)],
+        ["Plazas", item => escapeHtml(formatPlazas(item.plazas))],
         ["Sistema", item => escapeHtml(item.sistema)],
         ["Cierre estimado", item => `${escapeHtml(item.fechaFin)} (${item.diasRestantes >= 0 ? item.diasRestantes + " d. hábiles" : "Cerrada"})`],
         ["Enlace", item => `<a class="btn-primary" href="${escapeHtml(item.urlBoletin)}" target="_blank" rel="noopener">BOE ↗</a>`]
@@ -841,7 +913,7 @@
     function renderPresets() {
       const bar = $("presetsBar");
       if (!STATE.presets.length) {
-        bar.innerHTML = `<span>💡 Consejo: marca varias opciones dentro de cualquier filtro y pulsa <strong>Guardar búsqueda</strong> para reutilizarla en 1 clic.</span>`;
+        bar.innerHTML = `<span>💡 Consejo: combina tus filtros (ej. Provincia + Titulación) y pulsa <strong>Guardar búsqueda</strong> para reutilizarla en 1 clic.</span>`;
         return;
       }
       bar.innerHTML = `<span><strong>Búsquedas guardadas:</strong></span>` + STATE.presets.map((p, idx) => `
@@ -854,10 +926,11 @@
 
     function exportCsv() {
       const list = getFiltered();
-      const headers = ["ID", "Regimen", "Grupo", "Titulacion", "CCAA", "Area", "Ambito", "Plazas", "Sistema", "Publicacion", "FinEstimado", "Titulo", "URL_BOE"];
+      const headers = ["ID", "Regimen", "Grupo", "Titulacion", "CCAA", "Provincia", "Area", "Ambito", "Plazas", "Sistema", "TurnoLibre", "Relevante", "ExtractoBOP", "Publicacion", "FinPlazo", "Titulo", "URL_BOE"];
       const lines = [headers.join(";")].concat(list.map(x => [
-        x.id, x.regimen, x.grupo, x.nivelTitulacion, x.ccaa, x.area, x.ambito,
-        x.plazas, x.sistema, x.fechaPublicacion, x.fechaFin,
+        x.id, x.regimen, x.grupo, x.nivelTitulacion, x.ccaa, x.provincia, x.area, x.ambito,
+        x.plazas || "", x.sistema, x.esTurnoLibre ? "SI" : "NO", x.esDestacada ? "SI" : "NO",
+        x.esExtractoLocal ? "SI" : "NO", x.fechaPublicacion, x.fechaFin,
         `"${(x.titulo || "").replace(/"/g, '""')}"`, x.urlBoletin
       ].join(";")));
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
@@ -961,13 +1034,15 @@
             STATE.selected[k] = new Set((p.selected && p.selected[k]) || []);
           });
           STATE.onlyOpen = !!p.onlyOpen;
+          STATE.onlyFeatured = p.onlyFeatured !== undefined ? !!p.onlyFeatured : false;
+          STATE.onlyLibre = !!p.onlyLibre;
           STATE.onlyUrgent = !!p.onlyUrgent;
           STATE.onlyNew = !!p.onlyNew;
-          STATE.onlyLibre = !!p.onlyLibre;
           $("chipOpen").classList.toggle("active", STATE.onlyOpen);
+          $("chipFeatured").classList.toggle("active", STATE.onlyFeatured);
+          $("chipLibre").classList.toggle("active", STATE.onlyLibre);
           $("chipUrgent").classList.toggle("active", STATE.onlyUrgent);
           $("chipNew").classList.toggle("active", STATE.onlyNew);
-          $("chipLibre").classList.toggle("active", STATE.onlyLibre);
           buildMultiSelects();
           render();
         }
@@ -1023,13 +1098,15 @@
       $(btnId).addEventListener("click", () => {
         STATE[key] = !STATE[key];
         $(btnId).classList.toggle("active", STATE[key]);
+        buildMultiSelects();
         render();
       });
     };
     toggleChip("chipOpen", "onlyOpen");
+    toggleChip("chipFeatured", "onlyFeatured");
+    toggleChip("chipLibre", "onlyLibre");
     toggleChip("chipUrgent", "onlyUrgent");
     toggleChip("chipNew", "onlyNew");
-    toggleChip("chipLibre", "onlyLibre");
     toggleChip("chipFav", "onlyFav");
 
     $("btnSavePreset").addEventListener("click", () => {
@@ -1042,9 +1119,10 @@
         q: $("fSearch").value,
         selected: serializedSelected,
         onlyOpen: STATE.onlyOpen,
+        onlyFeatured: STATE.onlyFeatured,
+        onlyLibre: STATE.onlyLibre,
         onlyUrgent: STATE.onlyUrgent,
-        onlyNew: STATE.onlyNew,
-        onlyLibre: STATE.onlyLibre
+        onlyNew: STATE.onlyNew
       });
       localStorage.setItem("oporadar_presets_v2", JSON.stringify(STATE.presets));
       renderPresets();
@@ -1052,18 +1130,21 @@
 
     $("btnReset").addEventListener("click", () => {
       $("fSearch").value = "";
-      $("fSort").value = "deadline";
+      $("fSort").value = "relevance";
       Object.keys(MS_CONFIG).forEach(k => {
         STATE.selected[k].clear();
         STATE.msSearch[k] = "";
       });
       STATE.onlyOpen = true;
+      STATE.onlyFeatured = true;
+      STATE.onlyLibre = true;
       STATE.onlyUrgent = false;
       STATE.onlyNew = false;
-      STATE.onlyLibre = false;
       STATE.onlyFav = false;
       $("chipOpen").classList.add("active");
-      ["chipUrgent", "chipNew", "chipLibre", "chipFav"].forEach(id => $(id).classList.remove("active"));
+      $("chipFeatured").classList.add("active");
+      $("chipLibre").classList.add("active");
+      ["chipUrgent", "chipNew", "chipFav"].forEach(id => $(id).classList.remove("active"));
       buildMultiSelects();
       render();
     });
