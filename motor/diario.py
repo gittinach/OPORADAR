@@ -136,8 +136,32 @@ def extraer_tasa(texto: str) -> Campo:
     return Campo("tasa", valor, "verificado", m.group(0), boe.VERSION)
 
 
+def puesto_unico(res: boe.Resultado, doc: dict) -> boe.Puesto | None:
+    """Para anuncios sin párrafos de plantilla (Estado, universidades) que convocan un solo cuerpo o
+    escala: un puesto con el nombre del título, para poder darle grupo, titulación y sueldo. Solo si
+    el resumen no reparte plazas entre varias categorías y el texto no habla de grupos distintos."""
+    denom = exportar.nombre_desde_titulo(doc["titulo"])
+    if denom == "Proceso selectivo" or re.search(r"docente|cuerpos\b", denom, re.I):
+        return None
+    notas = " ".join(n for n in doc["notas"] if not boe.NOTA_BASES_RX.match(n))
+    if len(re.findall(r"\bplazas?\b", notas, re.I)) > 1 and not re.search(r"turno\s+libre", notas, re.I):
+        return None
+    if len(re.findall(r"turno\s+libre", notas, re.I)) > 1:
+        return None
+    texto = "\n".join([doc["titulo"], *doc["notas"], *doc["parrafos"]])
+    grupos = {m.group(1).upper() for m in GRUPO_RX.finditer(texto)}
+    if len(grupos) > 1:
+        return None
+    libre = res.plazas_libre if res.plazas_libre is not None else Campo.vacio("plazas_libre", "sin dato", boe.VERSION)
+    return boe.Puesto(denom, "", libre, Campo.vacio("plazas_discapacidad", "no aparece en el resumen", boe.VERSION))
+
+
 def guardar_nuevo(conn, res: boe.Resultado, doc: dict, url: str) -> int:
     organismo, provincia, ccaa = organismo_y_lugar(doc)
+    if not res.puestos:
+        unico = puesto_unico(res, doc)
+        if unico:
+            res.puestos.append(unico)
     pid = registro.guardar_extraccion(conn, res, organismo, ambito(doc), nombre_de(res, doc))
     conn.execute("UPDATE proceso SET provincia=?, ccaa=?, regimen=? WHERE id=?",
                  (provincia, ccaa, "Laboral" if any(p.regimen == "laboral" for p in res.puestos) else "", pid))

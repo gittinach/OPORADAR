@@ -37,16 +37,22 @@ jobs:
           DIAS: ${{ github.event.inputs.dias }}
         run: |
           case "$DIAS" in ''|*[!0-9]*) DIAS=7 ;; esac
+          # Si cambian las reglas del extractor, se rehace el registro con los últimos 45 días.
+          VERSION=$(python -c "from motor.extractores import boe; print(boe.VERSION)")
+          if [ -f datos/registro.sqlite ] && [ "$(cat datos/version_motor 2>/dev/null)" != "$VERSION" ]; then
+            rm datos/registro.sqlite
+          fi
           if [ ! -f datos/registro.sqlite ]; then DIAS=45; fi
           python -m motor.diario --dias "$DIAS"
           python -m motor.web
+          echo "$VERSION" > datos/version_motor
 
       - name: Publicar cambios en data/
         run: |
           git config user.name "OpoRadar Bot"
           git config user.email "bot@oporadar.local"
           git add data/convocatorias.json data/descartadas.json
-          for f in data/fichas.json datos/registro.sqlite web; do
+          for f in data/fichas.json datos/registro.sqlite datos/version_motor web; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --staged --quiet; then

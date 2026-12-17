@@ -68,6 +68,7 @@ main{max-width:1180px;margin:auto;padding:20px max(4vw,16px) 56px}
 .big .hot{background:var(--accs)}.big .hot .v{color:var(--acc)}
 dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:14.5px}
 dt{color:var(--mute)}dd{margin:0;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.falta{margin:10px 0 0;font-size:13px;color:var(--mute)}
 .c{font-size:12px;padding:0 6px;border-radius:6px;white-space:nowrap}
 .c.ver{background:var(--ink);color:var(--card)}.c.ori{border:1px dashed var(--mute);color:var(--mute)}.c.bas{border:1px solid var(--acc);color:var(--acc)}
 .closed{opacity:.55}
@@ -125,6 +126,16 @@ def sello(d: dict | None, calculada: bool = False) -> str:
     return '<span class="c ver">BOE</span>'
 
 
+def texto_plazo(v: dict, corto: bool = False) -> str:
+    if v.get("meses"):
+        n = f"{v['meses']} {'mes' if v['meses'] == 1 else 'meses'}"
+    else:
+        n = f"{v['dias']} días {v['tipo']}"
+    if corto:
+        return n + (" desde el BOE" if v.get("desde") == "BOE" else " desde otro boletín")
+    return n + " desde la publicación en el " + ("BOE" if v.get("desde") == "BOE" else "boletín que indica el anuncio")
+
+
 def resumen(f: dict, hoy: datetime.date) -> dict:
     """Lo que la lista necesita de cada ficha, ya calculado."""
     p0 = f["puestos"][0] if f["puestos"] else {}
@@ -133,7 +144,13 @@ def resumen(f: dict, hoy: datetime.date) -> dict:
     nombre = f.get("nombre") or f["titulo"]
     fl = f["fecha_limite"]["valor"] if f["fecha_limite"] else ""
     dias = (datetime.date.fromisoformat(fl) - hoy).days if fl else None
+    pz = ""
+    if not fl:
+        v = (f.get("plazo") or {}).get("valor")
+        if isinstance(v, dict) and (v.get("dias") or v.get("meses")):
+            pz = texto_plazo(v, corto=True)
     return {
+        "pz": pz,
         "s": f["slug"], "n": nombre, "o": f["organismo"], "a": f["ambito"], "p": f["provincia"], "r": f["ccaa"],
         "l": f["plazas_libre"]["valor"] if f["plazas_libre"] else None,
         "f": fl, "d": dias, "g": grupos, "t": (p0.get("titulacion") or {}).get("valor", ""),
@@ -178,9 +195,8 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
     else:
         cierre, cierre_l = "Consultar bases", "Fecha límite"
     plazo_txt = ""
-    if f["plazo"] and isinstance(f["plazo"]["valor"], dict) and "dias" in f["plazo"]["valor"]:
-        pz = f["plazo"]["valor"]
-        plazo_txt = f"{pz['dias']} días {pz['tipo']} desde la publicación en el {'BOE' if pz['desde'] == 'BOE' else 'otro boletín'}"
+    if f["plazo"] and isinstance(f["plazo"]["valor"], dict) and (f["plazo"]["valor"].get("dias") or f["plazo"]["valor"].get("meses")):
+        plazo_txt = texto_plazo(f["plazo"]["valor"])
     tasa = euros(f["tasa"]["valor"], True) if f["tasa"] else "Consultar bases"
     sueldo = euros(r["su"]) if r["su"] else "Consultar bases"
 
@@ -269,16 +285,20 @@ for(const p of [...new Set(D.map(x=>x.p).filter(Boolean))].sort((a,b)=>a.localeC
 $("chips").innerHTML=AMB.map(a=>`<button type="button" class="chip" aria-pressed="${{a===amb}}">${{a}}</button>`).join("");
 $("chips").onclick=ev=>{{const b=ev.target.closest(".chip");if(!b)return;amb=b.textContent;[...$("chips").children].forEach(c=>c.setAttribute("aria-pressed",c===b));pinta();}};
 ["q","tit","prov","cerr","sort"].forEach(id=>$(id).addEventListener("input",pinta));
-function cierre(x){{if(!x.f)return['—','Fecha límite <span class="c bas">Consultar bases</span>',''];
+function cierre(x){{if(!x.f)return x.pz?['Plazo',esc(x.pz),'']:['—','Fecha límite en las bases',''];
  if(x.d<0)return[fecha(x.f),'Plazo cerrado',''];if(x.d===0)return['Hoy','Cierra hoy','hot'];
  return[x.d+(x.d===1?' día':' días'),(x.d===1?'Queda':'Quedan')+' · hasta el '+fecha(x.f),x.d<=5?'hot':''];}}
 function tarjeta(x){{const [cv,cl,ch]=cierre(x);
  return `<a class="card${{x.x?' closed':''}}" href="o/${{x.s}}.html"><div><div class="meta"><span class="tag amb">${{esc(x.a)}}</span>${{x.p?`<span class="tag">${{esc(x.p)}}</span>`:''}}</div>
  <h3 style="margin-top:8px">${{esc(x.n)}}</h3><div class="org">${{esc(x.o)}}</div></div>
  <div class="big"><div class="hot"><div class="v">${{x.l??'—'}}</div><div class="l">plazas libres</div></div><div class="${{ch}}"><div class="v">${{cv}}</div><div class="l">${{cl}}</div></div></div>
- <dl><dt>Titulación</dt><dd>${{x.t?esc(x.t)+' <span class="c ori">Orientativo</span>':'<span class="c bas">Consultar bases</span>'}}</dd>
- <dt>Sueldo base</dt><dd>${{x.su?eur(x.su)+'/año <span class="c ori">Orientativo</span>':'<span class="c bas">Consultar bases</span>'}}</dd>
- <dt>Tasa</dt><dd>${{x.ta!=null?x.ta.toLocaleString("es-ES",{{minimumFractionDigits:2}})+' € <span class="c ver">BOE</span>':'<span class="c bas">Consultar bases</span>'}}</dd></dl></a>`;}}
+ ${{datos(x)}}</a>`;}}
+function datos(x){{const d=[],f=[];
+ if(x.t)d.push(['Titulación',esc(x.t)+' <span class="c ori">Orientativo</span>']);else f.push('titulación');
+ if(x.su)d.push(['Sueldo base',eur(x.su)+'/año <span class="c ori">Orientativo</span>']);else f.push('sueldo');
+ if(x.ta!=null)d.push(['Tasa',x.ta.toLocaleString("es-ES",{{minimumFractionDigits:2}})+' € <span class="c ver">BOE</span>']);else f.push('tasa');
+ return (d.length?'<dl>'+d.map(([a,b])=>`<dt>${{a}}</dt><dd>${{b}}</dd>`).join('')+'</dl>':'')+
+  (f.length?`<p class="falta"><span class="c bas">Consultar bases</span> ${{f.join(', ')}}</p>`:'');}}
 function pinta(){{const q=norm($("q").value).split(/\\s+/).filter(Boolean),t=$("tit").value,p=$("prov").value,c=$("cerr").checked;
  let L=D.filter(x=>(amb==="Todas"||x.a===amb)&&(!t||x.t===t)&&(!p||x.p===p)&&(c||!x.x)&&q.every(w=>norm(x.n+" "+x.o+" "+x.p+" "+x.r).includes(w)));
  const s=$("sort").value;
