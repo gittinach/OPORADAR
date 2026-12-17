@@ -55,3 +55,17 @@ def fin_de_plazo(publicacion: datetime.date, dias: int, tipo: str,
     while not es_habil(dia, extra):
         dia += datetime.timedelta(days=1)
     return dia
+
+
+def fin_de_plazo_meses(publicacion: datetime.date, meses: int,
+                       extra: frozenset = frozenset()) -> datetime.date:
+    """Plazo en meses (Ley 39/2015, art. 30.4): termina el mismo día del mes de vencimiento que el de
+    la publicación, o el último día de ese mes si no existe; si es inhábil, el siguiente hábil."""
+    total = publicacion.month - 1 + meses
+    anio, mes = publicacion.year + total // 12, total % 12 + 1
+    siguiente = datetime.date(anio + (mes == 12), mes % 12 + 1, 1)
+    dia = min(publicacion.day, (siguiente - datetime.timedelta(days=1)).day)
+    fin = datetime.date(anio, mes, dia)
+    while not es_habil(fin, extra):
+        fin += datetime.timedelta(days=1)
+    return fin

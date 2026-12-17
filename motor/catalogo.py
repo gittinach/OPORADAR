@@ -68,6 +68,8 @@ CATALOGO: list[tuple[str, Cuerpo]] = [
     (r"agentes? de la hacienda|agentes? tributari", _C("agente-hacienda", "Agente de la Hacienda Pública", "C1", "Administración general")),
     (r"inspector(?:es|a)? de hacienda", _C("inspector-hacienda", "Inspector/a de Hacienda", "A1", "Administración general")),
     # Administración general (local y autonómica)
+    (r"titulad[oa]s?(?:/a)?(?:/as)? superior", _C("titulado-superior", "Titulado/a Superior", "A1", "Técnico")),
+    (r"titulad[oa]s?(?:/a)?(?:/as)? (?:de grado )?medi[oa]", _C("titulado-medio", "Titulado/a Medio/a", "A2", "Técnico")),
     (r"tecnic[oa](?:/a)? de administracion general", _C("tag", "Técnico/a de Administración General", "A1", "Administración general")),
     (r"tecnic[oa](?:/a)? de gestion", _C("tecnico-gestion", "Técnico/a de Gestión", "A2", "Administración general")),
     (r"\baux(?:iliar)?(?:es)?\.?(?:\s+de)?\s+administra(?:tiv|cion general)", _C("auxiliar-administrativo", "Auxiliar Administrativo/a", "C2", "Administración general")),
@@ -96,10 +98,16 @@ CATALOGO: list[tuple[str, Cuerpo]] = [
     # Técnicos
     (r"tecnic[oa](?:/a)? medi[oa]", _C("tecnico-medio", "Técnico/a Medio/a", "A2", "Técnico")),
     (r"tecnic[oa](?:/a)? auxiliar", _C("tecnico-auxiliar", "Técnico/a Auxiliar", "C1", "Técnico")),
-    (r"arquitect[oa](?:/a)? tecnic|aparejador", _C("arquitecto-tecnico", "Arquitecto/a Técnico/a", "A2", "Técnico")),
+    (r"arquitect[oa]s?(?:/a)?(?:/as)? tecnic|aparejador", _C("arquitecto-tecnico", "Arquitecto/a Técnico/a", "A2", "Técnico")),
     (r"arquitect", _C("arquitecto", "Arquitecto/a", "A1", "Técnico")),
-    (r"ingenier[oa](?:/a)? tecnic|ingenier[oa](?:/a)? de obras publicas", _C("ingeniero-tecnico", "Ingeniero/a Técnico/a", "A2", "Técnico")),
+    (r"ingenier[oa]s?(?:/a)?(?:/as)? tecnic|ingenier[oa]s?(?:/a)? de obras publicas", _C("ingeniero-tecnico", "Ingeniero/a Técnico/a", "A2", "Técnico")),
     (r"ingenier", _C("ingeniero", "Ingeniero/a", "A1", "Técnico")),
+    (r"auxiliar(?:es)? tecnic[oa]s?(?:/a)? (?:de )?informatic", _C("auxiliar-tecnico-informatica", "Auxiliar Técnico/a de Informática", "C1", "Técnico")),
+    (r"graduad[oa](?:/a)? social", _C("graduado-social", "Graduado/a Social", "A2", "Administración general")),
+    (r"auxiliar(?:es)? de bibliotec", _C("auxiliar-biblioteca", "Auxiliar de Biblioteca", "C2", "Cultura")),
+    (r"gerocultor", _C("gerocultor", "Gerocultor/a", "C2", "Servicios sociales")),
+    (r"oficial(?:a)?(?:/a)?(?:/oficiala)? (?:de )?(?:obras?|mantenimiento|electricidad|electricista|fontaner|albanil|"
+     r"carpinter|pintor|jardiner|cerrajer|mecanic)", _C("oficial-oficios", "Oficial/a de Oficios", "C2", "Oficios")),
     (r"informatic|sistemas y tecnologias de la informacion|\btic\b", _C("informatica", "Informática y TIC", "", "Técnico")),
     (r"\bmonitor", _C("monitor", "Monitor/a", "", "Cultura y deporte")),
     (r"bibliotec|archiv", _C("bibliotecas", "Bibliotecas y Archivos", "", "Cultura")),

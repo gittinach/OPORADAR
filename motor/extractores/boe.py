@@ -14,14 +14,14 @@ import re
 import sys
 from dataclasses import dataclass, field
 
-from ..calendario import fin_de_plazo
+from ..calendario import fin_de_plazo, fin_de_plazo_meses
 from ..citas import Campo, fechas_en_cita, validar
 from ..textos import PALABRAS_NUMERO, normalizar, numero_desde_texto
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 import sync_boe  # noqa: E402
 
-VERSION = "regla:boe@1"
+VERSION = "regla:boe@2"
 
 NUM = rf"(?:\d{{1,3}}(?:\.\d{{3}})+|\d+|(?:(?:{PALABRAS_NUMERO}|mil)\s*(?:y\s+)?)+)"
 
@@ -46,6 +46,18 @@ PLAZO_FECHAS_RX = re.compile(
     r"\s+es\s+del\s+\d{1,2}\s+de\s+\w+(?:\s+de\s+\d{4})?\s+al\s+\d{1,2}\s+de\s+\w+\s+de\s+\d{4}[^.]*",
     re.I,
 )
+# Plazo de solicitudes redactado de otras formas (Estado y universidades): se busca frase a frase.
+SOLICITUD_RX = re.compile(r"presentaci[oó]n\s+de\s+(?:las\s+)?(?:solicitudes|instancias)|solicitudes\s+se\s+"
+                          r"presentar|plazo\s+de\s+solicitud", re.I)
+OTRO_TRAMITE_RX = re.compile(r"subsan|alegaci|reclamaci|m[eé]ritos|aprobad|admitid|excluid|recurso|"
+                             r"toma\s+de\s+posesi|nombrad|lista|relaci[oó]n\s+de", re.I)
+DURACION_RX = re.compile(rf"(?:\(\d+\)\s*)?(?:(?P<dias>{NUM})\s+d[ií]as\s+(?P<tipo>h[aá]biles|naturales)|"
+                         rf"(?P<meses>un|{NUM})\s+mes(?:es)?\b)", re.I)
+DESDE_PUBLICACION_RX = re.compile(r"(?:siguiente|desde|a\s+partir)[^.]*?(?P<ultima>[uú]ltima\s+)?publicaci[oó]n"
+                                  r"|publicad[ao]\s+la\s+convocatoria", re.I)
+BOE_RX = re.compile(r"Bolet[ií]n\s+Oficial\s+del\s+Estado|\(BOE\)", re.I)
+OTRO_BOLETIN_RX = re.compile(r"Bolet[ií]n\s+Oficial\s+(?!del\s+Estado)|Diari|Diario\s+Oficial|\bBO[A-Z]{1,4}\b(?<!BOE)|"
+                             r"sede\s+electr|p[aá]gina\s+web|tabl[oó]n", re.I)
 ACCESO_LIBRE_RX = re.compile(rf"acceso\s+libre\s+de\s+(?P<num>{NUM})\s+plazas?", re.I)
 
 # Títulos que sync_boe deja pasar y no son convocatorias abiertas a cualquiera (muestra de 100, dic 2026).
@@ -161,6 +173,27 @@ def libre_en_notas(notas: list[str]) -> int | None:
     return total if visto else None
 
 
+NOTA_PLAZAS_RX = re.compile(rf"({NUM})\s+plazas?\b", re.I)
+NOTA_BASES_RX = re.compile(r"^(?:Rectificaci[oó]n\s+de\s+las\s+)?Bases\b", re.I)
+
+
+def plazas_de_notas(doc: dict) -> Campo | None:
+    """Plazas de turno libre según el resumen del BOE («Convocatoria. Turno libre 182 plazas. Promoción
+    interna 2 plazas»), para los anuncios sin párrafos de plantilla (Estado y universidades). Solo si
+    el resumen nombra el turno libre: un total sin turnos («Convocatoria. 210 plazas») puede incluir
+    la reserva de discapacidad u otros turnos, y entonces no se da dato."""
+    notas = [re.sub(r"(\bsubgrupo\s+[A-C][12]?)\.", r"\1", re.sub(r"\bTuno\s+libre", "Turno libre", n, flags=re.I), flags=re.I)
+             for n in doc["notas"] if not NOTA_BASES_RX.match(n)]
+    if not notas:
+        return None
+    n = libre_en_notas(notas)
+    if not n:
+        return None
+    originales = [x for x in doc["notas"] if not NOTA_BASES_RX.match(x)]
+    return Campo("plazas_libre", n, "calculado", " ".join(originales), VERSION,
+                 ["según el resumen del BOE; puede incluir la reserva para personas con discapacidad"])
+
+
 def extraer_plazas(doc: dict, res: Resultado) -> None:
     por_denom, turnos = puestos_de_parrafos(doc["parrafos"])
     if por_denom:
@@ -191,8 +224,57 @@ def extraer_plazas(doc: dict, res: Resultado) -> None:
         n = numero_desde_texto(m.group("num").strip())
         res.plazas_libre = validar(Campo("plazas_libre", n, "verificado", m.group(0), VERSION), res.texto)
         return
+    campo = plazas_de_notas(doc)
+    if campo is not None:
+        res.plazas_libre = validar(campo, res.texto)
+        return
     res.plazas_libre = Campo.vacio("plazas_libre", "sin plantilla reconocible", VERSION)
     res.revision.append("plazas: texto sin plantilla, necesita lectura de las bases")
+
+
+def plazo_por_frases(doc: dict, res: Resultado) -> bool:
+    """Plazo de solicitudes en las redacciones del Estado y las universidades («La presentación de
+    solicitudes se realizará en el plazo de veinte días hábiles contados a partir del día siguiente al
+    de la fecha de publicación de esta convocatoria en el BOE»). Solo frases que hablan de presentar
+    solicitudes y de ningún otro trámite (subsanación, méritos, recursos...)."""
+    for parrafo in doc["parrafos"]:
+        for frase in re.split(r"(?<=\.)\s+", parrafo):
+            sol = SOLICITUD_RX.search(frase)
+            if not sol or OTRO_TRAMITE_RX.search(frase):
+                continue
+            dur = DURACION_RX.search(frase, sol.end()) or DURACION_RX.search(frase)
+            if not dur:
+                continue
+            desde = DESDE_PUBLICACION_RX.search(frase, dur.end())
+            if not desde:
+                continue
+            resto = frase[desde.end():]
+            boe_m = BOE_RX.search(resto)
+            solo_boe = bool(boe_m) and not desde.group("ultima") and not OTRO_BOLETIN_RX.search(resto[:boe_m.start()])
+            cita = frase.rstrip(".")
+            origen = "BOE" if solo_boe else "otra publicación"
+            if dur.group("meses"):
+                n = 1 if dur.group("meses").lower() == "un" else numero_desde_texto(dur.group("meses").strip())
+                valor = {"meses": n, "desde": origen}
+            else:
+                n = numero_desde_texto(dur.group("dias").strip())
+                tipo = "naturales" if dur.group("tipo").lower().startswith("nat") else "hábiles"
+                valor = {"dias": n, "tipo": tipo, "desde": origen}
+            if not n:
+                continue
+            plazo = validar(Campo("plazo", valor, "verificado", cita, VERSION), res.texto)
+            if plazo.confianza == "sin_dato":
+                continue
+            res.plazo = plazo
+            if solo_boe:
+                fin = fin_de_plazo_meses(res.fecha_pub, n) if "meses" in valor else \
+                    fin_de_plazo(res.fecha_pub, n, valor["tipo"])
+                res.fecha_limite = Campo("fecha_limite", fin.isoformat(), "calculado", cita, VERSION,
+                                         ["calculada con festivos nacionales"])
+            else:
+                res.fecha_limite = Campo.vacio("fecha_limite", "depende de la fecha de otro boletín", VERSION)
+            return True
+    return False
 
 
 def extraer_plazo(doc: dict, res: Resultado) -> None:
@@ -205,6 +287,8 @@ def extraer_plazo(doc: dict, res: Resultado) -> None:
             res.plazo = Campo("plazo", {"hasta": fechas[-1]}, "verificado", m.group(0), VERSION)
             return
     m = PLAZO_BOE_RX.search(cuerpo)
+    if not m and plazo_por_frases(doc, res):
+        return
     if not m:
         res.plazo = Campo.vacio("plazo", "plazo no encontrado", VERSION)
         res.fecha_limite = Campo.vacio("fecha_limite", "plazo no encontrado", VERSION)

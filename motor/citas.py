@@ -65,8 +65,10 @@ def valor_en_cita(nombre: str, valor: object, cita: str) -> bool:
     if nombre == "tasa":
         return euros_desde_texto(cita) == round(float(valor), 2)
     if nombre == "plazo":
-        dias = valor.get("dias") if isinstance(valor, dict) else None
-        return dias is not None and dias in numeros_en(cita)
+        if not isinstance(valor, dict):
+            return False
+        n = valor.get("dias", valor.get("meses"))
+        return n is not None and n in numeros_en(cita)
     if nombre == "sueldo":
         return euros_desde_texto(cita) is not None
     if nombre in ("titulacion", "grupo"):

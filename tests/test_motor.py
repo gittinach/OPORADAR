@@ -136,6 +136,56 @@ class TestExtractorBOE(unittest.TestCase):
         self.assertIsNone(d("proceso selectivo para ingreso en el Cuerpo de Profesores de Enseñanza Secundaria"))
 
 
+class TestPlazoYNotas(unittest.TestCase):
+    """Redacciones del Estado y las universidades (registro real, dic 2026)."""
+
+    def _res(self, parrafos, notas=(), titulo="Resolución por la que se convoca proceso selectivo"):
+        import datetime
+        doc = {"titulo": titulo, "notas": list(notas), "parrafos": list(parrafos)}
+        texto = "\n".join([titulo, *notas, *parrafos])
+        return doc, boe.Resultado("BOE-A-2026-1", datetime.date(2026, 12, 7), texto, True, "")
+
+    def test_plazo_estado_desde_boe(self):
+        doc, res = self._res(["La presentación de solicitudes se realizará en el plazo de veinte días hábiles "
+                              "contados a partir del día siguiente al de la fecha de publicación de esta "
+                              "convocatoria en el «Boletín Oficial del Estado»."])
+        self.assertTrue(boe.plazo_por_frases(doc, res))
+        self.assertEqual(res.plazo.valor, {"dias": 20, "tipo": "hábiles", "desde": "BOE"})
+        self.assertEqual(res.fecha_limite.confianza, "calculado")
+
+    def test_plazo_desde_otro_boletin_sin_fecha(self):
+        doc, res = self._res(["3.1 El plazo de presentación de solicitudes será de diez días hábiles contados a "
+                              "partir del siguiente al de la publicación de esta convocatoria en el «Diari Oficial "
+                              "de la Generalitat Valenciana»."])
+        self.assertTrue(boe.plazo_por_frases(doc, res))
+        self.assertEqual(res.plazo.valor["desde"], "otra publicación")
+        self.assertEqual(res.fecha_limite.confianza, "sin_dato")
+
+    def test_plazo_de_otro_tramite_no_cuenta(self):
+        doc, res = self._res(["Las personas excluidas dispondrán de un plazo de diez días hábiles, contados a partir "
+                              "del día siguiente al de la publicación de la resolución en el «Boletín Oficial del "
+                              "Estado», para subsanar el defecto que haya motivado su exclusión."])
+        self.assertFalse(boe.plazo_por_frases(doc, res))
+
+    def test_plazo_en_meses(self):
+        import datetime
+        from motor.calendario import fin_de_plazo_meses
+        doc, res = self._res(["El plazo de presentación de solicitudes será de un mes a contar desde el siguiente "
+                              "al de la publicación de esta resolución en el «Boletín Oficial del Estado»."])
+        self.assertTrue(boe.plazo_por_frases(doc, res))
+        self.assertEqual(res.plazo.valor["meses"], 1)
+        self.assertEqual(res.fecha_limite.valor, "2027-01-07")
+        self.assertEqual(fin_de_plazo_meses(datetime.date(2026, 1, 31), 1), datetime.date(2026, 3, 2))
+
+    def test_plazas_del_resumen_solo_con_turno_libre(self):
+        doc, _ = self._res([], ["Convocatoria. Turno libre 182 plazas. Promoción interna 2 plazas"])
+        self.assertEqual(boe.plazas_de_notas(doc).valor, 182)
+        doc, _ = self._res([], ["Convocatoria. Tuno libre: Subgrupo A1. 1 plaza."])
+        self.assertEqual(boe.plazas_de_notas(doc).valor, 1)
+        doc, _ = self._res([], ["Convocatoria. 210 plazas"])  # el total puede incluir la reserva
+        self.assertIsNone(boe.plazas_de_notas(doc))
+
+
 class TestCatalogo(unittest.TestCase):
     def test_variantes_del_mismo_cuerpo(self):
         for n in ("Auxiliar Administrativo/a", "Aux. administrativo", "Auxiliar de Administración General"):
