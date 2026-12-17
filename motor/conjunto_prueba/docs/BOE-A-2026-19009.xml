@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<documento recortado="1">
+  <metadatos>
+    <identificador>BOE-A-2026-19009</identificador>
+    <origen_legislativo>Estatal</origen_legislativo>
+    <departamento>Ministerio de Defensa</departamento>
+    <titulo>Resolución 430/38379/2026, de 2 de septiembre, de la Subsecretaría, por la que se publica la relación de personas aprobadas en el proceso selectivo para acceso, por el sistema de promoción interna, al Cuerpo de Maestros de Arsenales de la Armada, convocado por Resolución 430/38508/2025, de 27 de noviembre.</titulo>
+    <fecha_publicacion>20260911</fecha_publicacion>
+  </metadatos>
+  <analisis>
+    <notas />
+    <alertas>
+      <alerta codigo="140">Oposiciones</alerta>
+    </alertas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-2025-25059">
+          <palabra>PUBLICA</palabra>
+          <texto>la relación de personas aprobadas en el proceso selectivo convocado por Resolución 430/38508/2025, de 27 de noviembre</texto>
+        </anterior>
+      </anteriores>
+    </referencias>
+  </analisis>
+  <texto />
+</documento>

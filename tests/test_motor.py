@@ -115,6 +115,16 @@ class TestExtractorBOE(unittest.TestCase):
         errores = [d for d in detalle if d[2] == "error"]
         self.assertEqual(errores, [])
 
+    def test_muestra_nueva_sin_datos_equivocados(self):
+        """En la muestra de 100 se toleran vacíos, pero nunca un dato distinto del real
+        ni una convocatoria abierta descartada."""
+        cuenta, detalle = evaluar.evaluar(evaluar.MUESTRA, evaluar.MUESTRA_DOCS)
+        self.assertEqual(sum(cuenta["abierta"].values()), 100)
+        datos_mal = [d for d in detalle if d[2] == "error" and d[1] != "abierta"]
+        self.assertEqual(datos_mal, [])
+        abiertas_perdidas = [d for d in detalle if d[1] == "abierta" and d[4] is True]
+        self.assertEqual(abiertas_perdidas, [])
+
 
 class TestCatalogo(unittest.TestCase):
     def test_variantes_del_mismo_cuerpo(self):

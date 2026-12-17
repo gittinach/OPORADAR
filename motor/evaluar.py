@@ -1,6 +1,7 @@
 """Mide el acierto del extractor contra el conjunto de prueba revisado a mano.
 
-    python -m motor.evaluar
+    python -m motor.evaluar            # conjunto de desarrollo (23 docs, los que sirvieron para escribir las reglas)
+    python -m motor.evaluar --muestra  # muestra nueva (100 docs elegidos al azar, sin usar al escribir las reglas)
 
 Para cada campo cuenta:
 - aciertos: el sistema da el mismo valor que la revisión manual (o ambos dicen «sin dato»);
@@ -8,6 +9,7 @@ Para cada campo cuenta:
 - errores:  el sistema muestra un valor distinto del real. Es el fallo grave: debe ser 0.
 
 Sale con código 1 si hay algún error, para poder usarlo como control en GitHub Actions.
+Con --muestra solo informa: la muestra mide el acierto real y sus errores son la lista de trabajo.
 """
 from __future__ import annotations
 
@@ -22,6 +24,8 @@ from .textos import normalizar
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONJUNTO = os.path.join(RAIZ, "motor", "conjunto_prueba", "boe.jsonl")
 DOCUMENTOS = os.path.join(RAIZ, "tests", "fixtures", "boe")
+MUESTRA = os.path.join(RAIZ, "motor", "conjunto_prueba", "muestra.jsonl")
+MUESTRA_DOCS = os.path.join(RAIZ, "motor", "conjunto_prueba", "docs")
 CAMPOS = ("abierta", "plazas_libre", "puestos", "plazo", "fecha_limite")
 
 
@@ -68,8 +72,10 @@ def evaluar(conjunto: str = CONJUNTO, documentos: str = DOCUMENTOS) -> tuple[dic
     return cuenta, detalle
 
 
-def main() -> int:
-    cuenta, detalle = evaluar()
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    muestra = "--muestra" in argv
+    cuenta, detalle = evaluar(MUESTRA, MUESTRA_DOCS) if muestra else evaluar()
     print(f"{'campo':<14}{'aciertos':>10}{'vacíos':>8}{'errores':>9}{'acierto':>9}")
     for campo in CAMPOS:
         c = cuenta[campo]
@@ -80,6 +86,8 @@ def main() -> int:
         print("\nDiferencias:")
         for ident, campo, r, sis, real in detalle:
             print(f"  {ident}  {campo:<13} {r:<6} sistema={sis!r}  revisión={real!r}")
+    if muestra:
+        return 0
     return 1 if any(c["error"] for c in cuenta.values()) else 0
 
 

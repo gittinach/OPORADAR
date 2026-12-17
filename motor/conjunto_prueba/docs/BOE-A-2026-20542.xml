@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<documento recortado="1">
+  <metadatos>
+    <identificador>BOE-A-2026-20542</identificador>
+    <origen_legislativo>Estatal</origen_legislativo>
+    <departamento>Consejo General del Poder Judicial</departamento>
+    <titulo>Acuerdo de 30 de septiembre de 2026, del Pleno del Consejo General del Poder Judicial, por el que, en estimación de recurso, se modifica el Acuerdo de 9 de junio de 2026, de la Comisión Permanente, por el que se convoca proceso selectivo para la provisión de plazas, entre juristas de reconocida competencia con más de diez años de ejercicio profesional en las materias propias del orden jurisdiccional civil, para el acceso a la Carrera Judicial, categoría de Magistrado/a.</titulo>
+    <fecha_publicacion>20261003</fecha_publicacion>
+  </metadatos>
+  <analisis>
+    <notas />
+    <alertas>
+      <alerta codigo="140">Oposiciones</alerta>
+    </alertas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-2026-12914">
+          <palabra>MODIFICA</palabra>
+          <texto>, en estimación de recurso, el Acuerdo de 9 de junio de 2026</texto>
+        </anterior>
+      </anteriores>
+    </referencias>
+  </analisis>
+  <texto />
+</documento>

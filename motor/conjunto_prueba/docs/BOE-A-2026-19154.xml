@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<documento recortado="1">
+  <metadatos>
+    <identificador>BOE-A-2026-19154</identificador>
+    <origen_legislativo>Local</origen_legislativo>
+    <departamento>Administración Local</departamento>
+    <titulo>Resolución de 7 de septiembre de 2026, del Ayuntamiento de Alhaurín de la Torre (Málaga), referente a la convocatoria para proveer varias plazas.</titulo>
+    <fecha_publicacion>20260914</fecha_publicacion>
+  </metadatos>
+  <analisis>
+    <notas>
+      <nota>Bases de la convocatoria en: «Boletín Oficial de la Provincia de Málaga» núm. 137, de 17 de julio de 2026</nota>
+      <nota>Policía Local: Turno libre 9 plazas. Turno de movilidad 2 plazas. Turno restringido 2 plazas</nota>
+    </notas>
+    <alertas>
+      <alerta codigo="141">Concursos de personal público</alerta>
+      <alerta codigo="140">Oposiciones</alerta>
+    </alertas>
+    <referencias>
+      <anteriores />
+    </referencias>
+  </analisis>
+  <texto>
+    <p>En el «Boletín Oficial de la Provincia de Málaga» número 137, de 17 de julio de 2026, se han publicado las bases que han de regir la convocatoria para proveer:</p>
+    <p>Nueve plazas de Policía Local, pertenecientes a la escala de Administración Especial, subescala Servicios especiales y clase Policía Local y sus auxiliares, por el sistema de oposición, en turno libre.</p>
+    <p>Dos plazas de Policía Local, pertenecientes a la escala de Administración Especial, subescala Servicios especiales y clase Policía Local y sus auxiliares, por el sistema de concurso, en turno de movilidad.</p>
+    <p>Dos plazas de Policía Local, pertenecientes a la escala de Administración Especial, subescala Servicios especiales y clase Policía Local y sus auxiliares, por el sistema de oposición, en turno restringido.</p>
+    <p>El plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado».</p>
+  </texto>
+</documento>

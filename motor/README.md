@@ -13,7 +13,11 @@ Base del nuevo sistema descrito en la propuesta «OPORADAR: propuesta desde cero
 | `calendario.py` | Fin de plazo en días hábiles o naturales (Ley 39/2015, art. 30) con festivos nacionales. |
 | `textos.py` | Normalización de texto y números escritos en letra («Noventa y tres»). |
 | `extractores/boe.py` | Reglas para el BOE: plazas de turno libre y de discapacidad por puesto, plazo y fecha límite. |
-| `conjunto_prueba/boe.jsonl` | Convocatorias revisadas a mano: lo que la ficha debería mostrar. |
+| `catalogo.py` | Catálogo de cuerpos: agrupa denominaciones distintas del mismo puesto y da la titulación orientativa por grupo. |
+| `conjunto_prueba/boe.jsonl` | 23 convocatorias revisadas a mano con las que se escribieron las reglas (conjunto de desarrollo). |
+| `conjunto_prueba/muestra.csv` | 100 documentos elegidos al azar entre todo el BOE 2B de septiembre y octubre de 2026, por estratos. |
+| `conjunto_prueba/muestra.jsonl` | Revisión a mano de esos 100: lo que la ficha debería mostrar. |
+| `conjunto_prueba/docs/` | Copia recortada de esos 100 documentos (metadatos, notas, alertas y los párrafos útiles). |
 | `evaluar.py` | Compara el extractor con el conjunto de prueba. |
 
 ## Niveles de confianza
@@ -26,16 +30,46 @@ Base del nuevo sistema descrito en la propuesta «OPORADAR: propuesta desde cero
 ## Medir
 
 ```
-python -m motor.evaluar
+python -m motor.evaluar             # conjunto de desarrollo
+python -m motor.evaluar --muestra   # muestra nueva de 100
 python -m unittest discover -s tests
 ```
 
 `evaluar` sale con error si el sistema muestra algún dato distinto del real. Un dato que falta
 se cuenta aparte: es preferible «Consultar bases» a un dato equivocado.
 
-## Pendiente para cerrar la fase 0
+## Cómo se hizo la muestra
 
-- Ampliar el conjunto de prueba a 100 convocatorias nuevas (Estado, Justicia, universidades,
-  ayuntamientos grandes y pequeños). Las 23 actuales son las mismas con las que se escribieron
-  las reglas, así que su acierto es optimista.
-- Catálogo de cuerpos normalizado (sirve para agrupar fichas y para emparejar temarios).
+Se tomaron todos los documentos de la sección 2B del BOE entre el 1 de septiembre y el 31 de
+octubre de 2026 (1.743) y se eligieron 100 al azar con semilla fija, por estratos: Local 40,
+Estatal 22, Autonómico 15, Universidades 13, Justicia 10. La lista está en `muestra.csv`.
+La revisión la hizo Claude leyendo cada documento; las fechas límite se contaron a mano y
+coinciden con `calendario.py`. Las copias de `docs/` están recortadas (en 42 documentos largos
+faltan párrafos); la revisión se refiere a lo que hay en la copia.
+
+Criterio de «abierta»: convocatoria a la que puede presentarse cualquiera que cumpla los
+requisitos. No lo son la provisión de puestos (concursos, libre designación), la promoción
+interna, la movilidad, los actos posteriores (correcciones, listas, aprobados), los accesos
+reservados a funcionarios (catedráticos, inspección educativa) ni las plazas judiciales de
+nombramiento discrecional. El profesorado universitario (exige acreditación ANECA) queda fuera
+del alcance actual.
+
+## Resultado en la muestra (diciembre de 2026)
+
+| campo | aciertos | vacíos | errores |
+| --- | ---: | ---: | ---: |
+| abierta | 94 | 0 | 6 |
+| plazas_libre | 28 | 5 | 0 |
+| puestos | 28 | 5 | 0 |
+| plazo | 31 | 2 | 0 |
+| fecha_limite | 31 | 2 | 0 |
+
+Ningún dato equivocado y ninguna convocatoria abierta perdida. Los 6 errores son documentos
+que el sistema da por abiertos y no lo son; ninguno tiene plazas extraídas, así que la ficha
+saldría vacía. Pendiente:
+
+- Clasificador: descartar aprobación de temarios, acceso a catedráticos e inspección, plazas
+  judiciales discrecionales y la promoción interna que solo aparece en el título.
+- Extractor: convocatorias del Estado y de universidades que no siguen la plantilla local
+  («Es objeto de la presente convocatoria…», «Número de plazas convocadas: 1») y el plazo
+  redactado como «La presentación de solicitudes… en el plazo de veinte días hábiles».

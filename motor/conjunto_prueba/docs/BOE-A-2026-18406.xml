@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<documento recortado="1">
+  <metadatos>
+    <identificador>BOE-A-2026-18406</identificador>
+    <origen_legislativo>Estatal</origen_legislativo>
+    <departamento>Universidades</departamento>
+    <titulo>Resolución de 21 de julio de 2026, de la Universitat de València, por la que se corrigen errores en la de 10 de julio de 2026, por la que se convocan pruebas selectivas de acceso al grupo A (subgrupo A1), por el turno libre, sector de Administración Especial, Escala Técnica Superior de Arquitectura.</titulo>
+    <fecha_publicacion>20260901</fecha_publicacion>
+  </metadatos>
+  <analisis>
+    <notas />
+    <alertas>
+      <alerta codigo="140">Oposiciones</alerta>
+    </alertas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-2026-15812">
+          <palabra>CORRIGE errores</palabra>
+          <texto>y AMPLIA el plazo de presentación de instancias en el proceso selectivo convocado por Resolución de 10 de julio de 2026</texto>
+        </anterior>
+      </anteriores>
+    </referencias>
+  </analisis>
+  <texto />
+</documento>

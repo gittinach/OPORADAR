@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<documento recortado="1">
+  <metadatos>
+    <identificador>BOE-A-2026-19785</identificador>
+    <origen_legislativo>Estatal</origen_legislativo>
+    <departamento>Ministerio para la Transformación Digital y de la Función Pública</departamento>
+    <titulo>Resolución de 16 de septiembre de 2026, de la Secretaría de Estado de Función Pública, por la que se publica la relación definitiva de aspirantes que han superado el proceso selectivo para acceso, a la Escala de Gestión de Organismos Autónomos, para el cambio de régimen jurídico del personal laboral fijo incluido en el Anexo II del IV Convenio Único para el personal laboral de la Administración General del Estado, convocado por Resolución de 21 de abril de 2025.</titulo>
+    <fecha_publicacion>20260924</fecha_publicacion>
+  </metadatos>
+  <analisis>
+    <notas />
+    <alertas>
+      <alerta codigo="140">Oposiciones</alerta>
+    </alertas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-2025-8309">
+          <palabra>PUBLICA</palabra>
+          <texto>la relación definitiva de aspirantes que han superado el proceso selectivo convocado por Resolución de 21 de abril de 2025</texto>
+        </anterior>
+      </anteriores>
+    </referencias>
+  </analisis>
+  <texto />
+</documento>

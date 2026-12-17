@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<documento recortado="1">
+  <metadatos>
+    <identificador>BOE-A-2026-22003</identificador>
+    <origen_legislativo>Estatal</origen_legislativo>
+    <departamento>Universidades</departamento>
+    <titulo>Resolución de 16 de octubre de 2026, de la Universidad de Málaga, por la que se declara concluido el procedimiento y desierta plaza de Profesor Titular de Universidad.</titulo>
+    <fecha_publicacion>20261022</fecha_publicacion>
+  </metadatos>
+  <analisis>
+    <notas />
+    <alertas>
+      <alerta codigo="140">Oposiciones</alerta>
+    </alertas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-2026-13915">
+          <palabra>PUBLICA</palabra>
+          <texto>la resolución del proceso selectivo convocado por Resolución de de 19 de junio de 2026</texto>
+        </anterior>
+      </anteriores>
+    </referencias>
+  </analisis>
+  <texto />
+</documento>

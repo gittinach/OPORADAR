@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<documento recortado="1">
+  <metadatos>
+    <identificador>BOE-A-2026-21113</identificador>
+    <origen_legislativo>Estatal</origen_legislativo>
+    <departamento>Consejo General del Poder Judicial</departamento>
+    <titulo>Acuerdo de 5 de octubre de 2026, de la Comisión Permanente del Consejo General del Poder Judicial, por el que se aprueba y publica al Acuerdo de 29 de septiembre de 2026, del Tribunal calificador del proceso de especialización en el orden jurisdiccional social, convocado por Acuerdo de 26 de mayo de 2026, relativo al desarrollo del proceso.</titulo>
+    <fecha_publicacion>20261010</fecha_publicacion>
+  </metadatos>
+  <analisis>
+    <notas />
+    <alertas>
+      <alerta codigo="140">Oposiciones</alerta>
+    </alertas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-2026-12201">
+          <palabra>PUBLICA</palabra>
+          <texto>Acuerdo del Tribunal Calificador relativo al proceso convocado por Acuerdo de 26 de mayo de 2026</texto>
+        </anterior>
+      </anteriores>
+    </referencias>
+  </analisis>
+  <texto />
+</documento>
