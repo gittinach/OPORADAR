@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<documento recortado="1">
+  <metadatos>
+    <identificador>BOE-A-2026-20622</identificador>
+    <origen_legislativo>Estatal</origen_legislativo>
+    <departamento>Ministerio de Agricultura, Pesca y Alimentación</departamento>
+    <titulo>Resolución de 28 de septiembre de 2026, de la Subsecretaría, por la que se modifica el número de plazas de los programas específicos del proceso selectivo para ingreso, por el sistema general de acceso libre, en la Escala de Técnicos Facultativos Superiores de Organismos Autónomos del Ministerio de Agricultura, Pesca y Alimentación, convocado por Resolución de 29 de diciembre de 2025.</titulo>
+    <fecha_publicacion>20261005</fecha_publicacion>
+  </metadatos>
+  <analisis>
+    <notas />
+    <alertas>
+      <alerta codigo="140">Oposiciones</alerta>
+    </alertas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-2026-497">
+          <palabra>MODIFICA</palabra>
+          <texto>el número de plazas de los programas específicos del proceso selectivo convocado por Resolución de 29 de diciembre de 2025</texto>
+        </anterior>
+      </anteriores>
+    </referencias>
+  </analisis>
+  <texto />
+</documento>

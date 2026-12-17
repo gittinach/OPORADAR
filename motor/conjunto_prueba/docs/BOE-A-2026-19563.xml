@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<documento recortado="1">
+  <metadatos>
+    <identificador>BOE-A-2026-19563</identificador>
+    <origen_legislativo>Estatal</origen_legislativo>
+    <departamento>Ministerio para la Transición Ecológica y el Reto Demográfico</departamento>
+    <titulo>Resolución de 10 de septiembre de 2026, de la Subsecretaría, por la que se publica la relación de personas aprobadas en las fases de oposición y concurso del proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en la Escala de Técnicos Facultativos Superiores de Organismos Autónomos del Ministerio de Medio Ambiente, convocadas por Resolución de 23 de diciembre de 2024.</titulo>
+    <fecha_publicacion>20260921</fecha_publicacion>
+  </metadatos>
+  <analisis>
+    <notas />
+    <alertas>
+      <alerta codigo="140">Oposiciones</alerta>
+    </alertas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-2024-27432">
+          <palabra>PUBLICA</palabra>
+          <texto>la relación de personas aprobadas en las fases de oposición y concurso del proceso selectivo convocado por Resolución de 23 de diciembre de 2024</texto>
+        </anterior>
+      </anteriores>
+    </referencias>
+  </analisis>
+  <texto />
+</documento>

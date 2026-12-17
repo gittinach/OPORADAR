@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<documento recortado="1">
+  <metadatos>
+    <identificador>BOE-A-2026-18588</identificador>
+    <origen_legislativo>Estatal</origen_legislativo>
+    <departamento>Ministerio del Interior</departamento>
+    <titulo>Resolución de 27 de agosto de 2026, de la Subsecretaría, por la que se aprueba la relación provisional de personas admitidas y excluidas y se anuncia fecha, hora y lugar de celebración del primer ejercicio de la fase de oposición, del proceso selectivo para ingreso, por el sistema general de acceso libre y por promoción interna, como personal laboral fijo en los grupos profesionales M3, M2, M1, E2 y E1, sujetos al IV Convenio colectivo único de la Administración General del Estado, convocado por Resolución de 3 de julio de 2026.</titulo>
+    <fecha_publicacion>20260904</fecha_publicacion>
+  </metadatos>
+  <analisis>
+    <notas />
+    <alertas>
+      <alerta codigo="140">Oposiciones</alerta>
+    </alertas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-2026-14786">
+          <palabra>APRUEBA</palabra>
+          <texto>la relación provisional de personas admitidas y excluidas y se anuncia fecha, hora y lugar de celebración del primer ejercicio de la fase de oposición, del proceso selectivo convocado por Resolución de 3 de julio de 2026</texto>
+        </anterior>
+      </anteriores>
+    </referencias>
+  </analisis>
+  <texto />
+</documento>

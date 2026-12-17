@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<documento recortado="1">
+  <metadatos>
+    <identificador>BOE-A-2026-21998</identificador>
+    <origen_legislativo>Local</origen_legislativo>
+    <departamento>Administración Local</departamento>
+    <titulo>Resolución de 16 de octubre de 2026, del Ayuntamiento de València (Valencia/València), referente a la convocatoria para proveer varias plazas.</titulo>
+    <fecha_publicacion>20261022</fecha_publicacion>
+  </metadatos>
+  <analisis>
+    <notas>
+      <nota>Rectificación de las bases en: «Boletín Oficial de la Provincia de Valencia» núm. 244, de 22 de diciembre
+de 2025</nota>
+    </notas>
+    <alertas>
+      <alerta codigo="140">Oposiciones</alerta>
+    </alertas>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-2025-15163">
+          <palabra>AMPLÍA</palabra>
+          <texto>el plazo de presentación de instancias del proceso selectivo convocado por Resolución de 14 de julio de 2025</texto>
+        </anterior>
+      </anteriores>
+    </referencias>
+  </analisis>
+  <texto />
+</documento>
