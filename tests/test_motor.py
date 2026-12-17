@@ -1,0 +1,141 @@
+"""Tests del motor nuevo (fase 0): textos, validador de citas, calendario, extractor y registro."""
+import datetime
+import os
+import sqlite3
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+from motor import calendario, citas, evaluar, registro, textos  # noqa: E402
+from motor.citas import Campo  # noqa: E402
+from motor.extractores import boe  # noqa: E402
+
+FIXTURES = os.path.join(ROOT, "tests", "fixtures", "boe")
+
+
+def xml(ident: str) -> str:
+    with open(os.path.join(FIXTURES, f"{ident}.xml"), encoding="utf-8") as f:
+        return f.read()
+
+
+class TestTextos(unittest.TestCase):
+    def test_numeros(self):
+        casos = {"93": 93, "1.140": 1140, "Noventa y tres": 93, "una": 1, "Cuarenta y siete": 47,
+                 "mil doscientas": 1200, "veinte": 20, "plazas": None}
+        for texto, esperado in casos.items():
+            self.assertEqual(textos.numero_desde_texto(texto), esperado, texto)
+
+    def test_euros(self):
+        self.assertEqual(textos.euros_desde_texto("será de 15,57 euros."), 15.57)
+        self.assertEqual(textos.euros_desde_texto("32 €"), 32.0)
+        self.assertEqual(textos.euros_desde_texto("1.200,5 euros"), 1200.5)
+        self.assertIsNone(textos.euros_desde_texto("sin importe"))
+
+
+class TestCitas(unittest.TestCase):
+    TEXTO = ("La tasa por derechos de examen\nserá de 15,57 euros. Se convocan Diez plazas "
+             "de Técnico/a de Administración General, en turno «libre».")
+
+    def test_cita_tolera_espacios_y_comillas(self):
+        self.assertTrue(citas.cita_en_texto("derechos de examen será de 15,57 euros", self.TEXTO))
+        self.assertTrue(citas.cita_en_texto('diez plazas de técnico/a de administración general, en turno "libre"', self.TEXTO))
+
+    def test_cita_inventada_se_descarta(self):
+        c = citas.validar(Campo("tasa", 20.0, "verificado", "La tasa será de 20 euros"), self.TEXTO)
+        self.assertEqual(c.confianza, "sin_dato")
+        self.assertIn("no aparece", c.notas[0])
+
+    def test_valor_que_no_esta_en_la_cita_se_descarta(self):
+        c = citas.validar(Campo("plazas_libre", 12, "verificado", "Diez plazas de Técnico/a"), self.TEXTO)
+        self.assertEqual(c.confianza, "sin_dato")
+        self.assertIn("no se lee", c.notas[0])
+
+    def test_dato_correcto_pasa(self):
+        c = citas.validar(Campo("plazas_libre", 10, "verificado", "Diez plazas de Técnico/a"), self.TEXTO)
+        self.assertEqual((c.confianza, c.valor), ("verificado", 10))
+        c = citas.validar(Campo("tasa", 15.57, "verificado", "será de 15,57 euros"), self.TEXTO)
+        self.assertEqual(c.valor, 15.57)
+
+    def test_fechas_en_cita(self):
+        self.assertEqual(citas.fechas_en_cita("del 19 de noviembre al 2 de diciembre de 2026"),
+                         {"2026-11-19", "2026-12-02"})
+
+
+class TestCalendario(unittest.TestCase):
+    def test_habiles_saltan_festivos_nacionales(self):
+        # Publicado el jueves 17/12/2026: 25/12 y 1/1 son festivos.
+        self.assertEqual(calendario.fin_de_plazo(datetime.date(2026, 12, 17), 10, "hábiles"),
+                         datetime.date(2027, 1, 4))
+
+    def test_naturales_que_acaban_en_domingo_pasan_al_lunes(self):
+        # 3/11/2026 + 19 días naturales = domingo 22/11 → lunes 23/11.
+        self.assertEqual(calendario.fin_de_plazo(datetime.date(2026, 11, 3), 19, "naturales"),
+                         datetime.date(2026, 11, 23))
+
+    def test_viernes_santo(self):
+        self.assertTrue(calendario.es_festivo(datetime.date(2027, 3, 26)))
+
+
+class TestExtractorBOE(unittest.TestCase):
+    def test_reserva_de_discapacidad_no_cuenta_como_libre(self):
+        res = boe.extraer(xml("BOE-A-2026-23212"))  # las notas dicen «Turno libre 2 plaza»
+        self.assertEqual(len(res.puestos), 1)
+        self.assertEqual(res.puestos[0].libre.valor, 1)
+        self.assertEqual(res.puestos[0].discapacidad.valor, 1)
+        self.assertEqual(res.plazas_libre.valor, 1)
+        self.assertEqual(res.revision, [])
+
+    def test_movilidad_y_promocion_no_cuentan(self):
+        self.assertEqual(boe.extraer(xml("BOE-A-2026-26436")).plazas_libre.valor, 93)
+        self.assertEqual(boe.extraer(xml("BOE-A-2026-23055")).plazas_libre.valor, 3)
+
+    def test_solo_promocion_interna_no_es_abierta(self):
+        self.assertFalse(boe.extraer(xml("BOE-A-2026-23046")).abierta)
+
+    def test_plazo_que_depende_de_otro_boletin_no_inventa_fecha(self):
+        res = boe.extraer(xml("BOE-A-2026-23045"))
+        self.assertEqual(res.plazo.valor["desde"], "otra publicación")
+        self.assertEqual(res.fecha_limite.confianza, "sin_dato")
+
+    def test_fecha_explicita_es_verificada(self):
+        res = boe.extraer(xml("BOE-A-2026-24147"))
+        self.assertEqual((res.fecha_limite.valor, res.fecha_limite.confianza), ("2026-12-02", "verificado"))
+        self.assertEqual(res.plazas_libre.confianza, "sin_dato")  # 1.140 es el total, no el turno libre
+
+    def test_conflicto_con_las_notas_va_a_revision(self):
+        raw = xml("BOE-A-2026-23040").replace("Turno libre 10 plazas", "Turno libre 15 plazas")
+        res = boe.extraer(raw)
+        self.assertEqual(res.plazas_libre.confianza, "sin_dato")
+        self.assertTrue(res.revision)
+
+    def test_conjunto_de_prueba_sin_errores(self):
+        cuenta, detalle = evaluar.evaluar()
+        errores = [d for d in detalle if d[2] == "error"]
+        self.assertEqual(errores, [])
+
+
+class TestRegistro(unittest.TestCase):
+    def test_guardar_extraccion(self):
+        conn = registro.abrir()
+        res = boe.extraer(xml("BOE-A-2026-23040"))
+        pid = registro.guardar_extraccion(conn, res, "Ayuntamiento de Móstoles", "Local",
+                                          "Técnico/a de Administración General")
+        proc = conn.execute("SELECT * FROM proceso WHERE id=?", (pid,)).fetchone()
+        self.assertEqual(proc["slug"], "tecnico-a-de-administracion-general-ayuntamiento-de-mostoles-2026")
+        self.assertEqual(registro.campo_vigente(conn, pid, "fecha_limite")["valor"], "2026-11-23")
+        self.assertEqual(registro.campo_vigente(conn, pid, "plazas_libre")["valor"], 10)
+        # Guardar dos veces el mismo documento no lo duplica.
+        self.assertEqual(registro.guardar_documento(conn, "BOE", res.referencia, "2026-11-03", res.texto),
+                         conn.execute("SELECT id FROM documento").fetchone()["id"])
+
+    def test_verificado_sin_cita_lo_rechaza_la_base(self):
+        conn = registro.abrir()
+        pid = registro.crear_proceso(conn, "Organismo", "Estatal", "Prueba", 2026)
+        with self.assertRaises(sqlite3.IntegrityError):
+            registro.guardar_campo(conn, pid, Campo("tasa", 10.0, "verificado", "", "test"), None)
+
+
+if __name__ == "__main__":
+    unittest.main()
