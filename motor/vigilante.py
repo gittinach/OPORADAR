@@ -18,7 +18,7 @@ import os
 import sys
 from typing import Callable
 
-from .fuentes import bases, bocm, boib, bop, cido
+from .fuentes import bases, bocm, boib, bop, bop_navegador, cido
 
 SALIDA = "datos/salud.json"
 DIAS_ATRAS = 10
@@ -60,7 +60,7 @@ def comprobar_cido(get: Callable[[str], bytes] = cido.descargar) -> dict:
 def vigilar(hoy: datetime.date, anterior: dict | None = None, get: Callable[[str], bytes] = cido.descargar) -> dict:
     antes = {f["fuente"]: f for f in (anterior or {}).get("fuentes", [])}
     fuentes = [dict(comprobar_cido(get), fuente="CIDO")]
-    for b in (bocm, boib) + bop.TODOS:
+    for b in (bocm, boib) + bop.TODOS + bop_navegador.TODOS:
         fuentes.append(dict(comprobar(b, hoy, get), fuente=b.NOMBRE))
     for f in fuentes:
         previo = antes.get(f["fuente"], {})

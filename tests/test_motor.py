@@ -718,6 +718,50 @@ class TestBopCanarias(unittest.TestCase):
         self.assertNotIn("20 euros", t)
 
 
+class TestBopHuelvaValenciaCastellon(unittest.TestCase):
+    """Huelva (servicio JSON) y las partes sin navegador de Valencia y Castellón."""
+
+    def test_huelva(self):
+        import json
+        from motor.fuentes import bop
+        resp = {"success": True, "fecha_publicacion": "2026-10-20", "TieneAnuncios": True, "Anuncios": [
+            {"id_anuncio": 11471, "fecha_publicacion": "2026-10-20T10:10:10Z", "documento": "Anuncio_380108_BOP-202_2026.pdf",
+             "entidad_anunciante": "Ayuntamiento de Hinojos", "titulo": "Aprobación de la Bases de la convocatoria"}]}
+        pedidas = []
+
+        def get(u):
+            pedidas.append(u)
+            return json.dumps(resp).encode()
+        a = bop.huelva.anuncios(datetime.date(2026, 10, 20), None, get)
+        self.assertIn("tipo=2&fecha=2026-10-20", pedidas[0])
+        self.assertEqual(a, [{"organismo": "Ayuntamiento de Hinojos", "titulo": "Aprobación de la Bases de la convocatoria", "id": "BOPH-11471",
+                              "url": "https://s2.diphuelva.es/portalweb/bope/anuncios/Anuncio_380108_BOP-202_2026.pdf"}])
+        # Si ese día no hubo boletín, el servicio contesta con otro: no vale.
+        self.assertEqual(bop.huelva.anuncios(datetime.date(2026, 10, 18), None, get), [])
+
+    def test_valencia_lista(self):
+        from motor.fuentes import bop_navegador
+        filas = [["Diputación Provincial de Valencia / Gestión de Recursos Humanos y Organización",
+                  "Anuncio sobre la convocatoria de la oposición libre", "Nº registro: 2026/13435Fecha publicación: 30/10/2026Boletín: 209 "],
+                 ["Ayuntamiento de Bétera", "Anuncio de otro día", "Nº registro: 2026/13000Fecha publicación: 29/10/2026Boletín: 208 "],
+                 ["Diputación Provincial de Valencia / Otra", "Repetido", "Nº registro: 2026/13435Fecha publicación: 30/10/2026Boletín: 209 "]]
+        a = bop_navegador.valencia.de_lista(filas, datetime.date(2026, 10, 30))
+        self.assertEqual(a, [{"organismo": "Diputación Provincial de Valencia", "titulo": "Anuncio sobre la convocatoria de la oposición libre",
+                              "id": "BOPV-2026/13435", "url": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/13435&lang=es"}])
+
+    def test_castellon_sumario(self):
+        from motor.fuentes import bop_navegador
+        piezas = [["1", "ADMINISTRACIÓ LOCAL / ADMINISTRACIÓN LOCAL"],
+                  ["2", "Diputació Provincial de Castelló / Diputación Provincial de Castellón"],
+                  ["a", "https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/AAA"], ["4", "Lista provisional"],
+                  ["2", "Ajuntaments / Ayuntamientos"], ["3", "AJUNTAMENT DE BETXÍ"],
+                  ["a", "https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/BBB"], ["4", "Bases Ordenanza-Conserje"]]
+        a = bop_navegador.castellon.de_sumario(piezas)
+        self.assertEqual([(x["organismo"], x["titulo"], x["id"]) for x in a],
+                         [("Diputación Provincial de Castellón", "Lista provisional", "BOPCS-AAA"),
+                          ("AJUNTAMENT DE BETXÍ", "Bases Ordenanza-Conserje", "BOPCS-BBB")])
+
+
 class TestVigilante(unittest.TestCase):
     class Falso:
         NOMBRE = "BOP Falso"
@@ -750,7 +794,8 @@ class TestVigilante(unittest.TestCase):
 
         def roto(url, *a):
             raise OSError("web caída")
-        with mock.patch.object(bop, "TODOS", ()):
+        from motor.fuentes import bop_navegador
+        with mock.patch.object(bop, "TODOS", ()), mock.patch.object(bop_navegador, "TODOS", ()):
             d1 = vigilante.vigilar(datetime.date(2026, 12, 18), None, roto)
             self.assertTrue(all(f["dias_fallando"] == 1 for f in d1["fuentes"]))
             self.assertEqual(vigilante.caidas(d1), [])

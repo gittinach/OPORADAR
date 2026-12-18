@@ -175,7 +175,7 @@ def cabecera(titulo: str, descripcion: str, raiz: str, canonical: str = "") -> s
 
 
 PIE = ('<p class="foot">Los datos salen del Boletín Oficial del Estado y, en Cataluña, también del CIDO de la Diputació de '
-       'Barcelona (datos abiertos, CC BY 4.0) y de las bases publicadas en los boletines catalanes, el BOCM (Madrid), el BOIB (Illes Balears) y los boletines provinciales de Sevilla, Granada, A Coruña, Toledo, Gipuzkoa, Cáceres, Las Palmas y Santa Cruz de Tenerife. Se actualizan cada día. '
+       'Barcelona (datos abiertos, CC BY 4.0) y de las bases publicadas en los boletines catalanes, el BOCM (Madrid), el BOIB (Illes Balears) y los boletines provinciales de Sevilla, Granada, A Coruña, Toledo, Gipuzkoa, Cáceres, Huelva, Valencia, Castellón, Las Palmas y Santa Cruz de Tenerife. Se actualizan cada día. '
        'Un sello negro («BOE», «CIDO», «BOPB»...) indica que el dato aparece literalmente en esa fuente; «Orientativo», que sale de tablas generales por grupo (titulación mínima y '
        'sueldo base 2026 sin complementos, según Hacienda); «Consultar bases», que el BOE no lo publica. Comprueba '
        'siempre las bases oficiales antes de inscribirte.</p>')

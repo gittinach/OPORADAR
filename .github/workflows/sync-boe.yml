@@ -35,6 +35,11 @@ jobs:
         continue-on-error: true
         run: sudo apt-get install -y -q poppler-utils
 
+      # Valencia y Castellón solo se dejan consultar desde un navegador. Si no se instala, se leen los demás.
+      - name: Navegador automático (boletines de Valencia y Castellón)
+        continue-on-error: true
+        run: pip install -q playwright && python -m playwright install --with-deps chromium
+
       # Si el motor nuevo falla, la web actual se sigue actualizando con sync_boe.py.
       - name: Motor nuevo (registro de procesos y fichas)
         continue-on-error: true
