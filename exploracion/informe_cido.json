@@ -1,105 +1,32 @@
 [
  {
-  "organismo": "Ayuntamiento de El Masnou (Barcelona)",
-  "puestos": [
-   {
-    "denominacion": "Ingeniero/a",
-    "grupo": {
-     "id": 5770,
-     "proceso_id": 122,
-     "puesto_id": 150,
-     "nombre": "grupo",
-     "valor": "A1",
-     "confianza": "verificado",
-     "cita": "Grup de titulació: A1 - Grau universitari (correspondència amb llicenciatures)",
-     "documento_id": 659,
-     "extractor": "cido@1",
-     "registrado": "2026-12-18 10:02:10"
-    },
-    "titulacion": {
-     "id": 5772,
-     "proceso_id": 122,
-     "puesto_id": 150,
-     "nombre": "titulacion",
-     "valor": "Grau en enginyeria més màster universitari habilitant en l'àmbit de l'enginyeria, o títol d'Enginyer de l'ordenació universitària anterior",
-     "confianza": "verificado",
-     "cita": "Titulació requerida: Grau en enginyeria més màster universitari habilitant en l'àmbit de l'enginyeria, o títol d'Enginyer de l'ordenació universitària anterior",
-     "documento_id": 659,
-     "extractor": "cido@1",
-     "registrado": "2026-12-18 10:02:10"
-    }
-   }
-  ],
-  "tasa": {
-   "id": 1129,
-   "proceso_id": 122,
-   "puesto_id": null,
-   "nombre": "tasa",
-   "valor": null,
-   "confianza": "sin_dato",
-   "cita": "",
-   "documento_id": null,
-   "extractor": "regla:boe@1",
-   "registrado": "2026-12-17 19:19:24"
-  },
-  "fecha_limite": {
-   "id": 1125,
-   "proceso_id": 122,
-   "puesto_id": null,
-   "nombre": "fecha_limite",
-   "valor": "2026-12-10",
-   "confianza": "calculado",
-   "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
-   "documento_id": 124,
-   "extractor": "regla:boe@1",
-   "registrado": "2026-12-17 19:19:24"
-  },
-  "documentos": [
-   {
-    "fuente": "BOE",
-    "referencia": "BOE-A-2026-23642",
-    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23642"
-   },
-   {
-    "fuente": "CIDO",
-    "referencia": "17031958",
-    "url": "https://cido.diba.cat/oposicions/17031958"
-   },
-   {
-    "fuente": "BOPB",
-    "referencia": "BOPB-0-4009465",
-    "url": "http://bop.diba.cat/anunci/4009465"
-   }
-  ]
- },
- {
   "organismo": "Consejo Comarcal del Vallés Oriental (Barcelona)",
   "puestos": [
    {
     "denominacion": "Ingeniero/a técnico/a",
     "grupo": {
-     "id": 5773,
+     "id": 5770,
      "proceso_id": 256,
      "puesto_id": 291,
      "nombre": "grupo",
      "valor": "A2",
      "confianza": "verificado",
      "cita": "Grup de titulació: A2 - Grau universitari (correspondència amb diplomatures)",
-     "documento_id": 661,
+     "documento_id": 659,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:03:07"
+     "registrado": "2026-12-18 10:06:36"
     },
     "titulacion": {
-     "id": 5775,
+     "id": 5773,
      "proceso_id": 256,
      "puesto_id": 291,
      "nombre": "titulacion",
      "valor": "Grau universitari en enginyeria industrial o altra titulació equivalent",
      "confianza": "verificado",
      "cita": "Titulació requerida: Grau universitari en enginyeria industrial o altra titulació equivalent",
-     "documento_id": 661,
+     "documento_id": 659,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:03:07"
+     "registrado": "2026-12-18 10:06:36"
     }
    }
   ],
@@ -151,42 +78,42 @@
    {
     "denominacion": "Agente de Policía Local",
     "grupo": {
-     "id": 5776,
+     "id": 5774,
      "proceso_id": 294,
      "puesto_id": 332,
      "nombre": "grupo",
      "valor": "C1",
      "confianza": "verificado",
      "cita": "Grup de titulació: C1 - Batxillerat, FP 2n grau, cicles formatius grau superior",
-     "documento_id": 663,
+     "documento_id": 661,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:03:11"
+     "registrado": "2026-12-18 10:06:39"
     },
     "titulacion": {
-     "id": 5778,
+     "id": 5777,
      "proceso_id": 294,
      "puesto_id": 332,
      "nombre": "titulacion",
      "valor": "Batxillerat, de tècnic/a o un altre d'equivalent o superior",
      "confianza": "verificado",
      "cita": "Titulació requerida: Batxillerat, de tècnic/a o un altre d'equivalent o superior",
-     "documento_id": 663,
+     "documento_id": 661,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:03:11"
+     "registrado": "2026-12-18 10:06:39"
     }
    }
   ],
   "tasa": {
-   "id": 5779,
+   "id": 5778,
    "proceso_id": 294,
    "puesto_id": null,
    "nombre": "tasa",
    "valor": 22.0,
    "confianza": "verificado",
    "cita": "taxa d'examen de 22,00 euros",
-   "documento_id": 664,
+   "documento_id": 662,
    "extractor": "cido@1",
-   "registrado": "2026-12-18 10:03:14"
+   "registrado": "2026-12-18 10:06:41"
   },
   "fecha_limite": {
    "id": 2600,
@@ -224,16 +151,16 @@
    {
     "denominacion": "técnico/a medio/a",
     "grupo": {
-     "id": 5780,
+     "id": 5779,
      "proceso_id": 334,
      "puesto_id": 372,
      "nombre": "grupo",
      "valor": "A2",
      "confianza": "verificado",
      "cita": "Grup de titulació: A2 - Grau universitari (correspondència amb diplomatures)",
-     "documento_id": 665,
+     "documento_id": 663,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:03:16"
+     "registrado": "2026-12-18 10:06:44"
     },
     "titulacion": {
      "id": 5782,
@@ -243,9 +170,9 @@
      "valor": "Grau universitari, llicenciatura o diplomatura",
      "confianza": "verificado",
      "cita": "Titulació requerida: Grau universitari, llicenciatura o diplomatura",
-     "documento_id": 665,
+     "documento_id": 663,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:03:16"
+     "registrado": "2026-12-18 10:06:44"
     }
    }
   ],
@@ -304,35 +231,35 @@
      "valor": "C1",
      "confianza": "verificado",
      "cita": "Grup de titulació: C1 - Batxillerat, FP 2n grau, cicles formatius grau superior",
-     "documento_id": 667,
+     "documento_id": 665,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:03:25"
+     "registrado": "2026-12-18 10:06:48"
     },
     "titulacion": {
-     "id": 5785,
+     "id": 5786,
      "proceso_id": 355,
      "puesto_id": 393,
      "nombre": "titulacion",
      "valor": "Títol de batxillerat o tècnic o d'un altre d'equivalent o superior",
      "confianza": "verificado",
      "cita": "Titulació requerida: Títol de batxillerat o tècnic o d'un altre d'equivalent o superior",
-     "documento_id": 667,
+     "documento_id": 665,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:03:25"
+     "registrado": "2026-12-18 10:06:48"
     }
    }
   ],
   "tasa": {
-   "id": 5786,
+   "id": 5787,
    "proceso_id": 355,
    "puesto_id": null,
    "nombre": "tasa",
    "valor": null,
    "confianza": "sin_dato",
    "cita": "",
-   "documento_id": 668,
+   "documento_id": 666,
    "extractor": "regla:bases_sin_tasa@1",
-   "registrado": "2026-12-18 10:03:28"
+   "registrado": "2026-12-18 10:06:51"
   },
   "fecha_limite": {
    "id": 3113,
@@ -370,28 +297,28 @@
    {
     "denominacion": "Oficial de primera polivalente",
     "grupo": {
-     "id": 5787,
+     "id": 5788,
      "proceso_id": 491,
      "puesto_id": 552,
      "nombre": "grupo",
      "valor": "C1",
      "confianza": "verificado",
      "cita": "Grup de titulació: C1 - Batxillerat, FP 2n grau, cicles formatius grau superior",
-     "documento_id": 669,
+     "documento_id": 667,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:03:53"
+     "registrado": "2026-12-18 10:07:11"
     },
     "titulacion": {
-     "id": 5789,
+     "id": 5790,
      "proceso_id": 491,
      "puesto_id": 552,
      "nombre": "titulacion",
-     "valor": "Vegeu les bases",
-     "confianza": "verificado",
-     "cita": "Titulació requerida: Vegeu les bases",
-     "documento_id": 669,
-     "extractor": "cido@1",
-     "registrado": "2026-12-18 10:03:53"
+     "valor": "Bachiller o Técnico de FP",
+     "confianza": "orientativo",
+     "cita": "",
+     "documento_id": null,
+     "extractor": "catalogo@1",
+     "registrado": "2026-12-18 10:07:11"
     }
    }
   ],
@@ -438,28 +365,28 @@
    {
     "denominacion": "Técnico/a Periodista",
     "grupo": {
-     "id": 5790,
+     "id": 5791,
      "proceso_id": 494,
      "puesto_id": 557,
      "nombre": "grupo",
      "valor": "A2",
      "confianza": "verificado",
      "cita": "Grup de titulació: A2 - Grau universitari (correspondència amb diplomatures)",
-     "documento_id": 670,
+     "documento_id": 668,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:04:01"
+     "registrado": "2026-12-18 10:07:19"
     },
     "titulacion": {
-     "id": 5792,
+     "id": 5794,
      "proceso_id": 494,
      "puesto_id": 557,
      "nombre": "titulacion",
      "valor": "Grau en Periodisme, Comunicació Audiovisual, Publicitat i Relacions Públiques",
      "confianza": "verificado",
      "cita": "Titulació requerida: Grau en Periodisme, Comunicació Audiovisual, Publicitat i Relacions Públiques",
-     "documento_id": 670,
+     "documento_id": 668,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:04:01"
+     "registrado": "2026-12-18 10:07:19"
     }
    },
    {
@@ -491,16 +418,16 @@
    }
   ],
   "tasa": {
-   "id": 5793,
+   "id": 5795,
    "proceso_id": 494,
    "puesto_id": null,
    "nombre": "tasa",
    "valor": 18.0,
    "confianza": "verificado",
    "cita": "taxa de 18€",
-   "documento_id": 671,
+   "documento_id": 669,
    "extractor": "cido@1",
-   "registrado": "2026-12-18 10:04:03"
+   "registrado": "2026-12-18 10:07:21"
   },
   "fecha_limite": {
    "id": 4408,
@@ -565,28 +492,28 @@
    {
     "denominacion": "Operario/a de Tratamiento de Residuos",
     "grupo": {
-     "id": 5794,
+     "id": 5796,
      "proceso_id": 625,
      "puesto_id": 703,
      "nombre": "grupo",
      "valor": "C2",
      "confianza": "verificado",
      "cita": "Grup de titulació: C2 - ESO, graduat escolar, FP 1r grau, cicles formatius grau mitjà",
-     "documento_id": 672,
+     "documento_id": 670,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:04:10"
+     "registrado": "2026-12-18 10:07:27"
     },
     "titulacion": {
-     "id": 5796,
+     "id": 5799,
      "proceso_id": 625,
      "puesto_id": 703,
      "nombre": "titulacion",
      "valor": "Graduat escolar o graduat en educació secundària obligatòria o equivalent",
      "confianza": "verificado",
      "cita": "Titulació requerida: Graduat escolar o graduat en educació secundària obligatòria o equivalent",
-     "documento_id": 672,
+     "documento_id": 670,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:04:10"
+     "registrado": "2026-12-18 10:07:27"
     }
    },
    {
