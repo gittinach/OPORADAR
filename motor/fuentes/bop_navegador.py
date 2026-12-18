@@ -2,7 +2,7 @@
 
 Sus webs guardan en el servidor por dónde va cada visitante, así que el sumario de un día no tiene
 una dirección que se pueda pedir sin más. Aquí lo abre un navegador automático (Playwright), igual
-que lo haría una persona: escribe la fecha, pulsa «Buscar» y lee la lista. Los anuncios en sí son
+que lo haría una persona: elige el día, espera a que cargue y lee la lista. Los anuncios en sí son
 PDF con dirección fija y se descargan como en el resto de boletines.
 
 Playwright solo hace falta para estos dos boletines. Si no está instalado, `anuncios` falla, el
