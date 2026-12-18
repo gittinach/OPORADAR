@@ -1,0 +1,93 @@
+{
+ "ip": "{\n  \"ip\": \"20.83.231.21\",\n  \"city\": \"Moses Lake\",\n  \"region\": \"Washington\",\n  \"country\": \"US\",\n  \"loc\": \"47.1301,-119.2781\",\n  \"org\": \"AS8075 Microsoft Corporation\",\n  \"postal\": \"98837\",\n  \"timezone\": \"America/Los_Angeles\",\n  \"readme\": \"https://ipinfo.io/missingauth\"\n}",
+ "alicante https://www.dip-alicante.es/bop2/": {
+  "estado": 403,
+  "cabeceras": {
+   "Content-Type": "text/html",
+   "Server": "Microsoft-IIS/8.5",
+   "X-Powered-By": "ASP.NET",
+   "Date": "Fri, 18 Dec 2026 22:18:47 GMT",
+   "Connection": "close",
+   "Content-Length": "1233"
+  },
+  "cuerpo": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\r\n<head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=iso-8859-1\"/>\r\n<title>403 - Forbidden: Access is denied.</title>\r\n<style type=\"text/css\">\r\n<!--\r\nbody{margin:0;font-size:.7em;font-family:Verdana, Arial, Helvetica, sans-serif;background:#EEEEEE;}\r\nfieldset{padding:0 15px 10px 15px;} \r\nh1{font-size:2.4em;margin:0;color:#FFF;}\r\nh2{font-size:1.7em;margin:0;color:#CC0000;} \r\nh3{font-size:1.2em;margin:10px 0 0 0;color:#000000;}"
+ },
+ "alicante https://www.dip-alicante.es/": {
+  "estado": 200,
+  "final": "https://www.dip-alicante.es/",
+  "bytes": 144,
+  "servidor": "Microsoft-IIS/8.5",
+  "inicio": "<html>\r\n<head>\r\n<meta http-equiv=\"refresh\" content=\"0;URL=http://www.diputacionalicante.es\">\r\n<title></title>\r\n</head>\r\n<body>\r\n</body>\r\n</html>"
+ },
+ "alicante dns": [
+  "195.53.69.160"
+ ],
+ "alicante certificado": "depth=2 C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication Root R46\nverify return:1\ndepth=1 C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV R36\nverify return:1\ndepth=0 CN=*.dip-alicante.es\nverify return:1\nsubject=CN=*.dip-alicante.es\nissuer=C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV R36\nVerification: OK\n",
+ "cuenca https://www.dipucuenca.es/": {
+  "estado": 403,
+  "cabeceras": {
+   "server": "volt-adc",
+   "x-volterra-location": "wes-sea",
+   "content-length": "309",
+   "content-type": "text/html; charset=UTF-8",
+   "date": "Fri, 18 Dec 2026 22:18:52 GMT",
+   "connection": "close"
+  },
+  "cuerpo": "<html><head><title>Error Page</title></head>\n<body>The requested URL was rejected. Please consult with your administrator.<br/><br/>\nYour support ID is cf71cf48-77cd-4658-9c60-6d455a696ccc<h2>Error 403 - Forbidden</h2>F5 site: wes-sea<br/><br/><a href='javascript:history.back();'>[Go Back]</a></body></html>\n"
+ },
+ "cuenca https://www.dipucuenca.es/bop": {
+  "estado": 403,
+  "cabeceras": {
+   "server": "volt-adc",
+   "x-volterra-location": "wes-sea",
+   "content-length": "309",
+   "content-type": "text/html; charset=UTF-8",
+   "date": "Fri, 18 Dec 2026 22:18:52 GMT",
+   "connection": "close"
+  },
+  "cuerpo": "<html><head><title>Error Page</title></head>\n<body>The requested URL was rejected. Please consult with your administrator.<br/><br/>\nYour support ID is 38448bfe-989a-49fb-802c-b314b4bc3325<h2>Error 403 - Forbidden</h2>F5 site: wes-sea<br/><br/><a href='javascript:history.back();'>[Go Back]</a></body></html>\n"
+ },
+ "cuenca dns": [
+  "159.60.150.110"
+ ],
+ "cuenca certificado": "depth=3 C=ES, O=FNMT-RCM, OU=AC RAIZ FNMT-RCM\nverify return:1\ndepth=2 C=ES, O=FNMT-RCM, CN=AC RAIZ FNMT-RCM SERVIDORES SEGUROS G2R\nverify return:1\ndepth=1 C=ES, O=FNMT-RCM, organizationIdentifier=VATES-Q2826004J, CN=AC SERVIDORES SEGUROS TIPO2 G2R\nverify return:1\ndepth=0 C=ES, ST=CUENCA, L=CUENCA, O=DIPUTACIÓN PROVINCIAL DE CUENCA, organizationIdentifier=VATES-P1600000B, serialNumber=P1600000B\nverify return:1\nsubject=C=ES, ST=CUENCA, L=CUENCA, O=DIPUTACIÓN PROVINCIAL DE CUENCA, organizationIdentifier=VATES-P1600000B, serialNumber=P1600000B\nissuer=C=ES, O=FNMT-RCM, organizationIdentifier=VATES-Q2826004J, CN=AC SERVIDORES SEGUROS TIPO2 G2R\nVerification: OK\n",
+ "ciudadreal https://bop.dipucr.es/": {
+  "error": "URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)'))"
+ },
+ "ciudadreal https://www.dipucr.es/": {
+  "estado": 200,
+  "final": "https://www.dipucr.es/",
+  "bytes": 238821,
+  "servidor": null,
+  "inicio": "\r\n<!doctype html>\r\n<html prefix=\"og: http://ogp.me/ns#\" lang=\"es-es\" dir=\"ltr\">\r\n    <head>\r\n  \t\t<style type=\"text/css\"> BODY{ font-family: avenir; } </style>\r\n        <meta charset=\"utf-8\">\r\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n        <link rel=\"canonical\" "
+ },
+ "ciudadreal dns": [
+  "185.191.65.156"
+ ],
+ "ciudadreal certificado": "depth=0 CN=*.dipucr.es\nverify error:num=20:unable to get local issuer certificate\nverify return:1\ndepth=0 CN=*.dipucr.es\nverify error:num=21:unable to verify the first certificate\nverify return:1\ndepth=0 CN=*.dipucr.es\nverify return:1\nsubject=CN=*.dipucr.es\nissuer=C=BE, O=GlobalSign nv-sa, CN=GlobalSign GCC R46 AlphaSSL CA 2025\nVerification error: unable to verify the first certificate\nVerify return code: 21 (unable to verify the first certificate)\n",
+ "albacete https://www.dipualba.es/WebBop/": {
+  "estado": 503,
+  "cabeceras": {
+   "date": "Fri, 18 Dec 2026 22:18:57 GMT",
+   "content-type": "text/html; charset=us-ascii",
+   "content-length": "326",
+   "strict-transport-security": "max-age=31536000; includeSubDomains; preload;",
+   "x-envoy-upstream-service-time": "1532",
+   "x-volterra-location": "wes-sea",
+   "server": "volt-adc",
+   "connection": "close"
+  },
+  "cuerpo": "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\"\"http://www.w3.org/TR/html4/strict.dtd\">\r\n<HTML><HEAD><TITLE>Service Unavailable</TITLE>\r\n<META HTTP-EQUIV=\"Content-Type\" Content=\"text/html; charset=us-ascii\"></HEAD>\r\n<BODY><h2>Service Unavailable</h2>\r\n<hr><p>HTTP Error 503. The service is unavailable.</p>\r\n</BODY></HTML>\r\n"
+ },
+ "albacete https://www.dipualba.es/": {
+  "estado": 200,
+  "final": "https://web.dipualba.es/",
+  "bytes": 180294,
+  "servidor": "volt-adc",
+  "inicio": "<!DOCTYPE html><html lang=\"es\" class=\"html_stretched responsive av-preloader-disabled av-default-lightbox  html_header_top html_logo_left html_main_nav_header html_menu_right html_custom html_header_sticky html_header_shrinking_disabled html_mobile_menu_tablet html_header_searchicon html_content_ali"
+ },
+ "albacete dns": [
+  "159.60.150.89"
+ ],
+ "albacete certificado": "depth=2 C=BE, O=GlobalSign nv-sa, CN=GlobalSign Root R46\nverify return:1\ndepth=1 C=BE, O=GlobalSign nv-sa, CN=GlobalSign GCC R46 OV TLS CA 2025\nverify return:1\ndepth=0 C=ES, ST=Albacete, L=Albacete, O=Diputación Provincial de Albacete, CN=*.dipualba.es\nverify return:1\nsubject=C=ES, ST=Albacete, L=Albacete, O=Diputación Provincial de Albacete, CN=*.dipualba.es\nissuer=C=BE, O=GlobalSign nv-sa, CN=GlobalSign GCC R46 OV TLS CA 2025\nVerification: OK\n"
+}
