@@ -18,6 +18,6 @@ jobs:
         run: |
           git config user.name "OpoRadar Bot"
           git config user.email "bot@oporadar.local"
-          git add exploracion/muestras
+          git add exploracion/muestras exploracion/muestras2
           git commit -m "Sonda BOP: muestras" || echo "sin cambios"
           git push
