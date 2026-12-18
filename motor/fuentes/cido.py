@@ -211,11 +211,8 @@ def aplicar(conn, pid: int, puesto_id: int, a: dict, hoy: datetime.date) -> None
         registro.guardar_campo(conn, pid, Campo("fecha_limite", d.isoformat(), "verificado", cita, VERSION), doc_id)
 
 
-def leer_bases(conn, pid: int, doc: dict, get: Callable[[str], bytes] = descargar,
-               extraer_tasa: Callable[[str], Campo] | None = None) -> None:
+def leer_bases(conn, pid: int, doc: dict, get: Callable[[str], bytes] = descargar) -> None:
     """Descarga las bases, las guarda como documento de la ficha y saca la tasa si la fijan."""
-    from ..diario import MENCIONA_TASA_RX, extraer_tasa as tasa_por_defecto  # import diferido: evita ciclo
-    extraer_tasa = extraer_tasa or tasa_por_defecto
     url = url_pdf(doc)
     if not url:
         return
@@ -227,15 +224,8 @@ def leer_bases(conn, pid: int, doc: dict, get: Callable[[str], bytes] = descarga
                           html_a_texto(doc.get("resum") or ""), texto, doc.get("urlHtml") or url)
     conn.execute("INSERT OR IGNORE INTO anuncio (proceso_id, documento_id, papel) VALUES (?,?,?)",
                  (pid, doc_id, "bases"))
-    actual = registro.campo_vigente(conn, pid, "tasa")
-    if actual and actual["confianza"] == "verificado":
-        return
-    tasa = extraer_tasa(texto)
-    if tasa.confianza == "verificado":
-        registro.guardar_campo(conn, pid, Campo("tasa", tasa.valor, "verificado", tasa.cita, VERSION), doc_id)
-    elif not MENCIONA_TASA_RX.search(texto):
-        # Las bases no mencionan tasa ni derechos de examen: se guarda sin dato pero con su documento.
-        registro.guardar_campo(conn, pid, Campo("tasa", None, "sin_dato", "", "regla:bases_sin_tasa@1"), doc_id)
+    from . import bases
+    bases.anotar_tasa(conn, pid, texto, doc_id, VERSION)
 
 
 def html_a_texto(s: str) -> str:

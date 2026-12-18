@@ -28,7 +28,8 @@ SALIDA = os.path.join(RAIZ, "web")
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
          "octubre", "noviembre", "diciembre"]
 NOMBRE_FUENTE = {"BOE": "BOE", "CIDO": "CIDO (Diputació de Barcelona)", "DOGC": "DOGC", "BOPB": "BOP de Barcelona",
-                 "BOPG": "BOP de Girona", "BOPT": "BOP de Tarragona", "BOPL": "BOP de Lleida"}
+                 "BOPG": "BOP de Girona", "BOPT": "BOP de Tarragona", "BOPL": "BOP de Lleida",
+                 "BOCM": "BOCM (Comunidad de Madrid)", "BOIB": "BOIB (Illes Balears)"}
 NOMBRE_PAPEL = {"extracto": "Convocatoria", "convocatoria": "Convocatoria", "bases": "Bases",
                 "correccion": "Corrección", "ampliacion": "Ampliación", "listas": "Listas",
                 "fechas_examen": "Fecha de examen", "nombramiento": "Nombramientos", "otro": "Otro anuncio",
@@ -174,7 +175,7 @@ def cabecera(titulo: str, descripcion: str, raiz: str, canonical: str = "") -> s
 
 
 PIE = ('<p class="foot">Los datos salen del Boletín Oficial del Estado y, en Cataluña, también del CIDO de la Diputació de '
-       'Barcelona (datos abiertos, CC BY 4.0) y de las bases publicadas en los boletines catalanes. Se actualizan cada día. '
+       'Barcelona (datos abiertos, CC BY 4.0) y de las bases publicadas en los boletines catalanes, el BOCM (Madrid) y el BOIB (Illes Balears). Se actualizan cada día. '
        'Un sello negro («BOE», «CIDO», «BOPB»...) indica que el dato aparece literalmente en esa fuente; «Orientativo», que sale de tablas generales por grupo (titulación mínima y '
        'sueldo base 2026 sin complementos, según Hacienda); «Consultar bases», que el BOE no lo publica. Comprueba '
        'siempre las bases oficiales antes de inscribirte.</p>')
