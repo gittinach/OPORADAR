@@ -6,6 +6,7 @@ import datetime
 import html
 import json
 import re
+import urllib.request
 from typing import Callable
 
 from . import cido
@@ -176,6 +177,40 @@ class Caceres:
         return d.get("texto", "")
 
 
+class Huelva:
+    """Huelva: la página del boletín pide los anuncios del día a un servicio que responde en JSON."""
+
+    NOMBRE = "BOP Huelva"
+    VERSION = "bop@1"
+    BOLETIN_RX = r"Bolet[ií]n\s+Oficial\s+de\s+la\s+Provincia\s+de\s+Huelva"
+    BASE = "https://s2.diphuelva.es"
+
+    def anuncios(self, fecha: datetime.date, numero: int | None, get: Callable[[str], bytes]) -> list[dict]:
+        # tipo 2 = «búsqueda por calendario».
+        datos = json.loads(self.enviar(f"{self.BASE}/lib/bope/anuncios_bop/ajaxAnuncios.php", f"tipo=2&fecha={fecha:%Y-%m-%d}", get))
+        if not datos.get("TieneAnuncios") or (datos.get("fecha_publicacion") or "")[:10] != fecha.isoformat():
+            return []                                  # sin boletín ese día
+        out = []
+        for a in datos.get("Anuncios") or []:
+            doc = a.get("documento") or ""
+            if doc and (a.get("fecha_publicacion") or fecha.isoformat())[:10] == fecha.isoformat():
+                out.append({"organismo": _limpio(a.get("entidad_anunciante") or ""), "titulo": _limpio(a.get("titulo") or ""),
+                            "id": f"BOPH-{a.get('id_anuncio')}", "url": f"{self.BASE}/portalweb/bope/anuncios/{doc}"})
+        return out
+
+    @staticmethod
+    def enviar(url: str, cuerpo: str, get: Callable[[str], bytes]) -> bytes:
+        """El servicio solo atiende formularios (POST). Con otro `get` (pruebas), se le pasa todo en la dirección."""
+        if get is not cido.descargar:
+            return get(f"{url}?{cuerpo}")
+        req = urllib.request.Request(url, data=cuerpo.encode(), headers={**cido.UA, "Referer": f"{Huelva.BASE}/servicios/bope_web/UltimoBop"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.read(8_000_000)
+
+    def texto(self, d: dict, get: Callable[[str], bytes]) -> str:
+        return _sin_margenes(cido.texto_pdf(get(d["url"])))
+
+
 class Canarias:
     """Las Palmas y Santa Cruz de Tenerife: solo publican el boletín entero en un PDF. Su sumario da
     el organismo, el título y la página de cada anuncio; con eso se recorta el texto de cada uno."""
@@ -302,6 +337,7 @@ coruna = Coruna()
 toledo = Toledo()
 gipuzkoa = Gipuzkoa()
 caceres = Caceres()
+huelva = Huelva()
 las_palmas = Canarias("Las Palmas", "Las\\s+Palmas", "https://www.boplaspalmas.net/nbop2")
 tenerife = Canarias("Santa Cruz de Tenerife", "Santa\\s+Cruz\\s+de\\s+Tenerife", "https://www.bopsantacruzdetenerife.es/bopsc2")
-TODOS = (sevilla, granada, coruna, toledo, gipuzkoa, caceres, las_palmas, tenerife)
+TODOS = (sevilla, granada, coruna, toledo, gipuzkoa, caceres, huelva, las_palmas, tenerife)
