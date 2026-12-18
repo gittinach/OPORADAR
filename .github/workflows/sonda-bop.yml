@@ -1,0 +1,23 @@
+name: Sonda BOP (temporal)
+
+on:
+  push:
+    branches: [claude/project-thread-4dq7ev]
+    paths: [exploracion/sonda.py, .github/workflows/sonda-bop.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 exploracion/sonda.py
+      - name: Guardar muestras en la rama
+        run: |
+          git config user.name "OpoRadar Bot"
+          git config user.email "bot@oporadar.local"
+          git add exploracion/muestras
+          git commit -m "Sonda BOP: muestras" || echo "sin cambios"
+          git push
