@@ -1,7 +1,7 @@
 """Sonda temporal (5): portadas de los BOP de Sevilla, Huelva, A Coruña y Granada."""
 import json, os, re, urllib.request, urllib.parse
 
-OUT = "exploracion/m6"
+OUT = "exploracion/m7"
 os.makedirs(OUT, exist_ok=True)
 UA = {"User-Agent": "Mozilla/5.0 (compatible; oporadar/1.0; +https://github.com/gittinach/oporadar)"}
 info = {}
@@ -27,19 +27,18 @@ def get(nombre, url, limite=2_000_000):
 
 
 URLS = {
-    "sev_dia.html": "https://bopsevilla.dipusevilla.es/publica/consulta-de-bops/buscador/BOP-23-10-2026/",
-    "gra_dia.html": "https://bop.dipgra.es/publica/consulta-de-bops/buscador/BOP-16-11-2026/",
-    "hue_jsp.html": "https://sede.diphuelva.es/opencms/system/modules/gsede/elements/contenido/BOP.jsp",
-    "cor_dia2.html": "https://bop.dacoruna.gal/bopportal/cambioBoletin?fechaInput=15/10/2026",
+    "sev_det.html": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-generales-y-especificas-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Asesor-Juridico-del-Centro-Municipal-de-Informacion-a-la-Mujer-vacante-en-la-plantilla-de-personal/",
+    "gra_det.html": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/DELEGACION-DE-LA-ALCALDIA-PARA-CELEBRACION-DE-MATRIMONIO-CIVIL-EXPTE5835-2026/",
 }
 for n, u in URLS.items():
     get(n, u)
 json.dump(info, open(f"{OUT}/info.json", "w"), indent=1, ensure_ascii=False)
 
-import html as _h
-t = open(f"{OUT}/cor_dia2.html", encoding="utf-8", errors="replace").read() if os.path.exists(f"{OUT}/cor_dia2.html") else ""
-i = t.find("Oleiros")
-m = re.findall(r'href = "(\d{4}_\d+\.html)"', t[i:i + 6000] if i > 0 else t)
-if m:
-    get("cor_anuncio.html", "https://bop.dacoruna.gal/bopportal/publicado/2026/10/15/" + m[0])
+
+for n in ("sev_det.html", "gra_det.html"):
+    if os.path.exists(f"{OUT}/{n}"):
+        t = open(f"{OUT}/{n}", encoding="utf-8", errors="replace").read()
+        base = "https://bopsevilla.dipusevilla.es" if n.startswith("sev") else "https://bop.dipgra.es"
+        for k, u in enumerate([x for x in sorted(set(re.findall(r'(?:href|src)="([^"]+\.(?:pdf|xml)[^"]*)"', t))) if "sumario" not in x.lower()][:3]):
+            get(f"{n[:3]}_adj{k}", u if u.startswith("http") else base + u, 600_000)
 json.dump(info, open(f"{OUT}/info.json", "w"), indent=1, ensure_ascii=False)
