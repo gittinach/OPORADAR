@@ -1,0 +1,30 @@
+{
+ "boib_mes10.html": {
+  "url": "https://www.caib.es/eboibfront/es/2026/mes/10",
+  "final": "https://www.caib.es/eboibfront/es/2026/mes/10",
+  "status": 200,
+  "tipo": "text/html;charset=UTF-8",
+  "bytes": 60080
+ },
+ "boib_rss.xml": {
+  "url": "https://www.caib.es/eboibfront/indexrss.do?lang=es",
+  "final": "https://www.caib.es/eboibfront/indexrss.do?lang=es",
+  "status": 200,
+  "tipo": "application/rss+xml; charset=UTF-8",
+  "bytes": 5825
+ },
+ "bocm_home.html": {
+  "url": "https://www.bocm.es/",
+  "final": "https://www.bocm.es/",
+  "status": 200,
+  "tipo": "text/html; charset=utf-8",
+  "bytes": 849829
+ },
+ "bocm_dia.html": {
+  "url": "https://www.bocm.es/node/968004",
+  "final": "https://www.bocm.es/node/968004",
+  "status": 200,
+  "tipo": "text/html; charset=utf-8",
+  "bytes": 25404
+ }
+}
