@@ -1,0 +1,157 @@
+El Centre de Ciència i Tecnologia Forestal de Catalunya (CTFC) és un centre de recerca adscrit a la Generalitat de
+Catalunya, i s’hi relaciona mitjançant el Departament competent en matèria de boscos.
+
+És un centre CERCA i està acreditat com agent TECNIO per la Generalitat (desenvolupador de tecnologia públic).
+
+
+
+Tècnic/a especialista en transferència i anàlisi de dades -
+              Sistema integrat de Gestió
+Referencia: 26-12-00060
+
+El Centre de Ciència i Tecnologia Forestal de Catalunya (CTFC) busca un/a Tècnic/a especialista
+KTT D+I N2 en transferència i anàlisi de dades per incorporar-se a l'equip de Noves Tecnologies
+(grup de Desenvolupaments). També, haurà d'assumir la responsabilitat de la implementació i
+el seguiment del Sistema Integrat de Gestió del CTFC.
+
+El Centre de Ciència i Tecnologia Forestal de Catalunya (CTFC), situat a Solsona (Prepirineu, a
+120 km de Barcelona), Espanya, compta amb aproximadament 200 treballadors, produeix més
+de 120 articles científics anuals i té un pressupost aproximat de 12 milions d’euros anuals.
+L’activitat de recerca del CTFC s’organitza al voltant de quatre programes: Gestió Forestal
+Multifuncional, Dinàmica del Paisatge i Planificació, Gestió i Conservació de la Biodiversitat, i
+Bioeconomia, Salut i Governança. Es pot trobar més informació institucional a: www.ctfc.cat
+
+
+CARACTERÍSTIQUES DEL CONTRACTE
+
+  1. Incorporació a partir de gener de 2027
+  2. Contracte laboral: indefinit cientificotècnic, amb vigència prevista fins al 31 de desembre
+     de 2027 (amb possibilitat de continuïtat).
+  3. Jornada laboral completa: 37’5 hores setmanals en horari flexible.
+  4. Lloc de treball: Solsona (Solsonès) amb possibilitat de teletreball segons conveni.
+  5. Retribució: En funció de les categories laborals del CTFC, el salari brut anual s'ajustarà a la
+     funció prevista i al perfil específic de la persona seleccionada (qualificacions i experiència).
+     Rang salarial brut anual orientatiu: 27.000–29.000 €.
+  6. La persona seleccionada formarà part de l'equip de noves tecnologies (Grup de
+     desenvolupament) i s'espera que col·labori estretament amb l'equip i amb els diferents
+     Investigadors/es Principals (IPs) del CTFC.
+
+FUNCIONS ESPECÍFIQUES DEL LLOC DE TREBALL
+
+  1. Executar projectes de transferència tecnològica vinculats a la gestió, l'anàlisi, la
+     visualització i la difusió d'informació geogràfica i ambiental, contribuint al
+     desenvolupament de solucions tecnològiques aplicades als àmbits forestal, territorial i de
+     recerca.
+  2. Gestionar, mantenir i actualitzar les dades i els continguts de l'Observatori Forestal Català,
+     i altres observatoris i plataformes d'informació del CTFC.
+  3. Desenvolupar, administrar i mantenir aplicacions web, visors cartogràfics i eines de
+     consulta i visualització de dades, mitjançant tecnologies SIG i plataformes de publicació
+     d'informació geogràfica.
+ 4. Assumir la responsabilitat de la implementació i el seguiment del Sistema Integrat de
+    Gestió del CTFC-Sistemes de Qualitat i Medi Ambient (ISOS 14001/2026, 9001/2026,
+    ISO/IEC 17025/2017, EMAS)
+
+REQUISITS NECESSARIS
+
+ 1. Grau en Geografia, Geologia, Ciències Ambientals, Enginyeria Forestal o similars.
+ 2. Experiència en l'ús de sistemes d'informació geogràfica (SIG) i eines de gestió, anàlisi i
+    edició de dades geoespacials, especialment ArcGIS i QGIS.
+ 3. Experiència en el desenvolupament, la gestió i el manteniment d'entorns web per a la
+    consulta, visualització i publicació de dades geogràfiques, especialment mitjançant ArcGIS
+    Online i ArcGIS Enterprise.
+ 4. Coneixements de gestió i desenvolupament de continguts web amb WordPress i
+    complements de visualització de dades, com ara wpDataTables o eines similars.
+ 5. Coneixement i experiència demostrable en Sistemes Integrats de Gestió (qualitat i medi
+    ambient).
+ 6. Experiència laboral prèvia en administració pública i/o centres de recerca.
+ 7. Domini de català, castellà i anglès, tant parlat com escrit.
+ 8. Disponibilitat d'incorporació immediata.
+ 9. Domini de les eines ofimàtiques i col·laboratives de Microsoft 365.
+
+CONDICIONS VALORABLES
+
+ 1. Màster oficial relacionat en l'àmbit de Ciències de la Terra (forestal, geogràfic, ambiental,
+    o similars).
+ 2. Coneixements bàsics en programació i automatització de processos SIG amb R i Python.
+ 3. Coneixements bàsics de processament de dades topogràfiques per a realització de models
+    3D.
+ 4. Experiència en control metrològic d'equips de laboratori, inclosa la realització de
+    calibratges interns.
+ 5. Experiència en la preparació, el seguiment i la participació en auditories internes i
+    externes de sistemes de gestió.
+ 6. Coneixement d'altres idiomes (alemany, italià, francès, etc.).
+
+
+COMPETÈNCIES/HABILITATS
+
+   1.   Treball en equip.
+   2.   Pensament crític i atenció al detall.
+   3.   Capacitat de planificació i organització.
+   4.   Orientació a resultats.
+   5.   Flexibilitat i adaptació.
+   6.   Iniciativa i proactivitat.
+   7.   Disponibilitat per viatjar ocasionalment dins l'àmbit estatal i/o internacional.
+CONTACTE
+
+Centre de Ciència i Tecnologia Forestal de Catalunya
+Crta. de St. Llorenç de Morunys, km 2 (direc. Port del Comte)
+25280 Solsona
+Tel. (+34) 973 48 17 52
+E-mail: borsa.treball@ctfc.cat
+https://ctfc.cat/
+https://ctfc.cat/transparencia.php
+
+
+El CTFC garanteix un procés de selecció obert, transparent i basat en mèrits (OTM-R) a totes les
+candidatures registrades, evitant així qualsevol biaix de gènere, origen, edat, ideologia o altres
+                          circumstàncies que puguin ser discriminatòries.
+  Política d'integració: Es prioritzaran les candidatures d' aquelles persones que comptin amb
+  una discapacitat reconeguda i acreditada igual o superior al 33%, sempre que la discapacitat
+                      sigui compatible amb l' adequat acompliment del lloc.
+
+
+
+PROCÉS i CRITERIS DE SELECCIÓ
+
+El procés de selecció es durà a terme mitjançant un doble procediment, amb una primera fase
+adreçada prioritàriament a persones provinents de les entitats del consorci, atesa la naturalesa
+del lloc de treball, i en la segona fase amb la resta de candidats que hagin fet la sol·licitud de
+forma correcta i dins el termini estipulat:
+
+        •Admissió de candidatures:
+        Les persones candidates hauran d’enviar un currículum i una carta de motivació, a
+        www.ctfc.cat/registre.php, en un termini fins el 11 de gener de 2027 a les 14:00h.,
+        indicant el codi de referencia de l’oferta. No s’acceptaran sol·licituds referides a un altre
+        portal, que no sigui la pròpia borsa de treball del CTFC i/o les sol·licituds que es rebin a
+        través del SOC i amb les instruccions que figuren en la mateixa.
+
+El lloc objecte de convocatòria podrà ser declarat desert si l’òrgan de selecció considera que,
+malgrat l’existència de persones candidates que reuneixin els requisits mínims exigits, cap és
+considerada adient al lloc.
+                              Calendari Orientatiu
+15 dies laborables                       Publicació i difusió de la plaça oferta: web
+                                         CTFC, Oficina SOC i/o altres canals de difusió.
+2 dies laborables següents               Preselecció: determinació del compliment
+                                         dels requisits mínimes de la oferta i de les
+                                         condicions valorables.
+
+                                         Enviament Mail informatiu als CV no aptes
+                                         per a continuar en el procés.
+2 dies laborables següents               Celebració comitè de selecció: Entrevista a les
+                                         persones candidates aptes seleccionats.
+
+                                         Acta Comitè de Selecció amb el nom de la
+                                         persona seleccionada i els motius per als que
+                                         s’ha seleccionat. Publicació a la borsa de
+                                         treball del CTFC la resolució identificant la
+                                         persona elegida.
+
+                                         Enviament Mail informatiu als CV aptes
+                                         entrevistats no seleccionats.
+1 dia laboral següent                    Enviament a Recursos Humans de la
+                                         documentació oficial necessària per a
+                                         tramitar el contracte de treball, i coordinació
+                                         amb la data d’inici del contracte.
+
+Gener 2027 (aproximadament)              Inici del contracte.
+

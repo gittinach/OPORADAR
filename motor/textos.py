@@ -65,7 +65,10 @@ def numero_desde_texto(texto: str) -> int | None:
 
 
 def euros_desde_texto(texto: str) -> float | None:
-    """«15,57 euros», «32,00 €», «1.200 euros» → importe. None si no hay importe en euros."""
+    """«15,57 euros», «32,00 €», «1.200 euros», «41.35€» → importe. None si no hay importe en euros."""
+    punto = re.search(r"(?<![\d.,])(\d{1,3})\.(\d{2})\s*(?:euros?|€)", texto or "", re.I)
+    if punto:  # punto decimal (frecuente en bases catalanas): «41.35€»
+        return round(int(punto.group(1)) + int(punto.group(2)) / 100, 2)
     m = re.search(r"(\d{1,3}(?:\.\d{3})*|\d+)(?:,(\d{1,2}))?\s*(?:euros?|€)", texto or "", re.I)
     if not m:
         return None
