@@ -127,14 +127,15 @@ def emparejar_puestos(puestos: list[dict], candidatas: list[dict]) -> list[tuple
     return parejas
 
 
-def texto_pdf(datos: bytes) -> str:
-    """Texto de un PDF con pdftotext (poppler-utils). Cadena vacía si no se puede."""
+def texto_pdf(datos: bytes, layout: bool = True) -> str:
+    """Texto de un PDF con pdftotext (poppler-utils). Cadena vacía si no se puede.
+    Sin `layout` sale en orden de lectura, que es lo que hace falta si la página va a dos columnas."""
     if not datos.startswith(b"%PDF") or not shutil.which("pdftotext"):
         return ""
     with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
         f.write(datos)
         f.flush()
-        r = subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, timeout=120)
+        r = subprocess.run(["pdftotext", *(["-layout"] if layout else []), f.name, "-"], capture_output=True, timeout=180)
     return r.stdout.decode("utf-8", "replace")
 
 

@@ -1,61 +1,41 @@
-"""Sonda temporal (18): estructura de los PDF de Canarias y vigilante."""
-import datetime, json, os, subprocess, sys, tempfile
+"""Sonda temporal (19): Canarias (PDF entero recortado por el sumario) sobre una copia del registro."""
+import re, datetime, json, os, shutil, sqlite3, sys
 sys.path.insert(0, ".")
-from motor.fuentes import bop, cido
-from motor import vigilante
+from motor.fuentes import bases, bop, cido
 
-OUT = "exploracion/m18"
+OUT = "exploracion/m19"
 os.makedirs(OUT, exist_ok=True)
-salida = {}
+shutil.copy("datos/registro.sqlite", "/tmp/copia.sqlite")
+c = sqlite3.connect("/tmp/copia.sqlite")
+c.row_factory = sqlite3.Row
+vistos, salida = [], {}
 
 
-def get(url, limite=60_000_000):
-    return cido.descargar(url, limite)
-
-
-def raw(pdf, *args):
-    with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
-        f.write(pdf); f.flush()
-        return subprocess.run(["pdftotext", *args, f.name, "-"], capture_output=True, timeout=180).stdout.decode("utf-8", "replace")
-
-
-def corta(t, n=4500):
-    return t[:n]
-
-for nombre, url in (("tf-18-11", "https://www.bopsantacruzdetenerife.es/boletines/2026/18-11-26/18-11-26.pdf"),
-                    ("tf-16-11", "https://www.bopsantacruzdetenerife.es/boletines/2026/16-11-26/16-11-26.pdf"),
-                    ("lp-4-12", "https://www.boplaspalmas.net/boletines/2026/4-12-26/4-12-26.pdf"),
-                    ("lp-26-10", "https://www.boplaspalmas.net/boletines/2026/26-10-26/26-10-26.pdf")):
+def get(url, limite=8_000_000):
     try:
-        pdf = get(url)
-        for modo, args in (("layout", ["-layout"]), ("raw", [])):
-            if modo == "raw" and nombre.startswith("lp"):
-                continue
-            pags = raw(pdf, *args).split("\f")
-            salida[f"{nombre} {modo} paginas"] = len(pags)
-            with open(f"{OUT}/{nombre}-{modo}.txt", "w", encoding="utf-8") as f:
-                for i in list(range(0, 5)) + list(range(max(5, len(pags) - 5), len(pags))):
-                    f.write(f"\n=====PAG {i}=====\n" + corta(pags[i]))
-            if nombre.startswith("lp"):
-                e = bop.las_palmas.sumario(pags)
-                d = bop.Canarias.numeros_de_pagina(pags)
-                salida[nombre + " sumario"] = [[x["organismo"], x["registro"], x["titulo"][:90], x["pagina"], d.get(x["pagina"])] for x in e]
-                with open(f"{OUT}/{nombre}-layout.txt", "a", encoding="utf-8") as f:
-                    for i in range(5, 9):
-                        f.write(f"\n=====PAG {i}=====\n" + corta(pags[i]))
-            else:
-                # dónde hay «ANUNCIO» + números en el modo raw
-                import re
-                marcas = []
-                for i, p in enumerate(pags):
-                    for m in re.finditer(r"\n\s*ANUNCIO[^\n]*\n\s*(\d{3,5})\s+(\d{5,8})\s*\n([^\n]*\n[^\n]*)", p):
-                        marcas.append([i, m.group(1), m.group(2), m.group(3)[:120]])
-                salida[f"{nombre} {modo} marcas"] = [len(marcas)] + marcas[:25]
+        d = cido.descargar(url, limite)
+        vistos.append({"url": url, "bytes": len(d)})
+        return d
     except Exception as e:  # noqa: BLE001
-        salida[nombre] = repr(e)
+        vistos.append({"url": url, "error": repr(e)})
+        raise
 
-try:
-    salida["vigilante"] = vigilante.vigilar(datetime.date.today(), None, get)
-except Exception as e:  # noqa: BLE001
-    salida["vigilante"] = repr(e)
+
+for b, f in ((bop.las_palmas, datetime.date(2026, 12, 4)), (bop.tenerife, datetime.date(2026, 11, 18))):
+    try:
+        a = b.anuncios(f, None, get)
+        salida["diag " + b.NOMBRE] = [{k: (v if k != "texto" else [len(v), v[:160], v[-160:]]) for k, v in x.items()} for x in a]
+        for x in a[:60]:
+            if re.search("plaza|selectiv", x["titulo"]):
+                open(f"{OUT}/{x['id']}.txt", "w", encoding="utf-8").write(x["texto"][:3000] + "\n.....\n" + x["texto"][-2500:])
+    except Exception as e:  # noqa: BLE001
+        salida["diag " + b.NOMBRE] = repr(e)
+    try:
+        cuenta = bases.enriquecer(c, b, get=get)
+    except Exception as e:  # noqa: BLE001
+        cuenta = {"error": repr(e)}
+    c.commit()
+    salida[b.NOMBRE] = {"cuenta": cuenta, "fichas": bases.informe(c, b.NOMBRE)}
+    print(b.NOMBRE, json.dumps({k: v for k, v in cuenta.items() if k != "motivos"}, ensure_ascii=False))
+salida["descargas"] = vistos
 json.dump(salida, open(f"{OUT}/informe.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

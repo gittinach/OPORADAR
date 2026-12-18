@@ -181,9 +181,8 @@ class Canarias:
     el organismo, el título y la página de cada anuncio; con eso se recorta el texto de cada uno."""
 
     VERSION = "bop@1"
-    ENTRADA_RX = re.compile(r"^\s{0,12}(\d{4,8})\s+(\S.*)$")
-    FIN_RX = re.compile(r"^(.*?)\s*\.{3,}\s*(\d{3,6})\s*$")
-    SECCION_RX = re.compile(r"^(?:[IVX]+\.\s|SUMARIO|N[ÚU]MERO|REGISTRO|P[ÁA]GINA|A[ÑN]O\s|BOLET[ÍI]N\s|GOBIERNO\s)")
+    ENTRADA_RX = re.compile(r"^\s{0,5}(\d{4,8}[A-Z]?)\s+(\S.*)$")
+    FIN_RX = re.compile(r"^(.*?)\s*\.{3,}\s*(\d{3,6})?\s*$")
 
     def __init__(self, nombre: str, provincia_rx: str, base: str):
         self.NOMBRE = f"BOP {nombre}"
@@ -191,31 +190,35 @@ class Canarias:
         self.base = base
 
     def sumario(self, paginas: list[str]) -> list[dict]:
-        """Entradas del sumario del PDF: organismo, registro, título y página."""
-        out, organismo, abierta = [], "", None
-        for linea in "\n".join(paginas[:8]).split("\n"):
-            t = linea.strip()
-            if not t:
-                continue
-            m = self.ENTRADA_RX.match(linea)
-            if m and not abierta:
-                abierta = {"organismo": organismo, "registro": m.group(1), "titulo": m.group(2).strip()}
-            elif abierta:
-                abierta["titulo"] += " " + t
-            elif t == t.upper() and len(t) > 8 and not self.SECCION_RX.match(t) and re.search(r"[A-ZÁÉÍÓÚÑ]{4}", t):
-                organismo = t
-                continue
-            else:
-                if out:
-                    break          # texto corrido después de la última entrada: se acabó el sumario
-                continue
-            fin = self.FIN_RX.match(abierta["titulo"])
-            if fin:
-                abierta["titulo"], abierta["pagina"] = fin.group(1).strip(), int(fin.group(2))
-                out.append(abierta)
-                abierta = None
-            elif len(abierta["titulo"]) > 900:
-                abierta = None
+        """Entradas del sumario del PDF (texto con maquetación): organismo, registro, título y página.
+        El sumario ocupa las primeras páginas; se acaba en la primera que no trae ninguna entrada."""
+        out, organismo = [], ""
+        for pagina in paginas[:12]:
+            antes, abierta = len(out), None
+            for linea in pagina.split("\n"):
+                t = linea.strip()
+                if not t:
+                    continue
+                m = self.ENTRADA_RX.match(linea)
+                if m:              # el registro va pegado al margen; las líneas de continuación, sangradas
+                    abierta = {"organismo": organismo, "registro": m.group(1), "titulo": m.group(2).strip()}
+                elif abierta:
+                    abierta["titulo"] += " " + t
+                else:
+                    if (t == t.upper() and len(t) > 8 and not re.match(r"[IVX]+\.\s", t)
+                            and re.search(r"[A-ZÁÉÍÓÚÑ]{4}", t) and not re.search(r"\.{3}|BOLET[ÍI]N|SUMARIO", t)):
+                        organismo = t
+                    continue
+                fin = self.FIN_RX.match(abierta["titulo"])
+                if fin:
+                    if fin.group(2):
+                        abierta["titulo"], abierta["pagina"] = fin.group(1).strip(), int(fin.group(2))
+                        out.append(abierta)
+                    abierta = None
+                elif len(abierta["titulo"]) > 900:
+                    abierta = None
+            if len(out) == antes:
+                break
         return out
 
     @staticmethod
@@ -241,9 +244,13 @@ class Canarias:
             pdf = get(url, 60_000_000)
         except TypeError:
             pdf = get(url)
-        paginas = cido.texto_pdf(pdf).split("\f")
-        entradas = self.sumario(paginas)
-        donde = self.numeros_de_pagina(paginas)
+        maquetadas = cido.texto_pdf(pdf).split("\f")
+        entradas = self.sumario(maquetadas)
+        donde = self.numeros_de_pagina(maquetadas)
+        # El cuerpo, en orden de lectura: hay páginas a dos columnas que con maquetación salen mezcladas.
+        paginas = cido.texto_pdf(pdf, layout=False).split("\f")
+        if len(paginas) != len(maquetadas):
+            return []
         out = []
         for k, e in enumerate(entradas):
             ini = donde.get(e["pagina"])

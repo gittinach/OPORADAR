@@ -21,7 +21,7 @@ from ..textos import normalizar, sin_tildes
 from . import cido
 
 GENERICAS = cido.GENERICAS | {"madrid", "illes", "balears", "mancomunidad", "municipal", "ayuntamiento", "consejo",
-                              "consell", "insular", "concello", "excmo", "excelentisimo", "ilustre", "iltre", "muy"}
+                              "consell", "insular", "concello", "excmo", "excelentisimo", "ilustre", "iltre", "muy", "villa"}
 CONVOCA_RX = re.compile(r"bases|convocatoria|proceso\s+selectivo|procesos\s+selectivos|ofertas?\s+de\s+empleo"
                         r"|oposici[oó]n|concurso|pla[zc]as?\b|prazas?\b|selecci[oó]n", re.I)
 OTRO_ACTO_RX = re.compile(r"nombramiento|lista\s+(?:provisional|definitiva)|admitidos|tribunal\s+calificador"
