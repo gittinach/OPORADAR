@@ -1,0 +1,353 @@
+{
+ "diag BOP Ciudad Real": [
+  33,
+  1,
+  [
+   "Diputación Provincial de Ciudad Real",
+   "Extracto de la Convocatoria de ayudas para el programa \"La Diputación en tu colegio 2027\".",
+   0
+  ],
+  [
+   "Ayuntamiento de La Solana",
+   "Bases de la convocatoria para la provisión de una plaza de Técnico/a de RRHH, funcionario/a de carrera. OEP. e",
+   0
+  ]
+ ],
+ "BOP Ciudad Real": {
+  "cuenta": {
+   "fichas": 7,
+   "con_bases": 4,
+   "tasa": 4,
+   "sin_tasa": 0,
+   "fallos": 0,
+   "motivos": {
+    "organismo sin anuncios ese día": [
+     "Ayuntamiento de Alcázar, Patronato Municipal de Cultura (Ciudad Real) | 2026-11-05 | ['Oficial/a'] | []"
+    ],
+    "sin un anuncio claro que nombre el puesto": [
+     "Ayuntamiento de Almodóvar del Campo (Ciudad Real) | 2026-11-16 | ['Técnico/a psicólogo/a del Área Psicológica del Centro de la Mujer a tiempo parcial'] | ['Bases de la convocatoria para proveer, mediante oposición libre, una p']",
+     "Ayuntamiento de Puebla de Don Rodrigo (Ciudad Real) | 2026-12-01 | ['Guarda Rural'] | ['Bases de la convocatoria para la provisión de una plaza de Guarda Rura']"
+    ]
+   }
+  },
+  "fichas": [
+   {
+    "organismo": "Diputación Provincial de Ciudad Real",
+    "bases": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7878013",
+    "titulo": "Convocatoria y bases del proceso selectivo para la cobertura, mediante procedimiento de concurso-oposición y sistema general de acceso libre, de dos plazas de Economista.",
+    "inicio": "BOP Número 218 · miércoles, 11 de noviembre de 2026 · 10822\nCiudad Real\nadministración local\nDIPUTACIÓN PROVINCIAL\nSERVICIO DE PERSONAL\nANUNCIO\nMediante acuerdo adoptado por la Junta de Gobierno de esta Excma. Diputación Provincial, en\nsesión ordinaria celebrada el día 03 de noviembre de 2026 (parti",
+    "puestos": [
+     "Economista"
+    ],
+    "tasa": {
+     "valor": 25.0,
+     "confianza": "verificado",
+     "cita": "tasa por participación en procesos selectivos, que se fija en la can -\ntidad de 25,00 euros",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Ciudad Real, Patronato Municipal de Deportes",
+    "bases": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7874477",
+    "titulo": "Bases para la cobertura en propiedad de una plaza de Ayudante de Instalaciones Deportivas, mediante concurso-oposición, en turno libre.",
+    "inicio": "BOP Número 217 · martes, 10 de noviembre de 2026 · 10584\nCiudad Real\nadministración local\nAYUNTAMIENTOS\nCIUDAD REAL\nPATRONATO MUNICIPAL DE DEPORTES\nBases para cubrir en propiedad una plaza de Ayudante de Instalaciones Deportivas, Grupo C, Sub -\ngrupo C2, mediante concurso-oposición en turno libre.\nP",
+    "puestos": [
+     "Ayudante de Instalaciones Deportivas"
+    ],
+    "tasa": {
+     "valor": 10.0,
+     "confianza": "verificado",
+     "cita": "tasa a satisfacer para este proceso selectivo es de 10 euros",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Alcolea de Calatrava (Ciudad Real)",
+    "bases": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7912426",
+    "titulo": "Bases de la convocatoria del proceso selectivo para la provisión de una plaza de Coordinador/a Técnico/a de la Universidad Popular, Digitalización y Soporte Informático.",
+    "inicio": "BOP Número 229 · jueves, 26 de noviembre de 2026 · 11367\nCiudad Real\nadministración local\nAYUNTAMIENTOS\nALCOLEA DE CALATRAVA\nANUNCIO\nAprobación de las bases y convocatoria del proceso selectivo para la provisión de una plaza de\nCoordinador/a Técnico/a de la Universidad Popular, Digitalización y Sopo",
+    "puestos": [
+     "Coordinador/a Técnico/a de la Universidad Popular, Digitalización y Soporte Informático"
+    ],
+    "tasa": {
+     "valor": 25.0,
+     "confianza": "verificado",
+     "cita": "tasa aplicable al grupo B asciende a 25 euros",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Campo de Criptana (Ciudad Real)",
+    "bases": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7917661",
+    "titulo": "Bases del proceso selectivo para cubrir en propiedad cuatro plazas de Oficiales Jardineros como personal laboral fijo, mediante sistema de concurso-oposición por turno libre.",
+    "inicio": "BOP Número 231 · lunes, 30 de noviembre de 2026 · 11433\nCiudad Real\nadministración local\nAYUNTAMIENTOS\nCAMPO DE CRIPTANA\nANUNCIO\nEn cumplimiento de lo acordado por la Junta de Gobierno Local en sesión de fecha 25 de noviem -\nbre de 2026, se hace pública la siguiente convocatoria:\nBASES DEL PROCESO S",
+    "puestos": [
+     "Director/a del Centro de Atención a Discapacitados Intelectuales",
+     "Oficial/a de Jardinero/a"
+    ],
+    "tasa": {
+     "valor": 30.0,
+     "confianza": "verificado",
+     "cita": "derechos de examen, que se fijan en 30 €",
+     "extractor": "bop@1"
+    }
+   }
+  ]
+ },
+ "vigilante BOP Ciudad Real": {
+  "estado": "ok",
+  "detalle": "2026-12-18: 26 anuncios"
+ },
+ "diag BOP Alicante": [
+  39,
+  4,
+  [
+   "AYUNTAMIENTO ALICANTE",
+   "CONVOCATORIA CONCURSO DE MÉRITOS PROVISIÓN DE 1 DOTACIÓN PUESTO TRABAJO CONDUCTOR/A (106) DEL AYTO. DE ALICANT",
+   12670
+  ],
+  [
+   "AYUNTAMIENTO ALICANTE",
+   "CONVOCATORIA VARIOS PUESTOS DE TRABAJO DEL EXCMO AYUNTAMIENTO DE ALICANTE, POR EL SISTEMA DE LIBRE DESIGNACIÓN",
+   9071
+  ],
+  [
+   "AYUNTAMIENTO BENIDORM",
+   "EXTRACTO DEL ACUERDO DE LA JUNTA DE GOBIERNO LOCAL DE FECHA 19 DE OCTUBRE DE 2026 EN LA QUE SE RESOLVIÓ LA APR",
+   5212
+  ],
+  [
+   "AYUNTAMIENTO DÉNIA",
+   "LISTA PROVISIONAL PERSONAS ADMITIDAS Y EXCLUIDAS PROCESO SELECTIVO DE ARQUITECTO/A TÉCNICO/A, CONCURSO-OPOSICI",
+   5265
+  ],
+  [
+   "AYUNTAMIENTO DÉNIA",
+   "BASES Y CONVOCATORIA PROCESO SELECTIVO POR TURNO LIBRE CUATRO PLAZAS TRABAJADOR/A SOCIAL",
+   2050
+  ],
+  [
+   "AYUNTAMIENTO DÉNIA",
+   "BASES Y CONVOCATORIA PROCESO SELECTIVO UNA PLAZA DE AYUDANTE DE COCINA (OEP 2024), MEDIANTE CONCURSO-OPOSICIÓN",
+   2035
+  ],
+  [
+   "AYUNTAMIENTO DÉNIA",
+   "BASES Y CONVOCATORIA PROCESO SELECTIVO POR TURNO LIBRE 4 PLAZAS DE VIGILANTE DE INSTALACIONES MUSEOGRÁFICAS",
+   2058
+  ],
+  [
+   "AYUNTAMIENTO IBI",
+   "SELECCIÓN ENTIDAD COLABORADORA BONOS CONSUMO IBI-2026.",
+   23590
+  ],
+  [
+   "AYUNTAMIENTO LA NUCÍA",
+   "PROCESO SELECTIVO DE OPOSICIÓN POR TURNO LIBRE PARA LA PROVISIÓN DE UNA PLAZA DE TÉCNICO DE FORMACIÓN Y DESARR",
+   983
+  ],
+  [
+   "AYUNTAMIENTO PEGO",
+   "PLAZA FUNCIONARIO DE CARRERA DE COORDINADOR DEPORTIVO DEL AYUNTAMIENTO DE PEGO POR CONCURSO-OPOSICIÓN LIBRE.",
+   49687
+  ],
+  [
+   "AYUNTAMIENTO PENÀGUILA",
+   "BASES REGULADORAS Y CONVOCATORIA DE LA CAMPAÑA DE FOMENTO DEL CONSUMO EN EL COMERCIO LOCAL DE PENÀGUILA MEDIAN",
+   5017
+  ],
+  [
+   "AYUNTAMIENTO SANT JOAN D´ALACANT",
+   "EDICTO APROBACIÓN BASES DEL PROCESO SELECTIVO DE TÉCNICO/A DE GESTIÓN TRIBUTARIA.",
+   59615
+  ]
+ ],
+ "BOP Alicante": {
+  "cuenta": {
+   "fichas": 15,
+   "con_bases": 9,
+   "tasa": 3,
+   "sin_tasa": 1,
+   "fallos": 0,
+   "motivos": {
+    "sin un anuncio claro que nombre el puesto": [
+     "Ayuntamiento de Torrevieja (Alicante/Alacant) | 2026-09-15 | ['Técnico/a Medio/a Informático/a Servicios de Tecnologías de la Información y la Comunicación'] | ['BASES Y CONVOCATORIA UNA PLAZA DE TÉCNICO/A MEDIO INFORMÁTICO SERVICIO', 'LISTA DEFINITIVA DE ADMITIDOS Y FECHA DE EXAMEN - 4 PLAZAS DE PSICÓLOG', 'APROBACIÓN Y APLICACIÓN DEL PROGRAMA DE GESTIÓN ÉTICA DE COLONIAS FELI']",
+     "Ayuntamiento de Almoradí (Alicante/Alacant) | 2026-10-23 | ['Administrativo/a'] | ['BASES Y CONVOCATORIA PROCESO SELECTIVO POR CONCURSO-OPOSICIÓN 3 PLAZAS', 'BASES Y CONVOCATORIA DE 1 PLAZA DE ADMINISTRATIVO/A POR TURNO LIBRE', 'BASES Y CONVOCATORIA PROCESO SELECTIVO POR PROMOCIÓN INTERNA DE 1 PLAZ', 'BASES Y CONVOCATORIA DE 1 PLAZA DE ARQUITECTO/A TÉCNICO/A, (TÉCNICO ME', 'LISTAS DEFINITIVAS DE ASPIRANTES ADMITIDOS Y EXCLUIDOS DEL PROCESO SEL']",
+     "Ayuntamiento de Pedreguer (Alicante/Alacant) | 2026-10-26 | ['Agente de la Policia Local'] | [\"CONVOCATÒRIA DEL PROCÉS DE LA PROVISIÓ EN PROPIETAT DE DUES PLACES D'A\"]"
+    ],
+    "organismo sin anuncios ese día": [
+     "Ayuntamiento de Alacant/Alicante (Alicante/Alacant) | 2026-05-22 | ['Ayudante de Talleres', 'Letrado/a Asesor/a Jurídico/a', 'Oficial/a de Talleres'] | []",
+     "Ayuntamiento de La Vila Joiosa/Villajoyosa, Organismo Autónomo Local Parra Conca (Alicante) | 2026-12-04 | ['Cuidador/a'] | []",
+     "Consorcio de Extinción de Incendios y Salvamento de Alicante (Alicante/Alacant) | 2024-05-28 | ['Bombero/a'] | []"
+    ]
+   }
+  },
+  "fichas": [
+   {
+    "organismo": "Ayuntamiento de Pego (Alicante/Alacant)",
+    "bases": "https://www.dip-alicante.es/bop2/pdftotal/2026/10/28_205/bop.pdf#page=117",
+    "titulo": "PLAZA FUNCIONARIO DE CARRERA DE COORDINADOR DEPORTIVO DEL AYUNTAMIENTO DE PEGO POR CONCURSO-OPOSICIÓN LIBRE.",
+    "inicio": "Boletín Oficial de la Provincia de Alicante\nNº 205 de 28/10/2026\nIII. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO PEGO\n8069\nPLAZA FUNCIONARIO DE CARRERA DE COORDINADOR DEPORTIVO DEL AYUNTAMIENTO DE\nPEGO POR CONCURSO-OPOSICIÓN LIBRE.\nANUNCIO\nPor Decreto de la Alcaldía-Presidencia de este Ayuntamiento se ha pro",
+    "puestos": [
+     "Coordinador/a de Deportes del Ayuntamiento de Pego"
+    ],
+    "tasa": {
+     "valor": 75.0,
+     "confianza": "verificado",
+     "cita": "derechos de examen por\nimporte de 75 €",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Almoradí (Alicante/Alacant)",
+    "bases": "https://www.dip-alicante.es/bop2/pdftotal/2026/10/23_202/bop.pdf#page=87",
+    "titulo": "BASES Y CONVOCATORIA DE 1 PLAZA DE ARQUITECTO/A TÉCNICO/A, (TÉCNICO MEDIO EN ARQUITECTURA) POR TURNO LIBRE",
+    "inicio": "Boletín Oficial de la Provincia de Alicante\nNº 202 de 23/10/2026\nIII. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO ALMORADÍ\n7876\nBASES Y CONVOCATORIA DE 1 PLAZA DE ARQUITECTO/A TÉCNICO/A, (TÉCNICO MEDIO EN\nARQUITECTURA) POR TURNO LIBRE\nEDICTO\nDª. María Gómez García, Alcaldesa-Presidenta del Excelentísimo Ayunt",
+    "puestos": [
+     "Arquitecto/a Técnico/a, (Técnico/a Medio en Arquitectura)",
+     "Operarios/as de Obras y Servicios Públicos"
+    ],
+    "tasa": {
+     "valor": 27.0,
+     "confianza": "verificado",
+     "cita": "derechos de\nexamen, que ascienden a 27,00 euros",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de L'Alfàs del Pi (Alicante/Alacant)",
+    "bases": "https://www.dip-alicante.es/bop2/pdftotal/2026/10/20_199/bop.pdf#page=75",
+    "titulo": "BASES ESPECÍFICAS Y CONVOCATORIA PROCESO SELECTIVO PARA PROVISIÓN EN PROPIEDAD DEL PUESTO TÉCNICO/A DE ADMINISTRACIÓN ESPECIAL CASA DE CULTURA",
+    "inicio": "Boletín Oficial de la Provincia de Alicante\nNº 199 de 20/10/2026\nIII. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO L´ALFÀS DEL PI\n8025\nBASES ESPECÍFICAS Y CONVOCATORIA PROCESO SELECTIVO PARA PROVISIÓN EN PROPIEDAD\nDEL PUESTO TÉCNICO/A DE ADMINISTRACIÓN ESPECIAL CASA DE CULTURA\nEDICTO\nExpediente BAS/650/2026\nPo",
+    "puestos": [
+     "Técnico/a de Administración Especial Casa de Cultura"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Santa Pola (Alicante/Alacant)",
+    "bases": "https://www.dip-alicante.es/bop2/pdftotal/2026/11/05_211/bop.pdf#page=188",
+    "titulo": "CONVOCATORIA Y BASES ESPECÍFICAS PARA LA PROVISIÓN DE 1 PLAZA DE TÉCNICO/A AUXILIAR DE MERCADO, MEDIANTE CONCURSO-OPOSICIÓN POR TURNO LIBRE.",
+    "inicio": "Boletín Oficial de la Provincia de Alicante\nNº 211 de 05/11/2026\nIII. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO SANTA POLA\n8249\nCONVOCATORIA Y BASES ESPECÍFICAS PARA LA PROVISIÓN DE 1 PLAZA DE TÉCNICO/A AUXILIAR\nDE MERCADO, MEDIANTE CONCURSO-OPOSICIÓN POR TURNO LIBRE.\nEDICTO\nBASES ESPECÍFICAS PARA LA PROVIS",
+    "puestos": [
+     "Operario/a de Electricidad",
+     "Técnico/a Auxiliar Mercado"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Santa Pola (Alicante/Alacant)",
+    "bases": "https://www.dip-alicante.es/bop2/pdftotal/2026/11/05_211/bop.pdf#page=210",
+    "titulo": "CONVOCATORIA Y BASES ESPECÍFICAS PARA LA PROVISIÓN DE 1 PLAZA DE OPERARIO/A DE ELECTRICIDAD, MEDIANTE CONCURSO-OPOSICIÓN POR TURNO LIBRE.",
+    "inicio": "Boletín Oficial de la Provincia de Alicante\nNº 211 de 05/11/2026\nIII. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO SANTA POLA\n8313\nCONVOCATORIA Y BASES ESPECÍFICAS PARA LA PROVISIÓN DE 1 PLAZA DE OPERARIO/A DE\nELECTRICIDAD, MEDIANTE CONCURSO-OPOSICIÓN POR TURNO LIBRE.\nEDICTO\nBASES ESPECÍFICAS PARA LA PROVISIÓN",
+    "puestos": [
+     "Operario/a de Electricidad",
+     "Técnico/a Auxiliar Mercado"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Crevillent (Alicante/Alacant)",
+    "bases": "https://www.dip-alicante.es/bop2/pdftotal/2026/11/13_217/bop.pdf#page=50",
+    "titulo": "ANUNCIO APROBACIÓN BASES ESPECÍFICAS Y CONVOCATORIA PROCESO SELECTIVO PARA LA PROVISIÓN TRES PLAZAS DE TÉCNICO/A ADMINISTRACIÓN GENERAL",
+    "inicio": "Boletín Oficial de la Provincia de Alicante\nNº 217 de 13/11/2026\nIII. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO CREVILLENT\n8814\nANUNCIO APROBACIÓN BASES ESPECÍFICAS Y CONVOCATORIA PROCESO SELECTIVO PARA LA\nPROVISIÓN TRES PLAZAS DE TÉCNICO/A ADMINISTRACIÓN GENERAL\nEDICTO\nDª. MÓNICA SAN EMETERIO GIL, Concejal",
+    "puestos": [
+     "Técnico/a de Administración General"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Calp (Alicante/Alacant)",
+    "bases": "https://www.dip-alicante.es/bop2/pdftotal/2026/10/19_198/bop.pdf#page=129",
+    "titulo": "APROBACIÓN BASES ESPECÍFICAS Y MODIFICACIÓN BASES CONV. 25/30, PROVISIÓN DEFINITIVA 1 PLAZA TÉCNICO/A DE PARTICIPACIÓN CIUDADANA.",
+    "inicio": "Boletín Oficial de la Provincia de Alicante\nNº 198 de 19/10/2026\nIII. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO CALP\n7270\nAPROBACIÓN BASES ESPECÍFICAS Y MODIFICACIÓN BASES CONV. 25/30, PROVISIÓN DEFINITIVA\n1 PLAZA TÉCNICO/A DE PARTICIPACIÓN CIUDADANA.\nEDICTO\nPor Decreto de la Cuarta Tenienta de Alcaldesa de",
+    "puestos": [
+     "Técnico/a de Participación Ciudadana"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Sant Joan d'Alacant (Alicante/Alacant)",
+    "bases": "https://www.dip-alicante.es/bop2/pdftotal/2026/10/20_199/bop.pdf#page=213",
+    "titulo": "EDICTO APROBACIÓN BASES INGENIERO TÉCNICO DE OBRAS PÚBLICAS",
+    "inicio": "Boletín Oficial de la Provincia de Alicante\nNº 199 de 20/10/2026\nIII. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO SANT JOAN D´ALACANT\n8023\nEDICTO APROBACIÓN BASES INGENIERO TÉCNICO DE OBRAS PÚBLICAS\nEDICTO\nDª. Julia Parra Aparicio, Concejala delegada de Personal del Ayuntamiento de Sant\nJoan d’Alacant, HACE S",
+    "puestos": [
+     "Ingeniero/a Técnico/a de Obras Públicas"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@2"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Elda, Instituto Municipal de Servicios Sociales de Elda (Alicante/Alacant)",
+    "bases": "https://www.dip-alicante.es/bop2/pdftotal/2026/02/27_40/bop.pdf#page=231",
+    "titulo": "CONVOCATORIA Y BASES ESPECIFICAS PARA PROVISIÓN EN PROPIEDAD 2 PLAZAS DE PROMOTOR/A DE IGUALDAD DE GENERO, MEDIANTE OPOSICIÓN, TURNO LIBRE",
+    "inicio": "Boletín Oficial de la Provincia de Alicante\nNº 40 de 27/02/2026\nIII. ADMINISTRACIÓN LOCAL\nINSTITUTO MUNICIPAL DE SERVICIOS SOCIALES ELDA\n1328\nCONVOCATORIA Y BASES ESPECIFICAS PARA PROVISIÓN EN PROPIEDAD 2 PLAZAS DE\nPROMOTOR/A DE IGUALDAD DE GENERO, MEDIANTE OPOSICIÓN, TURNO LIBRE\nANUNCIO\nPor Resoluc",
+    "puestos": [
+     "Promotor/a de Igualdad de Género"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Relleu (Alicante/Alacant)",
+    "bases": "https://www.dip-alicante.es/bop2/pdftotal/2025/12/02_230/bop.pdf#page=247",
+    "titulo": "CONVOCATORIA Y BASES PROCESO SELECTIVO DE UNA PLAZA DE LIMPIADOR/A DE EDIFICIOS E INSTALACIONES MUNICIPALES",
+    "inicio": "Boletín Oficial de la Provincia de Alicante\nNº 230 de 02/12/2025\nIII. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO RELLEU\n8782\nCONVOCATORIA Y BASES PROCESO SELECTIVO DE UNA PLAZA DE LIMPIADOR/A DE EDIFICIOS E\nINSTALACIONES MUNICIPALES\nANUNCIO\nCONVOCATORIA Y BASES PROCESO SELECTIVO DE UNA PLAZA DE LIMPIADOR/A D",
+    "puestos": [
+     "Operario/a de Limpieza de edificios e instalaciones municipales"
+    ],
+    "tasa": {
+     "valor": 150.0,
+     "confianza": "verificado",
+     "cita": "derechos de examen, para ser admitido, viene determinado en la\ncorrespondiente ordenanza fiscal reguladora de la tasa, en la cual se fija la cantidad de 150,00\neuros",
+     "extractor": "bop@1"
+    }
+   }
+  ]
+ },
+ "vigilante BOP Alicante": {
+  "estado": "fallo",
+  "detalle": "ningún boletín en los últimos días"
+ },
+ "ali index": [
+  200,
+  "https://www.dip-alicante.es/bop2/index.asp",
+  255,
+  "<html>\r\n<head>\r\n<meta http-equiv=\"refresh\" content=\"0;URL=http://www.ladipu.com/home2.aspx?evento=eventosweb|eventosweb.Eventos|GetXmlLaDipu&idsesion=&nemot=entrada&idioma=es&contextomenu=&opcionmenu=0\">\r\n<title></title>\r\n</head>\r\n<body>\r\n</body>\r\n</html>"
+ ],
+ "alb": "URLError(TimeoutError('timed out'))",
+ "alb http": "URLError(TimeoutError('timed out'))"
+}
