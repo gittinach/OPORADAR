@@ -56,7 +56,7 @@ def _pdf(d: dict, get: Callable[[str], bytes]) -> str:
 
 
 class Valencia:
-    """Valencia: buscador con fecha; cada anuncio tiene un PDF con dirección fija por nº de registro."""
+    """Valencia: calendario en la portada; cada anuncio tiene un PDF con dirección fija por nº de registro."""
 
     NOMBRE = "BOP Valencia"
     VERSION = "bop@1"
@@ -84,10 +84,12 @@ class Valencia:
         return out
 
     HAY_JS = "d => { const i = document.querySelector('.anuncio .info'); return !!i && i.innerText.includes(d); }"
+    # Día del calendario de la portada: enlace si ese día hubo boletín, texto suelto si no.
+    DIA_JS = """d => { for (const a of document.querySelectorAll('#calen_panel .ui-datepicker-calendar td a')) {
+        if (a.innerText.trim() == d) { a.click(); return true; } } return false; }"""
 
     def filas(self, fecha: datetime.date) -> list[list[str]]:
         dia = f"{fecha:%d/%m/%Y}"
-        campos = ("#filtroCalendarioIni_input", "#filtroCalendarioFin_input")
         pag = pagina()
 
         def quieta(ms: int = 500) -> None:
@@ -96,36 +98,20 @@ class Valencia:
             pag.wait_for_selector("#dlgStatusPortal_modal", state="hidden", timeout=90_000)
             pag.wait_for_timeout(ms)
 
-        def buscar(tecleando: bool) -> bool:
-            for campo in campos:
-                if tecleando:                                   # cada fecha tecleada lanza ya una búsqueda
-                    pag.click(campo, click_count=3)
-                    pag.keyboard.press("Control+A")
-                    pag.keyboard.press("Delete")
-                    pag.keyboard.type(dia, delay=50)
-                    pag.keyboard.press("Tab")
-                    quieta()
-                else:
-                    pag.eval_on_selector(campo, "(e, v) => { e.value = v; }", dia)
-            if any(pag.input_value(c) != dia for c in campos):
-                return False
-            pag.click("#buscarBtn")
-            quieta(1200)
-            try:
-                pag.wait_for_function(self.HAY_JS, arg=dia, timeout=15_000)
-                return True
-            except Exception:  # noqa: BLE001
-                return False
-
         try:
             pag.goto(self.BASE + "/", wait_until="networkidle", timeout=60_000)
             pag.click("a:text-is('CAS')")                       # títulos y organismos en castellano
             pag.wait_for_selector("button:has-text('Último boletín')")
             quieta()
-            if not buscar(False) and not buscar(True):
-                if all(pag.input_value(c) == dia for c in campos):
-                    return []                                   # la búsqueda se hizo y ese día no hubo boletín
-                raise RuntimeError("el buscador no aceptó la fecha")
+            # El buscador por fechas rechaza muchos días («Value is not valid»); el calendario no falla.
+            pag.select_option("#calen_panel select.ui-datepicker-year", str(fecha.year))
+            quieta()
+            pag.select_option("#calen_panel select.ui-datepicker-month", str(fecha.month - 1))
+            quieta()
+            if not pag.evaluate(self.DIA_JS, str(fecha.day)):
+                return []                                       # ese día no hubo boletín
+            quieta(1200)
+            pag.wait_for_function(self.HAY_JS, arg=dia)
             filas = pag.evaluate(self.LISTA_JS)
             total = re.search(r"de (\d+)\s*$", pag.inner_text(".ui-paginator-current >> nth=0").strip())
             if total and int(total.group(1)) > len(filas):
