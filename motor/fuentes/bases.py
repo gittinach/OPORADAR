@@ -94,7 +94,7 @@ def enriquecer(conn, boletin, hoy: datetime.date | None = None, get: Callable[[s
     for p in pendientes:
         textos = [r["texto"] for r in conn.execute(
             "SELECT d.texto FROM anuncio a JOIN documento d ON d.id=a.documento_id "
-            "WHERE a.proceso_id=? AND d.fuente='BOE' ORDER BY d.fecha", (p["id"],))]
+            "WHERE a.proceso_id=? AND d.fuente='BOE' ORDER BY d.fecha_pub", (p["id"],))]
         cit = [c for t in textos for c in citadas(t, boletin.BOLETIN_RX)]
         if not cit:
             continue
