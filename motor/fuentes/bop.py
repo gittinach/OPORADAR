@@ -176,10 +176,108 @@ class Caceres:
         return d.get("texto", "")
 
 
+class Canarias:
+    """Las Palmas y Santa Cruz de Tenerife: solo publican el boletín entero en un PDF. Su sumario da
+    el organismo, el título y la página de cada anuncio; con eso se recorta el texto de cada uno."""
+
+    VERSION = "bop@1"
+    ENTRADA_RX = re.compile(r"^\s{0,12}(\d{4,8})\s+(\S.*)$")
+    FIN_RX = re.compile(r"^(.*?)\s*\.{3,}\s*(\d{3,6})\s*$")
+    SECCION_RX = re.compile(r"^(?:[IVX]+\.\s|SUMARIO|N[ÚU]MERO|REGISTRO|P[ÁA]GINA|A[ÑN]O\s|BOLET[ÍI]N\s|GOBIERNO\s)")
+
+    def __init__(self, nombre: str, provincia_rx: str, base: str):
+        self.NOMBRE = f"BOP {nombre}"
+        self.BOLETIN_RX = rf"Bolet[ií]n\s+Oficial\s+de\s+la\s+Provincia\s+de\s+{provincia_rx}"
+        self.base = base
+
+    def sumario(self, paginas: list[str]) -> list[dict]:
+        """Entradas del sumario del PDF: organismo, registro, título y página."""
+        out, organismo, abierta = [], "", None
+        for linea in "\n".join(paginas[:8]).split("\n"):
+            t = linea.strip()
+            if not t:
+                continue
+            m = self.ENTRADA_RX.match(linea)
+            if m and not abierta:
+                abierta = {"organismo": organismo, "registro": m.group(1), "titulo": m.group(2).strip()}
+            elif abierta:
+                abierta["titulo"] += " " + t
+            elif t == t.upper() and len(t) > 8 and not self.SECCION_RX.match(t) and re.search(r"[A-ZÁÉÍÓÚÑ]{4}", t):
+                organismo = t
+                continue
+            else:
+                if out:
+                    break          # texto corrido después de la última entrada: se acabó el sumario
+                continue
+            fin = self.FIN_RX.match(abierta["titulo"])
+            if fin:
+                abierta["titulo"], abierta["pagina"] = fin.group(1).strip(), int(fin.group(2))
+                out.append(abierta)
+                abierta = None
+            elif len(abierta["titulo"]) > 900:
+                abierta = None
+        return out
+
+    @staticmethod
+    def numeros_de_pagina(paginas: list[str]) -> dict[int, int]:
+        """Número impreso en la cabecera de cada página → posición en el PDF."""
+        out = {}
+        for i, p in enumerate(paginas):
+            cabecera = next((l for l in p.split("\n") if l.strip()), "")
+            if "Bolet" not in cabecera:
+                continue
+            m = re.match(r"\s*(\d{3,6})\s", cabecera) or re.search(r"\s(\d{3,6})\s*$", cabecera)
+            if m:
+                out.setdefault(int(m.group(1)), i)
+        return out
+
+    def anuncios(self, fecha: datetime.date, numero: int | None, get: Callable[[str], bytes]) -> list[dict]:
+        indice = get(f"{self.base}/sumario.php?codigopub=1&fecha_mas_reciente={fecha:%Y-%m-%d}").decode("utf-8", "replace")
+        m = re.search(r'href="\.\./(boletines/(\d{4})/(\d{1,2})-(\d{1,2})-(\d{2})/[^"]+\.pdf)"', indice)
+        if not m or (int(m.group(3)), int(m.group(4)), 2000 + int(m.group(5))) != (fecha.day, fecha.month, fecha.year):
+            return []
+        url = self.base.rsplit("/", 1)[0] + "/" + m.group(1)
+        try:
+            pdf = get(url, 60_000_000)
+        except TypeError:
+            pdf = get(url)
+        paginas = cido.texto_pdf(pdf).split("\f")
+        entradas = self.sumario(paginas)
+        donde = self.numeros_de_pagina(paginas)
+        out = []
+        for k, e in enumerate(entradas):
+            ini = donde.get(e["pagina"])
+            if ini is None:
+                continue
+            sig = next((donde.get(x["pagina"]) for x in entradas[k + 1:] if x["pagina"] > e["pagina"]), None)
+            fin = sig if sig is not None and sig > ini else ini
+            if fin - ini > 150:
+                continue
+            # La última página puede compartirse con el anuncio siguiente: de ella, solo hasta su organismo.
+            trozo = paginas[ini:fin] + [self._hasta_siguiente(paginas[fin], entradas[k + 1:], e)] if fin > ini else [paginas[ini]]
+            out.append({"organismo": e["organismo"], "titulo": e["titulo"], "id": f"{self.NOMBRE.replace(' ', '-')}-{e['registro']}",
+                        "url": f"{url}#page={ini + 1}", "texto": _sin_margenes("\n".join(trozo))})
+        return out
+
+    @staticmethod
+    def _hasta_siguiente(pagina: str, siguientes: list[dict], actual: dict) -> str:
+        for x in siguientes[:1]:
+            if x["organismo"] != actual["organismo"]:
+                i = pagina.find(x["organismo"])
+                if i > 0:
+                    return pagina[:i]
+        return pagina
+
+    def texto(self, d: dict, get: Callable[[str], bytes]) -> str:
+        return d.get("texto", "")
+
+
 sevilla = Saga("Sevilla", "Sevilla", "https://bopsevilla.dipusevilla.es")
 granada = Saga("Granada", "Granada", "https://bop.dipgra.es")
 coruna = Coruna()
 toledo = Toledo()
 gipuzkoa = Gipuzkoa()
 caceres = Caceres()
-TODOS = (sevilla, granada, coruna, toledo, gipuzkoa, caceres)
+las_palmas = Canarias("Las Palmas", "Las\\s+Palmas", "https://www.boplaspalmas.net/nbop2")
+tenerife = Canarias("Santa Cruz de Tenerife", "Santa\\s+Cruz\\s+de\\s+Tenerife", "https://www.bopsantacruzdetenerife.es/bopsc2")
+TODOS = (sevilla, granada, coruna, toledo, gipuzkoa, caceres, las_palmas, tenerife)
