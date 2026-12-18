@@ -149,18 +149,18 @@ def url_pdf(doc: dict) -> str:
     return f"https://bop.diba.cat/anunci/descarrega-pdf/{m.group(1)}" if m else url
 
 
-def plazas_abiertas(get: Callable[[str], bytes] = descargar) -> list[dict]:
-    """Plazas del CIDO pendientes de plazo o con plazo abierto (sin bolsas de trabajo)."""
-    out = []
-    for estat in ("2", "3"):
-        offset = 0
-        while True:
-            q = urllib.parse.urlencode({"filter[idEstat]": estat, "page[limit]": "2000", "page[offset]": str(offset)})
-            datos = json.loads(get(API + "oposicions?" + q))["data"]
-            out += [dict(x["attributes"], id=x["id"]) for x in datos if not x["attributes"].get("borsaTreball")]
-            if len(datos) < 2000:
-                break
-            offset += 2000
+def plazas_cido(get: Callable[[str], bytes] = descargar) -> list[dict]:
+    """Todas las plazas del CIDO (sin bolsas de trabajo), de la más reciente a la más antigua. El estado
+    del CIDO no sirve de filtro: una plaza con el plazo ya abierto en el BOE puede figurar en otro."""
+    out, offset = [], 0
+    while True:
+        q = urllib.parse.urlencode({"sort": "-maxDataPublicacioDocument", "page[limit]": "2000",
+                                    "page[offset]": str(offset)})
+        datos = json.loads(get(API + "oposicions?" + q))["data"]
+        out += [dict(x["attributes"], id=x["id"]) for x in datos if not x["attributes"].get("borsaTreball")]
+        if len(datos) < 2000 or offset >= 20000:
+            break
+        offset += 2000
     return out
 
 
@@ -256,7 +256,7 @@ def enriquecer(conn, hoy: datetime.date | None = None, get: Callable[[str], byte
     ).fetchall() if _abierta(conn, p["id"], hoy)]
     if not pendientes:
         return cuenta
-    plazas = plazas_abiertas(get)
+    plazas = plazas_cido(get)
     por_organismo: dict[frozenset, list[dict]] = {}
     for a in plazas:
         por_organismo.setdefault(_clave_organismo(a.get("institucioDesenvolupat", "")), []).append(a)
@@ -264,7 +264,7 @@ def enriquecer(conn, hoy: datetime.date | None = None, get: Callable[[str], byte
         cuenta["fichas"] += 1
         candidatas = por_organismo.get(_clave_organismo(p["organismo"]), [])
         if not candidatas:
-            motivo("organismo sin plazas abiertas en el CIDO", p["organismo"])
+            motivo("organismo sin plazas en el CIDO", p["organismo"])
             continue
         textos_boe = [r["texto"] for r in conn.execute(
             "SELECT d.texto FROM anuncio a JOIN documento d ON d.id=a.documento_id "
