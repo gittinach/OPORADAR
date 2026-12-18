@@ -1,9 +1,10 @@
 """Boletines provinciales con una página por día: Sevilla y Granada (misma aplicación web) y
-A Coruña, y Toledo. Cada lector da los anuncios de un día (organismo, título, enlace) y el texto de uno."""
+A Coruña, Toledo, Gipuzkoa y Cáceres. Cada lector da los anuncios de un día (organismo, título, enlace) y el texto de uno."""
 from __future__ import annotations
 
 import datetime
 import html
+import json
 import re
 from typing import Callable
 
@@ -148,9 +149,37 @@ class Gipuzkoa:
         return _texto_html(get(d["url"]).decode("iso-8859-15", "replace"))
 
 
+class Caceres:
+    """Cáceres: un servicio en JSON da todos los anuncios del día con su texto."""
+
+    NOMBRE = "BOP Cáceres"
+    VERSION = "bop@1"
+    BOLETIN_RX = r"Bolet[ií]n\s+Oficial\s+de\s+la\s+Provincia\s+de\s+C[aá]ceres"
+    BASE = "https://bop.dip-caceres.es/bop"
+
+    def anuncios(self, fecha: datetime.date, numero: int | None, get: Callable[[str], bytes]) -> list[dict]:
+        # El servicio espera mes/día/año.
+        datos = json.loads(get(f"{self.BASE}/services/anuncios/fechaPublicacion?fechaPublic={fecha:%m/%d/%Y}")).get("data") or []
+        out = []
+        for a in datos:
+            csv = a.get("csv") or ""
+            dia = datetime.datetime.fromtimestamp((a.get("fechaPublicacion") or 0) / 1000, datetime.timezone.utc) \
+                + datetime.timedelta(hours=3)          # medianoche de Madrid, con margen
+            if not csv or dia.date() != fecha:
+                continue                               # sin boletín ese día, el servicio devuelve otro
+            titulo = (a.get("tituloAnuncio") or "").replace(csv, "").strip()
+            out.append({"organismo": a.get("nombreEntidad") or "", "titulo": titulo, "id": csv,
+                        "url": f"{self.BASE}/anuncio.html?csv={csv}", "texto": _texto_html(a.get("contenidoHtml") or "")})
+        return out
+
+    def texto(self, d: dict, get: Callable[[str], bytes]) -> str:
+        return d.get("texto", "")
+
+
 sevilla = Saga("Sevilla", "Sevilla", "https://bopsevilla.dipusevilla.es")
 granada = Saga("Granada", "Granada", "https://bop.dipgra.es")
 coruna = Coruna()
 toledo = Toledo()
 gipuzkoa = Gipuzkoa()
-TODOS = (sevilla, granada, coruna, toledo, gipuzkoa)
+caceres = Caceres()
+TODOS = (sevilla, granada, coruna, toledo, gipuzkoa, caceres)
