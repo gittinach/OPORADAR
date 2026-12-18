@@ -27,6 +27,8 @@ SALIDA = os.path.join(RAIZ, "web")
 
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
          "octubre", "noviembre", "diciembre"]
+NOMBRE_FUENTE = {"BOE": "BOE", "CIDO": "CIDO (Diputació de Barcelona)", "DOGC": "DOGC", "BOPB": "BOP de Barcelona",
+                 "BOPG": "BOP de Girona", "BOPT": "BOP de Tarragona", "BOPL": "BOP de Lleida"}
 NOMBRE_PAPEL = {"extracto": "Convocatoria", "convocatoria": "Convocatoria", "bases": "Bases",
                 "correccion": "Corrección", "ampliacion": "Ampliación", "listas": "Listas",
                 "fechas_examen": "Fecha de examen", "nombramiento": "Nombramientos", "otro": "Otro anuncio",
@@ -123,7 +125,7 @@ def sello(d: dict | None, calculada: bool = False) -> str:
         return '<span class="c ori">Orientativo</span>'
     if calculada and d["confianza"] == "calculado":
         return '<span class="c ori">Calculada</span>'
-    return '<span class="c ver">BOE</span>'
+    return f'<span class="c ver">{e(d.get("fuente") or "BOE")}</span>'
 
 
 def texto_plazo(v: dict, corto: bool = False) -> str:
@@ -155,6 +157,7 @@ def resumen(f: dict, hoy: datetime.date) -> dict:
         "l": f["plazas_libre"]["valor"] if f["plazas_libre"] else None,
         "f": fl, "d": dias, "g": grupos, "t": (p0.get("titulacion") or {}).get("valor", ""),
         "su": min(sueldos) if sueldos else None, "ta": f["tasa"]["valor"] if f["tasa"] else None,
+        "tn": 1 if f.get("tasa_nota") else 0, "tf": (f["tasa"] or {}).get("fuente", "BOE"),
         "pu": f["publicado"], "x": f["estado"] == "cerrado",
     }
 
@@ -170,8 +173,9 @@ def cabecera(titulo: str, descripcion: str, raiz: str, canonical: str = "") -> s
 <span class="note">Datos del BOE · cada dato con su fuente</span></div></header>"""
 
 
-PIE = ('<p class="foot">Los datos salen del Boletín Oficial del Estado y se actualizan cada día. «BOE» indica que el dato '
-       'aparece literalmente en el boletín; «Orientativo», que sale de tablas generales por grupo (titulación mínima y '
+PIE = ('<p class="foot">Los datos salen del Boletín Oficial del Estado y, en Cataluña, también del CIDO de la Diputació de '
+       'Barcelona (datos abiertos, CC BY 4.0) y de las bases publicadas en los boletines catalanes. Se actualizan cada día. '
+       'Un sello negro («BOE», «CIDO», «BOPB»...) indica que el dato aparece literalmente en esa fuente; «Orientativo», que sale de tablas generales por grupo (titulación mínima y '
        'sueldo base 2026 sin complementos, según Hacienda); «Consultar bases», que el BOE no lo publica. Comprueba '
        'siempre las bases oficiales antes de inscribirte.</p>')
 
@@ -197,7 +201,8 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
     plazo_txt = ""
     if f["plazo"] and isinstance(f["plazo"]["valor"], dict) and (f["plazo"]["valor"].get("dias") or f["plazo"]["valor"].get("meses")):
         plazo_txt = texto_plazo(f["plazo"]["valor"])
-    tasa = euros(f["tasa"]["valor"], True) if f["tasa"] else "Consultar bases"
+    nota = f.get("tasa_nota")
+    tasa = euros(f["tasa"]["valor"], True) if f["tasa"] else ("No figura" if nota else "Consultar bases")
     sueldo = euros(r["su"]) if r["su"] else "Consultar bases"
 
     filas = []
@@ -217,19 +222,27 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
     pruebas = []
     vistos = set()
     for nombre, d in [("Plazas de turno libre", p.get("libre")) for p in f["puestos"]] + \
-            [("Plazo de inscripción", f["plazo"]), ("Tasa", f["tasa"])]:
-        if d and d.get("cita") and d["cita"] not in vistos:
+            [("Grupo", p.get("grupo")) for p in f["puestos"]] + [("Titulación", p.get("titulacion")) for p in f["puestos"]] + \
+            [("Plazo de inscripción", f["plazo"]), ("Fecha límite", fl), ("Tasa", f["tasa"])]:
+        if d and d.get("cita") and d["cita"] not in vistos and d.get("confianza") == "verificado":
             vistos.add(d["cita"])
-            pruebas.append(f"<div><b>{nombre}</b> <small>{e(d.get('documento', ''))}</small><q>{e(d['cita'])}</q></div>")
+            fuente = NOMBRE_FUENTE.get(d.get("fuente", ""), d.get("fuente", ""))
+            pruebas.append(f"<div><b>{nombre}</b> <small>{e(fuente)} {e(d.get('documento', '') if d.get('fuente') == 'BOE' else '')}</small>"
+                           f"<q>{e(d['cita'])}</q></div>")
+    if nota:
+        pruebas.append(f"<div><b>Tasa</b><small> las bases publicadas en el {e(NOMBRE_FUENTE.get(nota['fuente'], nota['fuente']))} "
+                       f"no mencionan tasa ni derechos de examen.</small></div>")
     if fl and fl["confianza"] == "calculado":
         pruebas.append("<div><b>Fecha límite</b><small> calculada desde la fecha de publicación con los festivos "
                        "nacionales; un festivo local o autonómico puede moverla un día.</small></div>")
 
     docs = "".join(
-        f"<li><span><b>{NOMBRE_PAPEL.get(d['papel'], d['papel'])}</b> · {fecha_larga(d['fecha_pub'])}"
-        f"<small><a href=\"{e(d['url'] or 'https://www.boe.es/diario_boe/txt.php?id=' + d['referencia'])}\" rel=\"noopener\">{e(d['referencia'])}</a></small></span></li>"
+        f"<li><span><b>{'Ficha del CIDO' if d.get('fuente') == 'CIDO' else NOMBRE_PAPEL.get(d['papel'], d['papel'])}</b> · {fecha_larga(d['fecha_pub'])}"
+        f"<small><a href=\"{e(d['url'] or 'https://www.boe.es/diario_boe/txt.php?id=' + d['referencia'])}\" rel=\"noopener\">"
+        f"{e(d['referencia'] if d.get('fuente', 'BOE') == 'BOE' else NOMBRE_FUENTE.get(d['fuente'], d['fuente']))}</a></small></span></li>"
         for d in f["documentos"])
-    ultimo = f["documentos"][0] if f["documentos"] else None
+    boes = [d for d in f["documentos"] if d.get("fuente", "BOE") == "BOE"]
+    ultimo = boes[0] if boes else None
     enlace_boe = ultimo["url"] if ultimo and ultimo["url"] else (
         f"https://www.boe.es/diario_boe/txt.php?id={ultimo['referencia']}" if ultimo else "https://www.boe.es")
     aviso = ('<p class="aviso">Esta convocatoria tiene correcciones o ampliaciones publicadas después. Revisa los '
@@ -244,14 +257,14 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
 <div class="kpis">
 <div class="kpi hot"><span class="v">{r['l'] if r['l'] is not None else '—'}</span><span class="l">Plazas de turno libre {sello(f['plazas_libre'])}</span></div>
 <div class="kpi"><span class="v">{cierre}</span><span class="l">{cierre_l} {sello(fl, calculada=True)}</span></div>
-<div class="kpi"><span class="v">{tasa}</span><span class="l">Tasa de examen {sello(f['tasa'])}</span></div>
+<div class="kpi"><span class="v">{tasa}</span><span class="l">Tasa de examen {sello(f['tasa']) if not nota else '<span class="c ori">Las bases no la mencionan</span>'}</span></div>
 <div class="kpi"><span class="v">{sueldo}</span><span class="l">Sueldo base anual {sello({'confianza': 'orientativo'} if r['su'] else None)}</span></div>
 </div>{'<small>' + e(plazo_txt) + '</small>' if plazo_txt else ''}</section>
 <div class="cols">
 <section class="box" style="grid-column:1/-1"><h3>Puestos</h3>{tabla}</section>
 <section class="box"><h3>De dónde sale cada dato</h3><div class="proof">{''.join(pruebas) or '<p>Sin citas.</p>'}</div></section>
 <section class="box"><h3>Anuncios publicados</h3><ol class="tl">{docs}</ol>
-<div class="links"><a class="main" href="{e(enlace_boe)}" rel="noopener">Ver en el BOE <span>→</span></a></div></section>
+<div class="links"><a class="main" href="{e(enlace_boe)}" rel="noopener">Ver en el BOE <span>→</span></a>{'<a href="' + e(f['bases']) + '" rel="noopener">Ver las bases <span>→</span></a>' if f.get('bases') else ''}</div></section>
 </div>{PIE}</main></body></html>"""
 
 
@@ -296,7 +309,7 @@ function tarjeta(x){{const [cv,cl,ch]=cierre(x);
 function datos(x){{const d=[],f=[];
  if(x.t)d.push(['Titulación',esc(x.t)+' <span class="c ori">Orientativo</span>']);else f.push('titulación');
  if(x.su)d.push(['Sueldo base',eur(x.su)+'/año <span class="c ori">Orientativo</span>']);else f.push('sueldo');
- if(x.ta!=null)d.push(['Tasa',x.ta.toLocaleString("es-ES",{{minimumFractionDigits:2}})+' € <span class="c ver">BOE</span>']);else f.push('tasa');
+ if(x.ta!=null)d.push(['Tasa',x.ta.toLocaleString("es-ES",{{minimumFractionDigits:2}})+' € <span class="c ver">'+(x.tf||'BOE')+'</span>']);else if(x.tn)d.push(['Tasa','No figura en las bases']);else f.push('tasa');
  return (d.length?'<dl>'+d.map(([a,b])=>`<dt>${{a}}</dt><dd>${{b}}</dd>`).join('')+'</dl>':'')+
   (f.length?`<p class="falta"><span class="c bas">Consultar bases</span> ${{f.join(', ')}}</p>`:'');}}
 function pinta(){{const q=norm($("q").value).split(/\\s+/).filter(Boolean),t=$("tit").value,p=$("prov").value,c=$("cerr").checked;

@@ -30,6 +30,11 @@ jobs:
       - name: Ejecutar recolector BOE
         run: python sync_boe.py
 
+      # pdftotext, para leer las bases en PDF de los boletines catalanes (CIDO).
+      - name: Instalar lector de PDF
+        continue-on-error: true
+        run: sudo apt-get install -y -q poppler-utils
+
       # Si el motor nuevo falla, la web actual se sigue actualizando con sync_boe.py.
       - name: Motor nuevo (registro de procesos y fichas)
         continue-on-error: true

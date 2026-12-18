@@ -186,6 +186,93 @@ class TestPlazoYNotas(unittest.TestCase):
         self.assertIsNone(boe.plazas_de_notas(doc))
 
 
+class TestCido(unittest.TestCase):
+    """Cataluña: emparejar con el CIDO sin red (respuestas con la forma real de la API, dic 2026)."""
+
+    def _registro(self, puestos=(("Agente de la Policía Local", 2),)):
+        import datetime
+        from motor import diario, registro
+        conn = diario.abrir(":memory:")
+        pid = registro.crear_proceso(conn, "Ayuntamiento de Puigcerdà (Girona)", "Local", puestos[0][0], 2026)
+        conn.execute("UPDATE proceso SET ccaa='Cataluña', provincia='Girona' WHERE id=?", (pid,))
+        texto = ("Resolución de 1 de diciembre de 2026, del Ayuntamiento de Puigcerdà (Girona), referente a la "
+                 "convocatoria para proveer varias plazas.\nBases de la convocatoria en: «Boletín Oficial de la "
+                 "Provincia de Girona» núm. 214, de 6 de noviembre de 2026")
+        doc = registro.guardar_documento(conn, "BOE", "BOE-A-2026-1", "2026-12-04", texto)
+        conn.execute("INSERT INTO anuncio (proceso_id, documento_id, papel) VALUES (?,?,'extracto')", (pid, doc))
+        for denom, libre in puestos:
+            conn.execute("INSERT INTO puesto (proceso_id, denominacion, libre) VALUES (?,?,?)", (pid, denom, libre))
+        return conn, pid, datetime
+
+    def _get(self, plazas, documentos):
+        import json
+
+        def get(url):
+            if "oposicions?" in url:
+                return json.dumps({"data": [{"id": a["id"], "attributes": a} for a in plazas]}).encode()
+            if url.endswith("/documents"):
+                return json.dumps({"data": [{"attributes": d} for d in documentos[url.split("/")[-2]]]}).encode()
+            return b"%PDF-1.4 falso"
+        return get
+
+    PLAZA = {"id": "22450110", "institucioDesenvolupat": "Ajuntament de Puigcerdà", "titol": "2 places d'Agent de la Policia Local",
+             "borsaTreball": False, "grupTitulacio": "C1 - Batxillerat, FP 2n grau, cicles formatius grau superior",
+             "titulacioRequerida": "Batxillerat, de tècnic/a o un altre d'equivalent o superior", "numPlaces": 2,
+             "dataFinalitzacio": None, "estat": "Termini obert", "urlCido": "https://cido.diba.cat/oposicions/22450110"}
+    BASES = {"butlleti": "BOPG", "numButlleti": 214, "dataPublicacio": "2026-11-06", "fase": "Bases específiques",
+             "resum": "Bases", "urlPdf": "https://ssl4.ddgi.cat/bopV1/pdf/2026/214/202621409374.pdf",
+             "urlHtml": "https://ssl4.ddgi.cat/bopV1/pdf/2026/214/202621409374.pdf"}
+
+    def test_empareja_y_lee_la_tasa_de_las_bases(self):
+        from unittest import mock
+        from motor import exportar, registro
+        from motor.fuentes import cido
+        conn, pid, datetime = self._registro()
+        bases = "3.4 Drets d'examen. Per poder participar les persones aspirants hauran de satisfer la taxa de 22.00€."
+        with mock.patch.object(cido, "texto_pdf", return_value=bases):
+            r = cido.enriquecer(conn, datetime.date(2026, 12, 10), self._get([self.PLAZA], {"22450110": [self.BASES]}), 0)
+        self.assertEqual((r["emparejadas"], r["puestos"]), (1, 1))
+        f = exportar.ficha(conn, conn.execute("SELECT * FROM proceso").fetchone(), datetime.date(2026, 12, 10))
+        g = f["puestos"][0]["grupo"]
+        self.assertEqual((g["valor"], g["confianza"], g["fuente"]), ("C1", "verificado", "CIDO"))
+        self.assertEqual(f["puestos"][0]["titulacion"]["confianza"], "verificado")
+        self.assertEqual((f["tasa"]["valor"], f["tasa"]["fuente"]), (22.0, "BOPG"))
+        self.assertTrue(f["bases"])
+        self.assertEqual(registro.campo_vigente(conn, pid, "fecha_limite"), None)
+
+    def test_bases_sin_tasa_lo_dicen(self):
+        from unittest import mock
+        from motor import exportar
+        from motor.fuentes import cido
+        conn, pid, datetime = self._registro()
+        with mock.patch.object(cido, "texto_pdf", return_value="Bases del procés selectiu. Requisits: batxillerat."):
+            cido.enriquecer(conn, datetime.date(2026, 12, 10), self._get([self.PLAZA], {"22450110": [self.BASES]}), 0)
+        f = exportar.ficha(conn, conn.execute("SELECT * FROM proceso").fetchone(), datetime.date(2026, 12, 10))
+        self.assertIsNone(f["tasa"])
+        self.assertEqual(f["tasa_nota"]["fuente"], "BOPG")
+
+    def test_sin_las_mismas_bases_no_empareja(self):
+        from motor.fuentes import cido
+        conn, pid, datetime = self._registro()
+        otras = dict(self.BASES, dataPublicacio="2026-10-01")
+        r = cido.enriquecer(conn, datetime.date(2026, 12, 10), self._get([self.PLAZA], {"22450110": [otras]}), 0)
+        self.assertEqual(r["emparejadas"], 0)
+
+    def test_puestos_ambiguos_no_se_emparejan(self):
+        from motor.fuentes import cido
+        puestos = [{"denominacion": "Técnico/a medio/a", "libre": 1}, {"denominacion": "Técnico/a medio/a de gestión", "libre": 1}]
+        cands = [{"titol": "1 plaça de Tècnic mitjà", "numPlaces": 1}, {"titol": "1 plaça de Tècnic mitjà", "numPlaces": 1}]
+        self.assertEqual(cido.emparejar_puestos(puestos, cands), [])
+
+    def test_bases_citadas_y_grupo(self):
+        import datetime
+        from motor.fuentes import cido
+        t = "Bases de la convocatoria en: «Diari Oficial de la Generalitat de Catalunya» núm. 9800, de 4 de noviembre de 2026"
+        self.assertEqual(cido.bases_citadas(t), [("DOGC", datetime.date(2026, 11, 4))])
+        self.assertEqual(cido.grupo_cido("Agrupacions professionals sense requisit de titulació"), "AP")
+        self.assertEqual(cido.grupo_cido("A2 - Grau universitari"), "A2")
+
+
 class TestCatalogo(unittest.TestCase):
     def test_variantes_del_mismo_cuerpo(self):
         for n in ("Auxiliar Administrativo/a", "Aux. administrativo", "Auxiliar de Administración General"):

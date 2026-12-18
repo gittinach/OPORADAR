@@ -23,7 +23,7 @@ import re
 import sys
 from typing import Callable
 
-from . import catalogo, exportar, registro
+from . import catalogo, exportar, registro, textos
 from .citas import Campo
 from .extractores import boe
 
@@ -120,20 +120,22 @@ def grupo_de(denominacion: str, texto: str, un_solo_puesto: bool, parrafo: str =
     return "", ""
 
 
-TASA_RX = re.compile(r"(?:derechos\s+de\s+(?:examen|participaci[oó]n)|tasa)[^.]{0,160}?"
-                     r"(\d{1,3}(?:\.\d{3})*,\d{2}|\d{1,3}(?:,\d{2})?)\s*(?:euros|€)", re.I)
+TASA_RX = re.compile(r"(?:derechos\s+de\s+(?:examen|participaci[oó]n)|drets\s+d[’']\s*examen|\btasa\b|\btaxa\b)"
+                     r"[^.]{0,160}?(\d{1,3}(?:\.\d{3})*,\d{2}|\d{1,3}\.\d{2}(?=\s*(?:euros|€))|\d{1,3}(?:,\d{2})?)\s*(?:euros|€)",
+                     re.I)
+# Las bases hablan de la tasa aunque no den importe («Acreditar el pagament dels drets d'examen»).
+MENCIONA_TASA_RX = re.compile(r"derechos\s+de\s+examen|drets\s+d[’']\s*examen|\btasa\b|\btaxa\b", re.I)
 
 
 def extraer_tasa(texto: str) -> Campo:
     """Tasa de examen solo si el documento da un único importe; si da varios (por grupo, reducciones), sin dato."""
     hallazgos = list(TASA_RX.finditer(texto))
-    importes = {m.group(1) for m in hallazgos}
+    importes = {textos.euros_desde_texto(m.group(0)) for m in hallazgos} - {None}
     if len(importes) != 1:
         motivo = "no aparece en el BOE" if not importes else "varios importes; ver bases"
         return Campo.vacio("tasa", motivo, boe.VERSION)
     m = hallazgos[0]
-    valor = float(m.group(1).replace(".", "").replace(",", "."))
-    return Campo("tasa", valor, "verificado", m.group(0), boe.VERSION)
+    return Campo("tasa", importes.pop(), "verificado", m.group(0), boe.VERSION)
 
 
 def puesto_unico(res: boe.Resultado, doc: dict) -> boe.Puesto | None:
@@ -274,12 +276,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--hasta", type=datetime.date.fromisoformat)
     ap.add_argument("--registro", default=REGISTRO)
     ap.add_argument("--salida", default=exportar.SALIDA)
+    ap.add_argument("--sin-cido", action="store_true", help="no completar las fichas de Cataluña con el CIDO")
     a = ap.parse_args(argv)
     hasta = a.hasta or datetime.date.today()
     desde = a.desde or hasta - datetime.timedelta(days=a.dias - 1)
     conn = abrir(a.registro)
     cuenta = recolectar(conn, desde, hasta)
     print(f"{desde} → {hasta}: {cuenta}")
+    if not a.sin_cido:
+        from .fuentes import cido
+        try:
+            r = cido.enriquecer(conn)
+            conn.commit()
+            print("CIDO:", {k: v if k != "motivos" else {m: len(x) for m, x in v.items()} for k, v in r.items()})
+        except Exception as e:  # noqa: BLE001 - el CIDO es un complemento: si falla, se publica lo del BOE
+            print(f"CIDO no disponible: {e!r}")
     n = exportar.exportar(conn, a.salida)
     print(f"{n} fichas exportadas a {a.salida}")
     conn.execute("VACUUM")
