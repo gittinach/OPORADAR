@@ -276,12 +276,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--hasta", type=datetime.date.fromisoformat)
     ap.add_argument("--registro", default=REGISTRO)
     ap.add_argument("--salida", default=exportar.SALIDA)
+    ap.add_argument("--sin-cido", action="store_true", help="no completar las fichas de Cataluña con el CIDO")
     a = ap.parse_args(argv)
     hasta = a.hasta or datetime.date.today()
     desde = a.desde or hasta - datetime.timedelta(days=a.dias - 1)
     conn = abrir(a.registro)
     cuenta = recolectar(conn, desde, hasta)
     print(f"{desde} → {hasta}: {cuenta}")
+    if not a.sin_cido:
+        from .fuentes import cido
+        try:
+            r = cido.enriquecer(conn)
+            conn.commit()
+            print("CIDO:", {k: v if k != "motivos" else {m: len(x) for m, x in v.items()} for k, v in r.items()})
+        except Exception as e:  # noqa: BLE001 - el CIDO es un complemento: si falla, se publica lo del BOE
+            print(f"CIDO no disponible: {e!r}")
     n = exportar.exportar(conn, a.salida)
     print(f"{n} fichas exportadas a {a.salida}")
     conn.execute("VACUUM")

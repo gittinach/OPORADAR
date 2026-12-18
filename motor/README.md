@@ -22,6 +22,7 @@ queda en `/web/` junto a la actual hasta que se decida sustituirla.
 | `evaluar.py` | Compara el extractor con el conjunto de prueba. |
 | `diario.py` | Recolector diario: lee el sumario del BOE (II.B), crea las fichas nuevas, engancha correcciones y ampliaciones a su ficha y anota los descartes. |
 | `exportar.py` | Escribe `data/fichas.json` para la web: cada dato con su confianza, su cita y su documento. |
+| `fuentes/cido.py` | Cataluña: empareja cada ficha con su plaza del CIDO (API abierta de la Diputació de Barcelona) por organismo y por el anuncio de bases que cita el BOE; añade grupo, titulación y fin de plazo con cita, y lee el PDF de las bases para la tasa (o anota que no la mencionan). |
 | `web.py` | Genera la web nueva en `web/`: listado con buscador y filtros, y una página estática por ficha (`web/o/<slug>.html`) con la cita de cada dato. Sin dependencias ni JavaScript externo. |
 
 ## Ejecución diaria

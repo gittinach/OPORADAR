@@ -27,9 +27,20 @@ def _dato(conn, pid: int, nombre: str, puesto_id: int | None = None) -> dict | N
     if c["cita"]:
         d["cita"] = c["cita"]
     if c["documento_id"]:
-        d["documento"] = conn.execute("SELECT referencia FROM documento WHERE id=?",
-                                      (c["documento_id"],)).fetchone()["referencia"]
+        doc = conn.execute("SELECT referencia, fuente, url FROM documento WHERE id=?", (c["documento_id"],)).fetchone()
+        d["documento"], d["fuente"] = doc["referencia"], doc["fuente"]
+        if doc["url"]:
+            d["url"] = doc["url"]
     return d
+
+
+def _nota_tasa(conn, pid: int) -> dict | None:
+    """Las bases se han leído y no mencionan tasa: se dice así, con el enlace a las bases."""
+    c = registro.campo_vigente(conn, pid, "tasa")
+    if not c or c["confianza"] != "sin_dato" or not c["documento_id"] or not c["extractor"].startswith("regla:bases_sin_tasa"):
+        return None
+    doc = conn.execute("SELECT fuente, url FROM documento WHERE id=?", (c["documento_id"],)).fetchone()
+    return {"texto": "Las bases no fijan tasa", "fuente": doc["fuente"], "url": doc["url"]}
 
 
 NOMBRE_TITULO_RX = (
@@ -74,12 +85,13 @@ def ficha(conn, p, hoy: datetime.date) -> dict:
             "sueldo_base": _dato(conn, pid, "sueldo", q["id"]),
         })
     docs = [dict(d) for d in conn.execute(
-        "SELECT d.referencia, d.fecha_pub, d.titulo, d.url, a.papel FROM anuncio a "
+        "SELECT d.referencia, d.fuente, d.fecha_pub, d.titulo, d.url, a.papel FROM anuncio a "
         "JOIN documento d ON d.id=a.documento_id WHERE a.proceso_id=? ORDER BY d.fecha_pub, d.id", (pid,))]
     fecha_limite = _dato(conn, pid, "fecha_limite")
     pendientes = conn.execute("SELECT COUNT(*) n FROM revision WHERE proceso_id=? AND resuelta=0",
                               (pid,)).fetchone()["n"]
-    titulo = docs[0]["titulo"] if docs else ""
+    boe = [d for d in docs if d["fuente"] == "BOE"] or docs
+    titulo = boe[0]["titulo"] if boe else ""
     nombre = " · ".join(q["denominacion"] for q in puestos[:3])
     if len(puestos) > 3:
         nombre += f" y {len(puestos) - 3} más"
@@ -92,12 +104,14 @@ def ficha(conn, p, hoy: datetime.date) -> dict:
         "ccaa": p["ccaa"],
         "regimen": p["regimen"],
         "titulo": titulo,
-        "publicado": docs[0]["fecha_pub"] if docs else "",
+        "publicado": boe[0]["fecha_pub"] if boe else "",
         "puestos": puestos,
         "plazas_libre": _dato(conn, pid, "plazas_libre"),
         "plazo": _dato(conn, pid, "plazo"),
         "fecha_limite": fecha_limite,
         "tasa": _dato(conn, pid, "tasa"),
+        "tasa_nota": _nota_tasa(conn, pid),
+        "bases": next((d["url"] for d in docs if d["papel"] == "bases" and d["url"]), ""),
         "estado": estado(fecha_limite, hoy),
         "documentos": docs,
         "avisos": pendientes,
