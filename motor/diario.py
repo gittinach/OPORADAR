@@ -277,6 +277,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--registro", default=REGISTRO)
     ap.add_argument("--salida", default=exportar.SALIDA)
     ap.add_argument("--sin-cido", action="store_true", help="no completar las fichas de Cataluña con el CIDO")
+    ap.add_argument("--sin-boletines", action="store_true", help="no leer las bases en el BOCM y el BOIB")
     a = ap.parse_args(argv)
     hasta = a.hasta or datetime.date.today()
     desde = a.desde or hasta - datetime.timedelta(days=a.dias - 1)
@@ -291,6 +292,16 @@ def main(argv: list[str] | None = None) -> int:
             print("CIDO:", {k: v if k != "motivos" else {m: len(x) for m, x in v.items()} for k, v in r.items()})
         except Exception as e:  # noqa: BLE001 - el CIDO es un complemento: si falla, se publica lo del BOE
             print(f"CIDO no disponible: {e!r}")
+    if not a.sin_boletines:
+        from .fuentes import bases, bocm, boib
+        for boletin in (bocm, boib):
+            try:
+                r = bases.enriquecer(conn, boletin)
+                conn.commit()
+                print(f"{boletin.NOMBRE}:", {k: v if k != "motivos" else {m: len(x) for m, x in v.items()}
+                                            for k, v in r.items()})
+            except Exception as e:  # noqa: BLE001 - complemento: si falla, se publica lo del BOE
+                print(f"{boletin.NOMBRE} no disponible: {e!r}")
     n = exportar.exportar(conn, a.salida)
     print(f"{n} fichas exportadas a {a.salida}")
     conn.execute("VACUUM")

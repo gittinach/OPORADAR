@@ -1,0 +1,168 @@
+"""Bases publicadas en un boletín autonómico con sumario diario (BOCM, BOIB).
+
+El anuncio del BOE dice en qué número y fecha están las bases. Con ese dato se abre el sumario del
+día, se buscan los anuncios de personal del mismo organismo y se elige el que nombra el puesto de
+la ficha. Solo se acepta cuando queda uno: ante la duda, la ficha se queda como estaba. Del texto
+de las bases sale la tasa, con su cita; si las bases no hablan de tasa, se anota.
+
+Cada boletín es un módulo con: NOMBRE, VERSION, CCAA, BOLETIN_RX, anuncios(fecha, numero, get)
+→ [{organismo, id, titulo, url, ...}] y texto(anuncio, get) → str.
+"""
+from __future__ import annotations
+
+import datetime
+import re
+import time
+from typing import Callable
+
+from .. import registro
+from ..citas import Campo, MESES
+from ..textos import normalizar, sin_tildes
+from . import cido
+
+GENERICAS = cido.GENERICAS | {"madrid", "illes", "balears", "mancomunidad", "municipal", "ayuntamiento", "consejo",
+                              "consell", "insular"}
+CONVOCA_RX = re.compile(r"bases|convocatoria|proceso\s+selectivo|procesos\s+selectivos|ofertas?\s+de\s+empleo"
+                        r"|oposici[oó]n|concurso|plazas?\b|selecci[oó]n", re.I)
+OTRO_ACTO_RX = re.compile(r"nombramiento|lista\s+(?:provisional|definitiva)|admitidos|tribunal\s+calificador"
+                          r"|concurso\s+de\s+traslados|libre\s+designaci[oó]n|relaci[oó]n\s+de\s+aprobados"
+                          r"|bolsa|bols[ií]n", re.I)
+
+
+def citadas(texto: str, boletin_rx: str) -> list[tuple[int | None, datetime.date]]:
+    """[(número o None, fecha)] de las bases que el anuncio del BOE sitúa en ese boletín. La primera
+    cita es la de las bases; las siguientes suelen ser rectificaciones."""
+    rx = re.compile(r"«" + boletin_rx + r"»(?:\s*n[uú]m(?:ero|\.)?\s*(\d+))?,?\s*de(?:l)?\s+(?:d[ií]a\s+)?"
+                    r"(\d{1,2})\s+de\s+(\w+)\s+de\s+(\d{4})", re.I)
+    out = []
+    for m in rx.finditer(texto):
+        mes = m.group(3).lower()
+        if mes in MESES:
+            c = (int(m.group(1)) if m.group(1) else None,
+                 datetime.date(int(m.group(4)), MESES.index(mes) + 1, int(m.group(2))))
+            if c not in out:
+                out.append(c)
+    return out
+
+
+def clave(nombre: str) -> frozenset:
+    t = re.sub(r"\(.*?\)", " ", sin_tildes(normalizar(nombre)))
+    return frozenset(w for w in re.findall(r"[a-z0-9]+", t) if w not in GENERICAS and len(w) > 1)
+
+
+def _nombra(raices: list[set], texto: str) -> bool:
+    r = cido._raices(texto)
+    return any(p and p <= r for p in raices)
+
+
+def elegir(candidatas: list[dict], puestos: list[str], leer: Callable[[dict], str]) -> tuple[dict, str] | None:
+    """El anuncio de bases de la ficha, con su texto. None si no queda exactamente uno."""
+    raices = [cido._raices(p) for p in puestos]
+    candidatas = [d for d in candidatas if CONVOCA_RX.search(d["titulo"]) and not OTRO_ACTO_RX.search(d["titulo"])]
+    por_titulo = [d for d in candidatas if _nombra(raices, d["titulo"])]
+    if len(por_titulo) == 1:
+        texto = leer(por_titulo[0])
+        return (por_titulo[0], texto) if texto else None
+    buenos = []
+    for d in (por_titulo or candidatas)[:8]:
+        texto = leer(d)
+        # Con el título no basta: el puesto tiene que aparecer en el arranque del anuncio.
+        if texto and _nombra(raices, texto[:4000]):
+            buenos.append((d, texto))
+    return buenos[0] if len(buenos) == 1 else None
+
+
+def enriquecer(conn, boletin, hoy: datetime.date | None = None, get: Callable[[str], bytes] = cido.descargar,
+               pausa: float = 0.3) -> dict:
+    from ..diario import MENCIONA_TASA_RX, extraer_tasa  # import diferido: evita ciclo
+    hoy = hoy or datetime.date.today()
+    cuenta = {"fichas": 0, "con_bases": 0, "tasa": 0, "sin_tasa": 0, "fallos": 0, "motivos": {}}
+    pendientes = [p for p in conn.execute(
+        "SELECT p.id, p.organismo FROM proceso p WHERE p.ccaa=? AND NOT EXISTS ("
+        " SELECT 1 FROM anuncio a JOIN documento d ON d.id=a.documento_id WHERE a.proceso_id=p.id AND d.fuente=?)",
+        (boletin.CCAA, boletin.NOMBRE)).fetchall() if cido._abierta(conn, p["id"], hoy)]
+    dias: dict[datetime.date, list[dict]] = {}
+
+    def leer(d: dict) -> str:
+        try:
+            t = boletin.texto(d, get)
+            time.sleep(pausa)
+            return t
+        except Exception:  # noqa: BLE001 - un fallo de red no para el resto
+            cuenta["fallos"] += 1
+            return ""
+    for p in pendientes:
+        textos = [r["texto"] for r in conn.execute(
+            "SELECT d.texto FROM anuncio a JOIN documento d ON d.id=a.documento_id "
+            "WHERE a.proceso_id=? AND d.fuente='BOE' ORDER BY d.fecha", (p["id"],))]
+        cit = [c for t in textos for c in citadas(t, boletin.BOLETIN_RX)]
+        if not cit:
+            continue
+        cuenta["fichas"] += 1
+        numero, fecha = cit[0]
+        if fecha not in dias:
+            try:
+                dias[fecha] = boletin.anuncios(fecha, numero, get)
+                time.sleep(pausa)
+            except Exception:  # noqa: BLE001
+                cuenta["fallos"] += 1
+                dias[fecha] = []
+        k = clave(p["organismo"])
+        candidatas = [d for d in dias[fecha] if k and k in (clave(d["organismo"]), clave(d.get("padre", "")))]
+        puestos = [r["denominacion"] for r in conn.execute("SELECT denominacion FROM puesto WHERE proceso_id=?", (p["id"],))]
+        elegido = elegir(candidatas, puestos, leer) if candidatas and puestos else None
+        if not elegido:
+            motivo = ("boletín del día sin leer" if not dias[fecha] else "organismo sin anuncios ese día" if not candidatas
+                      else "ficha sin puestos" if not puestos else "sin un anuncio único que nombre el puesto")
+            cuenta["motivos"].setdefault(motivo, []).append(
+                f"{p['organismo']} | {fecha} | {puestos[:3]} | {[d['titulo'][:70] for d in candidatas[:5]]}")
+            continue
+        d, texto = elegido
+        doc_id = cido._guardar_doc(conn, boletin.NOMBRE, d["id"], fecha.isoformat(), d["titulo"], texto, d["url"])
+        conn.execute("INSERT OR IGNORE INTO anuncio (proceso_id, documento_id, papel) VALUES (?,?,?)",
+                     (p["id"], doc_id, "bases"))
+        cuenta["con_bases"] += 1
+        actual = registro.campo_vigente(conn, p["id"], "tasa")
+        if actual and actual["confianza"] == "verificado":
+            continue
+        tasa = extraer_tasa(texto)
+        if tasa.confianza == "verificado":
+            registro.guardar_campo(conn, p["id"], Campo("tasa", tasa.valor, "verificado", tasa.cita, boletin.VERSION), doc_id)
+            cuenta["tasa"] += 1
+        elif not MENCIONA_TASA_RX.search(texto):
+            registro.guardar_campo(conn, p["id"], Campo("tasa", None, "sin_dato", "", "regla:bases_sin_tasa@1"), doc_id)
+            cuenta["sin_tasa"] += 1
+    return cuenta
+
+
+def informe(conn, nombre: str) -> list[dict]:
+    """Qué anuncio de bases se ha unido a cada ficha y qué tasa ha salido (para revisar a mano)."""
+    filas = []
+    for p in conn.execute("SELECT DISTINCT p.id, p.organismo, d.url, d.titulo, substr(d.texto,1,300) AS inicio FROM proceso p "
+                          "JOIN anuncio a ON a.proceso_id=p.id JOIN documento d ON d.id=a.documento_id WHERE d.fuente=?", (nombre,)):
+        t = registro.campo_vigente(conn, p["id"], "tasa")
+        filas.append({"organismo": p["organismo"], "bases": p["url"], "titulo": p["titulo"][:200], "inicio": p["inicio"],
+                      "puestos": [r["denominacion"] for r in conn.execute("SELECT denominacion FROM puesto WHERE proceso_id=?", (p["id"],))],
+                      "tasa": t and {"valor": t["valor"], "confianza": t["confianza"], "cita": t["cita"], "extractor": t["extractor"]}})
+    return filas
+
+
+if __name__ == "__main__":
+    import argparse
+    import json
+    import sqlite3
+    from . import bocm, boib
+    ap = argparse.ArgumentParser(description="Lee las bases en el BOCM y el BOIB")
+    ap.add_argument("--registro", default="datos/registro.sqlite")
+    ap.add_argument("--informe", help="escribe aquí, en JSON, lo aportado a cada ficha")
+    a = ap.parse_args()
+    c = sqlite3.connect(a.registro)
+    c.row_factory = sqlite3.Row
+    salida = {}
+    for b in (bocm, boib):
+        salida[b.NOMBRE] = {"cuenta": enriquecer(c, b), "fichas": informe(c, b.NOMBRE)}
+        c.commit()
+        print(b.NOMBRE, json.dumps(salida[b.NOMBRE]["cuenta"], ensure_ascii=False, indent=1))
+    if a.informe:
+        with open(a.informe, "w", encoding="utf-8") as f:
+            json.dump(salida, f, ensure_ascii=False, indent=1)
