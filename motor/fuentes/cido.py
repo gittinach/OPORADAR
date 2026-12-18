@@ -58,7 +58,8 @@ def _raices(nombre: str) -> set[str]:
     out = set()
     for w in re.findall(r"[a-z]{4,}", t):
         r = w[:5]
-        out.add(RAICES.get(r, r))
+        if r not in ("place", "placa", "plaza", "progr", "forma"):
+            out.add(RAICES.get(r, r))
     return out
 
 
@@ -273,8 +274,17 @@ def enriquecer(conn, hoy: datetime.date | None = None, get: Callable[[str], byte
         if not citadas:
             motivo("el BOE no cita bases en un boletín catalán", p["organismo"])
             continue
+        puestos = [dict(r) for r in conn.execute(
+            "SELECT id, denominacion, libre, discapacidad FROM puesto WHERE proceso_id=? ORDER BY id", (p["id"],))]
+        # Primero las plazas cuyo nombre se parece a algún puesto de la ficha (un ayuntamiento tiene muchas).
+        raices = [_raices(q["denominacion"]) for q in puestos]
+
+        def parecido(a: dict) -> float:
+            rc = _raices(a.get("titol", ""))
+            return max((len(r & rc) / max(1, len(r | rc)) for r in raices), default=0)
+        candidatas = sorted((a for a in candidatas if parecido(a) > 0), key=parecido, reverse=True)[:10]
         validas, bases = [], {}
-        for a in candidatas[:15]:
+        for a in candidatas:
             try:
                 docs = documentos_de(a["id"], get)
                 time.sleep(pausa)
@@ -285,8 +295,6 @@ def enriquecer(conn, hoy: datetime.date | None = None, get: Callable[[str], byte
             if iguales:
                 validas.append(a)
                 bases[a["id"]] = iguales[0]
-        puestos = [dict(r) for r in conn.execute(
-            "SELECT id, denominacion, libre, discapacidad FROM puesto WHERE proceso_id=? ORDER BY id", (p["id"],))]
         parejas = emparejar_puestos(puestos, validas)
         if not parejas:
             motivo("sin anuncio de bases igual en el CIDO" if not validas else
