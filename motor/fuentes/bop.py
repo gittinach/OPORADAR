@@ -1,5 +1,5 @@
 """Boletines provinciales con una página por día: Sevilla y Granada (misma aplicación web) y
-A Coruña. Cada lector da los anuncios de un día (organismo, título, enlace) y el texto de uno."""
+A Coruña, y Toledo. Cada lector da los anuncios de un día (organismo, título, enlace) y el texto de uno."""
 from __future__ import annotations
 
 import datetime
@@ -12,6 +12,11 @@ from . import cido
 
 def _limpio(s: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+
+
+def _sin_margenes(t: str) -> str:
+    # pdftotext -layout deja márgenes anchos: sin ellos las frases quedan seguidas.
+    return "\n".join(l for l in (re.sub(r"[ \t]{2,}", " ", x).strip() for x in t.split("\n")) if l)
 
 
 class Saga:
@@ -42,9 +47,7 @@ class Saga:
         m = re.search(r'href="([^"]*/Documentos-Anuncios-en-PDF/[^"]+\.pdf)"', pagina)
         if not m:
             return ""
-        t = cido.texto_pdf(get(m.group(1) if m.group(1).startswith("http") else self.base + m.group(1)))
-        # pdftotext -layout deja márgenes anchos: sin ellos las frases quedan seguidas.
-        return "\n".join(l for l in (re.sub(r"[ \t]{2,}", " ", x).strip() for x in t.split("\n")) if l)
+        return _sin_margenes(cido.texto_pdf(get(m.group(1) if m.group(1).startswith("http") else self.base + m.group(1))))
 
 
 class Coruna:
@@ -79,7 +82,38 @@ class Coruna:
         return "\n".join(l for l in lineas if l)
 
 
+class Toledo:
+    """Toledo: resumen del día en HTML y cada anuncio en PDF."""
+
+    NOMBRE = "BOP Toledo"
+    VERSION = "bop@1"
+    BOLETIN_RX = r"Bolet[ií]n\s+Oficial\s+de\s+la\s+Provincia\s+de\s+Toledo"
+    BASE = "https://bop.diputoledo.es/webEbop/"
+    ITEM_RX = re.compile(r'class="publisherBlock">\s*Anunciante\s*:(?P<organismo>.*?)</h3>|href="(?P<url>DocGet\?[^"]+)"'
+                         r'|Resumen/Asunto\s*:\s*</strong>(?P<titulo>.*?)</li>', re.S)
+
+    def anuncios(self, fecha: datetime.date, numero: int | None, get: Callable[[str], bytes]) -> list[dict]:
+        dia = f"{fecha:%d/%m/%Y}"
+        pagina = get(f"{self.BASE}ebopResumen.jsp?publication_date={dia}&publication_date_to={dia}").decode("utf-8", "replace")
+        out, organismo, url = [], "", ""
+        for m in self.ITEM_RX.finditer(pagina):
+            if m.group("organismo") is not None:
+                organismo = _limpio(m.group("organismo"))
+            elif m.group("url"):
+                url = html.unescape(m.group("url"))
+            elif url:
+                n = re.search(r"insert_number=(\d+)&insert_year=(\d+)", url)
+                out.append({"organismo": organismo, "titulo": _limpio(m.group("titulo")), "url": self.BASE + url,
+                            "id": f"BOP-TO-{n.group(2)}-{n.group(1)}" if n else url[-60:]})
+                url = ""
+        return out
+
+    def texto(self, d: dict, get: Callable[[str], bytes]) -> str:
+        return _sin_margenes(cido.texto_pdf(get(d["url"])))
+
+
 sevilla = Saga("Sevilla", "Sevilla", "https://bopsevilla.dipusevilla.es")
 granada = Saga("Granada", "Granada", "https://bop.dipgra.es")
 coruna = Coruna()
-TODOS = (sevilla, granada, coruna)
+toledo = Toledo()
+TODOS = (sevilla, granada, coruna, toledo)
