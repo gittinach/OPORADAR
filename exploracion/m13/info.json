@@ -1,0 +1,56 @@
+{
+ "tfe_home.html": {
+  "url": "https://www.bopsantacruzdetenerife.es/",
+  "final": "https://www.bopsantacruzdetenerife.es/",
+  "status": 200,
+  "tipo": "text/html",
+  "bytes": 529
+ },
+ "tfe_bop.html": {
+  "url": "https://www.bopsantacruzdetenerife.es/bopsc2/index.php",
+  "final": "https://www.bopsantacruzdetenerife.es/bopsc2/index.php",
+  "status": 200,
+  "tipo": "text/html; charset=UTF-8",
+  "bytes": 3035
+ },
+ "gip_home.html": {
+  "url": "https://egoitza.gipuzkoa.eus/es/bog",
+  "final": "https://egoitza.gipuzkoa.eus/es/bog",
+  "status": 200,
+  "tipo": "text/html;charset=UTF-8",
+  "bytes": 193836
+ },
+ "gip_gao.html": {
+  "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/index.htm",
+  "error": "<HTTPError 404: 'Not Found'>"
+ },
+ "cre_home.html": {
+  "url": "https://bop.dipucr.es/",
+  "error": "URLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)'))"
+ },
+ "alb_home.html": {
+  "url": "https://www.dipualba.es/bop/",
+  "final": "https://www.dipualba.es/bop/",
+  "status": 200,
+  "tipo": "text/html",
+  "bytes": 196
+ },
+ "alb_main.html": {
+  "url": "https://www.dipualba.es/Main/boletin.aspx",
+  "error": "<HTTPError 503: 'Service Unavailable'>"
+ },
+ "cac_home.html": {
+  "url": "https://bop.dip-caceres.es/bop/",
+  "final": "https://bop.dip-caceres.es/bop/",
+  "status": 200,
+  "tipo": "text/html;charset=UTF-8",
+  "bytes": 27142
+ },
+ "cac_www.html": {
+  "url": "https://bop.dip-caceres.es/",
+  "final": "https://bop.dip-caceres.es/bop/index.html",
+  "status": 200,
+  "tipo": "text/html;charset=UTF-8",
+  "bytes": 27142
+ }
+}
