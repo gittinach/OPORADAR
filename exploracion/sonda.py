@@ -1,9 +1,9 @@
-"""Sonda temporal (19): Canarias (PDF entero recortado por el sumario) sobre una copia del registro."""
+"""Sonda temporal (20): Canarias (PDF entero recortado por el sumario) sobre una copia del registro."""
 import re, datetime, json, os, shutil, sqlite3, sys
 sys.path.insert(0, ".")
 from motor.fuentes import bases, bop, cido
 
-OUT = "exploracion/m19"
+OUT = "exploracion/m20"
 os.makedirs(OUT, exist_ok=True)
 shutil.copy("datos/registro.sqlite", "/tmp/copia.sqlite")
 c = sqlite3.connect("/tmp/copia.sqlite")

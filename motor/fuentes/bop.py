@@ -256,24 +256,41 @@ class Canarias:
             ini = donde.get(e["pagina"])
             if ini is None:
                 continue
-            sig = next((donde.get(x["pagina"]) for x in entradas[k + 1:] if x["pagina"] > e["pagina"]), None)
-            fin = sig if sig is not None and sig > ini else ini
-            if fin - ini > 150:
+            sig = entradas[k + 1] if k + 1 < len(entradas) else None
+            fin = donde.get(sig["pagina"], ini) if sig else min(ini + 40, len(paginas) - 1)
+            if not ini <= fin <= ini + 150:
                 continue
-            # La última página puede compartirse con el anuncio siguiente: de ella, solo hasta su organismo.
-            trozo = paginas[ini:fin] + [self._hasta_siguiente(paginas[fin], entradas[k + 1:], e)] if fin > ini else [paginas[ini]]
+            texto = self.recorte(paginas[ini:fin + 1], e, entradas[k - 1] if k else None, sig)
             out.append({"organismo": e["organismo"], "titulo": e["titulo"], "id": f"{self.NOMBRE.replace(' ', '-')}-{e['registro']}",
-                        "url": f"{url}#page={ini + 1}", "texto": _sin_margenes("\n".join(trozo))})
+                        "url": f"{url}#page={ini + 1}", "texto": _sin_margenes(texto)})
         return out
 
     @staticmethod
-    def _hasta_siguiente(pagina: str, siguientes: list[dict], actual: dict) -> str:
-        for x in siguientes[:1]:
-            if x["organismo"] != actual["organismo"]:
-                i = pagina.find(x["organismo"])
-                if i > 0:
-                    return pagina[:i]
-        return pagina
+    def _marca(registro: str, con_puntos: bool) -> re.Pattern:
+        n = f"{int(registro):,}".replace(",", r"\.") if con_puntos and registro.isdigit() else re.escape(registro)
+        return re.compile(rf"(?<![\d.]){n}(?![\d.])")
+
+    @classmethod
+    def recorte(cls, paginas: list[str], e: dict, anterior: dict | None, siguiente: dict | None) -> str:
+        """El anuncio dentro de sus páginas. Las páginas se comparten con los anuncios vecinos, y cada
+        boletín marca el suyo con el número de registro: Santa Cruz de Tenerife al empezar («ANUNCIO
+        4727 2311576») y Las Palmas al terminar («2.454.475»)."""
+        texto = "\n".join(paginas)
+        primera = len(paginas[0])
+        m = cls._marca(e["registro"], False).search(texto, 0, primera)
+        if m:                                           # marca al empezar
+            fin = cls._marca(siguiente["registro"], False).search(texto, m.end()) if siguiente else None
+            return texto[m.start():fin.start() if fin else len(texto)]
+        m = cls._marca(e["registro"], True).search(texto)
+        if m:                                           # marca al terminar
+            antes = cls._marca(anterior["registro"], True).search(texto, 0, min(primera, m.start())) if anterior else None
+            return texto[antes.end() if antes else 0:m.end()]
+        # Sin marcas: las páginas enteras, y de la última solo hasta el organismo siguiente.
+        if siguiente and len(paginas) > 1 and siguiente["organismo"] != e["organismo"]:
+            i = paginas[-1].find(siguiente["organismo"])
+            if i > 0:
+                return "\n".join(paginas[:-1] + [paginas[-1][:i]])
+        return texto
 
     def texto(self, d: dict, get: Callable[[str], bytes]) -> str:
         return d.get("texto", "")
