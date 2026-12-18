@@ -97,7 +97,7 @@ class Valencia:
             pag.wait_for_timeout(ms)
 
         def buscar(tecleando: bool) -> bool:
-            for campo in campos[::-1] if tecleando else campos:
+            for campo in campos:
                 if tecleando:                                   # cada fecha tecleada lanza ya una búsqueda
                     pag.click(campo, click_count=3)
                     pag.keyboard.press("Control+A")
@@ -112,7 +112,7 @@ class Valencia:
             pag.click("#buscarBtn")
             quieta(1200)
             try:
-                pag.wait_for_function(self.HAY_JS, arg=dia, timeout=8_000)
+                pag.wait_for_function(self.HAY_JS, arg=dia, timeout=15_000)
                 return True
             except Exception:  # noqa: BLE001
                 return False
@@ -147,7 +147,11 @@ class Valencia:
             pag.context.close()
 
     def anuncios(self, fecha: datetime.date, numero: int | None, get: Callable[[str], bytes]) -> list[dict]:
-        return self.de_lista(self.filas(fecha), fecha)
+        try:
+            filas = self.filas(fecha)
+        except Exception:  # noqa: BLE001 - la web se atasca a ratos: un segundo intento desde cero
+            filas = self.filas(fecha)
+        return self.de_lista(filas, fecha)
 
     def texto(self, d: dict, get: Callable[[str], bytes]) -> str:
         return _pdf(d, get)

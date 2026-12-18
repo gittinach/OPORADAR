@@ -4,7 +4,7 @@ sys.path.insert(0, ".")
 from motor.fuentes import bases, bop, bop_navegador, cido
 from motor import vigilante, diario
 
-OUT = "exploracion/m26"
+OUT = "exploracion/m27"
 os.makedirs(OUT, exist_ok=True)
 shutil.copy("datos/registro.sqlite", "/tmp/copia.sqlite")
 c = sqlite3.connect("/tmp/copia.sqlite")
@@ -18,7 +18,7 @@ def guarda():
 
 
 b = bop_navegador.valencia
-for f in (datetime.date(2026, 10, 30), datetime.date(2026, 11, 1), datetime.date(2026, 11, 20), datetime.date(2026, 12, 18)):
+for f in (datetime.date(2026, 11, 1), datetime.date(2026, 11, 20), datetime.date(2026, 11, 5), datetime.date(2026, 11, 23)):
     try:
         t0 = time.time()
         a = b.anuncios(f, None, get)
