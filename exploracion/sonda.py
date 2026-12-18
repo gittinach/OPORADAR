@@ -1,7 +1,7 @@
 """Sonda temporal (5): portadas de los BOP de Sevilla, Huelva, A Coruña y Granada."""
 import json, os, re, urllib.request, urllib.parse
 
-OUT = "exploracion/m5"
+OUT = "exploracion/m6"
 os.makedirs(OUT, exist_ok=True)
 UA = {"User-Agent": "Mozilla/5.0 (compatible; oporadar/1.0; +https://github.com/gittinach/oporadar)"}
 info = {}
@@ -27,18 +27,19 @@ def get(nombre, url, limite=2_000_000):
 
 
 URLS = {
-    "sev_home.html": "https://bopsevilla.dipusevilla.es/",
-    "sev_dipu.html": "https://www.dipusevilla.es/bop",
-    "hue_sede.html": "https://sede.diphuelva.es/servicios/bop",
-    "hue_www.html": "https://www.diphuelva.es/bop",
-    "hue_s2.html": "https://s2.diphuelva.es/portalweb/bop/",
-    "cor_home.html": "https://bop.dacoruna.gal/bopportal/",
-    "cor_dia.html": "https://bop.dacoruna.gal/bopportal/cambioBoletin.do?fechaInput=28/10/2026",
-    "cor_ult.html": "https://bop.dacoruna.gal/bopportal/ultimoBoletin.do",
-    "gra_home.html": "https://bop.dipgra.es/",
-    "gra_www.html": "https://www.dipgra.es/bop",
-    "gra_bop.html": "https://bop.dipgra.es/bop/",
+    "sev_dia.html": "https://bopsevilla.dipusevilla.es/publica/consulta-de-bops/buscador/BOP-23-10-2026/",
+    "gra_dia.html": "https://bop.dipgra.es/publica/consulta-de-bops/buscador/BOP-16-11-2026/",
+    "hue_jsp.html": "https://sede.diphuelva.es/opencms/system/modules/gsede/elements/contenido/BOP.jsp",
+    "cor_dia2.html": "https://bop.dacoruna.gal/bopportal/cambioBoletin?fechaInput=15/10/2026",
 }
 for n, u in URLS.items():
     get(n, u)
+json.dump(info, open(f"{OUT}/info.json", "w"), indent=1, ensure_ascii=False)
+
+import html as _h
+t = open(f"{OUT}/cor_dia2.html", encoding="utf-8", errors="replace").read() if os.path.exists(f"{OUT}/cor_dia2.html") else ""
+i = t.find("Oleiros")
+m = re.findall(r'href = "(\d{4}_\d+\.html)"', t[i:i + 6000] if i > 0 else t)
+if m:
+    get("cor_anuncio.html", "https://bop.dacoruna.gal/bopportal/publicado/2026/10/15/" + m[0])
 json.dump(info, open(f"{OUT}/info.json", "w"), indent=1, ensure_ascii=False)
