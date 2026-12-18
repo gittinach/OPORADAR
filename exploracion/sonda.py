@@ -37,6 +37,6 @@ for nombre, patron in (("boib_anuncio.html", "caib.es/eboibfront/es/2026/"), ("b
     u = next((v["url"] for v in reversed(vistos) if patron in v["url"] and v.get("bytes") and v["url"].count("/") > 7), None)
     if u:
         open(f"{OUT}/{nombre}", "wb").write(cido.descargar(u))
-for r in c.execute("SELECT fuente, referencia, substr(texto,1,6000) t FROM documento WHERE fuente IN ('BOCM','BOIB')"):
+for r in c.execute("SELECT fuente, referencia, texto t FROM documento WHERE fuente IN ('BOCM','BOIB')"):
     open(f"{OUT}/texto_{r['referencia']}.txt", "w", encoding="utf-8").write(r["t"])
-# v3
+# v4

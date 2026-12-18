@@ -462,7 +462,7 @@ class TestBoletines(unittest.TestCase):
                                         "«Boletín Oficial de la Comunidad de Madrid» núm. 275, de 16 de noviembre de 2026")
         r = bases.enriquecer(conn, bocm, hoy, lambda u: (self.SUMARIO if "CM_Boletin" in u else self.ANUNCIO).encode(), 0)
         self.assertEqual(r["con_bases"], 0)
-        self.assertEqual(len(r["motivos"]["sin un anuncio único que nombre el puesto"]), 1)
+        self.assertEqual(len(r["motivos"]["sin un anuncio claro que nombre el puesto"]), 1)
 
     def test_boib_seccion_de_oposiciones_y_derecho_de_examen(self):
         from motor import exportar
@@ -489,6 +489,15 @@ class TestBoletines(unittest.TestCase):
         self.assertEqual((r["con_bases"], r["tasa"]), (1, 1))
         f = exportar.ficha(conn, conn.execute("SELECT * FROM proceso").fetchone(), hoy)
         self.assertEqual((f["tasa"]["valor"], f["tasa"]["fuente"]), (40.0, "BOIB"))
+
+    def test_unas_bases_por_plaza(self):
+        from motor.fuentes import bases
+        c = [{"titulo": "Convocatoria para cubrir dos plazas de administrativo/a", "id": 1},
+             {"titulo": "Convocatoria para cubrir diez plazas vacantes de limpiador/a", "id": 2},
+             {"titulo": "Convocatoria de una plaza de arquitecto/a", "id": 3}]
+        dos = bases.elegir(c, ["Administrativo/a", "Limpiadores"], lambda d: "texto")
+        self.assertEqual([d["id"] for d, _ in dos], [1, 2])
+        self.assertEqual(bases.elegir(c[:1] * 2, ["Administrativo/a", "Limpiador/a"], lambda d: "texto"), [])
 
     def test_revisa_las_notas_antiguas(self):
         from motor import exportar, registro

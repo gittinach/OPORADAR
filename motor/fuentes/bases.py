@@ -92,30 +92,43 @@ def clave(nombre: str) -> frozenset:
     return frozenset(w for w in re.findall(r"[a-z0-9]+", t) if w not in GENERICAS and len(w) > 1)
 
 
-def _nombra(raices: list[set], texto: str) -> bool:
-    r = cido._raices(texto)
-    return any(p and p <= r for p in raices)
+def _raices(texto: str) -> set[str]:
+    # Cuatro letras: «peones» y «peón», «operarios» y «operario/a» tienen que casar.
+    return {r[:4] for r in cido._raices(texto)}
 
 
-def elegir(candidatas: list[dict], puestos: list[str], leer: Callable[[dict], str]) -> tuple[dict, str] | None:
-    """El anuncio de bases de la ficha, con su texto. None si no queda exactamente uno."""
-    raices = [cido._raices(p) for p in puestos]
+def _nombrados(raices: list[set], texto: str) -> frozenset:
+    """Qué puestos de la ficha (por posición) aparecen en el texto."""
+    r = _raices(texto)
+    return frozenset(i for i, p in enumerate(raices) if p and p <= r)
+
+
+def elegir(candidatas: list[dict], puestos: list[str], leer: Callable[[dict], str]) -> list[tuple[dict, str]]:
+    """Los anuncios de bases de la ficha, con su texto. Lo normal es uno. Se aceptan varios solo si
+    cada uno nombra puestos distintos de la ficha (una convocatoria con unas bases por plaza). Ante
+    la duda, ninguno."""
+    raices = [_raices(p) for p in puestos]
     candidatas = [d for d in candidatas if CONVOCA_RX.search(d["titulo"]) and not OTRO_ACTO_RX.search(d["titulo"])]
-    por_titulo = [d for d in candidatas if _nombra(raices, d["titulo"])]
+    por_titulo = [d for d in candidatas if _nombrados(raices, d["titulo"])]
     if len(por_titulo) == 1:
         texto = leer(por_titulo[0])
-        return (por_titulo[0], texto) if texto else None
-    buenos = []
+        return [(por_titulo[0], texto)] if texto else []
+    buenos, vistos = [], []
     for d in (por_titulo or candidatas)[:8]:
         texto = leer(d)
-        # Con el título no basta: el puesto tiene que aparecer en el arranque del anuncio.
-        if texto and _nombra(raices, texto[:4000]):
+        # El puesto tiene que aparecer en el título o en el arranque del anuncio.
+        nombra = _nombrados(raices, d["titulo"] + " " + texto[:4000]) if texto else frozenset()
+        if nombra:
             buenos.append((d, texto))
-    return buenos[0] if len(buenos) == 1 else None
+            vistos.append(nombra)
+    if len(buenos) > 1 and (len(buenos) > len(puestos) or len(set(vistos)) < len(vistos)):
+        return []
+    return buenos
 
 
 def enriquecer(conn, boletin, hoy: datetime.date | None = None, get: Callable[[str], bytes] = cido.descargar,
                pausa: float = 0.3) -> dict:
+    from ..diario import extraer_tasa  # import diferido: evita ciclo
     hoy = hoy or datetime.date.today()
     cuenta = {"fichas": 0, "con_bases": 0, "tasa": 0, "sin_tasa": 0, "fallos": 0, "motivos": {}}
     pendientes = [p for p in conn.execute(
@@ -151,19 +164,27 @@ def enriquecer(conn, boletin, hoy: datetime.date | None = None, get: Callable[[s
         k = clave(p["organismo"])
         candidatas = [d for d in dias[fecha] if k and k in (clave(d["organismo"]), clave(d.get("padre", "")))]
         puestos = [r["denominacion"] for r in conn.execute("SELECT denominacion FROM puesto WHERE proceso_id=?", (p["id"],))]
-        elegido = elegir(candidatas, puestos, leer) if candidatas and puestos else None
-        if not elegido:
+        elegidos = elegir(candidatas, puestos, leer) if candidatas and puestos else []
+        if not elegidos:
             motivo = ("boletín del día sin leer" if not dias[fecha] else "organismo sin anuncios ese día" if not candidatas
-                      else "ficha sin puestos" if not puestos else "sin un anuncio único que nombre el puesto")
+                      else "ficha sin puestos" if not puestos else "sin un anuncio claro que nombre el puesto")
             cuenta["motivos"].setdefault(motivo, []).append(
                 f"{p['organismo']} | {fecha} | {puestos[:3]} | {[d['titulo'][:70] for d in candidatas[:5]]}")
             continue
-        d, texto = elegido
-        doc_id = cido._guardar_doc(conn, boletin.NOMBRE, d["id"], fecha.isoformat(), d["titulo"], texto, d["url"])
-        conn.execute("INSERT OR IGNORE INTO anuncio (proceso_id, documento_id, papel) VALUES (?,?,?)",
-                     (p["id"], doc_id, "bases"))
+        docs = []
+        for d, texto in elegidos:
+            doc_id = cido._guardar_doc(conn, boletin.NOMBRE, d["id"], fecha.isoformat(), d["titulo"], texto, d["url"])
+            conn.execute("INSERT OR IGNORE INTO anuncio (proceso_id, documento_id, papel) VALUES (?,?,?)",
+                         (p["id"], doc_id, "bases"))
+            docs.append((doc_id, texto))
         cuenta["con_bases"] += 1
-        r = anotar_tasa(conn, p["id"], texto, doc_id, boletin.VERSION)
+        if len(docs) == 1:
+            r = anotar_tasa(conn, p["id"], docs[0][1], docs[0][0], boletin.VERSION)
+        else:
+            # Unas bases por plaza: la ficha solo lleva tasa si todas fijan la misma.
+            tasas = [extraer_tasa(t) for _, t in docs]
+            iguales = all(t.confianza == "verificado" for t in tasas) and len({t.valor for t in tasas}) == 1
+            r = anotar_tasa(conn, p["id"], docs[0][1], docs[0][0], boletin.VERSION) if iguales else ""
         if r:
             cuenta[r] += 1
     return cuenta
