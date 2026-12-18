@@ -2,14 +2,13 @@
  "BOCM": {
   "cuenta": {
    "fichas": 14,
-   "con_bases": 12,
+   "con_bases": 13,
    "tasa": 4,
    "sin_tasa": 0,
    "fallos": 0,
    "motivos": {
-    "sin un anuncio único que nombre el puesto": [
-     "Ayuntamiento de Alcobendas (Madrid) | 2026-11-19 | ['Diplomado/a Universitario/a en Enfermería (DUE)'] | ['– Alcobendas. Ofertas de empleo. Proceso selectivo', '– Alcobendas. Ofertas de empleo. Proceso selectivo']",
-     "Ayuntamiento de San Fernando de Henares (Madrid) | 2026-11-30 | ['Director/a Escuela Infantil', 'Personal Control Taquilla'] | ['– San Fernando de Henares. Ofertas de empleo. Proceso selectivo', '– San Fernando de Henares. Ofertas de empleo. Proceso selectivo', '– San Fernando de Henares. Ofertas de empleo. Proceso selectivo']"
+    "sin un anuncio claro que nombre el puesto": [
+     "Ayuntamiento de Alcobendas (Madrid) | 2026-11-19 | ['Diplomado/a Universitario/a en Enfermería (DUE)'] | ['– Alcobendas. Ofertas de empleo. Proceso selectivo', '– Alcobendas. Ofertas de empleo. Proceso selectivo']"
     ]
    }
   },
@@ -180,6 +179,38 @@
     }
    },
    {
+    "organismo": "Ayuntamiento de San Fernando de Henares (Madrid)",
+    "bases": "https://www.bocm.es/bocm-20261130-70",
+    "titulo": "– San Fernando de Henares. Ofertas de empleo. Proceso selectivo",
+    "inicio": "III. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DE SAN FERNANDO DE HENARES\nOFERTAS DE EMPLEO\n70San Fernando de Henares. Ofertas de empleo. Proceso selectivo\nPor decreto de la Concejalía-Delegada de Recursos Humanos, Régimen Interior, Modernización, Seguridad, Emergencias, Tráfico, Participación Ciudadana, Co",
+    "puestos": [
+     "Director/a Escuela Infantil",
+     "Personal Control Taquilla"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de San Fernando de Henares (Madrid)",
+    "bases": "https://www.bocm.es/bocm-20261130-71",
+    "titulo": "– San Fernando de Henares. Ofertas de empleo. Proceso selectivo",
+    "inicio": "III. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DE SAN FERNANDO DE HENARES\nOFERTAS DE EMPLEO\n71San Fernando de Henares. Ofertas de empleo. Proceso selectivo\nPor decreto de la Concejalía Delegada de Recursos Humanos, Régimen Interior, Modernización, Seguridad, Emergencias, Tráfico, Participación Ciudadana, Co",
+    "puestos": [
+     "Director/a Escuela Infantil",
+     "Personal Control Taquilla"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
     "organismo": "Ayuntamiento de Soto del Real (Madrid)",
     "bases": "https://www.bocm.es/bocm-20261116-95",
     "titulo": "– Soto del Real. Ofertas de empleo. Proceso selectivo",
@@ -199,9 +230,9 @@
  "BOIB": {
   "cuenta": {
    "fichas": 16,
-   "con_bases": 9,
-   "tasa": 7,
-   "sin_tasa": 1,
+   "con_bases": 12,
+   "tasa": 8,
+   "sin_tasa": 2,
    "fallos": 0,
    "motivos": {
     "organismo sin anuncios ese día": [
@@ -209,11 +240,8 @@
      "Consejo Insular de Mallorca, Instituto Mallorquín de Asuntos Sociales (Illes Balears) | 2026-11-12 | ['Administrativo/a'] | []",
      "Ayuntamiento de Consell (Illes Balears) | 2026-11-21 | ['Administrativo/a'] | []"
     ],
-    "sin un anuncio único que nombre el puesto": [
-     "Consejo Insular de Eivissa (Illes Balears) | 2026-11-28 | ['Auxiliar de Enfermería', 'Auxiliar de Servicios Sociales', 'Geriatra'] | ['Bases específicas que regirán las pruebas selectivas para la selección', 'Bases específicas que regirán las pruebas selectivas para la selección', 'Bases específicas que regirán las pruebas selectivas para la selección', 'Bases específicas que regirán las pruebas selectivas para la selección', 'Bases específicas que regirán las pruebas selectivas para la selección']",
-     "Consejo Insular de Formentera (Illes Balears) | 2026-11-28 | ['Administrativo/a', 'Limpiador/a', 'Técnico/a de Discapacidades'] | ['Anuncio de la convocatoria para cubrir dos plazas vacantes de administ', 'Convocatoria para cubrir una plaza vacante de técnico/a de discapacida', 'Convocatoria para cubrir diez plazas vacantes de limpiador/a, personal']",
-     "Ayuntamiento de Campos (Illes Balears) | 2026-11-28 | ['Arquitecto/a', 'Operario/a'] | ['Convocatoria y bases específicas del procedimiento selectivo para la c', 'Convocatoria y bases específicas del procedimiento selectivo para prov']",
-     "Ayuntamiento de Pollença (Illes Balears) | 2026-11-21 | ['Peones de limpieza de dependencias'] | ['Bases específicas para cubrir, mediante contratación laboral fija, cua']"
+    "sin un anuncio claro que nombre el puesto": [
+     "Consejo Insular de Eivissa (Illes Balears) | 2026-11-28 | ['Auxiliar de Enfermería', 'Auxiliar de Servicios Sociales', 'Geriatra'] | ['Bases específicas que regirán las pruebas selectivas para la selección', 'Bases específicas que regirán las pruebas selectivas para la selección', 'Bases específicas que regirán las pruebas selectivas para la selección', 'Bases específicas que regirán las pruebas selectivas para la selección', 'Bases específicas que regirán las pruebas selectivas para la selección']"
     ]
    }
   },
@@ -279,6 +307,89 @@
     }
    },
    {
+    "organismo": "Consejo Insular de Formentera (Illes Balears)",
+    "bases": "https://www.caib.es/eboibfront/es/2026/12367/722799/anuncio-de-la-convocatoria-para-cubrir-dos-plazas-",
+    "titulo": "Anuncio de la convocatoria para cubrir dos plazas vacantes de administrativo del Consell Insular de Formentera por turno libre correspondientes a la oferta pública de empleo Extraordinaria de 2025",
+    "inicio": "Sección II. Autoridades y personal\nSubsección segunda. Oposiciones y concursos\nCONSEJO INSULAR DE FORMENTERA\nNúm. 891859\nAnuncio de la convocatoria para cubrir dos plazas vacantes de administrativo del Consell Insular de Formentera por turno libre correspondientes a la oferta pública de empleo Extra",
+    "puestos": [
+     "Administrativo/a",
+     "Limpiador/a",
+     "Técnico/a de Discapacidades"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Consejo Insular de Formentera (Illes Balears)",
+    "bases": "https://www.caib.es/eboibfront/es/2026/12367/722816/convocatoria-para-cubrir-una-plaza-vacante-de-tecn",
+    "titulo": "Convocatoria para cubrir una plaza vacante de técnico/a de discapacidades, personal funcionario de carrera, del Consell Insular de Formentera, por turno libre correspondiente a la Oferta Pública de Oc",
+    "inicio": "Sección II. Autoridades y personal\nSubsección segunda. Oposiciones y concursos\nCONSEJO INSULAR DE FORMENTERA\nNúm. 893453\nConvocatoria para cubrir una plaza vacante de técnico/a de discapacidades, personal funcionario de carrera, del Consell Insular de Formentera, por turno libre correspondiente a la",
+    "puestos": [
+     "Administrativo/a",
+     "Limpiador/a",
+     "Técnico/a de Discapacidades"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Consejo Insular de Formentera (Illes Balears)",
+    "bases": "https://www.caib.es/eboibfront/es/2026/12367/722768/convocatoria-para-cubrir-diez-plazas-vacantes-de-l",
+    "titulo": "Convocatoria para cubrir diez plazas vacantes de limpiador/a, personal laboral fijo, del Consell Insular de Formentera, por turno libre correspondientes a la Oferta Pública de empleo Extraordinaria (O",
+    "inicio": "Sección II. Autoridades y personal\nSubsección segunda. Oposiciones y concursos\nCONSEJO INSULAR DE FORMENTERA\nNúm. 889913\nConvocatoria para cubrir diez plazas vacantes de limpiador/a, personal laboral fijo, del Consell Insular de Formentera, por turno libre correspondientes a la Oferta Pública de emp",
+    "puestos": [
+     "Administrativo/a",
+     "Limpiador/a",
+     "Técnico/a de Discapacidades"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Campos (Illes Balears)",
+    "bases": "https://www.caib.es/eboibfront/es/2026/12367/722773/convocatoria-y-bases-especificas-del-procedimiento",
+    "titulo": "Convocatoria y bases específicas del procedimiento selectivo para la cobertura definitiva de una plaza de operario/a de la brigada municipal del Ayuntamiento de Campos, como personal laboral fijo, med",
+    "inicio": "Sección II. Autoridades y personal\nSubsección segunda. Oposiciones y concursos\nAYUNTAMIENTO DE CAMPOS\nNúm. 890198\nConvocatoria y bases específicas del procedimiento selectivo para la cobertura definitiva de una plaza de operario/a de la brigada municipal del Ayuntamiento de Campos, como personal lab",
+    "puestos": [
+     "Arquitecto/a",
+     "Operario/a"
+    ],
+    "tasa": {
+     "valor": 15.0,
+     "confianza": "verificado",
+     "cita": "tasa de 15,00 euros",
+     "extractor": "boib@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Campos (Illes Balears)",
+    "bases": "https://www.caib.es/eboibfront/es/2026/12367/722792/convocatoria-y-bases-especificas-del-procedimiento",
+    "titulo": "Convocatoria y bases específicas del procedimiento selectivo para proveer, como personal funcionario de carrera, una plaza de arquitecto/a del Ayuntamiento de Campos, mediante concurso-oposición",
+    "inicio": "Sección II. Autoridades y personal\nSubsección segunda. Oposiciones y concursos\nAYUNTAMIENTO DE CAMPOS\nNúm. 891664\nConvocatoria y bases específicas del procedimiento selectivo para proveer, como personal funcionario de carrera, una plaza de arquitecto/a del Ayuntamiento de Campos, mediante concurso-o",
+    "puestos": [
+     "Arquitecto/a",
+     "Operario/a"
+    ],
+    "tasa": {
+     "valor": 15.0,
+     "confianza": "verificado",
+     "cita": "tasa de 15,00 euros",
+     "extractor": "boib@1"
+    }
+   },
+   {
     "organismo": "Ayuntamiento de Campos (Illes Balears)",
     "bases": "https://www.caib.es/eboibfront/es/2026/12369/722920/convocatoria-y-bases-especificas-del-procedimiento",
     "titulo": "Convocatoria y bases específicas del procedimiento selectivo para proveer, como personal funcionario de carrera, una plaza de la categoría de Trabajador/a Social del Ayuntamiento de Campos, mediante c",
@@ -336,6 +447,21 @@
      "confianza": "verificado",
      "cita": "tasa para optar a pruebas de selección de personal con la cuantía de 20,35 €",
      "extractor": "boib@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Pollença (Illes Balears)",
+    "bases": "https://www.caib.es/eboibfront/es/2026/12363/722524/bases-especificas-para-cubrir-mediante-contratacio",
+    "titulo": "Bases específicas para cubrir, mediante contratación laboral fija, cuatro plazas de peón de limpieza de dependencias",
+    "inicio": "Sección II. Autoridades y personal\nSubsección segunda. Oposiciones y concursos\nAYUNTAMIENTO DE POLLENÇA\nNúm. 873675\nBases específicas para cubrir, mediante contratación laboral fija, cuatro plazas de peón de limpieza de dependencias\nContenido, oficial y auténtico, de la disposición:\nVersión PDF\nText",
+    "puestos": [
+     "Peones de limpieza de dependencias"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@2"
     }
    },
    {

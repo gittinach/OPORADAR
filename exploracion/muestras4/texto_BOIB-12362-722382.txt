@@ -30,4 +30,227 @@ Para ser admitidas en la realización de las pruebas selectivas, las personas in
 Las personas aspirantes que no posean la nacionalidad española y de su origen no se desprenda el conocimiento de la lengua castellana, tienen que acreditar su conocimiento mediante la aportación del diploma de español como lengua extranjera, regulado en el RD 1137/2002, de 31 de octubre; o del certificado de aptitud de español para extranjeros, expedidos por las escuelas oficiales de idiomas o mediante la acreditación de que están en posesión de una titulación académica española expedida por el órgano oficial competente en el territorio español.
 2. Edad: Tener 16 años y no haber llegado a la edad de jubilación forzosa, salvo que la normativa específica determine otra diferente.
 3. Titulación: estar en posesión del título de bachillerato o técnico en formación profesional o equivalente, o estar en condición de obtenerlo en la fecha de finalización del plazo de presentación de solicitudes de participación.
-Las personas aspirantes con titulaciones obtenidas en el extranjero tendrán que disponer de la correspondiente credencial de homologación o del certificado de equivalencia de titulación y de nivel académico universitario oficial, de acuerdo con el Real Decreto 889/2022, de 18 de octubre. En el caso de titulaciones de la Unión Europea o de estados parte del Acuerdo sobre el Espacio Económico Europeo, habr
+Las personas aspirantes con titulaciones obtenidas en el extranjero tendrán que disponer de la correspondiente credencial de homologación o del certificado de equivalencia de titulación y de nivel académico universitario oficial, de acuerdo con el Real Decreto 889/2022, de 18 de octubre. En el caso de titulaciones de la Unión Europea o de estados parte del Acuerdo sobre el Espacio Económico Europeo, habrá que acreditar el reconocimiento de la calificación profesional para el ejercicio de la profesión de conformidad con la Directiva 2005/36/CE y el Real Decreto 581/2017, de 9 de junio, o la normativa que los sustituya.
+En el supuesto de no haberse expedido el título, solo se podrá acreditar con la certificación supletoria provisional, de acuerdo con el artículo 14 del Real Decreto 1002/2010, de 5 de agosto, sobre expedición de títulos universitarios y oficiales, y de acuerdo con el artículo 3.4 del Real Decreto 1850/2009, de 4 de diciembre, en relación a la expedición de títulos académicos y profesionales.
+4. Catalán: acreditar el conocimiento de la lengua catalana de nivel B2 mediante un certificado expedido por la EBAP, o bien por los títulos, diplomas y certificados homologados por la consejería competente en materia de política lingüística, o los reconocidos como equivalentes por la Orden 7/2026 de la Consejería de Turismo, Cultura y Deportes, de 4 de mayo, por el cual se regula la homologación de los estudios de lengua catalana de la educación secundaria obligatoria y de bachillerato con los certificados de conocimientos de lengua catalana de la Consejería de Turismo, Cultura y Deportes, y se determinan los títulos, diplomas y certificados equivalentes a estos certificados de conocimientos de lengua catalana (BOIB n.º 58, de 7 de mayo de 2026).
+5. Tener las capacidades y aptitudes físicas y psíquicas que sean necesarias para el ejercicio de las funciones correspondientes. Las personas aspirantes que accedan a plazas reservadas para discapacitados tienen que tener legalmente reconocido un grado de discapacidad igual o superior al 33 % y lo tendrán que acreditar con el dictamen médico facultativo emitido por el órgano técnico de calificación del grado de discapacidad.
+6. No haber sido separado o separada mediante expediente disciplinario del servicio de ninguna administración pública o de los órganos constitucionales o estatutarios de las comunidades autónomas, ni encontrarse inhabilitados de manera absoluta o especial para ocupaciones o cargos públicos por resolución judicial, para el acceso al cuerpo o escala de personal funcionario, o para ejercer funciones similares a las que desarrollaban en el caso del personal laboral, en el cual hubiera sido separado o inhabilitado. En el caso de personas con nacionalidades de otro estado, no encontrarse inhabilitado o en situación equivalente ni haber sido sometido a sanción disciplinaria o equivalente que impida, en su estado y en los mismos términos, el acceso a la ocupación pública.
+7. Tasa: Abonar como derecho de examen 15,91 euros, de acuerdo con lo que establece la Ordenanza fiscal y de Precios públicos del año correspondiente, dentro del plazo de admisión de instancias, sin que se puedan abonar en ningún otro momento.
+Las personas aspirantes que acrediten el grado de discapacidad igual o superior al 33 %, no estarán sujetas al pago de la tasa de derechos de examen y lo tendrán que acreditar en este momento.
+8. Firmar la declaración responsable en los términos que prevé el art. 69 de la Ley 39/2015, de 1 de octubre, relativa al cumplimiento de los requisitos de participación.
+CUARTA. FORMA Y PLAZO DE PRESENTACIÓN DE INSTANCIAS.
+La generación de la hoja de inscripción de participación en el concurso oposición, se tiene que hacer a través de la plataforma del Portal del opositor, a la cual se puede acceder a través de la URL: https://oposicions.palma.cat, y la autenticación se realiza a través del sistema Cl@ve. Para acceder se tiene que escoger una de las opciones disponibles entre DNIe / certificado electrónico, Cl@ve PIN o Cl@ve permanente.
+A través de este trámite se completará la hoja de inscripción y se llevará a cabo la autobaremación. En ningún caso se valorarán méritos no alegados en la solicitud y no acreditados documentalmente en plazo.
+Cumplimentada la hoja de inscripción del Portal del opositor, que incluye la declaración responsable, se generará un documento PDF que se tendrá que FIRMAR Y REGISTRAR , junto con la solicitud y el justificante de abono de la tasa, o la alegación de la situación de no sujeción o reducción de cuota, dentro del plazo de presentación de instancias, por Registro electrónico del Ayuntamiento de Palma o por cualquier otro registro de acuerdo con el art. 16.4 de la Ley 39/2015, de 1 de octubre, siendo este un trámite necesario para la admisión en el proceso selectivo.
+Procedimiento de inscripción en el proceso selectivo:
+a) Rellenar de forma telemática la hoja de inscripción en el Portal del opositor (https://oposicions.palma.cat), que incluye la autobaremación así como la declaración responsable, mediante la cual se generará un PDF.
+b) Abonar la tasa para optar a la prueba selectiva. (https://palma.tributoslocales.es)
+Las personas aspirantes con derecho a reducción, tendrán que generar la tasa y adjuntar justificante del cumplimiento del requisito en el momento del registro de la solicitud.
+Las personas aspirantes con una discapacidad igual o superior al 33 %, están no sujetas, por lo que no será necesario generar esta tasa, pero sí justificarlo en el momento del registro de la solicitud.
+c) Presentar por registro electrónico del Ayuntamiento de Palma, o por cualquier otro registro de acuerdo con el art. 16.4 de la Ley 39/2015, de 1 de octubre, la solicitud, la hoja de inscripción en PDF y el justificante de abono de la tasa o la alegación de la situación de no sujeción o reducción de cuota.
+d) Firmar la instancia y la documentación que se requiera de forma telemática, y registrar.
+Enlace: (https://palma.sedipualba.es/carpetaciudadana/tramite.aspx?idtramite=13810)
+Cuando una incidencia haya imposibilitado el funcionamiento ordinario del sistema o de la aplicación que corresponda, y hasta que se solucione el problema, el órgano convocante podrá determinar una ampliación de los plazos no vencidos, publicando en la sede electrónica tanto la incidencia técnica producida como la ampliación concreta del plazo no vencido.
+No se aceptará ninguna solicitud que no haya sido debidamente generada en el Portal del opositor y presentada en el Registro de Entrada en el plazo correspondiente.
+En caso de que se haya presentado más de una solicitud para el mismo procedimiento selectivo, únicamente se tendrá en cuenta la solicitud con el último número de registro electrónico de entrada.
+Las personas que participen en el proceso selectivo pueden elegir hacer los ejercicios en cualquiera de las dos lenguas oficiales de la Comunidad Autónoma. A tal efecto, se tiene que señalar en la solicitud la lengua en la cual se desean realizar las pruebas selectivas. En el caso de que no se indique ninguna opción, se entenderá que todas las pruebas se realizan en catalán.
+El plazo de presentación de las solicitudes será de veinte días hábiles, a contar a partir del día siguiente de la publicación de la convocatoria en el Boletín Oficial del Estado (BOE). Cuando el último día del plazo sea inhábil, se entenderá prorrogado al primer día hábil siguiente. Los sucesivos anuncios se publicarán en el portal de Internet del Ayuntamiento de Palma y, si procede, en el Boletín Oficial de las Islas Baleares (BOIB).
+La falsedad de los datos que se hagan constar en la solicitud o en la documentación aportada como requisitos para participar en la convocatoria, comportará la exclusión inmediata de la persona solicitante desde el momento en que se advierta, sin perjuicio de las medidas legales que correspondan.
+QUINTA. PAGO DE LA TASA DE LOS DERECHOS DE EXAMEN.
+La cuantía de la tasa del derecho de examen es de 15,91 euros de acuerdo con lo que dispone la Ordenanza fiscal reguladora de la tasa para optar a pruebas de selección de personal, que se tendrá que abonar dentro del plazo de presentación de instancias, sin que se pueda abonar en ningún otro momento.
+Las personas con una discapacidad igual o superior al 33 % no están sujetas a esta tasa y tendrán que adjuntar justificante de su discapacidad.
+SEXTA. ADMISIÓN DE LAS PERSONAS ASPIRANTES.
+Finalizado el plazo de presentación de solicitudes, el órgano competente dictará resolución en el plazo máximo de un mes aprobando la lista provisional de personas admitidas y excluidas, con expresión de la causa de exclusión, si se produce. La relación de las personas admitidas y excluidas se publicará en el portal de Internet del Ayuntamiento de Palma, y en el BOIB. Se concederá un plazo de diez días hábiles desde el día siguiente a la publicación en el BOIB, para que las personas interesadas presenten las alegaciones o enmiendas que consideren oportunas, con la advertencia de que, si no enmiendan el defecto, se considerarán no presentadas.
+Finalizado el plazo de enmienda de defectos de las solicitudes se publicará una Resolución en el portal de Internet del Ayuntamiento de Palma declarando aprobada la relación definitiva de personas aspirantes admitidas o excluidas. A propuesta del órgano de selección, en esta Resolución se podrá indicar la fecha, lugar y hora de realización de la primera prueba del proceso selectivo.
+En caso de no producirse reclamaciones a la lista provisional se entenderá esta elevada a definitiva sin necesidad de nueva resolución, circunstancia que se hará pública mediante diligencia, en el portal de Internet del Ayuntamiento de Palma.
+SÉPTIMA.TRIBUNAL CALIFICADOR.
+El tribunal calificador estará formado por un presidente o presidenta, designado por el órgano competente, y cuatro vocales, que serán designados de acuerdo a lo que establecen las Bases Generales que le son de aplicación. Esta designación implicará la de los respectivos suplentes. El secretario/aria será designado por votación de entre los vocales en la sesión de constitución.
+Podrán asistir, con voz pero sin voto, las personas representantes de las organizaciones sindicales representativas, para efectuar funciones de observar y vigilar el buen desarrollo del proceso selectivo.
+En caso de resultar necesario el Tribunal podrá disponer la incorporación de personas asesoras especialistas para que lo asesoren para todas o algunas de las pruebas, con voz y sin voto, así como la designación de personas colaboradoras. La abstención y la recusación de los miembros del tribunal se han de ajustar a lo que prevén los artículos 23 y 24 de la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público.
+OCTAVA. PROCEDIMIENTO DE SELECCIÓN.
+El procedimiento selectivo es por el sistema de concurso oposición por el turno libre.
+NOVENA. CALIFICACIONES .
+Los ejercicios obligatorios serán eliminatorios y se puntuarán de acuerdo con lo establecido en las presentes bases reguladoras. Para poder optar a la realización del segundo y tercer ejercicio será imprescindible haber sido calificado como “apto/a” en el ejercicio precedente.
+DÉCIMA. CALENDARIO DE LOS EJERCICIOS.
+El primer ejercicio se efectuará dentro de los 6 meses siguientes a la publicación en el Boletín Oficial del Estado, el resto se determinará por el tribunal.
+En el supuesto de que con posterioridad a la aprobación de estas bases se modifique la normativa reguladora del contenido del temario, serán de aplicación las referencias que se encuentren en vigor en el momento de la publicación en el Boletín Oficial de les Islas Baleares.
+UNDÉCIMA. PRUEBAS DE LA SELECCIÓN.
+El sistema de selección es el concurso oposición que constará de dos fases.
+La puntuación total de las dos fases es de 150 puntos.
+FASE DE OPOSICIÓN (105 PUNTOS):
+La fase de oposición, de carácter obligatorio y eliminatorio, supondrá un máximo del 70 % de la puntuación final del proceso selectivo.
+La puntuación máxima de la fase de oposición será de 105 puntos. La oposición constará de tres ejercicios, de carácter obligatorio y eliminatorio.
+PRIMER EJERCICIO:
+De carácter obligatorio y eliminatorio. Consistirá en contestar por escrito un cuestionario de 80 preguntas con cuatro respuestas alternativas y solo una será correcta, más 8 preguntas de reserva, que también hay que contestar, en previsión de posibles anulaciones, sobre el contenido del temario que a continuación se indica. De las 88 preguntas del cuestionario, 18 corresponderán al temario general y 70 al temario específico.
+El tiempo máximo para desarrollar este ejercicio será de 130 minutos.
+Este ejercicio se valorará con hasta un máximo de 20 puntos . Será necesario obtener una calificación mínima de 10 puntos para superar este ejercicio.
+Cada pregunta respondida correctamente se valorará con 0,25 puntos. En el caso de que las preguntas de reserva no sean suficientes para substituir las consideradas no válidas, se prorrateará la puntuación total ( 20 puntos ) entre las preguntas consideradas válidas. Las preguntas no resueltas, tanto si figuran las cuatro opciones en blanco como si figuran con más de una respuesta, no se valorarán. Las preguntas con respuesta errónea se penalizarán con un tercio del valor asignado a las respuestas correctas. Para efectuar la calificación del ejercicio se aplicará la fórmula siguiente:
+[A-(E/3)] x 20
+Q = -----------------------
+P
+Donde:
+Q: Resultado de la prueba
+A: Número de respuestas correctas
+E: Número de respuestas erróneas
+P: Número de preguntas del ejercicio
+SEGUNDO EJERCICIO
+Obligatorio y eliminatorio. Consistirá en desarrollar por escrito dos temas designados entre los cuatro extraídos por sorteo público de la parte del temario específico.
+La duración máxima de este ejercicio será de 3 horas.
+Este ejercicio se valorará con hasta un máximo de 50 puntos . Será necesario obtener una calificación mínima total de 25 puntos para superar este ejercicio.
+Cada uno de los temas se calificará de 0 a 25 puntos, y será necesario obtener una puntuación mínima de 12,5 puntos en cada tema para superarlo.
+Se valorarán, fundamentalmente, los conocimientos expuestos sobre los temas que correspondan, la precisión terminológica, el rigor conceptual así como la claridad, el orden de ideas, la calidad de la expresión escrita, y la capacidad de síntesis y relacional. En el desarrollo del mismo no podrá utilizarse ningún libro o material de consulta.
+TERCER EJERCICIO
+Obligatorio y eliminatorio. Consistirá en resolver un supuesto de carácter práctico, previamente elegido por sorteo de entre los tres que proponga el Tribunal, relacionado con las materias recogidas en el temario específico. La duración máxima de este ejercicio será de 3 horas.
+Este ejercicio se valorará con hasta un máximo de 35 puntos . Será necesario obtener una calificación mínima total de 17,5 puntos para superar este ejercicio.
+Para este ejercicio, los aspirantes podrán hacer uso de los textos legales en soporte papel, no comentados, y sin contener ningún tipo de anotación realizada por el aspirante y en ningún caso se podrá usar herramienta informática de cualquier tipo ni equipos susceptibles de conexión a Internet.
+Se valorará la capacidad de análisis y raciocinio, la sistemática y la claridad de ideas, la correcta interpretación de la normativa aplicable al caso planteado, la actualización y la innovación del contenido y la adecuada formulación de conclusiones de los conocimientos expuestos.
+FASE DE CONCURSO (45 PUNTOS)
+La fase de concurso supondrá un máximo del 30 % de la puntuación final del proceso selectivo.
+La puntuación máxima de la fase de concurso será de 45 puntos .
+Las personas aspirantes tienen que rellenar, junto con la solicitud de participación y de acuerdo con el trámite telemático a través del Portal del opositor la hoja de autobaremación de méritos.
+Los méritos que se valorarán en la fase de concurso serán los alegados en su autobaremación sin poder añadir ninguno con posterioridad y que se referirán a la fecha de plazo de presentación de instancias. No se tendrán que presentar hasta que finalice la fase de oposición y sea requerida por parte del órgano competente en el plazo de 10 días hábiles a contar desde el día siguiente a la publicación de la lista definitiva de aspirantes que han superado la fase de oposición.
+La acreditación de requisitos y méritos se ha de hacer a través de la Sede Electrónica del Ayuntamiento de Palma, por Registro Electrónico General.
+Únicamente se valorarán aquellos que estén adecuadamente y claramente alegados y acreditados de acuerdo con los baremos de la fase de concurso. No se tendrá en cuenta la remisión a otros expedientes de convocatorias anteriores. Las personas aspirantes funcionarias de este Ayuntamiento podrán remitirse a sus expedientes personales.
+Los méritos a valorar serán los que se relacionan a continuación y constituirán 45 puntos del procedimiento selectivo:
+1.- EXPERIENCIA PROFESIONAL
+La puntuación máxima de este apartado es de 19 puntos .
+Se valorará la experiencia profesional de acuerdo con el siguiente baremo:
+1.1. Servicios prestados en cualquier administración pública, con una relación laboral o funcionarial, siempre que se encuentren dentro del ámbito de aplicación de la Ley 70/1978, de reconocimiento de servicios previos en la administración pública, ejerciendo funciones de naturaleza o de contenido técnico análogas a las de la plaza: 0,15 puntos por mes, hasta un máximo de 9 puntos .
+2.2. Servicios prestados en el sector público (que no sean administraciones públicas de acuerdo con el art. 2.3 de la Ley 40/2015, de 1 de octubre) ejerciendo funciones de naturaleza o de contenido técnico análogas a las de la plaza convocada: 0,09 puntos por mes, hasta un máximo de 6 puntos .
+3.3. Servicios prestados en una empresa privada ejerciendo funciones de naturaleza o de contenido técnico análogas a las de la plaza convocada: 0,07 puntos por mes, hasta un máximo de 4 puntos .
+Solo se valorarán las funciones análogas que sean del mismo grupo o subgrupo de adscripción (en el supuesto de no existir subgrupo, se entiende aplicable al grupo) correspondiente a la categoría y/o especialidad de la plaza o plazas convocadas.
+En el supuesto de que el aspirante haya desarrollado simultáneamente dos o más modalidades profesionales anteriores, solo se computará una a efectos de valoración, que será la que otorgue una puntuación más alta.
+Para la realización del cálculo de la experiencia profesional se establece que los períodos de 30 días tendrán la consideración de un mes, y no se tendrán en cuenta los períodos inferiores a un mes una vez sumados todos los periodos valorados de cada apartado
+No se valorará la experiencia profesional si no se alega y se acredita con los documentos señalados.
+Forma de acreditación:
+Servicios prestados en el Ayuntamiento de Palma: certificado de servicios prestados emitido por el Ayuntamiento, previa solicitud del aspirante, o remisión por parte del aspirante a su expediente personal.
+Servicios prestados en otras administraciones públicas: certificado de servicios prestados de la administración correspondiente.
+Servicios prestados en el sector público que no sean administración y/o empresa privada: certificado de vida laboral, y acreditación de la categoría y de las funciones realizadas con el contrato laboral o un certificado de empresa, del consorcio o de la fundación correspondiente, o de otro modo en que queden acreditadas la categoría y las funciones llevadas a cabo.
+​​​​​​​ 2.- CONOCIMIENTOS ORALES Y ESCRITOS DE CATALÁN:
+La puntuación máxima de este apartado es de 3 puntos .
+Se valoran como mérito los conocimientos orales y escritos de catalán superiores a los exigidos como requisito del puesto de trabajo, de acuerdo con la siguiente escala:
+certificado de nivel C1: 1,5 puntos
+certificado de nivel C2: 2 puntos
+certificado de nivel LA: 1 punto
+En el supuesto de que la persona aspirante acredite la posesión de más de un certificado, solo se tiene que otorgar puntuación por el certificado que acredite más conocimientos, salvo el certificado de conocimientos de lenguaje administrativo por el cual se adiciona 1 punto.
+Forma de acreditación:
+Mediante un certificado expedido por la EBAP, o bien por los títulos, diplomas y certificados homologados por la consejería competente en materia de política lingüística, o los reconocidos como equivalentes por la Orden 7/2026 de la Consejería de Turismo, Cultura y Deportes, de 4 de mayo, por el cual se regula la homologación de los estudios de lengua catalana de la educación secundaria obligatoria y de bachillerato con los certificados de conocimientos de lengua catalana de la Consejería de Turismo, Cultura y Deportes, y se determinan los títulos, diplomas y certificados equivalentes a estos certificados de conocimientos de lengua catalana (BOIB n.º 58 de 7 de mayo de 2026).
+3.- FORMACIÓN ACADÉMICA:
+La puntuación máxima de este apartado es de 3 puntos .
+Se valorará la formación académica de acuerdo con el siguiente baremo:
+Título de estudios oficiales de doctor, reconocido como nivel de MECES 4: 3 puntos .
+Título de estudios oficiales de máster, licenciatura, grado, ingeniería o arquitectura reconocidos como nivel de MECES 3: 2,8 puntos.
+Título de estudios oficiales de diplomatura, grado, ingeniería técnica o arquitectura técnica reconocidos como nivel de MECES 2: 2,6 puntos .
+Título de estudios oficiales de técnico superior de formación profesional o equivalente académico, reconocidos como nivel de MECES 1: 2,4 puntos .
+Título de estudios oficiales de bachillerato o de técnico de formación profesional o equivalente académico: 2,2 puntos .
+Se han de valorar las titulaciones académicas oficiales y reconocidas por el Ministerio de Educación, de acuerdo con los criterios siguientes:
+La titulación académica ha de ser distinta de la exigida como requisito y del mismo nivel o superior (como máximo dos niveles per encima).
+La valoración como mérito de un título implica que no se pueden valorar los títulos de nivel inferior necesarios para obtenerlo.
+Las titulaciones académicas tienen que estar relacionadas con las funciones del cuerpo, la escala o la especialidad o de la categoría a la que se opta. También se entienden relacionadas con las funciones de todos los cuerpos, escalas, subescalas, clases y/ o categorías o especialidades y por tanto se tienen que valorar, las titulaciones de las ramas de conocimiento ciencias económicas, administración y dirección de empresas, ciencias políticas de la administración, derecho, ciencias jurídicas de las administraciones públicas, informática.
+Forma de acreditación:
+Título oficial (anverso y reverso). En el supuesto de no haberse expedido el título, solo se podrá acreditar con la certificación supletoria provisional, de acuerdo con el artículo 14 del Real Decreto 1002/2010, de 5 de agosto, sobre expedición de títulos universitarios oficiales y de acuerdo con el artículo 3.4 del Real Decreto 1850/2009, de 4 de diciembre, en relación a la expedición de títulos académicos y profesionales.
+En el caso de titulaciones expedidas en el extranjero, hay que aportar la solicitud de homologación o el reconocimiento correspondiente del Ministerio competente en la materia.
+Si el título procede de un estado miembro de la Unión Europea, se ha de presentar el certificado acreditativo del reconocimiento o de la homologación del título equivalente, de conformidad con la Directiva 89/48/CEE, de 21 de diciembre de 1988, el Real Decreto 1837/2008 y otras normas de transposición y despliegue.
+4. CURSOS DE FORMACIÓN:
+La puntuación máxima de este apartado es de 19 puntos .
+Se valorarán los cursos de formación de acuerdo con el siguiente baremo:
+La hora de impartición se valorará con: 0,075 puntos por hora
+La hora de aprovechamiento se valorará con: 0,050 puntos por hora
+La hora de asistencia se valorará con: 0,025 puntos por hora
+Si el certificado acreditativo del curso indica créditos, se valorará a razón de 25 horas por cada crédito ETCS, y a razón de 10 horas por cada crédito CFC o LRU. Si no indica el tipo de crédito, se valorará a razón de 10 horas por crédito. Si hay discrepancias entre las horas y los créditos de una acción formativa, prevaldrán las horas.
+En todos los casos se valoran una sola vez las acciones formativas relativas a una misma cuestión o a un mismo programa, aunque se hayan repetido. En este caso, se ha de valorar el mérito que otorgue más puntuación a la persona participante.
+Solo se valora el certificado de nivel superior o el que acredite un número superior de horas de entre los referidos a una misma aplicación ofimática como usuario.
+Solo se valorarán los cursos o acciones formativas realizadas durante los quince años anteriores a la fecha de la publicación de la convocatoria del proceso selectivo.
+Se valorarán los cursos y las acciones formativas que estén relacionados con las funciones propias de la categoría y/o especialidad convocada, recibidos o impartidos que cumplan con alguno de estos requisitos:
+Que hayan sido promovidos u homologados por las administraciones públicas (de acuerdo con el artículo 2.3 de la ley 40/2015, de 1 de octubre, de Régimen jurídico del sector público).
+Impartidos en el marco de los acuerdos de formación o de los planes para la formación continua de la administración por los agentes sociales.
+Promovidos u homologados por Escuelas de Administración Pública.
+Promovidos o impartidos por colegios profesionales.
+Promovidos o impartidos por universidades públicas o privadas.
+Formación ocupacional que haya sido impartida o promovida por los servicios de ocupación pública.
+Tienen la consideración de acción formativa las titulaciones universitarias no oficiales que tienen el carácter de propias de una universidad, como los grados propios y títulos de postgrado propios (máster propio, especialista universitario, experto universitario y/o de actualización universitaria).
+Se consideran transversales y relacionados con las funciones de todas las escalas, subescalas, clases y/o categorías o especialidades los cursos y las acciones formativas siguientes:
+Cursos del área jurídica y administrativa
+Cursos del área económica y financiera
+Cursos del área de calidad, competencias, habilidades y mandos
+Cursos de aplicaciones ofimáticas a nivel de usuario
+Cursos del área de igualdad de género
+Cursos de prevención de riesgos laborales
+Forma de acreditación:
+Los méritos relativos a las acciones formativas, tanto los recibidos como los impartidos, se han de justificar mediante los correspondientes certificados, en los que consten el número de horas de duración y/o créditos de la acción formativa y contenidos.
+El personal del Ayuntamiento de Palma podrá solicitar en la instancia que la Administración consulte su expediente personal. Solo se podrá valorar lo que esté debidamente inscrito en el expediente personal del Registro de Personal antes de finalizar el plazo de presentación de solicitudes.
+5. EJERCICIOS DE OPOSICIONES SUPERADOS:
+La puntuación máxima de este apartado es de 1 punto .
+Se valorará en este apartado la superación de los ejercicios de oposiciones del mismo cuerpo, escala y especialidad del procedimiento al que opta la persona interesada que haya convocado el Ayuntamiento de Palma dentro de los últimos ocho años anteriores a esta convocatoria, a razón de 0,33 puntos por ejercicio obligatorio y eliminatorio superado (salvo el ejercicio de conocimiento de la lengua catalana).
+La acreditación de este mérito debe hacerse de acuerdo con la Instrucción para certificar la solicitud de ejercicios superados de un proceso selectivo del Ayuntamiento de Palma, publicada en la sede electrónica del Ayuntamiento, en el apartado de oferta de empleo público/Bases generales.
+DECIMOSEGUNDA. LISTA DE APROBADOS Y PRESENTACIÓN DE DOCUMENTOS.
+Finalizado el proceso selectivo, el tribunal hará pública en el portal de Internet del Ayuntamiento de Palma la relación de personas que lo hayan superado, la cual incluirá nombre y apellidos, y cuatro dígitos aleatorios del DNI o el DNI completo, sin nombre ni apellidos, y la indicación de la puntuación obtenida, por orden de mayor a menor puntuación. Dicha relación será la determinante para la petición y la adjudicación de destinos, con excepción de las personas con discapacidad, para las que se tendrá en cuenta lo establecido en el art. 9 del RD 2271/2004, que tendrán preferencia para cubrir la plaza que ocupaban en caso de que ésta estuviera vacante, cuando se den los requisitos que prevé este artículo. El órgano convocante decidirá la mencionada alteración cuando se encuentre debidamente justificada, y deberá limitarse a realizar la mínima modificación en el orden de prelación necesario para posibilitar el acceso al puesto de la persona discapacitada.
+Una vez publicada la lista de personas aprobadas con plaza, la persona aspirante que figure en ella, en el plazo de veinte días naturales contados a partir del día de su publicación, deberá presentar en el Registro General de este Ayuntamiento los documentos siguientes, referidos siempre a la fecha de expiración del plazo de presentación de solicitudes:
+Documentación acreditativa de la titulación exigida para la convocatoria respectiva.
+Documentación acreditativa de la titulación de catalán exigido para la convocatoria respectiva.
+Declaración jurada o promesa de no haber sido separado mediante expediente disciplinario del servicio de cualquiera de las administraciones públicas o de los órganos constitucionales o estatutarios de las comunidades autónomas, ni encontrarse con inhabilitación absoluta o especial para empleos o cargos públicos por resolución judicial, para el acceso al cuerpo o escala de funcionarios, o para ejercer funciones similares a las que desempeñaban en el caso del personal laboral. En el caso de ser nacional de otros estados, no encontrarse inhabilitado o en situación equivalente ni haber sido sometido a sanción disciplinaria o equivalente que impida, en su Estado, en los mismos términos, el acceso al empleo público.
+Certificado de discapacidad, si procede, según las bases específicas. Las personas aspirantes con discapacidad han de acreditar mediante certificación de los órganos competentes del Ministerio de Sanidad, Servicios Sociales e Igualdad o, si procede, de la Comunidad Autónoma la compatibilidad para el desarrollo de tareas y funciones propias de la plaza a cubrir.
+Certificado médico, en modelo oficial, acreditativo de tener las capacidades y aptitudes físicas y psíquicas que sean necesarias para el ejercicio de las funciones de la escala, subescala, clase y categoría o especialidad cuando se trate de personal funcionario de nuevo ingreso.
+Declaración jurada o promesa de no estar sometido a ninguno de los motivos de incompatibilidad establecidos en la Ley 53/1984, de 26 de diciembre, que regula las incompatibilidades del personal al servicio de las administraciones públicas; se ha de indicar, así mismo, que no realiza ninguna actividad privada incompatible o sujeta a reconocimiento de compatibilidad y que no percibe pensión de jubilación, retiro u orfandad, por derechos pasivos o por cualquier régimen de seguridad social público y obligatorio.
+No se puede nombrar a las personas aspirantes que no presenten la documentación en el plazo indicado, salvo casos de fuerza mayor. Tampoco se nombrará a aquellas que carezcan de alguno de los requisitos. En ambos casos todas sus actuaciones quedarán anuladas, sin perjuicio de la responsabilidad en que pudieran haber incurrido por falsedad en su instancia. En este caso será propuesta en su lugar la persona aspirante siguiente por orden de puntuación.
+Aquellos que tengan la condición de funcionarios públicos de este ayuntamiento estarán exentos de justificar las condiciones y los requisitos ya acreditados para obtener su anterior nombramiento, no obstante, el aspirante lo deberá comunicar a la Administración y remitirse a su expediente personal en el plazo otorgado para la presentación de requisitos.
+Toda la documentación que se presente en lengua extranjera deberá ir acompañada de la correspondiente traducción jurada.
+DECIMOTERCERA. BOLSA DE PERSONAS ASPIRANTES PARA NOMBRAR PERSONAL FUNCIONARIO INTERINO.
+El presente procedimiento selectivo generará una bolsa de trabajo de la que se podrá nombrar por orden de puntuación final a las personas que figuren en el bolsín de personas candidatas que hayan superado como mínimo el primer ejercicio de la convocatoria, de acuerdo con lo establecido en el artículo 18.2 del Acuerdo regulador de las condiciones de trabajo del personal funcionario, eventual y de los órganos directivos del Ayuntamiento de Palma.
+​​​​​​​ El Ayuntamiento puede constituir la bolsa de trabajo sin la comprobación del cumplimiento de los requisitos de los aspirantes que formen parte de ella, que deberán acreditar su cumplimiento cuando sean llamados para ser nombrados como personal funcionario interino. Si el aspirante en este momento no puede acreditar los requisitos establecidos en esta convocatoria, no podrá ser nombrado y quedará excluido de la bolsa, sin perjuicio de las responsabilidades administrativas o penales que se puedan derivar.
+DECIMOCUARTA. TRATAMIENTO DE DATOS DE CARÁCTER PERSONAL
+El tratamiento de datos de carácter personal quedará sometido a lo dispuesto en el Reglamento (UE) 2016/679 del Parlamento europeo y del Consejo de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos, así como lo que dispone la Ley Orgánica 3/2018, de 5 diciembre, de protección de datos personales y garantía de los derechos digitales.
+La participación de las personas interesadas en los procesos selectivos implica la autorización al tratamiento de los datos de carácter personal recogidos en la solicitud y en la tramitación del proceso selectivo, así como a la publicación en los boletines oficiales, tablones de anuncios, Sede Electrónica y, en general, en cualquier medio que se utilice para la comunicación de los resultados parciales o definitivos del proceso selectivo, de conformidad con las previsiones establecidas en el artículo 8 y la disposición adicional séptima de la Ley orgánica 3/2018, de 5 diciembre, de protección de datos personales y garantía de los derechos digitales, ya que los procedimientos selectivos están regidos por el principio de publicidad.
+De conformidad con la Ley orgánica 3/2018, de 5 de diciembre, de protección de datos de carácter personal y garantía de los derechos digitales, los datos personales que, en su caso, se generen como consecuencia de la participación en el proceso selectivo restarán almacenados en un fichero titularidad del Ayuntamiento de Palma que será el responsable del tratamiento de datos.
+Las personas aspirantes deben proporcionar datos exactos, verídicos y actuales. En cualquier momento, las personas aspirantes podrán ejercer los derechos de acceso, de rectificación, de oposición, de supresión, de limitación de tratamiento, de portabilidad y de no ser objeto de decisiones individualizadas mediante un escrito dirigido al Ayuntamiento de Palma, en los términos previstos en la normativa aplicable.
+ANEXO TEMARIOS
+TEMARIO PARTE GENERAL
+Tema 1.- La Constitución española de 1978: estructura y principios generales. Los derechos y los deberes fundamentales en la Constitución.
+Tema 2. El régimen local español en la Constitución española. La ley 7/1985, de 2 de abril, reguladora de las bases del régimen local: disposiciones generales. La autonomía local.
+Tema 3. La ley 7/1985, de 2 de abril, reguladora de las bases del régimen local: el municipio: concepto, organización y elementos. El término municipal. La población: especial referencia al empadronamiento. Las competencias municipales.
+Tema 4. Real decreto legislativo 5/2015, de 30 de octubre, por el cual se aprueba el Texto refundido de la Ley del Estatuto básico del empleado público: el personal al servicio de las entidades locales: concepto y clases. La selección de los funcionarios públicos. Derechos y deberes del personal. Incompatibilidades. Régimen disciplinario.
+Tema 5. Ley 39/2015, de 1 de octubre, del procedimiento administrativo común de las administraciones públicas. Disposiciones generales. Los interesados en el procedimiento administrativo.
+Tema 6. Ley 9/2017, de 8 de noviembre, de Contratos del Sector Público. Tipos de contratos del sector público. Los sistemas de selección de los contratistas. Formalización de los contratos.
+Tema 7. La Ley Orgánica 3/2018, de 5 de diciembre de protección de datos personales y garantías de los derechos digitales, régimen jurídico y sus ámbitos. Principios de la protección de datos. Derechos de las personas.
+Tema 8. Ley Orgánica 3/2007, de 22 de marzo, para la igualdad efectiva de mujeres y hombres: objeto y ámbito de la ley. El principio de igualdad en el empleo público. Ley 11/2016, de 28 de julio de igualdad de mujeres y hombres de las Islas Baleares, medidas para la integración de la perspectiva de género en la actuación de las administraciones públicas de las Islas Baleares.
+​​​​​​​ TEMARIO PARTE ESPECÍFICA
+Tema 1. Concepto y definición de archivística, archivo y documento de archivo. Carácter y valores del documento de archivo. Los principios de procedencia y respeto al «orden natural» de los documentos, el ciclo vital de los documentos y el «continuum» o continuidad de los documentos.
+Tema 2. Tipos de archivos según el ciclo vital de los documentos: los archivos de oficina o de gestión, centrales, intermedios e históricos.
+Tema 3. El documento de archivo e instrumentos de control. La formación del expediente, tramitación y tratamiento archivístico. Las series documentales. Guías, inventarios y catálogos.
+Tema 4. La identificación y la clasificación de los fondos documentales: concepto y definición. Sistemas de clasificación. Tipología y problemática de los cuadros de clasificación documental.
+Tema 5. La valoración, selección y eliminación de documentos: principios generales, conceptos y definiciones. Las comisiones de valoración de documentos: composición, objetivos y funciones. La Comisión Insular Calificadora de documentos.
+Tema 6. La documentación urbanística en los archivos municipales: Principales series, valores y contenido.
+Tema 7. El Calendario de conservación y régimen de acceso a los documentos, el establecimiento de las Tablas de Acceso y Evaluación Documental (TAAD). El Registro de eliminación de documentos.
+Tema 8. Normas básicas de instalación de documentos. La ordenación de documentos: tipos y operaciones relacionadas.
+Tema 9. Sistemas ordinarios y extraordinarios de ingreso de documentos en los archivos.
+Tema 10. Transferencias documentales y préstamo interno de documentos: organización y gestión.
+Tema 11. Los soportes documentales. Tipos y causas fisicoquímicas y biológicas de alteración. Medidas de preservación, conservación y restauración de documentos.
+Tema 12. El edificio, los depósitos y otras instalaciones del archivo: áreas, circuitos de circulación y mobiliario. Medidas ambientales y de seguridad.
+Tema 13. La reproducción, la digitalización y la preservación digital de documentos en los archivos: objetivos, funciones, criterios y formatos.
+Tema 14. Derecho de acceso y consulta de los fondos documentales. La gestión de la protección de datos y su incidencia y compatibilidad en la consulta de fondos documentales de archivo.
+Tema 15. La administración electrónica con especial referencia a la normativa de aplicación en materia de gestión documental y archivos.
+Tema 16. El documento electrónico: concepto, características y tratamiento archivístico.
+Tema 17. El Esquema Nacional de Interoperabilidad: las normas técnicas y las guías de aplicación.
+Tema 18. La descripción de documentos. La norma internacional general de descripción archivística.
+Tema 19. Los organismos autonómicos, nacionales e internacionales en materia de archivos y patrimonio documental. Cooperación institucional.
+Tema 20. El Portal de Archivos Españoles (PARES), la Comisión de Normas Españolas de Descripción Archivística (CNEDA), y el Centro de Información Documental de Archivos (CIDA).
+Tema 21. La difusión y la proyección cultural, social y educativa de los archivos: publicaciones, exposiciones, servicios educativos, sitios web y redes sociales.
+Tema 22. La Universidad de la Ciudad y Reino de Mallorca. Evolución. Organización. Funciones. Principales tipologías documentales producidas.
+Tema 23. El Ayuntamiento de Palma: evolución desde 1718 hasta la actualidad.
+Tema 24. Evolución de la ciudad de Palma en los siglos XIX y XX.
+Tema 25. Los archivos municipales: Características, funciones y principales series documentales.
+Tema 26. El servicio del archivo municipal: el servicio a la administración y a la ciudadanía. Perfiles de grupos de usuarios.
+Tema 27. El patrimonio documental de las Islas Baleares: archivos públicos y privados.
+Tema 28. Ley 16/1985, de 25 de junio, de patrimonio histórico español: Referencia a los archivos y el patrimonio documental.
+Tema 29. El Real Decreto 1708/2011, de 18 de noviembre, por el cual se establece el Sistema Español de Archivos y se regula el Sistema de Archivos de la Administración General del Estado, de sus organismos públicos y el régimen de acceso.
+Tema 30. La Ley 6/2022 de 5 de agosto de Archivos y Gestión Documental de las Islas Baleares.
+Tema 31. La Ley 15/2006, de 17 de octubre, de archivos y patrimonio documental de las Islas Baleares. El Sistema de archivos de las Islas Baleares.
+Tema 32. La Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno. Objeto de la Ley y su repercusión en los archivos y en el acceso a los fondos documentales de archivo. El ejercicio de la transparencia y la gestión documental en la Administración local.
+Interposición de recursos
+Contra este acto administrativo, que agota la vía administrativa, se puede interponer recurso de reposición ante el mismo órgano que lo ha dictado, de acuerdo con el artículo 123 de la Ley 39/2015, de 1 de octubre, del procedimiento administrativo común de las administraciones públicas.
+El plazo para interponerlo es de un mes contado desde el día siguiente de recibir esta notificación. En este caso no se podrá interponer recurso contencioso‑administrativo hasta que no se haya resuelto el de reposición. El recurso de reposición deberá presentarse en el Registro General de este Ayuntamiento o en las dependencias a que se refiere el artículo 16.4 de la Ley 39/2015, de 1 de octubre, antes mencionada, y se entenderá desestimado cuando no se haya resuelto y notificado la resolución, en el plazo de un mes, contado desde el día siguiente de su interposición, y en este caso quedará expedita la vía contenciosa administrativa.
+Si no se utiliza el recurso potestativo de reposición, se puede interponer directamente recurso contencioso‑administrativo, de acuerdo con el artículo 123 antes mencionado y lo que dispone la Ley 29/1998, de 13 de julio, reguladora de la jurisdicción contencioso‑administrativa, ante la Sección Contencioso‑Administrativa del Tribunal de Instancia de Palma o la Sala Contencioso‑Administrativa del Tribunal Superior de Justicia, según las competencias determinadas por los artículos 8 y 10 de la Ley 29/1998, en el plazo de dos meses contados desde el día siguiente de recibir esta notificación, todo ello sin perjuicio de cualquier otro recurso o acción que se considere conveniente.
+Palma, en la fecha de la firma electrónica (17 de noviembre de 2026)
+La jefa del Servicio de Selección p.d. Decreto de Alcaldía núm. 3000, de 26/02/2014 (BOIB núm. 30 de 04/03/2014) Catalina Rosa Pons Taberner
+Esta versión HTML se muestra sólo a efectos de consulta y carece de validez legal
+para una versión oficial y auténtica, consulte la versión PDF
