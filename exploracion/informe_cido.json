@@ -1,32 +1,324 @@
 [
  {
-  "organismo": "Consejo Comarcal del Vallés Oriental (Barcelona)",
+  "organismo": "Ayuntamiento de La Garriga (Barcelona)",
   "puestos": [
    {
-    "denominacion": "Ingeniero/a técnico/a",
+    "denominacion": "Trabajador/a Social",
     "grupo": {
      "id": 5770,
-     "proceso_id": 256,
-     "puesto_id": 291,
+     "proceso_id": 29,
+     "puesto_id": 28,
      "nombre": "grupo",
      "valor": "A2",
      "confianza": "verificado",
      "cita": "Grup de titulació: A2 - Grau universitari (correspondència amb diplomatures)",
      "documento_id": 659,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:06:36"
+     "registrado": "2026-12-18 10:11:33"
     },
     "titulacion": {
      "id": 5773,
+     "proceso_id": 29,
+     "puesto_id": 28,
+     "nombre": "titulacion",
+     "valor": "Grau en Treball Social, diplomatura en Treball Social o equivalent",
+     "confianza": "verificado",
+     "cita": "Titulació requerida: Grau en Treball Social, diplomatura en Treball Social o equivalent",
+     "documento_id": 659,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:11:33"
+    }
+   }
+  ],
+  "tasa": {
+   "id": 244,
+   "proceso_id": 29,
+   "puesto_id": null,
+   "nombre": "tasa",
+   "valor": null,
+   "confianza": "sin_dato",
+   "cita": "",
+   "documento_id": null,
+   "extractor": "regla:boe@1",
+   "registrado": "2026-12-17 19:18:00"
+  },
+  "fecha_limite": {
+   "id": 5774,
+   "proceso_id": 29,
+   "puesto_id": null,
+   "nombre": "fecha_limite",
+   "valor": "2026-11-19",
+   "confianza": "verificado",
+   "cita": "Fin del plazo de solicitudes: 19 de noviembre de 2026",
+   "documento_id": 659,
+   "extractor": "cido@1",
+   "registrado": "2026-12-18 10:11:33"
+  },
+  "documentos": [
+   {
+    "fuente": "BOE",
+    "referencia": "BOE-A-2026-23208",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23208"
+   },
+   {
+    "fuente": "CIDO",
+    "referencia": "16772071",
+    "url": "https://cido.diba.cat/oposicions/16772071"
+   },
+   {
+    "fuente": "DOGC",
+    "referencia": "DOGC-9784-PdfProviderServlet-documentId-1058087-type-01-language-ca_ES",
+    "url": "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1058087"
+   }
+  ]
+ },
+ {
+  "organismo": "Ayuntamiento de Ribes de Freser (Girona)",
+  "puestos": [
+   {
+    "denominacion": "Coordinador/a de limpieza",
+    "grupo": {
+     "id": 5775,
+     "proceso_id": 89,
+     "puesto_id": 104,
+     "nombre": "grupo",
+     "valor": "AP",
+     "confianza": "verificado",
+     "cita": "Grup de titulació: Agrupacions professionals",
+     "documento_id": 661,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:11:52"
+    },
+    "titulacion": {
+     "id": 5778,
+     "proceso_id": 89,
+     "puesto_id": 104,
+     "nombre": "titulacion",
+     "valor": "No s'exigeix estar en possessió de cap titulació del sistema educatiu",
+     "confianza": "verificado",
+     "cita": "Titulació requerida: No s'exigeix estar en possessió de cap titulació del sistema educatiu",
+     "documento_id": 661,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:11:52"
+    }
+   }
+  ],
+  "tasa": {
+   "id": 5780,
+   "proceso_id": 89,
+   "puesto_id": null,
+   "nombre": "tasa",
+   "valor": 10.0,
+   "confianza": "verificado",
+   "cita": "taxa per drets de participació en el procés selectiu, que es\nfixa en l’im port de 10,00 euros",
+   "documento_id": 662,
+   "extractor": "cido@1",
+   "registrado": "2026-12-18 10:11:54"
+  },
+  "fecha_limite": {
+   "id": 5779,
+   "proceso_id": 89,
+   "puesto_id": null,
+   "nombre": "fecha_limite",
+   "valor": "2026-11-30",
+   "confianza": "verificado",
+   "cita": "Fin del plazo de solicitudes: 30 de noviembre de 2026",
+   "documento_id": 661,
+   "extractor": "cido@1",
+   "registrado": "2026-12-18 10:11:52"
+  },
+  "documentos": [
+   {
+    "fuente": "BOE",
+    "referencia": "BOE-A-2026-23557",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23557"
+   },
+   {
+    "fuente": "CIDO",
+    "referencia": "20799043",
+    "url": "https://cido.diba.cat/oposicions/20799043"
+   },
+   {
+    "fuente": "BOPG",
+    "referencia": "BOPG-206-202620609129-pdf",
+    "url": "https://ssl4.ddgi.cat/bopV1/pdf/2026/206/202620609129.pdf"
+   }
+  ]
+ },
+ {
+  "organismo": "Ayuntamiento de Abrera (Barcelona)",
+  "puestos": [
+   {
+    "denominacion": "Técnico/a de deportes",
+    "grupo": {
+     "id": 5781,
+     "proceso_id": 199,
+     "puesto_id": 224,
+     "nombre": "grupo",
+     "valor": "A1",
+     "confianza": "verificado",
+     "cita": "Grup de titulació: A1 - Grau universitari (correspondència amb llicenciatures)",
+     "documento_id": 663,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:12:16"
+    },
+    "titulacion": {
+     "id": 5784,
+     "proceso_id": 199,
+     "puesto_id": 224,
+     "nombre": "titulacion",
+     "valor": "Grau universitari o llicenciatura en l'especialitat de Ciències de l'Activitat Física i de l'Esport o altres titulació similar",
+     "confianza": "verificado",
+     "cita": "Titulació requerida: Grau universitari o llicenciatura en l'especialitat de Ciències de l'Activitat Física i de l'Esport o altres titulació similar",
+     "documento_id": 663,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:12:16"
+    }
+   }
+  ],
+  "tasa": {
+   "id": 5786,
+   "proceso_id": 199,
+   "puesto_id": null,
+   "nombre": "tasa",
+   "valor": 35.0,
+   "confianza": "verificado",
+   "cita": "taxa d'inscripció (taxa drets d'examen) l'import\ncorresponent de 35,00 euros",
+   "documento_id": 664,
+   "extractor": "cido@1",
+   "registrado": "2026-12-18 10:12:18"
+  },
+  "fecha_limite": {
+   "id": 5785,
+   "proceso_id": 199,
+   "puesto_id": null,
+   "nombre": "fecha_limite",
+   "valor": "2026-12-09",
+   "confianza": "verificado",
+   "cita": "Fin del plazo de solicitudes: 9 de diciembre de 2026",
+   "documento_id": 663,
+   "extractor": "cido@1",
+   "registrado": "2026-12-18 10:12:16"
+  },
+  "documentos": [
+   {
+    "fuente": "BOE",
+    "referencia": "BOE-A-2026-24069",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24069"
+   },
+   {
+    "fuente": "CIDO",
+    "referencia": "22327369",
+    "url": "https://cido.diba.cat/oposicions/22327369"
+   },
+   {
+    "fuente": "DOGC",
+    "referencia": "DOGC-9774-PdfProviderServlet-documentId-1057009-type-01-language-ca_ES",
+    "url": "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1057009"
+   }
+  ]
+ },
+ {
+  "organismo": "Ayuntamiento de Vilanova del Camí (Barcelona)",
+  "puestos": [
+   {
+    "denominacion": "Técnico/a de Prevención de Riesgos",
+    "grupo": {
+     "id": 5787,
+     "proceso_id": 208,
+     "puesto_id": 239,
+     "nombre": "grupo",
+     "valor": "A2",
+     "confianza": "verificado",
+     "cita": "Grup de titulació: A2 - Grau universitari (correspondència amb diplomatures)",
+     "documento_id": 665,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:12:21"
+    },
+    "titulacion": {
+     "id": 5790,
+     "proceso_id": 208,
+     "puesto_id": 239,
+     "nombre": "titulacion",
+     "valor": "Diploma universitari o títol de Grau universitari o equivalent (preferentment en l'àmbit de les Ciències de la Salut i/o de les Ciències Socials)",
+     "confianza": "verificado",
+     "cita": "Titulació requerida: Diploma universitari o títol de Grau universitari o equivalent (preferentment en l'àmbit de les Ciències de la Salut i/o de les Ciències Socials)",
+     "documento_id": 665,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:12:21"
+    }
+   }
+  ],
+  "tasa": {
+   "id": 5792,
+   "proceso_id": 208,
+   "puesto_id": null,
+   "nombre": "tasa",
+   "valor": null,
+   "confianza": "sin_dato",
+   "cita": "",
+   "documento_id": 666,
+   "extractor": "regla:bases_sin_tasa@1",
+   "registrado": "2026-12-18 10:12:22"
+  },
+  "fecha_limite": {
+   "id": 5791,
+   "proceso_id": 208,
+   "puesto_id": null,
+   "nombre": "fecha_limite",
+   "valor": "2026-11-30",
+   "confianza": "verificado",
+   "cita": "Fin del plazo de solicitudes: 30 de noviembre de 2026",
+   "documento_id": 665,
+   "extractor": "cido@1",
+   "registrado": "2026-12-18 10:12:21"
+  },
+  "documentos": [
+   {
+    "fuente": "BOE",
+    "referencia": "BOE-A-2026-24080",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24080"
+   },
+   {
+    "fuente": "CIDO",
+    "referencia": "21511018",
+    "url": "https://cido.diba.cat/oposicions/21511018"
+   },
+   {
+    "fuente": "DOGC",
+    "referencia": "DOGC-9785-PdfProviderServlet-documentId-1058159-type-01-language-ca_ES",
+    "url": "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1058159"
+   }
+  ]
+ },
+ {
+  "organismo": "Consejo Comarcal del Vallés Oriental (Barcelona)",
+  "puestos": [
+   {
+    "denominacion": "Ingeniero/a técnico/a",
+    "grupo": {
+     "id": 5793,
+     "proceso_id": 256,
+     "puesto_id": 291,
+     "nombre": "grupo",
+     "valor": "A2",
+     "confianza": "verificado",
+     "cita": "Grup de titulació: A2 - Grau universitari (correspondència amb diplomatures)",
+     "documento_id": 667,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:12:33"
+    },
+    "titulacion": {
+     "id": 5796,
      "proceso_id": 256,
      "puesto_id": 291,
      "nombre": "titulacion",
      "valor": "Grau universitari en enginyeria industrial o altra titulació equivalent",
      "confianza": "verificado",
      "cita": "Titulació requerida: Grau universitari en enginyeria industrial o altra titulació equivalent",
-     "documento_id": 659,
+     "documento_id": 667,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:06:36"
+     "registrado": "2026-12-18 10:12:33"
     }
    }
   ],
@@ -78,42 +370,42 @@
    {
     "denominacion": "Agente de Policía Local",
     "grupo": {
-     "id": 5774,
+     "id": 5797,
      "proceso_id": 294,
      "puesto_id": 332,
      "nombre": "grupo",
      "valor": "C1",
      "confianza": "verificado",
      "cita": "Grup de titulació: C1 - Batxillerat, FP 2n grau, cicles formatius grau superior",
-     "documento_id": 661,
+     "documento_id": 669,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:06:39"
+     "registrado": "2026-12-18 10:12:48"
     },
     "titulacion": {
-     "id": 5777,
+     "id": 5800,
      "proceso_id": 294,
      "puesto_id": 332,
      "nombre": "titulacion",
      "valor": "Batxillerat, de tècnic/a o un altre d'equivalent o superior",
      "confianza": "verificado",
      "cita": "Titulació requerida: Batxillerat, de tècnic/a o un altre d'equivalent o superior",
-     "documento_id": 661,
+     "documento_id": 669,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:06:39"
+     "registrado": "2026-12-18 10:12:48"
     }
    }
   ],
   "tasa": {
-   "id": 5778,
+   "id": 5801,
    "proceso_id": 294,
    "puesto_id": null,
    "nombre": "tasa",
    "valor": 22.0,
    "confianza": "verificado",
    "cita": "taxa d'examen de 22,00 euros",
-   "documento_id": 662,
+   "documento_id": 670,
    "extractor": "cido@1",
-   "registrado": "2026-12-18 10:06:41"
+   "registrado": "2026-12-18 10:12:49"
   },
   "fecha_limite": {
    "id": 2600,
@@ -146,120 +438,47 @@
   ]
  },
  {
-  "organismo": "Ayuntamiento de Santa Coloma de Gramenet (Barcelona)",
-  "puestos": [
-   {
-    "denominacion": "técnico/a medio/a",
-    "grupo": {
-     "id": 5779,
-     "proceso_id": 334,
-     "puesto_id": 372,
-     "nombre": "grupo",
-     "valor": "A2",
-     "confianza": "verificado",
-     "cita": "Grup de titulació: A2 - Grau universitari (correspondència amb diplomatures)",
-     "documento_id": 663,
-     "extractor": "cido@1",
-     "registrado": "2026-12-18 10:06:44"
-    },
-    "titulacion": {
-     "id": 5782,
-     "proceso_id": 334,
-     "puesto_id": 372,
-     "nombre": "titulacion",
-     "valor": "Grau universitari, llicenciatura o diplomatura",
-     "confianza": "verificado",
-     "cita": "Titulació requerida: Grau universitari, llicenciatura o diplomatura",
-     "documento_id": 663,
-     "extractor": "cido@1",
-     "registrado": "2026-12-18 10:06:44"
-    }
-   }
-  ],
-  "tasa": {
-   "id": 2940,
-   "proceso_id": 334,
-   "puesto_id": null,
-   "nombre": "tasa",
-   "valor": null,
-   "confianza": "sin_dato",
-   "cita": "",
-   "documento_id": null,
-   "extractor": "regla:boe@1",
-   "registrado": "2026-12-17 19:22:55"
-  },
-  "fecha_limite": {
-   "id": 2936,
-   "proceso_id": 334,
-   "puesto_id": null,
-   "nombre": "fecha_limite",
-   "valor": "2026-12-24",
-   "confianza": "calculado",
-   "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
-   "documento_id": 339,
-   "extractor": "regla:boe@1",
-   "registrado": "2026-12-17 19:22:55"
-  },
-  "documentos": [
-   {
-    "fuente": "BOE",
-    "referencia": "BOE-A-2026-24754",
-    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24754"
-   },
-   {
-    "fuente": "CIDO",
-    "referencia": "16690006",
-    "url": "https://cido.diba.cat/oposicions/16690006"
-   },
-   {
-    "fuente": "DOGC",
-    "referencia": "DOGC-9795-PdfProviderServlet-documentId-1059277-type-01-language-ca_ES",
-    "url": "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1059277"
-   }
-  ]
- },
- {
   "organismo": "Ayuntamiento de Roses (Girona)",
   "puestos": [
    {
     "denominacion": "Agente de la Policía Local",
     "grupo": {
-     "id": 5783,
+     "id": 5802,
      "proceso_id": 355,
      "puesto_id": 393,
      "nombre": "grupo",
      "valor": "C1",
      "confianza": "verificado",
      "cita": "Grup de titulació: C1 - Batxillerat, FP 2n grau, cicles formatius grau superior",
-     "documento_id": 665,
+     "documento_id": 671,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:06:48"
+     "registrado": "2026-12-18 10:13:07"
     },
     "titulacion": {
-     "id": 5786,
+     "id": 5805,
      "proceso_id": 355,
      "puesto_id": 393,
      "nombre": "titulacion",
      "valor": "Títol de batxillerat o tècnic o d'un altre d'equivalent o superior",
      "confianza": "verificado",
      "cita": "Titulació requerida: Títol de batxillerat o tècnic o d'un altre d'equivalent o superior",
-     "documento_id": 665,
+     "documento_id": 671,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:06:48"
+     "registrado": "2026-12-18 10:13:07"
     }
    }
   ],
   "tasa": {
-   "id": 5787,
+   "id": 5806,
    "proceso_id": 355,
    "puesto_id": null,
    "nombre": "tasa",
    "valor": null,
    "confianza": "sin_dato",
    "cita": "",
-   "documento_id": 666,
+   "documento_id": 672,
    "extractor": "regla:bases_sin_tasa@1",
-   "registrado": "2026-12-18 10:06:51"
+   "registrado": "2026-12-18 10:13:10"
   },
   "fecha_limite": {
    "id": 3113,
@@ -292,39 +511,39 @@
   ]
  },
  {
-  "organismo": "Diputación Provincial de Lleida",
+  "organismo": "Ayuntamiento de Palafrugell (Girona)",
   "puestos": [
    {
-    "denominacion": "Oficial de primera polivalente",
+    "denominacion": "Profesor/a de Educación Infantil Director/a de Guardería",
     "grupo": {
-     "id": 5788,
-     "proceso_id": 491,
-     "puesto_id": 552,
+     "id": 5807,
+     "proceso_id": 482,
+     "puesto_id": 539,
      "nombre": "grupo",
-     "valor": "C1",
+     "valor": "A2",
      "confianza": "verificado",
-     "cita": "Grup de titulació: C1 - Batxillerat, FP 2n grau, cicles formatius grau superior",
-     "documento_id": 667,
+     "cita": "Grup de titulació: A2 - Grau universitari (correspondència amb diplomatures)",
+     "documento_id": 673,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:07:11"
+     "registrado": "2026-12-18 10:14:01"
     },
     "titulacion": {
-     "id": 5790,
-     "proceso_id": 491,
-     "puesto_id": 552,
+     "id": 5810,
+     "proceso_id": 482,
+     "puesto_id": 539,
      "nombre": "titulacion",
-     "valor": "Bachiller o Técnico de FP",
-     "confianza": "orientativo",
-     "cita": "",
-     "documento_id": null,
-     "extractor": "catalogo@1",
-     "registrado": "2026-12-18 10:07:11"
+     "valor": "Grau en mestre d'educació infantil o titulació equivalent",
+     "confianza": "verificado",
+     "cita": "Titulació requerida: Grau en mestre d'educació infantil o titulació equivalent",
+     "documento_id": 673,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:14:01"
     }
    }
   ],
   "tasa": {
-   "id": 4378,
-   "proceso_id": 491,
+   "id": 4280,
+   "proceso_id": 482,
    "puesto_id": null,
    "nombre": "tasa",
    "valor": null,
@@ -332,30 +551,108 @@
    "cita": "",
    "documento_id": null,
    "extractor": "regla:boe@1",
-   "registrado": "2026-12-17 19:25:46"
+   "registrado": "2026-12-17 19:25:35"
   },
   "fecha_limite": {
-   "id": 4374,
-   "proceso_id": 491,
+   "id": 5811,
+   "proceso_id": 482,
    "puesto_id": null,
    "nombre": "fecha_limite",
-   "valor": "2027-01-08",
-   "confianza": "calculado",
-   "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
-   "documento_id": 499,
-   "extractor": "regla:boe@1",
-   "registrado": "2026-12-17 19:25:46"
+   "valor": "2026-11-30",
+   "confianza": "verificado",
+   "cita": "Fin del plazo de solicitudes: 30 de noviembre de 2026",
+   "documento_id": 673,
+   "extractor": "cido@1",
+   "registrado": "2026-12-18 10:14:01"
   },
   "documentos": [
    {
     "fuente": "BOE",
-    "referencia": "BOE-A-2026-25672",
-    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25672"
+    "referencia": "BOE-A-2026-25604",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25604"
    },
    {
     "fuente": "CIDO",
-    "referencia": "21173202",
-    "url": "https://cido.diba.cat/oposicions/21173202"
+    "referencia": "18010859",
+    "url": "https://cido.diba.cat/oposicions/18010859"
+   },
+   {
+    "fuente": "BOPG",
+    "referencia": "BOPG-215-202621509443-pdf",
+    "url": "https://ssl4.ddgi.cat/bopV1/pdf/2026/215/202621509443.pdf"
+   }
+  ]
+ },
+ {
+  "organismo": "Ayuntamiento de Palafrugell (Girona)",
+  "puestos": [
+   {
+    "denominacion": "Técnico/ a superior de Deportes",
+    "grupo": {
+     "id": 5812,
+     "proceso_id": 488,
+     "puesto_id": 549,
+     "nombre": "grupo",
+     "valor": "A1",
+     "confianza": "verificado",
+     "cita": "Grup de titulació: A1 - Grau universitari (correspondència amb llicenciatures)",
+     "documento_id": 675,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:14:14"
+    },
+    "titulacion": {
+     "id": 5815,
+     "proceso_id": 488,
+     "puesto_id": 549,
+     "nombre": "titulacion",
+     "valor": "Grau en Ciències de l'Activitat Física i de l'Esport (CAFE), llicenciatura en Ciències de l'Activitat Física i de l'Esport (INEF) o equivalent",
+     "confianza": "verificado",
+     "cita": "Titulació requerida: Grau en Ciències de l'Activitat Física i de l'Esport (CAFE), llicenciatura en Ciències de l'Activitat Física i de l'Esport (INEF) o equivalent",
+     "documento_id": 675,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:14:14"
+    }
+   }
+  ],
+  "tasa": {
+   "id": 4351,
+   "proceso_id": 488,
+   "puesto_id": null,
+   "nombre": "tasa",
+   "valor": null,
+   "confianza": "sin_dato",
+   "cita": "",
+   "documento_id": null,
+   "extractor": "regla:boe@1",
+   "registrado": "2026-12-17 19:25:38"
+  },
+  "fecha_limite": {
+   "id": 5816,
+   "proceso_id": 488,
+   "puesto_id": null,
+   "nombre": "fecha_limite",
+   "valor": "2026-12-14",
+   "confianza": "verificado",
+   "cita": "Fin del plazo de solicitudes: 14 de diciembre de 2026",
+   "documento_id": 675,
+   "extractor": "cido@1",
+   "registrado": "2026-12-18 10:14:14"
+  },
+  "documentos": [
+   {
+    "fuente": "BOE",
+    "referencia": "BOE-A-2026-25610",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25610"
+   },
+   {
+    "fuente": "CIDO",
+    "referencia": "22113470",
+    "url": "https://cido.diba.cat/oposicions/22113470"
+   },
+   {
+    "fuente": "BOPG",
+    "referencia": "BOPG-220-202622009763-pdf",
+    "url": "https://ssl4.ddgi.cat/bopV1/pdf/2026/220/202622009763.pdf"
    }
   ]
  },
@@ -365,28 +662,28 @@
    {
     "denominacion": "Técnico/a Periodista",
     "grupo": {
-     "id": 5791,
+     "id": 5817,
      "proceso_id": 494,
      "puesto_id": 557,
      "nombre": "grupo",
      "valor": "A2",
      "confianza": "verificado",
      "cita": "Grup de titulació: A2 - Grau universitari (correspondència amb diplomatures)",
-     "documento_id": 668,
+     "documento_id": 677,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:07:19"
+     "registrado": "2026-12-18 10:14:28"
     },
     "titulacion": {
-     "id": 5794,
+     "id": 5820,
      "proceso_id": 494,
      "puesto_id": 557,
      "nombre": "titulacion",
      "valor": "Grau en Periodisme, Comunicació Audiovisual, Publicitat i Relacions Públiques",
      "confianza": "verificado",
      "cita": "Titulació requerida: Grau en Periodisme, Comunicació Audiovisual, Publicitat i Relacions Públiques",
-     "documento_id": 668,
+     "documento_id": 677,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:07:19"
+     "registrado": "2026-12-18 10:14:28"
     }
    },
    {
@@ -418,16 +715,16 @@
    }
   ],
   "tasa": {
-   "id": 5795,
+   "id": 5821,
    "proceso_id": 494,
    "puesto_id": null,
    "nombre": "tasa",
    "valor": 18.0,
    "confianza": "verificado",
    "cita": "taxa de 18€",
-   "documento_id": 669,
+   "documento_id": 678,
    "extractor": "cido@1",
-   "registrado": "2026-12-18 10:07:21"
+   "registrado": "2026-12-18 10:14:29"
   },
   "fecha_limite": {
    "id": 4408,
@@ -492,28 +789,28 @@
    {
     "denominacion": "Operario/a de Tratamiento de Residuos",
     "grupo": {
-     "id": 5796,
+     "id": 5822,
      "proceso_id": 625,
      "puesto_id": 703,
      "nombre": "grupo",
      "valor": "C2",
      "confianza": "verificado",
      "cita": "Grup de titulació: C2 - ESO, graduat escolar, FP 1r grau, cicles formatius grau mitjà",
-     "documento_id": 670,
+     "documento_id": 679,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:07:27"
+     "registrado": "2026-12-18 10:15:09"
     },
     "titulacion": {
-     "id": 5799,
+     "id": 5825,
      "proceso_id": 625,
      "puesto_id": 703,
      "nombre": "titulacion",
      "valor": "Graduat escolar o graduat en educació secundària obligatòria o equivalent",
      "confianza": "verificado",
      "cita": "Titulació requerida: Graduat escolar o graduat en educació secundària obligatòria o equivalent",
-     "documento_id": 670,
+     "documento_id": 679,
      "extractor": "cido@1",
-     "registrado": "2026-12-18 10:07:27"
+     "registrado": "2026-12-18 10:15:09"
     }
    },
    {
