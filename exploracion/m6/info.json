@@ -1,0 +1,37 @@
+{
+ "sev_dia.html": {
+  "url": "https://bopsevilla.dipusevilla.es/publica/consulta-de-bops/buscador/BOP-23-10-2026/",
+  "final": "https://bopsevilla.dipusevilla.es/publica/consulta-de-bops/buscador/BOP-23-10-2026/",
+  "status": 200,
+  "tipo": "text/html;charset=UTF-8",
+  "bytes": 165030
+ },
+ "gra_dia.html": {
+  "url": "https://bop.dipgra.es/publica/consulta-de-bops/buscador/BOP-16-11-2026/",
+  "final": "https://bop.dipgra.es/publica/consulta-de-bops/buscador/BOP-16-11-2026/",
+  "status": 200,
+  "tipo": "text/html;charset=UTF-8",
+  "bytes": 187370
+ },
+ "hue_jsp.html": {
+  "url": "https://sede.diphuelva.es/opencms/system/modules/gsede/elements/contenido/BOP.jsp",
+  "final": "https://sede.diphuelva.es/opencms/system/modules/gsede/elements/contenido/BOP.jsp",
+  "status": 200,
+  "tipo": "text/html;charset=UTF-8",
+  "bytes": 35111
+ },
+ "cor_dia2.html": {
+  "url": "https://bop.dacoruna.gal/bopportal/cambioBoletin?fechaInput=15/10/2026",
+  "final": "https://bop.dacoruna.gal/bopportal/cambioBoletin?fechaInput=15/10/2026",
+  "status": 200,
+  "tipo": "text/html;charset=UTF-8",
+  "bytes": 50989
+ },
+ "cor_anuncio.html": {
+  "url": "https://bop.dacoruna.gal/bopportal/publicado/2026/10/15/2026_0000006552.html",
+  "final": "https://bop.dacoruna.gal/bopportal/publicado/2026/10/15/2026_0000006552.html",
+  "status": 200,
+  "tipo": "text/html",
+  "bytes": 53962
+ }
+}
