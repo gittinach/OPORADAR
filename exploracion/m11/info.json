@@ -1,0 +1,16 @@
+{
+ "tol_dia.html": {
+  "url": "https://bop.diputoledo.es/webEbop/ebopResumen.jsp?publication_date=26/10/2026&publication_date_to=26/10/2026",
+  "final": "https://bop.diputoledo.es/webEbop/ebopResumen.jsp?publication_date=26/10/2026&publication_date_to=26/10/2026",
+  "status": 200,
+  "tipo": "text/html;charset=UTF-8",
+  "bytes": 32509
+ },
+ "pal_sum.html": {
+  "url": "https://www.boplaspalmas.net/nbop2/sumario.php?codigopub=1&fecha_mas_reciente=2026-11-02",
+  "final": "https://www.boplaspalmas.net/nbop2/sumario.php?codigopub=1&fecha_mas_reciente=2026-11-02",
+  "status": 200,
+  "tipo": "text/html; charset=UTF-8",
+  "bytes": 8904
+ }
+}
