@@ -590,5 +590,35 @@ class TestBop(unittest.TestCase):
         self.assertEqual(bop.coruna.anuncios(hoy, None, lambda u: self.DIA_CORUNA.encode()), [])
 
 
+class TestBopToledo(unittest.TestCase):
+    DIA = ('<div><h3 class="publisherBlock">Anunciante : AYUNTAMIENTO DE PORTILLO DE TOLEDO</h3></div>'
+           '<div id="26104850>" class="announce"><ul class="announceResumenList"><li><span><strong>Número de inserción : </strong>4865 '
+           '<a href="DocGet?id=26104850;0&insert_number=4865&insert_year=2026">Ver anuncio</a></span></li>'
+           '<li><strong>Resumen/Asunto : </strong>Bases Reguladoras del procedimiento para la selección de una Plaza de Técnico de '
+           'Administración General</li></ul></div>'
+           '<div><h3 class="publisherBlock">Anunciante : AYUNTAMIENTO DE SONSECA</h3></div><div class="announce"><ul><li>'
+           '<a href="DocGet?id=26104891;0&insert_number=4906&insert_year=2026">Ver anuncio</a></li>'
+           '<li><strong>Resumen/Asunto : </strong>Aprobación del padrón de agua</li></ul></div>')
+
+    def test_toledo(self):
+        from unittest import mock
+        from motor import exportar
+        from motor.fuentes import bases, bop, cido
+        conn, pid, hoy = TestBoletines._registro(self, "Ayuntamiento de Portillo de Toledo (Toledo)", "x", "Técnico/a de Administración General",
+                                                 "«Boletín Oficial de la Provincia de Toledo» núm. 205, de 26 de octubre de 2026")
+        pedidas = []
+
+        def get(url):
+            pedidas.append(url)
+            return self.DIA.encode()
+        with mock.patch.object(cido, "texto_pdf", return_value="Bases de Técnico de Administración General.\nLa tasa por derechos de examen (25,00 €)."):
+            r = bases.enriquecer(conn, bop.toledo, hoy, get, 0)
+        self.assertEqual((r["con_bases"], r["tasa"]), (1, 1))
+        self.assertEqual(pedidas, ["https://bop.diputoledo.es/webEbop/ebopResumen.jsp?publication_date=26/10/2026&publication_date_to=26/10/2026",
+                                   "https://bop.diputoledo.es/webEbop/DocGet?id=26104850;0&insert_number=4865&insert_year=2026"])
+        f = exportar.ficha(conn, conn.execute("SELECT * FROM proceso").fetchone(), hoy)
+        self.assertEqual((f["tasa"]["valor"], f["tasa"]["fuente"]), (25.0, "BOP Toledo"))
+
+
 if __name__ == "__main__":
     unittest.main()
