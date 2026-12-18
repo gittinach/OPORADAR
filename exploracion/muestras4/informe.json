@@ -1,15 +1,372 @@
 {
  "BOCM": {
   "cuenta": {
-   "error": "OperationalError('no such column: d.fecha')"
+   "fichas": 14,
+   "con_bases": 12,
+   "tasa": 4,
+   "sin_tasa": 7,
+   "fallos": 0,
+   "motivos": {
+    "sin un anuncio único que nombre el puesto": [
+     "Ayuntamiento de Alcobendas (Madrid) | 2026-11-19 | ['Diplomado/a Universitario/a en Enfermería (DUE)'] | ['– Alcobendas. Ofertas de empleo. Proceso selectivo', '– Alcobendas. Ofertas de empleo. Proceso selectivo']",
+     "Ayuntamiento de San Fernando de Henares (Madrid) | 2026-11-30 | ['Director/a Escuela Infantil', 'Personal Control Taquilla'] | ['– San Fernando de Henares. Ofertas de empleo. Proceso selectivo', '– San Fernando de Henares. Ofertas de empleo. Proceso selectivo', '– San Fernando de Henares. Ofertas de empleo. Proceso selectivo']"
+    ]
+   }
   },
-  "fichas": []
+  "fichas": [
+   {
+    "organismo": "Ayuntamiento de Navalcarnero (Madrid)",
+    "bases": "https://www.bocm.es/bocm-20261113-111",
+    "titulo": "– Navalcarnero. Ofertas de empleo. Proceso selectivo",
+    "inicio": "III. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DE NAVALCARNERO\nOFERTAS DE EMPLEO\n111Navalcarnero. Ofertas de empleo. Proceso selectivo\nPor la Junta de Gobierno Local, en sesión celebrada el día 30 de octubre de 2026, se aprobaron las bases específicas que han de regir el proceso de selección para cubrir una",
+    "puestos": [
+     "Inspector/a de Medio Ambiente"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Navalcarnero (Madrid)",
+    "bases": "https://www.bocm.es/bocm-20261118-73",
+    "titulo": "– Navalcarnero. Ofertas de empleo. Proceso selectivo",
+    "inicio": "III. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DE NAVALCARNERO\nOFERTAS DE EMPLEO\n73Navalcarnero. Ofertas de empleo. Proceso selectivo\nPor la Junta de Gobierno Local, en sesión celebrada el día 12 de noviembre de 2026, se aprobaron las bases específicas que han de regir el proceso de selección para cubrir un",
+    "puestos": [
+     "Jefe/a de Negociado de Recursos Humanos"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Colmenar Viejo (Madrid)",
+    "bases": "https://www.bocm.es/bocm-20261119-42",
+    "titulo": "– Colmenar Viejo. Ofertas de empleo. Proceso selectivo",
+    "inicio": "III. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DE COLMENAR VIEJO\nOFERTAS DE EMPLEO\n42Colmenar Viejo. Ofertas de empleo. Proceso selectivo\nLa Junta de Gobierno Local, en su sesión celebrada el día 11 de noviembre de 2026, ha aprobado las bases para cubrir, como funcionario de carrera, una plaza de la categor",
+    "puestos": [
+     "Ingeniero/a de Caminos, Canales y Puertos"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Velilla de San Antonio (Madrid)",
+    "bases": "https://www.bocm.es/bocm-20261120-59",
+    "titulo": "– Velilla de San Antonio. Ofertas de empleo. Proceso selectivo",
+    "inicio": "III. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DE VELILLA DE SAN ANTONIO\nOFERTAS DE EMPLEO\n59Velilla de San Antonio. Ofertas de empleo. Proceso selectivo\nPor resolución de la Alcaldía-Presidencia, de fecha 12 de noviembre de 2026, se aprobaron las bases que han de regir el proceso selectivo concurso-oposici",
+    "puestos": [
+     "Agente de Desarrollo Local"
+    ],
+    "tasa": {
+     "valor": 21.0,
+     "confianza": "verificado",
+     "cita": "Tasa: 21 euros",
+     "extractor": "bocm@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Alcobendas (Madrid)",
+    "bases": "https://www.bocm.es/bocm-20261127-51",
+    "titulo": "– Alcobendas. Ofertas de empleo. Proceso selectivo",
+    "inicio": "III. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DE ALCOBENDAS\nOFERTAS DE EMPLEO\n51Alcobendas. Ofertas de empleo. Proceso selectivo\nSe publican las bases de convocatoria de una (1) plaza de técnico/a medio de Administración Especial, grupo A, subgrupo A2, escala de Administración Especial, subescala Técnica, ",
+    "puestos": [
+     "Técnico/a Medio de Administración Especial"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Guadarrama (Madrid)",
+    "bases": "https://www.bocm.es/bocm-20261130-61",
+    "titulo": "– Guadarrama. Ofertas de empleo. Proceso selectivo",
+    "inicio": "III. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DE GUADARRAMA\nOFERTAS DE EMPLEO\n61Guadarrama. Ofertas de empleo. Proceso selectivo\nMediante acuerdo de la Junta de Gobierno Local de fecha 5 de noviembre de 2026, se han aprobado las bases por las que se regirán las pruebas selectivas para cubrir 1 plaza de Arq",
+    "puestos": [
+     "Arquitecto/a Superior"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Rivas-Vaciamadrid (Madrid)",
+    "bases": "https://www.bocm.es/bocm-20261028-33",
+    "titulo": "– Rivas-Vaciamadrid. Ofertas de empleo. Proceso selectivo",
+    "inicio": "III. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DE RIVAS-VACIAMADRID\nOFERTAS DE EMPLEO\n33Rivas-Vaciamadrid. Ofertas de empleo. Proceso selectivo\nPor decreto 2026-3282, del concejal-delegado de Organización y Función Pública, de fecha 15 de octubre de 2026 (delegación efectuada por resolución de Alcaldía núme",
+    "puestos": [
+     "Periodista"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Parla (Madrid)",
+    "bases": "https://www.bocm.es/bocm-20261202-69",
+    "titulo": "– Parla. Ofertas de empleo. Proceso selectivo",
+    "inicio": "III. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DE PARLA\nOFERTAS DE EMPLEO\n69Parla. Ofertas de empleo. Proceso selectivo\nPor Decreto núm. 8028, de fecha 27 de noviembre de 2026, de la concejala delegada del Área de Recursos Humanos, Sanidad, Salud Pública y Venta Ambulante, se han aprobado las “bases para la",
+    "puestos": [
+     "Técnico/a de Educación"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de San Fernando de Henares (Madrid)",
+    "bases": "https://www.bocm.es/bocm-20261203-67",
+    "titulo": "– San Fernando de Henares. Ofertas de empleo. Proceso selectivo",
+    "inicio": "III. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DE SAN FERNANDO DE HENARES\nOFERTAS DE EMPLEO\n67San Fernando de Henares. Ofertas de empleo. Proceso selectivo\nPor decreto de la Concejalía-Delegada de Recursos Humanos, Régimen Interior, Modernización, Seguridad, Emergencias, Tráfico, Participación Ciudadana, Co",
+    "puestos": [
+     "Educador/a Infantil"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de San Sebastián de los Reyes (Madrid)",
+    "bases": "https://www.bocm.es/bocm-20260901-56?language=es",
+    "titulo": "– San Sebastián de los Reyes. Ofertas de empleo. Convocatoria proceso selectivo",
+    "inicio": "III. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DE SAN SEBASTIÁN DE LOS REYES\nOFERTAS DE EMPLEO\n56San Sebastián de los Reyes. Ofertas de empleo. Convocatoria proceso selectivo\nLa Junta de Gobierno Local, en sesión ordinaria celebrada el día 4 de agosto de 2026, adoptó acuerdo aprobando la Convocatoria y las ",
+    "puestos": [
+     "Técnico/a Superior de Medio Ambiente"
+    ],
+    "tasa": {
+     "valor": 36.1,
+     "confianza": "verificado",
+     "cita": "derechos de examen, para participar por el turno libre, es de 36,10 euros",
+     "extractor": "bocm@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Bustarviejo (Madrid)",
+    "bases": "https://www.bocm.es/bocm-20261202-63",
+    "titulo": "– Bustarviejo. Ofertas de empleo. Proceso selectivo",
+    "inicio": "III. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DE BUSTARVIEJO\nOFERTAS DE EMPLEO\n63Bustarviejo. Ofertas de empleo. Proceso selectivo\nSe hace pública la convocatoria de acuerdo con el apartado 4, «Publicidad de las convocatorias», de las bases generales de selección del Ayuntamiento de Bustarviejo, publicadas",
+    "puestos": [
+     "Limpiador/a"
+    ],
+    "tasa": {
+     "valor": 15.0,
+     "confianza": "verificado",
+     "cita": "tasa por derechos de examen es de 15,00 euros",
+     "extractor": "bocm@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Soto del Real (Madrid)",
+    "bases": "https://www.bocm.es/bocm-20261116-95",
+    "titulo": "– Soto del Real. Ofertas de empleo. Proceso selectivo",
+    "inicio": "III. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DE SOTO DEL REAL\nOFERTAS DE EMPLEO\n95Soto del Real. Ofertas de empleo. Proceso selectivo\nPor resolución de Alcaldía, de fecha 3 de noviembre de 2026, se aprobaron las bases que han de regir el proceso selectivo para la cobertura de dos plazas de Ayudante de Ser",
+    "puestos": [
+     "Ayudante de Servicios Múltiples"
+    ],
+    "tasa": {
+     "valor": 7.0,
+     "confianza": "verificado",
+     "cita": "Tasa: 7,00 euros",
+     "extractor": "bocm@1"
+    }
+   }
+  ]
  },
  "BOIB": {
   "cuenta": {
-   "error": "OperationalError('no such column: d.fecha')"
+   "fichas": 1,
+   "con_bases": 1,
+   "tasa": 0,
+   "sin_tasa": 1,
+   "fallos": 0,
+   "motivos": {}
   },
-  "fichas": []
+  "fichas": [
+   {
+    "organismo": "Ayuntamiento de Capdepera (Illes Balears)",
+    "bases": "https://www.caib.es/eboibfront/es/2026/12321/719302/bases-que-regiran-la-convocatoria-para-la-cobertur",
+    "titulo": "Bases que regirán la convocatoria para la cobertura de tres plazas de personal funcionario de carrera técnico de administración general, mediante concurso-oposición",
+    "inicio": "id=\"info\">\nSección II. Autoridades y personal\nSubsección segunda. Oposiciones y concursos\nAYUNTAMIENTO DE CAPDEPERA\nNúm. 625406\nBases que regirán la convocatoria para la cobertura de tres plazas de personal funcionario de carrera técnico de administración general, mediante concurso-oposición\nConteni",
+    "puestos": [
+     "Técnico/a Administración General"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@1"
+    }
+   }
+  ]
  },
- "descargas": []
+ "descargas": [
+  {
+   "url": "https://www.bocm.es/boletin/CM_Boletin_BOCM/2026/11/13/BOCM-20261113273.xml",
+   "bytes": 130297
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/13/BOCM-20261113-111.xml",
+   "bytes": 2244
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Boletin_BOCM/2026/11/18/BOCM-20261118277.xml",
+   "bytes": 99340
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/18/BOCM-20261118-73.xml",
+   "bytes": 2241
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Boletin_BOCM/2026/11/19/BOCM-20261119278.xml",
+   "bytes": 61312
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/19/BOCM-20261119-41.xml",
+   "bytes": 2377
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/19/BOCM-20261119-42.xml",
+   "bytes": 2431
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/19/BOCM-20261119-34.xml",
+   "bytes": 3420
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/19/BOCM-20261119-35.xml",
+   "bytes": 3455
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Boletin_BOCM/2026/11/20/BOCM-20261120279.xml",
+   "bytes": 63980
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/20/BOCM-20261120-59.xml",
+   "bytes": 2382
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Boletin_BOCM/2026/11/27/BOCM-20261127285.xml",
+   "bytes": 84847
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/27/BOCM-20261127-51.xml",
+   "bytes": 3448
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Boletin_BOCM/2026/11/30/BOCM-20261130287.xml",
+   "bytes": 84509
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/30/BOCM-20261130-61.xml",
+   "bytes": 2131
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Boletin_BOCM/2026/10/28/BOCM-20261028258.xml",
+   "bytes": 35396
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/10/28/BOCM-20261028-30.xml",
+   "bytes": 6343
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/10/28/BOCM-20261028-31.xml",
+   "bytes": 5983
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/10/28/BOCM-20261028-32.xml",
+   "bytes": 6165
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/10/28/BOCM-20261028-33.xml",
+   "bytes": 2653
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Boletin_BOCM/2026/12/02/BOCM-20261202289.xml",
+   "bytes": 83919
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/02/BOCM-20261202-69.xml",
+   "bytes": 3445
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Boletin_BOCM/2026/12/03/BOCM-20261203290.xml",
+   "bytes": 84486
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/03/BOCM-20261203-67.xml",
+   "bytes": 2757
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Boletin_BOCM/2026/09/01/BOCM-20260901208.xml",
+   "bytes": 63574
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/09/01/BOCM-20260901-56.xml?language=es",
+   "bytes": 5072
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/02/BOCM-20261202-63.xml",
+   "bytes": 3530
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/30/BOCM-20261130-70.xml",
+   "bytes": 2649
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/30/BOCM-20261130-71.xml",
+   "bytes": 2652
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/30/BOCM-20261130-72.xml",
+   "bytes": 2655
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Boletin_BOCM/2026/11/16/BOCM-20261116315.xml",
+   "bytes": 100110
+  },
+  {
+   "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/16/BOCM-20261116-95.xml",
+   "bytes": 2411
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/mes/7",
+   "bytes": 59946
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12321/",
+   "bytes": 36648
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12321/seccion-ii-autoridades-y-personal/473",
+   "bytes": 54625
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12321/719302/bases-que-regiran-la-convocatoria-para-la-cobertur",
+   "bytes": 125454
+  }
+ ]
 }
