@@ -1,38 +1,58 @@
-"""Sonda temporal (13): portadas de los BOP de S. C. Tenerife, Gipuzkoa, Ciudad Real, Albacete y Cáceres."""
-import json, os, re, urllib.request
+"""Sonda temporal (15): Gipuzkoa sobre el registro; JSON de Cáceres; PDF entero de Canarias."""
+import json, os, re, shutil, sqlite3, sys, time, urllib.request
+sys.path.insert(0, ".")
+from motor.fuentes import bases, bop, cido
 
-OUT = "exploracion/m14"
+OUT = "exploracion/m15"
 os.makedirs(OUT, exist_ok=True)
-UA = {"User-Agent": "Mozilla/5.0 (compatible; oporadar/1.0; +https://github.com/gittinach/oporadar)"}
-info = {}
+shutil.copy("datos/registro.sqlite", "/tmp/copia.sqlite")
+c = sqlite3.connect("/tmp/copia.sqlite")
+c.row_factory = sqlite3.Row
+vistos, salida = [], {}
 
 
-def get(nombre, url, limite=1_500_000):
+def get(url, limite=8_000_000):
     try:
-        req = urllib.request.Request(url, headers=UA)
-        with urllib.request.urlopen(req, timeout=45) as r:
-            data = r.read(limite)
-            info[nombre] = {"url": url, "final": r.geturl(), "status": r.status,
-                            "tipo": r.headers.get("Content-Type"), "bytes": len(data)}
+        d = cido.descargar(url, limite)
+        vistos.append({"url": url, "bytes": len(d)})
+        return d
     except Exception as e:  # noqa: BLE001
-        data, info[nombre] = b"", {"url": url, "error": repr(e)}
-    if data:
-        open(f"{OUT}/{nombre}", "wb").write(data)
-    print(json.dumps(info[nombre], ensure_ascii=False))
-    return data
+        vistos.append({"url": url, "error": repr(e)})
+        raise
 
 
-URLS = {
-    "cac_consultas.js": "https://bop.dip-caceres.es/bop/js/consultas.js",
-    "alb_webbop.html": "https://www.dipualba.es/WebBop",
-    "gip_acceso.html": "https://egoitza.gipuzkoa.eus/es/bog/acceso-boletin",
-    "gip_dia.html": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/17/bc261117.htm",
-    "cre_http.html": "http://bop.dipucr.es/",
-    "cre_www.html": "https://www.dipucr.es/bop",
-    "tfe_main.html": "https://www.bopsantacruzdetenerife.es/bopsc2/main1.php",
-    "tfe_sum.html": "https://www.bopsantacruzdetenerife.es/bopsc2/sumario.php?codigopub=1&fecha_mas_reciente=2026-11-18",
-    "pal_sum.html": "https://www.boplaspalmas.net/nbop2/sumario.php?codigopub=1&fecha_mas_reciente=2026-11-02",
-}
-for n, u in URLS.items():
-    get(n, u)
-json.dump(info, open(f"{OUT}/info.json", "w"), indent=1, ensure_ascii=False)
+for b in (bop.gipuzkoa,):
+    try:
+        cuenta = bases.enriquecer(c, b, get=get)
+    except Exception as e:  # noqa: BLE001
+        cuenta = {"error": repr(e)}
+    c.commit()
+    salida[b.NOMBRE] = {"cuenta": cuenta, "fichas": bases.informe(c, b.NOMBRE)}
+    print(b.NOMBRE, json.dumps({k: v for k, v in cuenta.items() if k != "motivos"}, ensure_ascii=False))
+
+try:
+    j = get("https://bop.dip-caceres.es/bop/services/anuncios/fechaPublicacion?fechaPublic=11/17/2026")
+    open(f"{OUT}/cac_dia.json", "wb").write(j)
+    datos = json.loads(j)["data"]
+    csv = next((x for x in datos if "orrejoncillo" in json.dumps(x)), datos[0])
+    open(f"{OUT}/cac_item.json", "w").write(json.dumps(csv, ensure_ascii=False, indent=1))
+    clave = csv.get("csv") or csv.get("tituloAnuncio", "")[:12]
+    open(f"{OUT}/cac_anuncio.json", "wb").write(get("https://bop.dip-caceres.es/bop/services/anuncios/contenidoHtmlIdAnuncio?csv=" + str(clave)))
+except Exception as e:  # noqa: BLE001
+    salida["caceres"] = repr(e)
+
+for nombre, url, busca in (("pal", "https://www.boplaspalmas.net/boletines/2026/2-11-26/2-11-26.pdf", "dico de empresa"),
+                           ("tfe", "https://www.bopsantacruzdetenerife.es/boletines/2026/18-11-26/18-11-26.pdf", "Valle Gran Rey")):
+    t0 = time.time()
+    try:
+        pdf = get(url, 80_000_000)
+        txt = cido.texto_pdf(pdf)
+        pos = [m.start() for m in re.finditer(busca, txt)]
+        salida[nombre] = {"bytes": len(pdf), "seg": round(time.time() - t0, 1), "texto": len(txt), "pos": pos[:10]}
+        k = pos[1] if len(pos) > 1 else (pos[0] if pos else 0)
+        open(f"{OUT}/{nombre}_trozo.txt", "w", encoding="utf-8").write(txt[:5000] + "\n=====\n" + txt[max(0, k - 2500):k + 4000])
+    except Exception as e:  # noqa: BLE001
+        salida[nombre] = {"error": repr(e)}
+    print(nombre, salida[nombre])
+salida["descargas"] = vistos
+json.dump(salida, open(f"{OUT}/informe.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

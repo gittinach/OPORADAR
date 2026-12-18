@@ -14,6 +14,13 @@ def _limpio(s: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
 
 
+def _texto_html(pagina: str) -> str:
+    cuerpo = re.sub(r"<(script|style)\b.*?</\1>", " ", pagina, flags=re.S)
+    cuerpo = re.sub(r"<(?:br|/p|/div|/li|/tr|/h\d)\b[^>]*>", "\n", cuerpo)
+    lineas = [re.sub(r"[ \t\xa0]+", " ", l).strip() for l in html.unescape(re.sub(r"<[^>]+>", " ", cuerpo)).split("\n")]
+    return "\n".join(l for l in lineas if l)
+
+
 def _sin_margenes(t: str) -> str:
     # pdftotext -layout deja márgenes anchos: sin ellos las frases quedan seguidas.
     return "\n".join(l for l in (re.sub(r"[ \t]{2,}", " ", x).strip() for x in t.split("\n")) if l)
@@ -112,8 +119,38 @@ class Toledo:
         return _sin_margenes(cido.texto_pdf(get(d["url"])))
 
 
+class Gipuzkoa:
+    """Gipuzkoa: sumario del día y cada anuncio en HTML (versión en castellano)."""
+
+    NOMBRE = "BOG"
+    VERSION = "bop@1"
+    BOLETIN_RX = r"Bolet[ií]n\s+Oficial\s+de\s+(?:la\s+Provincia\s+de\s+)?(?:Gipuzkoa|Guip[uú]zcoa)"
+    BASE = "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog"
+    ITEM_RX = re.compile(r'<li class="organismo">\s*<a name="\d+">(?P<organismo>.*?)</a>|class="titulo_anuncio">(?P<titulo>.*?)</div>'
+                         r'|class="descarga_html"\s+href="[^"]*/(?P<fichero>c\d+)\.htm"', re.S)
+
+    def anuncios(self, fecha: datetime.date, numero: int | None, get: Callable[[str], bytes]) -> list[dict]:
+        carpeta = f"{self.BASE}/{fecha:%Y/%m/%d}"
+        pagina = get(f"{carpeta}/bc{fecha:%y%m%d}.htm").decode("iso-8859-15", "replace")
+        out, organismo, titulo = [], "", ""
+        for m in self.ITEM_RX.finditer(pagina):
+            if m.group("organismo") is not None:
+                organismo = _limpio(m.group("organismo"))
+            elif m.group("titulo") is not None:
+                titulo = _limpio(m.group("titulo"))
+            elif titulo:
+                out.append({"organismo": organismo, "titulo": titulo, "id": f"BOG-{m.group('fichero')}",
+                            "url": f"{carpeta}/{m.group('fichero')}.htm"})
+                titulo = ""
+        return out
+
+    def texto(self, d: dict, get: Callable[[str], bytes]) -> str:
+        return _texto_html(get(d["url"]).decode("iso-8859-15", "replace"))
+
+
 sevilla = Saga("Sevilla", "Sevilla", "https://bopsevilla.dipusevilla.es")
 granada = Saga("Granada", "Granada", "https://bop.dipgra.es")
 coruna = Coruna()
 toledo = Toledo()
-TODOS = (sevilla, granada, coruna, toledo)
+gipuzkoa = Gipuzkoa()
+TODOS = (sevilla, granada, coruna, toledo, gipuzkoa)
