@@ -1,0 +1,68 @@
+{
+ "boib_150_es": {
+  "url": "https://www.caib.es/eboibfront/es/2026/150",
+  "final": "https://www.caib.es/eboibfront/es/2026/150",
+  "status": 200,
+  "tipo": "text/html;charset=UTF-8",
+  "bytes": 0
+ },
+ "boib_150_intranet": {
+  "url": "https://intranet.caib.es/eboibfront/es/2026/150",
+  "final": "https://intranet.caib.es/eboibfront/es/2026/150",
+  "status": 200,
+  "tipo": "text/html;charset=UTF-8",
+  "bytes": 0
+ },
+ "boib_home": {
+  "url": "https://www.caib.es/eboibfront/",
+  "final": "https://www.caib.es/eboibfront/",
+  "status": 200,
+  "tipo": "text/html;charset=UTF-8",
+  "bytes": 58762
+ },
+ "bocm_315": {
+  "url": "https://www.bocm.es/boletin/bocm-20261116-315",
+  "error": "<HTTPError 404: 'Not Found'>"
+ },
+ "bocm_home": {
+  "url": "https://www.bocm.es/",
+  "final": "https://www.bocm.es/",
+  "status": 200,
+  "tipo": "text/html; charset=utf-8",
+  "bytes": 600000
+ },
+ "bocm_ultimo": {
+  "url": "https://www.bocm.es/ultimo-boletin",
+  "error": "<HTTPError 404: 'Not Found'>"
+ },
+ "alicante_home": {
+  "url": "https://www.dip-alicante.es/bop2/",
+  "error": "<HTTPError 403: 'Forbidden'>"
+ },
+ "alicante_sede": {
+  "url": "https://sede.diputacionalicante.es/bop/",
+  "error": "<HTTPError 404: 'Not Found'>"
+ },
+ "alicante_bop": {
+  "url": "https://bop.diputacionalicante.es/",
+  "error": "URLError(gaierror(-2, 'Name or service not known'))"
+ },
+ "valencia_home": {
+  "url": "https://bop.dival.es/",
+  "final": "https://bop.dival.es/bop/",
+  "status": 200,
+  "tipo": "text/html;charset=UTF-8",
+  "bytes": 220958
+ },
+ "valencia_bop": {
+  "url": "https://bop.dival.es/bop/drvisapi.dll",
+  "final": "https://bop.dival.es/bop/xhtml/portal.xhtml",
+  "status": 200,
+  "tipo": "text/html;charset=UTF-8",
+  "bytes": 220980
+ },
+ "valencia_sede": {
+  "url": "https://www.dival.es/bop/",
+  "error": "URLError(TimeoutError('timed out'))"
+ }
+}
