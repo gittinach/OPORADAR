@@ -1,0 +1,229 @@
+{
+ "BOG": {
+  "cuenta": {
+   "fichas": 8,
+   "con_bases": 6,
+   "tasa": 4,
+   "sin_tasa": 1,
+   "fallos": 0,
+   "motivos": {
+    "organismo sin anuncios ese día": [
+     "Ayuntamiento de Donostia/San Sebastián (Gipuzkoa) | 2026-06-19 | ['Arquitecto/a Técnico/a', 'Médico/a de Empresa', 'Técnico/a Medio/a (Igualdad)'] | []",
+     "Ayuntamiento de Donostia/San Sebastián (Gipuzkoa) | 2026-07-23 | ['Técnico/a Medio/a (Educador/a Social)', 'Técnico/a Medio/a (Promoción Social y Educación)', 'Técnico/a Medio/a (Salud y Medio Ambiente)'] | []"
+    ]
+   }
+  },
+  "fichas": [
+   {
+    "organismo": "Ayuntamiento de Legazpi (Gipuzkoa)",
+    "bases": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/17/c2607411.htm",
+    "titulo": "Convocatoria y bases del proceso selectivo para el acceso, por turno libre y mediante concurso-oposición, a una plaza de Oficial/a de Mantenimiento.",
+    "inicio": "Gipuzkoako Aldizkari Ofiziala\n219\nMartes, a 17 de noviembre de 2026\n3\nADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DE LEGAZPI\nBases que han de regir la convocatoria para la selección, mediante el sistema de concurso-oposición libre de una plaza de Oficial u Oficiala de Mantenimiento vacante en la plantilla de ",
+    "puestos": [
+     "Oficial/a de Mantenimiento",
+     "Peón/a de Cometidos Múltiples"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Legazpi (Gipuzkoa)",
+    "bases": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/17/c2607412.htm",
+    "titulo": "Convocatoria y bases del proceso selectivo para el acceso, por turno libre y mediante concurso-oposición, a tres plazas de Peón/a de Cometidos Múltiples.",
+    "inicio": "Gipuzkoako Aldizkari Ofiziala\n219\nMartes, a 17 de noviembre de 2026\n3\nADMINISTRACIÓN LOCAL\nAyuntamiento de Legazpi\nAnuncio\nDe acuerdo a las competencias que le corresponden en materia de personal, la Junta de Gobierno Local celebrada el 9 de noviembre de 2026, entre otros, ha resuelto:\n1.      Convo",
+    "puestos": [
+     "Oficial/a de Mantenimiento",
+     "Peón/a de Cometidos Múltiples"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Ordizia (Gipuzkoa)",
+    "bases": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/24/c2607548.htm",
+    "titulo": "Convocatoria y bases del proceso selectivo para el acceso, por turno libre y mediante concurso-oposición, a una plaza de Encargado/a Electricista.",
+    "inicio": "Gipuzkoako Aldizkari Ofiziala\n224\nMartes, a 24 de noviembre de 2026\n3\nADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DE ORDIZIA\nAnuncio\nCon fecha 16 de noviembre de 2026 el Sr. Alcalde de este Ayuntamiento, en el Decreto n.º 2026/1985, ha aprobado lo siguiente:\nPrimero: Aprobar la convocatoria de proceso selecti",
+    "puestos": [
+     "Encargado/a Electricista"
+    ],
+    "tasa": {
+     "valor": 20.0,
+     "confianza": "verificado",
+     "cita": "tasa por participación en procesos selectivos, cuyo importe es de 20 euros",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Beasain (Gipuzkoa)",
+    "bases": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/27/c2607648.htm",
+    "titulo": "Convocatoria y bases del proceso selectivo para el acceso, por turno libre y mediante concurso-oposición, a dos plazas de Profesor/a de Euskaltegi.",
+    "inicio": "Gipuzkoako Aldizkari Ofiziala\n227\nViernes, a 27 de noviembre de 2026\n3\nADMINISTRACI N LOCAL\nAYUNTAMIENTO DE BEASAIN\nBases para la provisión, mediante concurso-oposición, de dos (2) plazas fijas de profesor/a de Euskaltegi del Ayuntamiento de Beasain.\nLa Alcaldesa-presidente del Ayuntamiento de Beasa",
+    "puestos": [
+     "Profesor/a de Euskaltegi"
+    ],
+    "tasa": {
+     "valor": 20.0,
+     "confianza": "verificado",
+     "cita": "tasa se abonará nominal e individualmente, y la cuota será la siguiente: subgrupo A2: 20,00 euros",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Errenteria (Gipuzkoa)",
+    "bases": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/26/c2607592.htm",
+    "titulo": "Convocatoria y bases del proceso selectivo para el acceso, por turno libre y mediante concurso-oposición, a una plaza de Responsable de Contratación y Patrimonio.",
+    "inicio": "Gipuzkoako Aldizkari Ofiziala\n226\nJueves, a 26 de noviembre de 2026\n3\nADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DE ERRENTERIA\nRecursos Humanos\nAnuncio\nEn fecha 18 de noviembre de 2026, mediante Decreto de Alcaldía número 2026/3344 se ha dispuesto lo siguiente:\nRESUELVO\nPrimero.      Convocar concurso-oposic",
+    "puestos": [
+     "Licenciado/a en Derecho (responsable de contratación y patrimonio)"
+    ],
+    "tasa": {
+     "valor": 20.0,
+     "confianza": "verificado",
+     "cita": "tasa por participación en los procesos selectivos para cubrir plazas de plantilla es de 20,00 €",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Astigarraga (Gipuzkoa)",
+    "bases": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/12/03/c2607742.htm",
+    "titulo": "Convocatoria y bases del proceso selectivo para el acceso, por turno libre y mediante concurso-oposición, a una plaza de Trabajador/a Social para la Infancia y Adolescencia.",
+    "inicio": "Gipuzkoako Aldizkari Ofiziala\n231\nJueves, a 3 de diciembre de 2026\n3\nADMINISTRACIÓN LOCAL\nAyuntamiento de Astigarraga\nConcurso-oposición para la provisión de la plaza de responsable de trabajador/a social para la infancia y adolescencia: bases y convocatoria.\nLa junta de gobierno local –por delegaci",
+    "puestos": [
+     "Trabajador/a social para la infancia y adolescencia"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@2"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Aretxabaleta (Gipuzkoa)",
+    "bases": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/12/01/c2607660.htm",
+    "titulo": "Convocatoria y bases del proceso selectivo para el acceso, por turno libre y mediante concurso-oposición, a una plaza de Técnico/a de Medio Ambiente.",
+    "inicio": "Gipuzkoako Aldizkari Ofiziala\n229\nMartes, a 1 de diciembre de 2026\n3\nADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DE ARETXABALETA\nAnuncio\nMediante decreto de alcaldía firmado el 19 de noviembre de 2026 se ha adoptado la siguiente resolución:\nDecreto de Alcaldía 26/01450. Bases reguladoras del procedimiento de ",
+    "puestos": [
+     "Técnico/a de medio ambiente"
+    ],
+    "tasa": {
+     "valor": 20.0,
+     "confianza": "verificado",
+     "cita": "tasa de 20,00 euros",
+     "extractor": "bop@1"
+    }
+   }
+  ]
+ },
+ "pal": {
+  "bytes": 434293,
+  "seg": 1.3,
+  "texto": 382579,
+  "pos": [
+   834
+  ]
+ },
+ "tfe": {
+  "bytes": 5679503,
+  "seg": 15.4,
+  "texto": 913890,
+  "pos": [
+   638059,
+   638794,
+   654453,
+   654551,
+   672305,
+   672711,
+   672776,
+   702616,
+   703351,
+   718247
+  ]
+ },
+ "descargas": [
+  {
+   "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/17/bc261117.htm",
+   "bytes": 61218
+  },
+  {
+   "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/17/c2607411.htm",
+   "bytes": 109141
+  },
+  {
+   "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/17/c2607412.htm",
+   "bytes": 93772
+  },
+  {
+   "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/06/19/bc260619.htm",
+   "bytes": 67886
+  },
+  {
+   "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/07/23/bc260723.htm",
+   "bytes": 57445
+  },
+  {
+   "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/24/bc261124.htm",
+   "bytes": 38812
+  },
+  {
+   "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/24/c2607548.htm",
+   "bytes": 105570
+  },
+  {
+   "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/27/bc261127.htm",
+   "bytes": 48358
+  },
+  {
+   "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/27/c2607648.htm",
+   "bytes": 105283
+  },
+  {
+   "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/26/bc261126.htm",
+   "bytes": 52672
+  },
+  {
+   "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/26/c2607592.htm",
+   "bytes": 98993
+  },
+  {
+   "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/12/03/bc261203.htm",
+   "bytes": 52703
+  },
+  {
+   "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/12/03/c2607742.htm",
+   "bytes": 123568
+  },
+  {
+   "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/12/01/bc261201.htm",
+   "bytes": 73016
+  },
+  {
+   "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/12/01/c2607660.htm",
+   "bytes": 84180
+  },
+  {
+   "url": "https://bop.dip-caceres.es/bop/services/anuncios/fechaPublicacion?fechaPublic=11/17/2026",
+   "bytes": 161141
+  },
+  {
+   "url": "https://bop.dip-caceres.es/bop/services/anuncios/contenidoHtmlIdAnuncio?csv=BOP-2026-5390",
+   "bytes": 2628
+  },
+  {
+   "url": "https://www.boplaspalmas.net/boletines/2026/2-11-26/2-11-26.pdf",
+   "bytes": 434293
+  },
+  {
+   "url": "https://www.bopsantacruzdetenerife.es/boletines/2026/18-11-26/18-11-26.pdf",
+   "bytes": 5679503
+  }
+ ]
+}
