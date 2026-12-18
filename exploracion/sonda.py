@@ -17,7 +17,6 @@ def get(url, limite=3_000_000):
         return b"", {"url": url, "error": repr(e)}
 
 
-print("pdftotext:", subprocess.run(["which", "pdftotext"], capture_output=True, text=True).stdout.strip())
 resumen = {}
 for estat in ("2", "3", "4"):
     d, info = get(API + "oposicions?" + urllib.parse.urlencode({"page[limit]": "3", "filter[idEstat]": estat}))
@@ -55,8 +54,6 @@ for x in data[:25]:
             if pdf[:4] == b"%PDF":
                 p = f"{OUT}/bases_{i}_{k}.pdf"
                 open(p, "wb").write(pdf)
-                subprocess.run(["pdftotext", "-layout", p, p[:-4] + ".txt"])
-                os.remove(p)
                 n_pdf += 1
             elif pdf:
                 open(f"{OUT}/bases_{i}_{k}.html", "wb").write(pdf)
