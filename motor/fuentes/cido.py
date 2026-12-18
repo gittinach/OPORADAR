@@ -195,10 +195,11 @@ def aplicar(conn, pid: int, puesto_id: int, a: dict, hoy: datetime.date) -> None
         sueldo = catalogo.sueldo_base_orientativo(grupo)
         if sueldo:
             registro.guardar_campo(conn, pid, Campo("sueldo", sueldo, "orientativo", "", "catalogo@1"), None, puesto_id)
-        if not a.get("titulacioRequerida") and catalogo.titulacion_orientativa(grupo):
+        if catalogo.titulacion_orientativa(grupo):
             registro.guardar_campo(conn, pid, Campo("titulacion", catalogo.titulacion_orientativa(grupo),
                                                     "orientativo", "", "catalogo@1"), None, puesto_id)
-    if a.get("titulacioRequerida"):
+    if a.get("titulacioRequerida") and not re.search(r"vegeu|veure les bases|segons (?:les )?bases",
+                                                         a["titulacioRequerida"], re.I):
         cita = f"Titulació requerida: {a['titulacioRequerida']}"
         registro.guardar_campo(conn, pid, Campo("titulacion", a["titulacioRequerida"], "verificado", cita, VERSION),
                                doc_id, puesto_id)
@@ -245,11 +246,14 @@ def enriquecer(conn, hoy: datetime.date | None = None, get: Callable[[str], byte
                pausa: float = 0.3) -> dict:
     """Empareja las fichas abiertas de Cataluña con el CIDO. Devuelve un recuento para el registro."""
     hoy = hoy or datetime.date.today()
-    cuenta = {"fichas": 0, "emparejadas": 0, "puestos": 0, "bases": 0, "fallos": 0}
-    pendientes = conn.execute(
+    cuenta = {"fichas": 0, "emparejadas": 0, "puestos": 0, "bases": 0, "fallos": 0, "motivos": {}}
+
+    def motivo(m: str, organismo: str) -> None:
+        cuenta["motivos"].setdefault(m, []).append(organismo)
+    pendientes = [p for p in conn.execute(
         "SELECT p.id, p.organismo FROM proceso p WHERE p.ccaa='Cataluña' AND NOT EXISTS ("
         " SELECT 1 FROM anuncio a JOIN documento d ON d.id=a.documento_id WHERE a.proceso_id=p.id AND d.fuente='CIDO')"
-    ).fetchall()
+    ).fetchall() if _abierta(conn, p["id"], hoy)]
     if not pendientes:
         return cuenta
     plazas = plazas_abiertas(get)
@@ -260,12 +264,14 @@ def enriquecer(conn, hoy: datetime.date | None = None, get: Callable[[str], byte
         cuenta["fichas"] += 1
         candidatas = por_organismo.get(_clave_organismo(p["organismo"]), [])
         if not candidatas:
+            motivo("organismo sin plazas abiertas en el CIDO", p["organismo"])
             continue
         textos_boe = [r["texto"] for r in conn.execute(
             "SELECT d.texto FROM anuncio a JOIN documento d ON d.id=a.documento_id "
             "WHERE a.proceso_id=? AND d.fuente='BOE'", (p["id"],))]
         citadas = {c for t in textos_boe for c in bases_citadas(t)}
         if not citadas:
+            motivo("el BOE no cita bases en un boletín catalán", p["organismo"])
             continue
         validas, bases = [], {}
         for a in candidatas[:15]:
@@ -283,6 +289,10 @@ def enriquecer(conn, hoy: datetime.date | None = None, get: Callable[[str], byte
             "SELECT id, denominacion, libre, discapacidad FROM puesto WHERE proceso_id=? ORDER BY id", (p["id"],))]
         parejas = emparejar_puestos(puestos, validas)
         if not parejas:
+            motivo("sin anuncio de bases igual en el CIDO" if not validas else
+                   ("ficha sin puestos" if not puestos else "puestos sin pareja clara"),
+                   f"{p['organismo']} | {[q['denominacion'] for q in puestos]} | "
+                   f"{[c.get('titol') for c in (validas or candidatas)[:4]]} | {sorted(citadas)}")
             continue
         cuenta["emparejadas"] += 1
         for q, a in parejas:
@@ -294,6 +304,11 @@ def enriquecer(conn, hoy: datetime.date | None = None, get: Callable[[str], byte
         except Exception:  # noqa: BLE001
             cuenta["fallos"] += 1
     return cuenta
+
+
+def _abierta(conn, pid: int, hoy: datetime.date) -> bool:
+    fl = registro.campo_vigente(conn, pid, "fecha_limite")
+    return not fl or fl["valor"] is None or fl["valor"] >= hoy.isoformat()
 
 
 def _fecha(s: str | None) -> datetime.date | None:
@@ -331,7 +346,8 @@ if __name__ == "__main__":
     a = ap.parse_args()
     c = sqlite3.connect(a.registro)
     c.row_factory = sqlite3.Row
-    print(enriquecer(c))
+    r = enriquecer(c)
+    print(json.dumps(r, ensure_ascii=False, indent=1))
     c.commit()
     if a.informe:
         with open(a.informe, "w", encoding="utf-8") as f:
