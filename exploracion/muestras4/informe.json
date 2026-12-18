@@ -1,0 +1,15 @@
+{
+ "BOCM": {
+  "cuenta": {
+   "error": "OperationalError('no such column: d.fecha')"
+  },
+  "fichas": []
+ },
+ "BOIB": {
+  "cuenta": {
+   "error": "OperationalError('no such column: d.fecha')"
+  },
+  "fichas": []
+ },
+ "descargas": []
+}
