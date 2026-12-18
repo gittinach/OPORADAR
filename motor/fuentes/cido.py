@@ -219,12 +219,12 @@ def leer_bases(conn, pid: int, doc: dict, get: Callable[[str], bytes] = descarga
     texto = texto_pdf(get(url))
     if not texto.strip():
         return
+    from . import bases
     ref = re.sub(r"\W+", "-", f"{doc.get('butlleti')}-{doc.get('numButlleti')}-{url.rsplit('/', 1)[-1]}")[:120]
     doc_id = _guardar_doc(conn, doc.get("butlleti") or "BOP", ref, doc.get("dataPublicacio") or "", 
-                          html_a_texto(doc.get("resum") or ""), texto, doc.get("urlHtml") or url)
+                          html_a_texto(doc.get("resum") or ""), bases.recortar(texto), doc.get("urlHtml") or url)
     conn.execute("INSERT OR IGNORE INTO anuncio (proceso_id, documento_id, papel) VALUES (?,?,?)",
                  (pid, doc_id, "bases"))
-    from . import bases
     bases.anotar_tasa(conn, pid, texto, doc_id, VERSION)
 
 

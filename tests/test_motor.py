@@ -520,5 +520,75 @@ class TestBoletines(unittest.TestCase):
         self.assertEqual(bases.clave("Ayuntamiento de Las Rozas de Madrid (Madrid)"), bases.clave("LAS ROZAS DE MADRID"))
 
 
+class TestBop(unittest.TestCase):
+    """Sevilla, Granada y A Coruña sin red, con la forma real de sus páginas (dic 2026)."""
+
+    DIA_SAGA = ('<ul><li class="elementoListado pagina_1 sin_imagen" data-tipo="Anuncio"><div class="contenido_elemento">'
+                '<a href="/publica/buscador-anuncios/anuncio/Aprobacion-inicial-presupuesto/" title="Aprobación inicial del presupuesto" '
+                'class="enlace_elemento">Ir al detalle</a><h3 class="titulo_elemento">Aprobación inicial del presupuesto</h3>'
+                '<div class="campoPersonalizado campo_1"><div class="container"> Alcalá de Guadaira</div></div>'
+                '<div class="campoPersonalizado campo_3"> BOP-SE-2026-206003</div></div></li>'
+                '<li class="elementoListado pagina_1 sin_imagen" data-tipo="Anuncio"><div class="contenido_elemento">'
+                '<a href="/publica/buscador-anuncios/anuncio/Bases-Asesor-Juridico/" title="Bases generales y específicas de la convocatoria '
+                'para la provisión, en turno libre, de una plaza de Asesor Jurídico" class="enlace_elemento">Ir al detalle</a>'
+                '<div class="campoPersonalizado campo_1"><div class="container"> Alcalá de Guadaira</div></div>'
+                '<div class="campoPersonalizado campo_3"> BOP-SE-2026-206004</div></div></li></ul>')
+    DIA_CORUNA = ('<input type="hidden" id="rutaRelativa" value="/publicado/2026/10/15"/><h1 class = "administracion">Administración Local</h1>'
+                  '<div id ="725198" class = "bloqueAnuncio"><h3 class = "tituloEdicto">Oleiros</h3><h4 class = "tituloEdicto">Persoal</h4>'
+                  '<p class = "resumenSumario"><a href = "2026_0000006552.pdf" target="_blank" title = "Ver texto completo">\n2026/6552</a> '
+                  '<a href = "2026_0000006552.pdf" target="_blank" title = "Ver texto completo">Convocatoria e bases para cubrir unha praza de '
+                  'enxeñeiro/a técnico/a\n</a></p></div>'
+                  '<div id ="725199" class = "bloqueAnuncio"><h3 class = "tituloEdicto">Oleiros</h3><h4 class = "tituloEdicto">Área Económica</h4>'
+                  '<p class = "resumenSumario"><a href = "2026_0000006562.pdf" title = "Ver texto completo">2026/6562</a> '
+                  '<a href = "2026_0000006562.pdf" title = "Ver texto completo">Aprobación padróns taxa de sumidoiro</a></p></div>')
+
+    def _registro(self, organismo, puesto, cita):
+        return TestBoletines._registro(self, organismo, "x", puesto, cita)
+
+    def test_sevilla_lee_el_pdf_del_anuncio(self):
+        from unittest import mock
+        from motor import exportar
+        from motor.fuentes import bases, bop, cido
+        conn, pid, hoy = self._registro("Ayuntamiento de Alcalá de Guadaíra (Sevilla)", "Asesor/a Jurídico/a",
+                                        "«Boletín Oficial de la Provincia de Sevilla» núm. 206, de 23 de octubre de 2026")
+        pedidas = []
+
+        def get(url):
+            pedidas.append(url)
+            if "consulta-de-bops" in url:
+                return self.DIA_SAGA.encode()
+            return b'<a href="/export/sites/bop/.galleries/Documentos-Anuncios-en-PDF/firmado-1.pdf">PDF</a>'
+        largo = "BASES      de una plaza de Asesor/a Jurídico/a\n" + "Tema: el municipio.\n" * 900 + "DERECHOS DE EXAMEN        Tarifa I: 24,67 euros\n"
+        with mock.patch.object(cido, "texto_pdf", return_value=largo):
+            r = bases.enriquecer(conn, bop.sevilla, hoy, get, 0)
+        self.assertEqual((r["con_bases"], r["tasa"]), (1, 1))
+        self.assertIn("https://bopsevilla.dipusevilla.es/publica/consulta-de-bops/buscador/BOP-23-10-2026/", pedidas)
+        self.assertIn("https://bopsevilla.dipusevilla.es/export/sites/bop/.galleries/Documentos-Anuncios-en-PDF/firmado-1.pdf", pedidas)
+        f = exportar.ficha(conn, conn.execute("SELECT * FROM proceso").fetchone(), hoy)
+        self.assertEqual((f["tasa"]["valor"], f["tasa"]["fuente"]), (24.67, "BOP Sevilla"))
+        guardado = conn.execute("SELECT texto FROM documento WHERE fuente='BOP Sevilla'").fetchone()["texto"]
+        self.assertLess(len(guardado), 6000)                 # se guarda el arranque y el pasaje de la tasa
+        self.assertIn("Tarifa I: 24,67 euros", guardado)
+        self.assertEqual(bases.enriquecer(conn, bop.granada, hoy, get, 0)["fichas"], 0)   # otro boletín no la toca
+
+    def test_coruna_en_gallego(self):
+        from motor import exportar
+        from motor.fuentes import bases, bop
+        conn, pid, hoy = self._registro("Ayuntamiento de Oleiros (A Coruña)", "Ingeniero/a Técnico/a",
+                                        "«Boletín Oficial de la Provincia de A Coruña» núm. 197, de 15 de octubre de 2026")
+        anuncio = ('<a id="enlaceTraductor" href="x">Traducción</a><div><p>Oleiros</p><p>4.1. As taxas por dereitos de exame fíxanse nun '
+                   'importe de vinte e catro euros e cincuenta e oito céntimos de euro (24,58.€), de acordo coa ordenanza.</p></div>')
+
+        def get(url):
+            return (self.DIA_CORUNA if "cambioBoletin?fechaInput=15/10/2026" in url else anuncio).encode()
+        r = bases.enriquecer(conn, bop.coruna, hoy, get, 0)
+        self.assertEqual((r["con_bases"], r["tasa"]), (1, 1))
+        f = exportar.ficha(conn, conn.execute("SELECT * FROM proceso").fetchone(), hoy)
+        self.assertEqual(f["tasa"]["valor"], 24.58)
+        self.assertEqual(f["bases"], "https://bop.dacoruna.gal/bopportal/publicado/2026/10/15/2026_0000006552.html")
+        # Si ese día no hubo boletín, la web enseña otro: no se usa.
+        self.assertEqual(bop.coruna.anuncios(hoy, None, lambda u: self.DIA_CORUNA.encode()), [])
+
+
 if __name__ == "__main__":
     unittest.main()

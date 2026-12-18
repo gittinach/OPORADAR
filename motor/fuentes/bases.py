@@ -36,6 +36,28 @@ MINIMO_BASES = 4000   # unas bases completas no caben en menos; un extracto sí
 NOTA_SIN_TASA = "regla:bases_sin_tasa@2"
 
 
+def recortar(texto: str) -> str:
+    """Lo que se guarda de unas bases: el arranque y los pasajes que hablan de la tasa. Unas bases
+    completas ocupan 50-100 KB (temario, baremos) y el registro vive en el repositorio."""
+    from ..diario import MENCIONA_TASA_RX  # import diferido: evita ciclo
+    if len(texto) <= 12000:
+        return texto
+    tramos = [(0, MINIMO_BASES)]
+    for m in MENCIONA_TASA_RX.finditer(texto):
+        a, b = max(0, m.start() - 300), min(len(texto), m.end() + 700)
+        if a <= tramos[-1][1]:
+            tramos[-1] = (tramos[-1][0], max(b, tramos[-1][1]))
+        else:
+            tramos.append((a, b))
+    out, total = [], 0
+    for a, b in tramos:
+        if total + (b - a) > 16000:
+            break
+        out.append(texto[a:b])
+        total += b - a
+    return "\n[…]\n".join(out)
+
+
 def bases_completas(texto: str) -> bool:
     return len(texto) >= MINIMO_BASES and not REMITE_RX.search(texto[:MINIMO_BASES])
 
@@ -181,7 +203,7 @@ def enriquecer(conn, boletin, hoy: datetime.date | None = None, get: Callable[[s
             continue
         docs = []
         for d, texto in elegidos:
-            doc_id = cido._guardar_doc(conn, boletin.NOMBRE, d["id"], fecha.isoformat(), d["titulo"], texto, d["url"])
+            doc_id = cido._guardar_doc(conn, boletin.NOMBRE, d["id"], fecha.isoformat(), d["titulo"], recortar(texto), d["url"])
             conn.execute("INSERT OR IGNORE INTO anuncio (proceso_id, documento_id, papel) VALUES (?,?,?)",
                          (p["id"], doc_id, "bases"))
             docs.append((doc_id, texto))
