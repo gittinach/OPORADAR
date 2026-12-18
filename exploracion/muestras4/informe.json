@@ -4,7 +4,7 @@
    "fichas": 14,
    "con_bases": 12,
    "tasa": 4,
-   "sin_tasa": 7,
+   "sin_tasa": 0,
    "fallos": 0,
    "motivos": {
     "sin un anuncio único que nombre el puesto": [
@@ -26,7 +26,7 @@
      "valor": null,
      "confianza": "sin_dato",
      "cita": "",
-     "extractor": "regla:bases_sin_tasa@1"
+     "extractor": "regla:boe@1"
     }
    },
    {
@@ -41,7 +41,7 @@
      "valor": null,
      "confianza": "sin_dato",
      "cita": "",
-     "extractor": "regla:bases_sin_tasa@1"
+     "extractor": "regla:boe@1"
     }
    },
    {
@@ -86,7 +86,7 @@
      "valor": null,
      "confianza": "sin_dato",
      "cita": "",
-     "extractor": "regla:bases_sin_tasa@1"
+     "extractor": "regla:boe@1"
     }
    },
    {
@@ -101,7 +101,7 @@
      "valor": null,
      "confianza": "sin_dato",
      "cita": "",
-     "extractor": "regla:bases_sin_tasa@1"
+     "extractor": "regla:boe@1"
     }
    },
    {
@@ -116,7 +116,7 @@
      "valor": null,
      "confianza": "sin_dato",
      "cita": "",
-     "extractor": "regla:bases_sin_tasa@1"
+     "extractor": "regla:boe@1"
     }
    },
    {
@@ -131,7 +131,7 @@
      "valor": null,
      "confianza": "sin_dato",
      "cita": "",
-     "extractor": "regla:bases_sin_tasa@1"
+     "extractor": "regla:boe@1"
     }
    },
    {
@@ -146,7 +146,7 @@
      "valor": null,
      "confianza": "sin_dato",
      "cita": "",
-     "extractor": "regla:bases_sin_tasa@1"
+     "extractor": "regla:boe@1"
     }
    },
    {
@@ -198,27 +198,159 @@
  },
  "BOIB": {
   "cuenta": {
-   "fichas": 1,
-   "con_bases": 1,
-   "tasa": 0,
+   "fichas": 16,
+   "con_bases": 9,
+   "tasa": 7,
    "sin_tasa": 1,
    "fallos": 0,
-   "motivos": {}
+   "motivos": {
+    "organismo sin anuncios ese día": [
+     "Ayuntamiento de Consell (Illes Balears) | 2026-11-12 | ['Trabajador/a Familiar', 'Trabajador/a Social'] | []",
+     "Consejo Insular de Mallorca, Instituto Mallorquín de Asuntos Sociales (Illes Balears) | 2026-11-12 | ['Administrativo/a'] | []",
+     "Ayuntamiento de Consell (Illes Balears) | 2026-11-21 | ['Administrativo/a'] | []"
+    ],
+    "sin un anuncio único que nombre el puesto": [
+     "Consejo Insular de Eivissa (Illes Balears) | 2026-11-28 | ['Auxiliar de Enfermería', 'Auxiliar de Servicios Sociales', 'Geriatra'] | ['Bases específicas que regirán las pruebas selectivas para la selección', 'Bases específicas que regirán las pruebas selectivas para la selección', 'Bases específicas que regirán las pruebas selectivas para la selección', 'Bases específicas que regirán las pruebas selectivas para la selección', 'Bases específicas que regirán las pruebas selectivas para la selección']",
+     "Consejo Insular de Formentera (Illes Balears) | 2026-11-28 | ['Administrativo/a', 'Limpiador/a', 'Técnico/a de Discapacidades'] | ['Anuncio de la convocatoria para cubrir dos plazas vacantes de administ', 'Convocatoria para cubrir una plaza vacante de técnico/a de discapacida', 'Convocatoria para cubrir diez plazas vacantes de limpiador/a, personal']",
+     "Ayuntamiento de Campos (Illes Balears) | 2026-11-28 | ['Arquitecto/a', 'Operario/a'] | ['Convocatoria y bases específicas del procedimiento selectivo para la c', 'Convocatoria y bases específicas del procedimiento selectivo para prov']",
+     "Ayuntamiento de Pollença (Illes Balears) | 2026-11-21 | ['Peones de limpieza de dependencias'] | ['Bases específicas para cubrir, mediante contratación laboral fija, cua']"
+    ]
+   }
   },
   "fichas": [
    {
     "organismo": "Ayuntamiento de Capdepera (Illes Balears)",
     "bases": "https://www.caib.es/eboibfront/es/2026/12321/719302/bases-que-regiran-la-convocatoria-para-la-cobertur",
     "titulo": "Bases que regirán la convocatoria para la cobertura de tres plazas de personal funcionario de carrera técnico de administración general, mediante concurso-oposición",
-    "inicio": "id=\"info\">\nSección II. Autoridades y personal\nSubsección segunda. Oposiciones y concursos\nAYUNTAMIENTO DE CAPDEPERA\nNúm. 625406\nBases que regirán la convocatoria para la cobertura de tres plazas de personal funcionario de carrera técnico de administración general, mediante concurso-oposición\nConteni",
+    "inicio": "Sección II. Autoridades y personal\nSubsección segunda. Oposiciones y concursos\nAYUNTAMIENTO DE CAPDEPERA\nNúm. 625406\nBases que regirán la convocatoria para la cobertura de tres plazas de personal funcionario de carrera técnico de administración general, mediante concurso-oposición\nContenido, oficial",
     "puestos": [
      "Técnico/a Administración General"
+    ],
+    "tasa": {
+     "valor": 40.0,
+     "confianza": "verificado",
+     "cita": "derecho de examen, que asciende a la cantidad de 40,00 euros",
+     "extractor": "boib@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Sant Lluís (Illes Balears)",
+    "bases": "https://www.caib.es/eboibfront/es/2026/12362/722348/bases-reguladoras-del-procedimiento-selectivo-para",
+    "titulo": "Bases reguladoras del procedimiento selectivo para la cobertura de una plaza de delineante, por turno libre, personal funcionario de carrera, de la escala de administración especial, subescala técnica",
+    "inicio": "Sección II. Autoridades y personal\nSubsección segunda. Oposiciones y concursos\nAYUNTAMIENTO DE SANT LLUIS\nNúm. 863650\nBases reguladoras del procedimiento selectivo para la cobertura de una plaza de delineante, por turno libre, personal funcionario de carrera, de la escala de administración especial,",
+    "puestos": [
+     "Delineante"
     ],
     "tasa": {
      "valor": null,
      "confianza": "sin_dato",
      "cita": "",
-     "extractor": "regla:bases_sin_tasa@1"
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Palma (Illes Balears)",
+    "bases": "https://www.caib.es/eboibfront/es/2026/12362/722382/departamento-de-seleccion-y-provision-de-recursos-",
+    "titulo": "Departamento de Selección y Provisión de Recursos Humanos. Servicio de Selección. Convocatoria y bases específicas del concurso oposición, por turno libre, para cubrir dos plazas de auxiliar de Archiv",
+    "inicio": "Sección II. Autoridades y personal\nSubsección segunda. Oposiciones y concursos\nAYUNTAMIENTO DE PALMA\nNúm. 865036\nDepartamento de Selección y Provisión de Recursos Humanos. Servicio de Selección. Convocatoria y bases específicas del concurso oposición, por turno libre, para cubrir dos plazas de auxil",
+    "puestos": [
+     "Auxiliar de Archivo"
+    ],
+    "tasa": {
+     "valor": 15.91,
+     "confianza": "verificado",
+     "cita": "Tasa: Abonar como derecho de examen 15,91 euros",
+     "extractor": "boib@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Alcúdia (Illes Balears)",
+    "bases": "https://www.caib.es/eboibfront/es/2026/12367/722778/bases-reguladoras-del-procedimiento-selectivo-para",
+    "titulo": "Bases reguladoras del procedimiento selectivo, para el acceso como personal funcionario de carrera de tres plazas de trabajador/a social del Ayuntamiento de Alcúdia",
+    "inicio": "Sección II. Autoridades y personal\nSubsección segunda. Oposiciones y concursos\nAYUNTAMIENTO DE ALCÚDIA\nNúm. 890845\nBases reguladoras del procedimiento selectivo, para el acceso como personal funcionario de carrera de tres plazas de trabajador/a social del Ayuntamiento de Alcúdia\nContenido, oficial y",
+    "puestos": [
+     "Trabajador/a Social"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@2"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Campos (Illes Balears)",
+    "bases": "https://www.caib.es/eboibfront/es/2026/12369/722920/convocatoria-y-bases-especificas-del-procedimiento",
+    "titulo": "Convocatoria y bases específicas del procedimiento selectivo para proveer, como personal funcionario de carrera, una plaza de la categoría de Trabajador/a Social del Ayuntamiento de Campos, mediante c",
+    "inicio": "Sección II. Autoridades y personal\nSubsección segunda. Oposiciones y concursos\nAYUNTAMIENTO DE CAMPOS\nNúm. 899418\nConvocatoria y bases específicas del procedimiento selectivo para proveer, como personal funcionario de carrera, una plaza de la categoría de Trabajador/a Social del Ayuntamiento de Camp",
+    "puestos": [
+     "Trabajador/a social"
+    ],
+    "tasa": {
+     "valor": 15.0,
+     "confianza": "verificado",
+     "cita": "tasa de 15,00 euros",
+     "extractor": "boib@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Sa Pobla (Illes Balears)",
+    "bases": "https://www.caib.es/eboibfront/es/2026/12367/722576/bases-especificas-de-la-convocatoria-del-proceso-s",
+    "titulo": "Bases específicas de la convocatoria del proceso selectivo para cubrir como personal funcionario de carrera 3 plazas vacantes de la categoría de policía local del Ayuntamiento de Sa Pobla mediante el ",
+    "inicio": "Sección II. Autoridades y personal\nSubsección segunda. Oposiciones y concursos\nAYUNTAMIENTO DE SA POBLA\nNúm. 876086\nBases específicas de la convocatoria del proceso selectivo para cubrir como personal funcionario de carrera 3 plazas vacantes de la categoría de policía local del Ayuntamiento de Sa Po",
+    "puestos": [
+     "Policia local"
+    ],
+    "tasa": {
+     "valor": 26.0,
+     "confianza": "verificado",
+     "cita": "derechos de examen para esta convocatoria se fija en 26,00 €",
+     "extractor": "boib@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Inca (Illes Balears)",
+    "bases": "https://www.caib.es/eboibfront/es/2026/12369/722915/bases-del-proceso-selectivo-para-cubrir-mediante-e",
+    "titulo": "Bases del proceso selectivo para cubrir mediante el sistema de concurso oposición dos plazas de personal funcionario auxiliar de biblioteca",
+    "inicio": "Sección II. Autoridades y personal\nSubsección segunda. Oposiciones y concursos\nAYUNTAMIENTO DE INCA\nNúm. 898835\nBases del proceso selectivo para cubrir mediante el sistema de concurso oposición dos plazas de personal funcionario auxiliar de biblioteca\nContenido, oficial y auténtico, de la disposició",
+    "puestos": [
+     "Auxiliar de biblioteca"
+    ],
+    "tasa": {
+     "valor": 7.16,
+     "confianza": "verificado",
+     "cita": "Derechos de examen: 7,16 euros",
+     "extractor": "boib@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Manacor (Illes Balears)",
+    "bases": "https://www.caib.es/eboibfront/es/2026/12371/723163/convocatoria-de-ocho-plazas-de-personal-auxiliar-a",
+    "titulo": "Convocatoria de ocho plazas de personal auxiliar administrativo con carácter de personal funcionario de carrera, por concurso-oposición",
+    "inicio": "Sección II. Autoridades y personal\nSubsección segunda. Oposiciones y concursos\nAYUNTAMIENTO DE MANACOR\nNúm. 914701\nConvocatoria de ocho plazas de personal auxiliar administrativo con carácter de personal funcionario de carrera, por concurso-oposición\nContenido, oficial y auténtico, de la disposición",
+    "puestos": [
+     "Auxiliar Administrativo/a"
+    ],
+    "tasa": {
+     "valor": 20.35,
+     "confianza": "verificado",
+     "cita": "tasa para optar a pruebas de selección de personal con la cuantía de 20,35 €",
+     "extractor": "boib@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Palma (Illes Balears)",
+    "bases": "https://www.caib.es/eboibfront/es/2026/12362/722381/departamento-de-seleccion-y-provision-de-recursos-",
+    "titulo": "Departamento de Selección y Provisión de Recursos Humanos. Servicio de Selección. Convocatoria y bases específicas pruebas selectivas por el sistema de concurso oposición, por el turno libre, para cub",
+    "inicio": "Sección II. Autoridades y personal\nSubsección segunda. Oposiciones y concursos\nAYUNTAMIENTO DE PALMA\nNúm. 864996\nDepartamento de Selección y Provisión de Recursos Humanos. Servicio de Selección. Convocatoria y bases específicas pruebas selectivas por el sistema de concurso oposición, por el turno li",
+    "puestos": [
+     "Ayudante/a de Personal de Oficios"
+    ],
+    "tasa": {
+     "valor": 10.61,
+     "confianza": "verificado",
+     "cita": "Tasa: Abonar como derecho de examen 10,61 euros",
+     "extractor": "boib@1"
     }
    }
   ]
@@ -353,6 +485,18 @@
    "bytes": 2411
   },
   {
+   "url": "https://www.caib.es/eboibfront/es/2026/mes/10",
+   "bytes": 60080
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12358/",
+   "bytes": 33282
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12358/seccion-ii-autoridades-y-personal/473",
+   "bytes": 94479
+  },
+  {
    "url": "https://www.caib.es/eboibfront/es/2026/mes/7",
    "bytes": 59946
   },
@@ -367,6 +511,142 @@
   {
    "url": "https://www.caib.es/eboibfront/es/2026/12321/719302/bases-que-regiran-la-convocatoria-para-la-cobertur",
    "bytes": 125454
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/mes/10",
+   "bytes": 60080
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12362/",
+   "bytes": 46241
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12362/seccion-ii-autoridades-y-personal/473",
+   "bytes": 61617
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12362/722348/bases-reguladoras-del-procedimiento-selectivo-para",
+   "bytes": 121907
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/mes/10",
+   "bytes": 60080
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12363/",
+   "bytes": 27335
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12363/seccion-ii-autoridades-y-personal/473",
+   "bytes": 83249
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12362/722382/departamento-de-seleccion-y-provision-de-recursos-",
+   "bytes": 105762
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/mes/10",
+   "bytes": 60080
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12367/",
+   "bytes": 25025
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12367/seccion-ii-autoridades-y-personal/473",
+   "bytes": 92359
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12367/722778/bases-reguladoras-del-procedimiento-selectivo-para",
+   "bytes": 166037
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12367/722837/bases-especificas-que-regiran-las-pruebas-selectiv",
+   "bytes": 107045
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12367/722838/bases-especificas-que-regiran-las-pruebas-selectiv",
+   "bytes": 94437
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12367/722839/bases-especificas-que-regiran-las-pruebas-selectiv",
+   "bytes": 103271
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12367/722840/bases-especificas-que-regiran-las-pruebas-selectiv",
+   "bytes": 116762
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12367/722841/bases-especificas-que-regiran-las-pruebas-selectiv",
+   "bytes": 104674
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12367/722799/anuncio-de-la-convocatoria-para-cubrir-dos-plazas-",
+   "bytes": 30818
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12367/722816/convocatoria-para-cubrir-una-plaza-vacante-de-tecn",
+   "bytes": 157629
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12367/722768/convocatoria-para-cubrir-diez-plazas-vacantes-de-l",
+   "bytes": 117697
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12367/722773/convocatoria-y-bases-especificas-del-procedimiento",
+   "bytes": 79236
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12367/722792/convocatoria-y-bases-especificas-del-procedimiento",
+   "bytes": 97037
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/mes/11",
+   "bytes": 59058
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12369/",
+   "bytes": 32966
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12369/seccion-ii-autoridades-y-personal/473",
+   "bytes": 58906
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12369/722920/convocatoria-y-bases-especificas-del-procedimiento",
+   "bytes": 91648
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12367/722576/bases-especificas-de-la-convocatoria-del-proceso-s",
+   "bytes": 200941
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12369/722915/bases-del-proceso-selectivo-para-cubrir-mediante-e",
+   "bytes": 147840
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/mes/11",
+   "bytes": 59058
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12371/",
+   "bytes": 18959
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12371/seccion-ii-autoridades-y-personal/473",
+   "bytes": 56364
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12371/723163/convocatoria-de-ocho-plazas-de-personal-auxiliar-a",
+   "bytes": 106535
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12363/722524/bases-especificas-para-cubrir-mediante-contratacio",
+   "bytes": 105957
+  },
+  {
+   "url": "https://www.caib.es/eboibfront/es/2026/12362/722381/departamento-de-seleccion-y-provision-de-recursos-",
+   "bytes": 97009
   }
  ]
 }
