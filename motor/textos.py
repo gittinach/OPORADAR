@@ -69,7 +69,7 @@ def euros_desde_texto(texto: str) -> float | None:
     punto = re.search(r"(?<![\d.,])(\d{1,3})\.(\d{2})\s*(?:euros?|€)", texto or "", re.I)
     if punto:  # punto decimal (frecuente en bases catalanas): «41.35€»
         return round(int(punto.group(1)) + int(punto.group(2)) / 100, 2)
-    m = re.search(r"(\d{1,3}(?:\.\d{3})*|\d+)(?:,(\d{1,2}))?\s*(?:euros?|€)", texto or "", re.I)
+    m = re.search(r"(\d{1,3}(?:\.\d{3})*|\d+)(?:,(\d{1,2}))?\.?\s*(?:euros?|€)", texto or "", re.I)
     if not m:
         return None
     entero = int(m.group(1).replace(".", ""))
