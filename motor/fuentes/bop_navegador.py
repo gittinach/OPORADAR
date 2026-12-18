@@ -72,56 +72,65 @@ class Valencia:
 
     def de_lista(self, filas: list[list[str]], fecha: datetime.date) -> list[dict]:
         """Filas [entidad, título, «Nº registro: 2026/13435 Fecha publicación: 30/10/2026…»] → anuncios."""
-        out = []
+        out, vistos = [], set()
         for entidad, titulo, info in filas:
             m = self.INFO_RX.search(info or "")
-            if not m or m.group(2) != f"{fecha:%d/%m/%Y}" or not _limpio(titulo):
+            if not m or m.group(2) != f"{fecha:%d/%m/%Y}" or not _limpio(titulo) or m.group(1) in vistos:
                 continue
+            vistos.add(m.group(1))
             # «Diputación Provincial de Valencia / Gestión de Recursos Humanos»: el organismo va delante.
             out.append({"organismo": _limpio(entidad).split(" / ")[0], "titulo": _limpio(titulo), "id": f"BOPV-{m.group(1)}",
                         "url": f"{self.BASE}/downloads?anuncioNumReg={m.group(1)}&lang=es"})
         return out
+
+    HAY_JS = "d => { const i = document.querySelector('.anuncio .info'); return !!i && i.innerText.includes(d); }"
 
     def filas(self, fecha: datetime.date) -> list[list[str]]:
         dia = f"{fecha:%d/%m/%Y}"
         campos = ("#filtroCalendarioIni_input", "#filtroCalendarioFin_input")
         pag = pagina()
 
-        def quieta(ms: int = 700) -> None:
+        def quieta(ms: int = 500) -> None:
+            # Mientras la web busca, un velo («Buscando...») tapa la página y no deja pulsar nada.
             pag.wait_for_load_state("networkidle")
+            pag.wait_for_selector("#dlgStatusPortal_modal", state="hidden", timeout=90_000)
             pag.wait_for_timeout(ms)
 
-        try:
-            pag.goto(self.BASE + "/", wait_until="networkidle", timeout=60_000)
-            pag.click("a:text-is('CAS')")                       # títulos y organismos en castellano
-            pag.wait_for_selector("button:has-text('Último boletín')")
-            quieta()
-            for intento in range(3):
-                for campo in campos:
+        def buscar(tecleando: bool) -> bool:
+            for campo in campos[::-1] if tecleando else campos:
+                if tecleando:                                   # cada fecha tecleada lanza ya una búsqueda
                     pag.click(campo, click_count=3)
                     pag.keyboard.press("Control+A")
                     pag.keyboard.press("Delete")
                     pag.keyboard.type(dia, delay=50)
                     pag.keyboard.press("Tab")
                     quieta()
-                if all(pag.input_value(c) == dia for c in campos):
-                    break
-            else:
-                raise RuntimeError("el buscador no aceptó la fecha")
+                else:
+                    pag.eval_on_selector(campo, "(e, v) => { e.value = v; }", dia)
+            if any(pag.input_value(c) != dia for c in campos):
+                return False
             pag.click("#buscarBtn")
-            quieta(1500)
-            hay = "d => { const i = document.querySelector('.anuncio .info'); return !!i && i.innerText.includes(d); }"
+            quieta(1200)
             try:
-                pag.wait_for_function(hay, arg=dia, timeout=15_000)
+                pag.wait_for_function(self.HAY_JS, arg=dia, timeout=8_000)
+                return True
             except Exception:  # noqa: BLE001
+                return False
+
+        try:
+            pag.goto(self.BASE + "/", wait_until="networkidle", timeout=60_000)
+            pag.click("a:text-is('CAS')")                       # títulos y organismos en castellano
+            pag.wait_for_selector("button:has-text('Último boletín')")
+            quieta()
+            if not buscar(False) and not buscar(True):
                 if all(pag.input_value(c) == dia for c in campos):
                     return []                                   # la búsqueda se hizo y ese día no hubo boletín
-                raise
+                raise RuntimeError("el buscador no aceptó la fecha")
             filas = pag.evaluate(self.LISTA_JS)
             total = re.search(r"de (\d+)\s*$", pag.inner_text(".ui-paginator-current >> nth=0").strip())
             if total and int(total.group(1)) > len(filas):
                 pag.select_option("select[name='list_rppDD'] >> nth=0", "100")
-                quieta(1500)
+                quieta(1200)
                 pag.wait_for_function("n => document.querySelectorAll('.anuncio .info').length > n", arg=len(filas))
                 filas = pag.evaluate(self.LISTA_JS)
             for _ in range(10):                                 # más de 100 anuncios: páginas siguientes
