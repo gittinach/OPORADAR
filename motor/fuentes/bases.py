@@ -29,6 +29,48 @@ OTRO_ACTO_RX = re.compile(r"nombramiento|lista\s+(?:provisional|definitiva)|admi
                           r"|bolsa|bols[ií]n", re.I)
 
 
+# El anuncio solo avisa de que las bases están en otro sitio: no vale para decir que no hay tasa.
+REMITE_RX = re.compile(r"bases[^.]{0,200}?(?:[ií]ntegr|complet|expuest|exposad|consultar|publicad[ao]s?\s+en\s+(?:la|el))"
+                       r"[^.]{0,200}?(?:sede|seu\s+electr|tabl[oó]n|tauler|web|portal|https?://)", re.I | re.S)
+MINIMO_BASES = 4000   # unas bases completas no caben en menos; un extracto sí
+NOTA_SIN_TASA = "regla:bases_sin_tasa@2"
+
+
+def bases_completas(texto: str) -> bool:
+    return len(texto) >= MINIMO_BASES and not REMITE_RX.search(texto[:MINIMO_BASES])
+
+
+def anotar_tasa(conn, pid: int, texto: str, doc_id: int, version: str) -> str:
+    """Saca la tasa del texto de las bases. Devuelve «tasa», «sin_tasa» (bases completas que no la
+    mencionan) o «» (no se sabe: varios importes, o el anuncio es un extracto)."""
+    from ..diario import MENCIONA_TASA_RX, extraer_tasa  # import diferido: evita ciclo
+    actual = registro.campo_vigente(conn, pid, "tasa")
+    if actual and actual["confianza"] == "verificado":
+        return ""
+    tasa = extraer_tasa(texto)
+    if tasa.confianza == "verificado":
+        registro.guardar_campo(conn, pid, Campo("tasa", tasa.valor, "verificado", tasa.cita, version), doc_id)
+        return "tasa"
+    if bases_completas(texto) and not MENCIONA_TASA_RX.search(texto):
+        registro.guardar_campo(conn, pid, Campo("tasa", None, "sin_dato", "", NOTA_SIN_TASA), doc_id)
+        return "sin_tasa"
+    return ""
+
+
+def revisar_notas(conn) -> int:
+    """Repasa las notas «las bases no mencionan tasa» puestas con la regla anterior, que no veía
+    «derecho de examen» en singular ni distinguía un extracto de unas bases completas."""
+    n = 0
+    for c in conn.execute(
+            "SELECT c.proceso_id, c.documento_id, d.texto FROM campo c JOIN documento d ON d.id=c.documento_id "
+            "WHERE c.nombre='tasa' AND c.extractor='regla:bases_sin_tasa@1' AND c.id=("
+            " SELECT MAX(id) FROM campo WHERE proceso_id=c.proceso_id AND nombre='tasa' AND puesto_id IS NULL)").fetchall():
+        if not anotar_tasa(conn, c["proceso_id"], c["texto"], c["documento_id"], "regla:bases@2"):
+            registro.guardar_campo(conn, c["proceso_id"], Campo.vacio("tasa", "ver bases", "regla:bases@2"), None)
+        n += 1
+    return n
+
+
 def citadas(texto: str, boletin_rx: str) -> list[tuple[int | None, datetime.date]]:
     """[(número o None, fecha)] de las bases que el anuncio del BOE sitúa en ese boletín. La primera
     cita es la de las bases; las siguientes suelen ser rectificaciones."""
@@ -74,7 +116,6 @@ def elegir(candidatas: list[dict], puestos: list[str], leer: Callable[[dict], st
 
 def enriquecer(conn, boletin, hoy: datetime.date | None = None, get: Callable[[str], bytes] = cido.descargar,
                pausa: float = 0.3) -> dict:
-    from ..diario import MENCIONA_TASA_RX, extraer_tasa  # import diferido: evita ciclo
     hoy = hoy or datetime.date.today()
     cuenta = {"fichas": 0, "con_bases": 0, "tasa": 0, "sin_tasa": 0, "fallos": 0, "motivos": {}}
     pendientes = [p for p in conn.execute(
@@ -122,16 +163,9 @@ def enriquecer(conn, boletin, hoy: datetime.date | None = None, get: Callable[[s
         conn.execute("INSERT OR IGNORE INTO anuncio (proceso_id, documento_id, papel) VALUES (?,?,?)",
                      (p["id"], doc_id, "bases"))
         cuenta["con_bases"] += 1
-        actual = registro.campo_vigente(conn, p["id"], "tasa")
-        if actual and actual["confianza"] == "verificado":
-            continue
-        tasa = extraer_tasa(texto)
-        if tasa.confianza == "verificado":
-            registro.guardar_campo(conn, p["id"], Campo("tasa", tasa.valor, "verificado", tasa.cita, boletin.VERSION), doc_id)
-            cuenta["tasa"] += 1
-        elif not MENCIONA_TASA_RX.search(texto):
-            registro.guardar_campo(conn, p["id"], Campo("tasa", None, "sin_dato", "", "regla:bases_sin_tasa@1"), doc_id)
-            cuenta["sin_tasa"] += 1
+        r = anotar_tasa(conn, p["id"], texto, doc_id, boletin.VERSION)
+        if r:
+            cuenta[r] += 1
     return cuenta
 
 

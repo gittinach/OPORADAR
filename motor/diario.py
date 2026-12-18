@@ -120,11 +120,13 @@ def grupo_de(denominacion: str, texto: str, un_solo_puesto: bool, parrafo: str =
     return "", ""
 
 
-TASA_RX = re.compile(r"(?:derechos\s+de\s+(?:examen|participaci[oó]n)|drets\s+d[’']\s*examen|\btasa\b|\btaxa\b)"
+TASA_RX = re.compile(r"(?:derechos?\s+de\s+(?:examen|participaci[oó]n)|drets?\s+d[’']\s*examen|\btasa\b|\btaxa\b)"
                      r"[^.]{0,160}?(\d{1,3}(?:\.\d{3})*,\d{2}|\d{1,3}\.\d{2}(?=\s*(?:euros|€))|\d{1,3}(?:,\d{2})?)\s*(?:euros|€)",
                      re.I)
 # Las bases hablan de la tasa aunque no den importe («Acreditar el pagament dels drets d'examen»).
-MENCIONA_TASA_RX = re.compile(r"derechos\s+de\s+examen|drets\s+d[’']\s*examen|\btasa\b|\btaxa\b", re.I)
+# Ancha a propósito: decir «las bases no la mencionan» cuando sí lo hacen es peor que callar.
+MENCIONA_TASA_RX = re.compile(r"derechos?\s+de\s+(?:examen|participaci[oó]n|inscripci[oó]n)|drets?\s+d[’']\s*(?:examen|inscripci[oó])"
+                              r"|\btasas?\b|\btax(?:a|es)\b|precio\s+p[uú]blico|justificante\s+de(?:l)?\s+(?:pago|ingreso|abono)", re.I)
 
 
 def extraer_tasa(texto: str) -> Campo:
@@ -294,6 +296,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"CIDO no disponible: {e!r}")
     if not a.sin_boletines:
         from .fuentes import bases, bocm, boib
+        revisadas = bases.revisar_notas(conn)
+        if revisadas:
+            print(f"Notas de tasa revisadas: {revisadas}")
         for boletin in (bocm, boib):
             try:
                 r = bases.enriquecer(conn, boletin)

@@ -10,7 +10,8 @@ from typing import Callable
 NOMBRE = "BOIB"
 VERSION = "boib@1"
 CCAA = "Illes Balears"
-BOLETIN_RX = r"(?:Bolet[ií]n\s+Oficial\s+de\s+las\s+Illes\s+Balears|Butllet[ií]\s+Oficial\s+de\s+les\s+Illes\s+Balears)"
+BOLETIN_RX = (r"(?:Bolet[ií]n\s+Oficial\s+de\s+(?:las\s+)?(?:Illes\s+Balears|Islas\s+Baleares)"
+              r"|Butllet[ií]\s+Oficial\s+de\s+les\s+Illes\s+Balears)")
 BASE = "https://www.caib.es"
 ITEM_RX = re.compile(r'<h3 class="organisme">(?P<organismo>.*?)</h3>|<ul class="resolucions">\s*<li>\s*<p>(?P<titulo>.*?)</p>'
                      r'|rel="bookmark"\s+href="(?P<url>[^"]+)"', re.S)
@@ -69,7 +70,7 @@ def anuncios(fecha: datetime.date, numero: int | None, get: Callable[[str], byte
 
 def texto(d: dict, get: Callable[[str], bytes]) -> str:
     pagina = get(d["url"]).decode("utf-8", "replace")
-    i = pagina.find('id="info"')
+    i = pagina.find(">", pagina.find('id="info"')) + 1
     j = pagina.find("<footer", i)
     cuerpo = re.sub(r"<(script|style)\b.*?</\1>", " ", pagina[i if i > 0 else 0:j if j > 0 else len(pagina)], flags=re.S)
     cuerpo = re.sub(r"<(?:br|/p|/div|/li|/tr|/h\d)\b[^>]*>", "\n", cuerpo)

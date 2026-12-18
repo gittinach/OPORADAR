@@ -245,11 +245,22 @@ class TestCido(unittest.TestCase):
         from motor import exportar
         from motor.fuentes import cido
         conn, pid, datetime = self._registro()
-        with mock.patch.object(cido, "texto_pdf", return_value="Bases del procés selectiu. Requisits: batxillerat."):
+        with mock.patch.object(cido, "texto_pdf", return_value="Bases del procés selectiu. Requisits: batxillerat. " * 100):
             cido.enriquecer(conn, datetime.date(2026, 12, 10), self._get([self.PLAZA], {"22450110": [self.BASES]}), 0)
         f = exportar.ficha(conn, conn.execute("SELECT * FROM proceso").fetchone(), datetime.date(2026, 12, 10))
         self.assertIsNone(f["tasa"])
         self.assertEqual(f["tasa_nota"]["fuente"], "BOPG")
+
+    def test_un_extracto_no_sirve_para_decir_que_no_hay_tasa(self):
+        from unittest import mock
+        from motor import exportar
+        from motor.fuentes import cido
+        conn, pid, datetime = self._registro()
+        with mock.patch.object(cido, "texto_pdf", return_value="Anunci. Les bases íntegres es poden consultar a la seu electrònica."):
+            cido.enriquecer(conn, datetime.date(2026, 12, 10), self._get([self.PLAZA], {"22450110": [self.BASES]}), 0)
+        f = exportar.ficha(conn, conn.execute("SELECT * FROM proceso").fetchone(), datetime.date(2026, 12, 10))
+        self.assertIsNone(f["tasa_nota"])
+        self.assertTrue(f["bases"])
 
     def test_sin_las_mismas_bases_no_empareja(self):
         from motor.fuentes import cido
@@ -312,8 +323,6 @@ class TestRegistro(unittest.TestCase):
             registro.guardar_campo(conn, pid, Campo("tasa", 10.0, "verificado", "", "test"), None)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class TestDiario(unittest.TestCase):
@@ -384,3 +393,123 @@ class TestDiario(unittest.TestCase):
         self.assertEqual(diario.extraer_tasa("tasa de 15,57 euros. Para el grupo C2 la tasa será de 11,67 euros").confianza,
                          "sin_dato")
         self.assertEqual(diario.extraer_tasa("sin importes").confianza, "sin_dato")
+
+
+class TestBoletines(unittest.TestCase):
+    """Madrid (BOCM) y Baleares (BOIB) sin red, con la forma real de sus páginas (dic 2026)."""
+
+    SUMARIO = ('<sumario><diario><seccion nombre="III. ADMINISTRACIÓN LOCAL AYUNTAMIENTOS">'
+               '<organismo nombre="SOTO DEL REAL"><disposicion><identificador>BOCM-20261116-95</identificador>'
+               '<titulo>– Soto del Real. Ofertas de empleo. Proceso selectivo</titulo><url_html>https://www.bocm.es/bocm-20261116-95</url_html>'
+               '<url_xml>https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/16/BOCM-20261116-95.xml</url_xml></disposicion>'
+               '<disposicion><identificador>BOCM-20261116-96</identificador><titulo>– Soto del Real. Urbanismo. Plan parcial</titulo>'
+               '<url_html>https://www.bocm.es/bocm-20261116-96</url_html>'
+               '<url_xml>https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/16/BOCM-20261116-96.xml</url_xml></disposicion>'
+               '</organismo></seccion></diario></sumario>')
+    ANUNCIO = ('<documento><metadatos><titulo>Soto del Real. Ofertas de empleo</titulo></metadatos><texto>AYUNTAMIENTO DE SOTO DEL REAL\n'
+               'Se convoca una plaza de Ayudante de Servicios Múltiples, personal laboral fijo.\nTasa: 7,00 euros.\n'
+               'Las bases íntegras se publican en la sede electrónica.</texto></documento>')
+    SECCION = ('<div class="container-contenido" id="info"><h2>Sección II. Autoridades y personal</h2>'
+               '<h3>Subsección primera. Nombramientos</h3><h3 class="organisme"><strong>AYUNTAMIENTO DE CAPDEPERA</strong></h3>'
+               '<ul class="resolucions"><li><p>Nombramiento de un técnico de administración general</p>'
+               '<a rel="bookmark" href="https://www.caib.es/eboibfront/es/2026/12321/719300/nombramiento" class="html">HTML</a></li></ul>'
+               '<h3>Subsección segunda. Oposiciones y concursos</h3>'
+               '<h3 class="organisme">CONSEJO INSULAR DE MALLORCA<strong>INSTITUTO MALLORQUÍN DE ASUNTOS SOCIALES</strong></h3>'
+               '<ul class="resolucions"><li><p>Convocatoria de una plaza de trabajador/a social</p>'
+               '<a rel="bookmark" href="https://www.caib.es/eboibfront/es/2026/12321/719301/convocatoria" class="html">HTML</a></li></ul>'
+               '<h3 class="organisme"><strong>AYUNTAMIENTO DE CAPDEPERA</strong></h3><ul class="resolucions"><li>'
+               '<p>Bases que regirán la convocatoria para la cobertura de tres plazas de técnico de administración general</p>'
+               '<a rel="bookmark" href="https://www.caib.es/eboibfront/es/2026/12321/719302/bases-que-regiran" class="html">HTML</a></li></ul></div>')
+
+    def _registro(self, organismo, ccaa, puesto, cita):
+        import datetime
+        from motor import diario, registro
+        conn = diario.abrir(":memory:")
+        pid = registro.crear_proceso(conn, organismo, "Local", puesto, 2026)
+        conn.execute("UPDATE proceso SET ccaa=? WHERE id=?", (ccaa, pid))
+        doc = registro.guardar_documento(conn, "BOE", "BOE-A-2026-2", "2026-12-04", "Resolución.\nBases de la convocatoria en: " + cita)
+        conn.execute("INSERT INTO anuncio (proceso_id, documento_id, papel) VALUES (?,?,'extracto')", (pid, doc))
+        conn.execute("INSERT INTO puesto (proceso_id, denominacion, libre) VALUES (?,?,1)", (pid, puesto))
+        return conn, pid, datetime.date(2026, 12, 10)
+
+    def test_bocm_elige_el_anuncio_del_organismo_y_saca_la_tasa(self):
+        from motor import exportar
+        from motor.fuentes import bases, bocm
+        conn, pid, hoy = self._registro("Ayuntamiento de Soto del Real (Madrid)", "Comunidad de Madrid", "Ayudante de Servicios Múltiples",
+                                        "«Boletín Oficial de la Comunidad de Madrid» núm. 315, de 16 de noviembre de 2026")
+        pedidas = []
+
+        def get(url):
+            pedidas.append(url)
+            if url.endswith("BOCM-20261116315.xml"):
+                raise OSError("404")          # el BOE cita mal el número: se busca el del día en la portada
+            if url == "https://www.bocm.es/":
+                return b'{"16_11_2026":{"nid":"968004"}}'
+            if url.endswith("/node/968004"):
+                return b'<a href="/boletin/CM_Boletin_BOCM/2026/11/16/BOCM-20261116275.xml">XML</a>'
+            return (self.SUMARIO if "CM_Boletin" in url else self.ANUNCIO).encode()
+        r = bases.enriquecer(conn, bocm, hoy, get, 0)
+        self.assertEqual((r["con_bases"], r["tasa"], r["sin_tasa"]), (1, 1, 0))
+        self.assertFalse(any(u.endswith("-96.xml") for u in pedidas))
+        f = exportar.ficha(conn, conn.execute("SELECT * FROM proceso").fetchone(), hoy)
+        self.assertEqual((f["tasa"]["valor"], f["tasa"]["fuente"]), (7.0, "BOCM"))
+        self.assertEqual(f["bases"], "https://www.bocm.es/bocm-20261116-95")
+        self.assertEqual(bases.enriquecer(conn, bocm, hoy, get, 0)["fichas"], 0)   # no se repite
+
+    def test_bocm_otro_puesto_no_se_une(self):
+        from motor.fuentes import bases, bocm
+        conn, pid, hoy = self._registro("Ayuntamiento de Soto del Real (Madrid)", "Comunidad de Madrid", "Arquitecto/a",
+                                        "«Boletín Oficial de la Comunidad de Madrid» núm. 275, de 16 de noviembre de 2026")
+        r = bases.enriquecer(conn, bocm, hoy, lambda u: (self.SUMARIO if "CM_Boletin" in u else self.ANUNCIO).encode(), 0)
+        self.assertEqual(r["con_bases"], 0)
+        self.assertEqual(len(r["motivos"]["sin un anuncio único que nombre el puesto"]), 1)
+
+    def test_boib_seccion_de_oposiciones_y_derecho_de_examen(self):
+        from motor import exportar
+        from motor.fuentes import bases, boib
+        res = boib.resoluciones(self.SECCION)
+        self.assertEqual([(x["organismo"], x["padre"], x["id"]) for x in res],
+                         [("INSTITUTO MALLORQUÍN DE ASUNTOS SOCIALES", "CONSEJO INSULAR DE MALLORCA", "BOIB-12321-719301"),
+                          ("AYUNTAMIENTO DE CAPDEPERA", "", "BOIB-12321-719302")])
+        conn, pid, hoy = self._registro("Ayuntamiento de Capdepera (Illes Balears)", "Illes Balears", "Técnico/a Administración General",
+                                        "«Boletín Oficial de Islas Baleares» núm. 108, de 29 de agosto de 2026")
+        cuerpo = ("<p>PRIMERA. Objeto</p>" + "<p>Temario: las tasas y precios públicos locales.</p>" * 90 +
+                  "<p>c) Justificante del pago de derecho de examen, que asciende a la cantidad de 40,00 euros.</p>")
+
+        def get(url):
+            if url.endswith("/mes/7"):
+                return b'<a class="ordinario" href="/eboibfront/es/2026/12321/" title="BOIB ordinario del dia 29">29</a>'
+            if url.endswith("/12321/"):
+                return ('<title>BOIB Núm. 108 - 29 / Agosto / 2026</title>'
+                        '<a href="/eboibfront/es/2026/12321/seccion-ii-autoridades-y-personal/473">II</a>').encode()
+            if "seccion-ii" in url:
+                return self.SECCION.encode()
+            return f'<nav>menú</nav><div class="container-contenido" id="info">{cuerpo}</div><footer>pie</footer>'.encode()
+        r = bases.enriquecer(conn, boib, hoy, get, 0)
+        self.assertEqual((r["con_bases"], r["tasa"]), (1, 1))
+        f = exportar.ficha(conn, conn.execute("SELECT * FROM proceso").fetchone(), hoy)
+        self.assertEqual((f["tasa"]["valor"], f["tasa"]["fuente"]), (40.0, "BOIB"))
+
+    def test_revisa_las_notas_antiguas(self):
+        from motor import exportar, registro
+        from motor.citas import Campo
+        from motor.fuentes import bases
+        conn, pid, hoy = self._registro("Ayuntamiento de X (Madrid)", "Comunidad de Madrid", "Arquitecto/a", "«BOCM» de 1 de enero de 2026")
+        doc = registro.guardar_documento(conn, "BOCM", "BOCM-1", "2026-01-01", "Las bases están expuestas íntegramente en la sede electrónica.")
+        registro.guardar_campo(conn, pid, Campo("tasa", None, "sin_dato", "", "regla:bases_sin_tasa@1"), doc)
+        self.assertEqual(bases.revisar_notas(conn), 1)
+        f = exportar.ficha(conn, conn.execute("SELECT * FROM proceso").fetchone(), hoy)
+        self.assertIsNone(f["tasa_nota"])
+        self.assertEqual(bases.revisar_notas(conn), 0)
+
+    def test_citas_del_boletin(self):
+        import datetime
+        from motor.fuentes import bases, bocm
+        t = ("En el «Boletín Oficial de la Comunidad de Madrid» número 255, de 26 de octubre de 2026, se han publicado las bases.\n"
+             "Rectificadas en el «Boletín Oficial de la Comunidad de Madrid» número 270, de 10 de noviembre de 2026.")
+        self.assertEqual(bases.citadas(t, bocm.BOLETIN_RX)[0], (255, datetime.date(2026, 10, 26)))
+        self.assertEqual(bases.clave("Ayuntamiento de Las Rozas de Madrid (Madrid)"), bases.clave("LAS ROZAS DE MADRID"))
+
+
+if __name__ == "__main__":
+    unittest.main()

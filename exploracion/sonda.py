@@ -39,4 +39,4 @@ for nombre, patron in (("boib_anuncio.html", "caib.es/eboibfront/es/2026/"), ("b
         open(f"{OUT}/{nombre}", "wb").write(cido.descargar(u))
 for r in c.execute("SELECT fuente, referencia, substr(texto,1,6000) t FROM documento WHERE fuente IN ('BOCM','BOIB')"):
     open(f"{OUT}/texto_{r['referencia']}.txt", "w", encoding="utf-8").write(r["t"])
-# v2
+# v3
