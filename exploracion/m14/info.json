@@ -1,0 +1,56 @@
+{
+ "cac_consultas.js": {
+  "url": "https://bop.dip-caceres.es/bop/js/consultas.js",
+  "final": "https://bop.dip-caceres.es/bop/js/consultas.js",
+  "status": 200,
+  "tipo": "application/javascript;charset=UTF-8",
+  "bytes": 129152
+ },
+ "alb_webbop.html": {
+  "url": "https://www.dipualba.es/WebBop",
+  "error": "<HTTPError 503: 'Service Unavailable'>"
+ },
+ "gip_acceso.html": {
+  "url": "https://egoitza.gipuzkoa.eus/es/bog/acceso-boletin",
+  "final": "https://egoitza.gipuzkoa.eus/es/bog",
+  "status": 200,
+  "tipo": "text/html;charset=UTF-8",
+  "bytes": 193836
+ },
+ "gip_dia.html": {
+  "url": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/17/bc261117.htm",
+  "final": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/17/bc261117.htm",
+  "status": 200,
+  "tipo": "text/html; charset=iso-8859-15",
+  "bytes": 61218
+ },
+ "cre_http.html": {
+  "url": "http://bop.dipucr.es/",
+  "error": "URLError(ConnectionRefusedError(111, 'Connection refused'))"
+ },
+ "cre_www.html": {
+  "url": "https://www.dipucr.es/bop",
+  "error": "<HTTPError 404: 'Not Found'>"
+ },
+ "tfe_main.html": {
+  "url": "https://www.bopsantacruzdetenerife.es/bopsc2/main1.php",
+  "final": "https://www.bopsantacruzdetenerife.es/bopsc2/main1.php",
+  "status": 200,
+  "tipo": "text/html; charset=UTF-8",
+  "bytes": 32850
+ },
+ "tfe_sum.html": {
+  "url": "https://www.bopsantacruzdetenerife.es/bopsc2/sumario.php?codigopub=1&fecha_mas_reciente=2026-11-18",
+  "final": "https://www.bopsantacruzdetenerife.es/bopsc2/sumario.php?codigopub=1&fecha_mas_reciente=2026-11-18",
+  "status": 200,
+  "tipo": "text/html; charset=UTF-8",
+  "bytes": 17126
+ },
+ "pal_sum.html": {
+  "url": "https://www.boplaspalmas.net/nbop2/sumario.php?codigopub=1&fecha_mas_reciente=2026-11-02",
+  "final": "https://www.boplaspalmas.net/nbop2/sumario.php?codigopub=1&fecha_mas_reciente=2026-11-02",
+  "status": 200,
+  "tipo": "text/html; charset=UTF-8",
+  "bytes": 8904
+ }
+}
