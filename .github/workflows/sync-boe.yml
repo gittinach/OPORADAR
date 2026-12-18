@@ -52,12 +52,17 @@ jobs:
           python -m motor.web
           echo "$VERSION" > datos/version_motor
 
+      # Comprueba que cada boletín se sigue leyendo; el resultado se publica en datos/salud.json.
+      - name: Vigilante de boletines
+        continue-on-error: true
+        run: python -m motor.vigilante
+
       - name: Publicar cambios en data/
         run: |
           git config user.name "OpoRadar Bot"
           git config user.email "bot@oporadar.local"
           git add data/convocatorias.json data/descartadas.json
-          for f in data/fichas.json datos/registro.sqlite datos/version_motor web; do
+          for f in data/fichas.json datos/registro.sqlite datos/version_motor datos/salud.json web; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --staged --quiet; then
@@ -66,3 +71,7 @@ jobs:
             git commit -m "chore(data): actualizar convocatorias BOE"
             git push
           fi
+
+      # Después de publicar: si un boletín lleva dos días sin leerse, el trabajo falla y GitHub avisa por correo.
+      - name: Avisar si un boletín ha dejado de leerse
+        run: python -m motor.vigilante --avisar

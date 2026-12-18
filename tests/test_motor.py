@@ -670,5 +670,47 @@ class TestBopGipuzkoaCaceres(unittest.TestCase):
         self.assertEqual(bop.caceres.anuncios(datetime.date(2026, 11, 15), None, get), [])
 
 
+class TestVigilante(unittest.TestCase):
+    class Falso:
+        NOMBRE = "BOP Falso"
+
+        def __init__(self, dias_con_boletin, texto="x" * 500):
+            self.dias, self.t = dias_con_boletin, texto
+
+        def anuncios(self, fecha, numero, get):
+            if fecha.isoformat() not in self.dias:
+                return []
+            return [{"titulo": "Aprobación del presupuesto"}, {"titulo": "Bases de una plaza de peón"}, {"titulo": "Padrón"}]
+
+        def texto(self, d, get):
+            assert d["titulo"].startswith("Bases")
+            return self.t
+
+    def test_comprueba_un_boletin_reciente(self):
+        import datetime
+        from motor import vigilante
+        hoy = datetime.date(2026, 12, 20)        # domingo: el último boletín es del viernes
+        self.assertEqual(vigilante.comprobar(self.Falso({"2026-12-18"}), hoy)["estado"], "ok")
+        self.assertEqual(vigilante.comprobar(self.Falso(set()), hoy)["estado"], "fallo")
+        self.assertEqual(vigilante.comprobar(self.Falso({"2026-12-18"}, texto=""), hoy)["estado"], "fallo")
+
+    def test_avisa_al_segundo_dia(self):
+        import datetime
+        from unittest import mock
+        from motor import vigilante
+        from motor.fuentes import bop
+
+        def roto(url, *a):
+            raise OSError("web caída")
+        with mock.patch.object(bop, "TODOS", ()):
+            d1 = vigilante.vigilar(datetime.date(2026, 12, 18), None, roto)
+            self.assertTrue(all(f["dias_fallando"] == 1 for f in d1["fuentes"]))
+            self.assertEqual(vigilante.caidas(d1), [])
+            otra_vez = vigilante.vigilar(datetime.date(2026, 12, 18), d1, roto)      # la ejecución de la tarde no cuenta doble
+            self.assertEqual(vigilante.caidas(otra_vez), [])
+            d2 = vigilante.vigilar(datetime.date(2026, 12, 19), otra_vez, roto)
+            self.assertEqual({f["fuente"] for f in vigilante.caidas(d2)}, {"CIDO", "BOCM", "BOIB"})
+
+
 if __name__ == "__main__":
     unittest.main()
