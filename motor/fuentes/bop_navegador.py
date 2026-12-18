@@ -84,27 +84,46 @@ class Valencia:
 
     def filas(self, fecha: datetime.date) -> list[list[str]]:
         dia = f"{fecha:%d/%m/%Y}"
+        campos = ("#filtroCalendarioIni_input", "#filtroCalendarioFin_input")
         pag = pagina()
+
+        def quieta(ms: int = 700) -> None:
+            pag.wait_for_load_state("networkidle")
+            pag.wait_for_timeout(ms)
+
         try:
             pag.goto(self.BASE + "/", wait_until="networkidle", timeout=60_000)
             pag.click("a:text-is('CAS')")                       # títulos y organismos en castellano
             pag.wait_for_selector("button:has-text('Último boletín')")
-            pag.wait_for_load_state("networkidle")
-            for campo in ("#filtroCalendarioIni_input", "#filtroCalendarioFin_input"):
-                pag.click(campo, click_count=3)
-                pag.keyboard.press("Control+A")
-                pag.keyboard.press("Delete")
-                pag.keyboard.type(dia, delay=30)
-                pag.keyboard.press("Tab")
-                pag.wait_for_timeout(400)
+            quieta()
+            for intento in range(3):
+                for campo in campos:
+                    pag.click(campo, click_count=3)
+                    pag.keyboard.press("Control+A")
+                    pag.keyboard.press("Delete")
+                    pag.keyboard.type(dia, delay=50)
+                    pag.keyboard.press("Tab")
+                    quieta()
+                if all(pag.input_value(c) == dia for c in campos):
+                    break
+            else:
+                raise RuntimeError("el buscador no aceptó la fecha")
             pag.click("#buscarBtn")
+            quieta(1500)
+            hay = "d => { const i = document.querySelector('.anuncio .info'); return !!i && i.innerText.includes(d); }"
             try:
-                pag.wait_for_function("d => { const i = document.querySelector('.anuncio .info'); return i && i.innerText.includes(d); }", arg=dia)
-            except Exception:  # noqa: BLE001 - ese día no hubo boletín
-                return []
-            pag.select_option("select[name='list_rppDD'] >> nth=0", "100")
-            pag.wait_for_function("() => /al (\\d+) de \\1\\b|al 100 de/.test(document.querySelector('.ui-paginator-current').innerText)")
+                pag.wait_for_function(hay, arg=dia, timeout=15_000)
+            except Exception:  # noqa: BLE001
+                if all(pag.input_value(c) == dia for c in campos):
+                    return []                                   # la búsqueda se hizo y ese día no hubo boletín
+                raise
             filas = pag.evaluate(self.LISTA_JS)
+            total = re.search(r"de (\d+)\s*$", pag.inner_text(".ui-paginator-current >> nth=0").strip())
+            if total and int(total.group(1)) > len(filas):
+                pag.select_option("select[name='list_rppDD'] >> nth=0", "100")
+                quieta(1500)
+                pag.wait_for_function("n => document.querySelectorAll('.anuncio .info').length > n", arg=len(filas))
+                filas = pag.evaluate(self.LISTA_JS)
             for _ in range(10):                                 # más de 100 anuncios: páginas siguientes
                 marca = pag.inner_text(".ui-paginator-current >> nth=0")
                 m = re.search(r"al (\d+) de (\d+)", marca)
@@ -112,6 +131,7 @@ class Valencia:
                     break
                 pag.click(".ui-paginator-next >> nth=0")
                 pag.wait_for_function("t => document.querySelector('.ui-paginator-current').innerText != t", arg=marca)
+                quieta()
                 filas += pag.evaluate(self.LISTA_JS)
             return filas
         finally:

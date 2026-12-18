@@ -208,7 +208,10 @@ class Huelva:
             return r.read(8_000_000)
 
     def texto(self, d: dict, get: Callable[[str], bytes]) -> str:
-        return _sin_margenes(cido.texto_pdf(get(d["url"])))
+        # Algunos PDF traen «fi» y «fl» como un carácter chino (dos letras leídas como una): se deshace.
+        t = re.sub(r"[\u2000-\u7f00]", lambda m: chr(ord(m.group(0)) >> 8) if ord(m.group(0)) & 0xFF == 0 else m.group(0),
+                   cido.texto_pdf(get(d["url"])))
+        return _sin_margenes(t)
 
 
 class Canarias:
