@@ -1,0 +1,903 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html lang="es_ES" xmlns="http://www.w3.org/1999/xhtml"><head id="j_idt2"><link type="text/css" rel="stylesheet" href="/PortalBOP/javax.faces.resource/theme.css.xhtml?ln=primefaces-saga&amp;v=12.0.0&amp;e=12.0.0" /><link type="text/css" rel="stylesheet" href="/PortalBOP/javax.faces.resource/primeicons/primeicons.css.xhtml?ln=primefaces&amp;v=12.0.0&amp;e=12.0.0" /><link type="text/css" rel="stylesheet" href="/PortalBOP/javax.faces.resource/components.css.xhtml?ln=primefaces&amp;v=12.0.0&amp;e=12.0.0" /><script type="text/javascript" src="/PortalBOP/javax.faces.resource/jquery/jquery.js.xhtml?ln=primefaces&amp;v=12.0.0&amp;e=12.0.0"></script><script type="text/javascript" src="/PortalBOP/javax.faces.resource/core.js.xhtml?ln=primefaces&amp;v=12.0.0&amp;e=12.0.0"></script><script type="text/javascript" src="/PortalBOP/javax.faces.resource/components.js.xhtml?ln=primefaces&amp;v=12.0.0&amp;e=12.0.0"></script><script type="text/javascript" src="/PortalBOP/javax.faces.resource/jquery/jquery-plugins.js.xhtml?ln=primefaces&amp;v=12.0.0&amp;e=12.0.0"></script><script type="text/javascript" src="/PortalBOP/javax.faces.resource/watermark/watermark.js.xhtml?ln=primefaces&amp;v=12.0.0&amp;e=12.0.0"></script><script type="text/javascript" src="/PortalBOP/javax.faces.resource/touch/touchswipe.js.xhtml?ln=primefaces&amp;v=12.0.0&amp;e=12.0.0"></script><link type="text/css" rel="stylesheet" href="/PortalBOP/javax.faces.resource/css/frameworkWeb.css.xhtml?ln=framework-1.1.4" /><link type="text/css" rel="stylesheet" href="/PortalBOP/javax.faces.resource/css/portalBOP.css.xhtml?ln=1.3.2" /><script type="text/javascript">if(window.PrimeFaces){PrimeFaces.settings.locale='es_ES';PrimeFaces.settings.viewId='/boletines/boletin.xhtml';PrimeFaces.settings.contextPath='/PortalBOP';PrimeFaces.settings.cookiesSecure=false;}</script>
+	    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	    <link rel="shortcut icon" type="image/x-icon" href="/PortalBOP/javax.faces.resource/img/favicon.ico.xhtml?ln=1.3.2" />
+	    <title>BOP
+	    </title>
+	    
+	    <link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,600,600i,700,700i,800,800i&amp;subset=latin-ext" rel="stylesheet" type="text/css" />
+	    	<script type="text/javascript">
+	      		//<![CDATA[
+					if (typeof console == 'undefined') {
+						console = {log: function() {}};
+					}
+					
+					function evitarMostarDialogoCargando() {
+						$('body').data('evitar_mostrar_dialogo_cargando', true); 
+					}
+					
+					function mostarDialogoCargando() {
+						var evitar_mostrar_dialogo_cargando = $('body').data('evitar_mostrar_dialogo_cargando');
+						
+						if (evitar_mostrar_dialogo_cargando == null || !evitar_mostrar_dialogo_cargando) {
+							//En los filtros de cabecera no mostramos el loading de cargando
+							if ($('.ui-datatable table thead tr th .ui-inputfield.ui-inputtext:focus').length == 0) {
+								if ($('#loadingDialog').length > 0) {
+									$('#loadingDialog').addClass('invisible');
+									PF('loadingDialog').show();
+								}
+							}
+						}
+						
+						$('body').data('evitar_mostrar_dialogo_cargando', false); 
+					}
+					
+					function ajaxErrorHanler(event) {
+						if (event.currentTarget.status = 401) {
+							window.location = 'https://bop.dipcas.es/PortalBOP';
+						} else {
+							ocultarDialogoCargando();
+						}
+					}
+					
+					function evitarCierreDialogoCargando() {
+						$('body').data('evitar_cierre_dialogo_cargando', true); 
+					}
+					
+					function ocultarDialogoCargando() {
+						var evitar_cierre_dialogo_cargando = $('body').data('evitar_cierre_dialogo_cargando');
+						
+						if (evitar_cierre_dialogo_cargando == null || !evitar_cierre_dialogo_cargando) {
+							if ($('#loadingDialog').length > 0) {
+								PF('loadingDialog').hide()
+							}
+						}
+						
+						$('body').data('evitar_mostrar_dialogo_cargando', false); 
+						$('body').data('evitar_cierre_dialogo_cargando', false); 
+					}
+					
+					$(function() {
+						$('.ui-inplace-content input').livequery(function(){
+							$(this).keypress(function(event) {
+								var charCode = (event.which) ? event.which : event.keyCode;
+								if (charCode == 13) {
+									event.preventDefault();
+								}
+							});
+						}, function() {
+							$(this).unbind('keypress'); 
+						});
+						
+						$('.ui-growl-item-container').livequery(function(){
+							if ($(this).children('.ui-growl-item').children('.ui-growl-image.ui-growl-image-info').length > 0) {
+								$(this).addClass('info');
+							} else if ($(this).children('.ui-growl-item').children('.ui-growl-image.ui-growl-image-warn').length > 0) {
+								$(this).addClass('warn');
+							} else if ($(this).children('.ui-growl-item').children('.ui-growl-image.ui-growl-image-error').length > 0) {
+								$(this).addClass('error');
+							} else if ($(this).children('.ui-growl-item').children('.ui-growl-image.ui-growl-image-fatal').length > 0) {
+								$(this).addClass('fatal');
+							}
+						});
+						
+						$('.ui-datatable table thead tr th .ui-inputfield.ui-inputtext').livequery(function(){
+							$(this).focus(function(event) {
+								$(this).trigger('keypress');
+							});
+							
+							$(this).keydown(function(event) {
+								if ($('#loadingDialog_modal').length > 0) {
+									var input_value = $(this).val();
+								
+									var lower_case = true;
+									if (input_value != '') {
+										var last_character = input_value.substr(-1);
+										lower_case = (last_character == last_character.toLowerCase());
+									}
+									
+									var charCode = (event.which) ? event.which : event.keyCode;
+									if (charCode == 8 || charCode == 127) {
+										if (input_value != '') {
+											input_value = input_value.substr(0, input_value.length - 1);
+											$(this).val(input_value)
+										}
+									} else {
+										var strCharacter = String.fromCharCode(charCode);
+										if (strCharacter != null && strCharacter != '') {
+											if (lower_case) {
+												strCharacter = strCharacter.toLowerCase();
+											}
+										
+											$(this).val(input_value + strCharacter)
+										}
+									}
+								}
+							});
+						}, function() {
+							$(this).unbind('focus');
+							$(this).unbind('keydown');
+						});
+						
+						$('#loadingDialog_modal').livequery(function(){
+							var timeout_loading_dialog = setTimeout(function(){
+								$('#loadingDialog').removeClass('invisible');
+								$('#loadingDialog_modal').addClass('visible');
+								
+								$('body').data('timeout_loading_dialog', null); 
+							}, 2000);
+						
+							$('body').data('timeout_loading_dialog', timeout_loading_dialog);
+						}, function() {
+							var timeout_loading_dialog = $('body').data('timeout_loading_dialog');
+							
+							if (timeout_loading_dialog != null) {
+								clearTimeout(timeout_loading_dialog);
+							}
+						});
+				   	});
+				   	
+				   	function showNotificationBar() {
+				   		PF('notificationBar').show();
+				   	}
+				   	
+				   	function hideNotificationBar() {
+				   		PF('notificationBar').hide();
+				   	}
+				   	
+				   	function crearCaminoMigasYPieCabecera(){
+				   		//primer nivel
+				   		var textoPieCabecera = "";
+				   		var menuPrincipalSelected = $(".menuCabeceraSelected")[0];
+				   		if(menuPrincipalSelected != null && menuPrincipalSelected !='undefined'){
+				   			var url = $("a.menuCabeceraSelected").attr("href");
+				   			var nombre = $("a.menuCabeceraSelected span").text();
+				   			$( "#migas ul" ).append( "<li><a href='" +url+ "'>" +nombre+ "</a></li>" );
+				   			textoPieCabecera = nombre;
+				   		}
+				   		//segundo nivel
+				   		var menuSelected = $(".menuSelected")[0];
+				   		if(menuSelected != null && menuSelected !='undefined'){
+				   			var url = $("a.menuSelected").attr("href");
+				   			var nombre = $("a.menuSelected span").text();
+				   			$( "#migas ul" ).append( "<li><a href='" +url+ "'>" +nombre+ "</a></li>" );
+				   			textoPieCabecera = nombre;
+				   		}
+				   		$("#pieCabecera span").text(textoPieCabecera);
+				   	}
+				   	
+				    function toggleInputSearchLupa(){
+		      			$(".inputSearchLupa").toggle();
+		      			$(".idioma").toggle();
+		      		  }         
+				   	
+				    jQuery(document).ready(function() {
+				    	crearCaminoMigasYPieCabecera();
+				    	toggleInputSearchLupa();
+	      				$(".idioma").toggle();
+				    });
+				//]]>
+    		</script><script type="text/javascript" src="/PortalBOP/javax.faces.resource/js/primefacesLocales.js.xhtml?ln=framework-1.1.4"></script><script type="text/javascript" src="/PortalBOP/javax.faces.resource/js/jquery.livequery.js.xhtml?ln=framework-1.1.4"></script><script type="text/javascript" src="/PortalBOP/javax.faces.resource/primefaces-extensions.js.xhtml?ln=primefaces-extensions&amp;v=12.0.0&amp;e=12.0.0"></script><script type="text/javascript" src="/PortalBOP/javax.faces.resource/js/markerclusterer_packed.js.xhtml?ln=framework-1.1.4"></script><script type="text/javascript" src="/PortalBOP/javax.faces.resource/js/oms.min.js.xhtml?ln=framework-1.1.4"></script>
+    		
+    		<script src="https://insuit.net/i4tservice/insuit-app.js"></script><script type="text/javascript" src="/PortalBOP/javax.faces.resource/js/miniapplet.js.xhtml?ln=1.3.2"></script>
+		
+		<script type="text/javascript">
+	      		//<![CDATA[
+			MiniApplet.cargarMiniApplet('https://bop.dipcas.es/PortalBOP');
+	    	
+			
+			function firmaFakeAcceso() {
+				if ($('input[id$=":instanciaBase64"]').val() != '') {
+					//Framework.ajaxStatusOnStart();
+				
+					try {
+						var params = 'headless=true\n';
+						params +=    'expPolicy=FirmaAGE\n';
+						//params +=    'format=XAdES Detached\n';
+						//params +=    'filters=nonexpired:;qualified:';
+						params +=    'filters=nonexpired';
+	 					MiniApplet.sign($('input[id$=":instanciaBase64"]').val(), 'SHA1withRSA', 'XAdES', params, enviarFirmaFake, mostrarErrorDuranteFirmaFake);
+	 				} catch (exception) {
+	 					console.log(exception);
+	 					mostrarErrorDuranteFirma();
+	 				}
+				}
+			}
+			
+			function enviarFirmaFake(intanciaFirmada) {
+				$('input[id$=":instanciaBase64"]').val('');
+				$('input[id$=":instanciaBase64Firmado"]').val(intanciaFirmada);
+				
+				rcEnviarInstanciaFirmadaProceso();
+			}
+			
+			function mostrarErrorDuranteFirmaFake(type, message) {
+				//Framework.ajaxStatusOnSuccess();
+			
+ 				var msgAlertError = "Error en el proceso de acceso con certificado";
+ 		    	if (message != null && (type == null || type != 'java.lang.Exception')) {
+ 		    		msgAlertError += '\n' + message;
+ 		    	}
+ 		    	alert(msgAlertError);
+ 		    	
+		    	$('input[id$=":instanciaBase64Firmado"]').val();
+ 			}
+	      		 
+				//]]>
+    	</script></head><body><div id="cabeceraPrincipal" class="ui-outputpanel ui-widget "><div id="cabecera" class="ui-outputpanel ui-widget">
+				<div id="inclusite">
+				</div>
+				<h1><a href="?application.home%3F%3F%3F">BOP</a>
+					
+				</h1><div id="accionesCabecera" class="ui-outputpanel ui-widget">
+					<ul>
+						<li class="idioma"><a id="j_idt36" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;j_idt36&quot;});return false;" title="Castellano"><span class="localeSelected">Castellano</span></a><script id="j_idt36_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_j_idt36",{id:"j_idt36"});});</script>
+						</li>
+						<li class="idioma"><a id="j_idt39" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;j_idt39&quot;});return false;" title="Castellano"><span class="">Valencià</span></a><script id="j_idt39_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_j_idt39",{id:"j_idt39"});});</script>
+						</li>
+						<li>
+<form id="j_idt42" name="j_idt42" method="post" action="/PortalBOP/buscador/" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="j_idt42" value="j_idt42" />
+<script id="j_idt42:j_idt43" type="text/javascript">remoteSearchInput = function() {return PrimeFaces.ab({s:"j_idt42:j_idt43",f:"j_idt42",u:"accionesCabecera",pa:arguments[0]});}</script><input id="j_idt42:searchInput" name="j_idt42:searchInput" type="text" class="ui-inputfield ui-inputtext ui-widget ui-state-default ui-corner-all inputSearchLupa" onkeypress="if (event.keyCode == 13) { remoteSearchInput(); return false; }" /><script id="j_idt42:searchInput_s" type="text/javascript">$(function(){PrimeFaces.cw("InputText","widget_j_idt42_searchInput",{id:"j_idt42:searchInput"});});</script><script id="j_idt42:j_idt44_s" type="text/javascript">$(function(){PrimeFaces.cw("Watermark","widget_j_idt42_j_idt44",{id:"j_idt42:j_idt44",value:"Escriba y pulse Enter",target:"j_idt42:searchInput"});});</script><button id="j_idt42:j_idt45" name="j_idt42:j_idt45" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only custom-icon-button lupaButton" onclick="PrimeFaces.bcn(this,event,[function(event){toggleInputSearchLupa(); return false;},function(event){PrimeFaces.ab({s:&quot;j_idt42:j_idt45&quot;,f:&quot;j_idt42&quot;,u:&quot;accionesCabecera&quot;});return false;}]);" title="Buscar" type="submit"><span class="ui-button-icon-left ui-icon ui-c pi pi-search pi-1_7x"></span><span class="ui-button-text ui-c">Buscar</span></button><script id="j_idt42:j_idt45_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_j_idt42_j_idt45",{id:"j_idt42:j_idt45"});});</script><input type="hidden" name="javax.faces.ViewState" id="j_id1:javax.faces.ViewState:0" value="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" autocomplete="off" />
+</form>
+						</li>
+					</ul></div></div><div id="menuCabecera" class="ui-outputpanel ui-widget"><div id="logoMenu" class="ui-outputpanel ui-widget"><a href="http://www.dipcas.es" class="logoImage"></a></div>
+<form id="formMenuCabecera" name="formMenuCabecera" method="post" action="/PortalBOP/buscador/" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="formMenuCabecera" value="formMenuCabecera" />
+
+		
+			<script src="https://www.googletagmanager.com/gtag/js?id=UA-127397200-4" async="async"></script>
+			<script>
+				  window.dataLayer = window.dataLayer || [];
+				  function gtag(){dataLayer.push(arguments);}
+				  gtag('js', new Date());
+				  gtag('config', 'UA-127397200-4');
+			</script><div id="formMenuCabecera:j_idt49" class="ui-menu ui-menubar ui-megamenu ui-widget ui-widget-content ui-corner-all ui-helper-clearfix"><div tabindex="0" class="ui-helper-hidden-accessible"></div><ul role="menubar" class="ui-menu-list ui-helper-reset"><li class="ui-menuitem ui-widget ui-corner-all" role="none"><a tabindex="-1" role="menuitem" class="ui-menuitem-link ui-corner-all " href="/PortalBOP/informacion/"><span class="ui-menuitem-text">Información</span></a></li><li class="ui-menuitem ui-widget ui-corner-all" role="none"><a tabindex="-1" role="menuitem" class="ui-menuitem-link ui-corner-all menuCabeceraSelected" href="/PortalBOP/buscador/"><span class="ui-menuitem-text">Buscador</span></a></li><li class="ui-menuitem ui-widget ui-corner-all" role="none"><a tabindex="-1" role="menuitem" class="ui-menuitem-link ui-corner-all " href="/PortalBOP/login"><span class="ui-menuitem-text">Publicador</span></a></li><li class="ui-menuitem ui-widget ui-corner-all" role="none"><a tabindex="-1" role="menuitem" class="ui-menuitem-link ui-corner-all " href="/PortalBOP/loginSuscriptor"><span class="ui-menuitem-text">Suscriptor</span></a></li><li class="ui-menuitem ui-widget ui-corner-all" role="none"><a tabindex="-1" role="menuitem" class="ui-menuitem-link ui-corner-all " href="/PortalBOP/contacta/"><span class="ui-menuitem-text">Contacta</span></a></li></ul></div><script id="formMenuCabecera:j_idt49_s" type="text/javascript">$(function(){PrimeFaces.cw("MegaMenu","widget_formMenuCabecera_j_idt49",{id:"formMenuCabecera:j_idt49",autoDisplay:true,delay:0});});</script><input type="hidden" name="javax.faces.ViewState" id="j_id1:javax.faces.ViewState:1" value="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" autocomplete="off" />
+</form></div><div id="pieCabecera" class="ui-outputpanel ui-widget">
+				<span>
+					
+				</span></div></div><div id="migas" class="ui-outputpanel ui-widget">
+			<ul>
+				<li class="inicio"><span>Inicio</span>
+				</li>
+			</ul>
+			<div id="zonaMigas">
+		<div id="busquedaAvanzada"> 
+		</div>
+			</div></div><div id="submenu" class="ui-outputpanel ui-widget"><span id="globalMessages"></span><script id="globalMessages_s" type="text/javascript">$(function(){PrimeFaces.cw("Growl","globalMessages",{id:"globalMessages",sticky:false,life:10000,escape:true,keepAlive:false,msgs:[]});});</script></div><div id="content" class="ui-outputpanel ui-widget">
+<form id="formSideBar" name="formSideBar" method="post" action="/PortalBOP/buscador/" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="formSideBar" value="formSideBar" />
+<div id="formSideBar:j_idt61" class="ui-panel ui-widget ui-widget-content ui-corner-all sidebar" data-widget="widget_formSideBar_j_idt61"><div id="formSideBar:j_idt61_content" class="ui-panel-content ui-widget-content">
+				<div class="titulo">Buscador
+				</div></div></div><script id="formSideBar:j_idt61_s" type="text/javascript">$(function(){PrimeFaces.cw("Panel","widget_formSideBar_j_idt61",{id:"formSideBar:j_idt61"});});</script><input type="hidden" name="javax.faces.ViewState" id="j_id1:javax.faces.ViewState:2" value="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" autocomplete="off" />
+</form><div id="center">	
+			
+			<script type="text/javascript">
+			
+			</script>
+<form id="buttons" name="buttons" method="post" action="/PortalBOP/buscador/" class="formVisible" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="buttons" value="buttons" />
+<table id="buttons:j_idt67" class="ui-panelgrid ui-widget panelWithoutBorder" role="grid"><tbody><tr class="ui-widget-content ui-panelgrid-odd"><td role="gridcell" class="ui-panelgrid-cell"><button id="buttons:j_idt70" name="buttons:j_idt70" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only button left" onclick="PrimeFaces.ab({s:&quot;buttons:j_idt70&quot;,f:&quot;buttons&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;" type="submit"><span class="ui-button-text ui-c">Último Boletín</span></button><script id="buttons:j_idt70_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_buttons_j_idt70",{id:"buttons:j_idt70"});});</script></td><td role="gridcell" class="ui-panelgrid-cell"><button id="buttons:j_idt72" name="buttons:j_idt72" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only button left" onclick="PrimeFaces.ab({s:&quot;buttons:j_idt72&quot;,f:&quot;buttons&quot;});return false;" type="submit"><span class="ui-button-text ui-c">Buscador de boletines</span></button><script id="buttons:j_idt72_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_buttons_j_idt72",{id:"buttons:j_idt72"});});</script></td></tr></tbody></table><input type="hidden" name="javax.faces.ViewState" id="j_id1:javax.faces.ViewState:3" value="dqlPFwVj/ZuwR5pFWbXAX59IzS52NSN3w0fxbvukbARcfvjOHdOiNVesHyxeTB7wjciAtXykV4Ez6KnkxxKEempEjGzL4yDATMezGO9vdFh5s+cEOGReNpMoTUzahcTAPtrF+T0mCLveDxPgyFFU3V9CJHTP34VCmIycZXoe08QoVZpRtHwYSGZzHb1jwaGBbxnIoEohyhx+2gUDVjgZWK1S3Kz53PVjgXISxGRiovGxufwr6Xfz4SaIIzsxAA+lhiQTXWdfxWdngnUlgpZhccv6NSQnxQhDgFyDrF4jfcGlZeWQSMW5fKJ4yxlhLDFK6rCIRkESaLjjiUgCim278mFU8C5D4A9KAHIDmIvsUaqomRNabz5b7j87vmVwbmABHmFBkNu+udvg+n7UD/btXMTM7wlExxBkVLiNhRm+9VB63aKAoydLQUF0tTUabkmOiBZG++x2DjL4FG7nwjYkWCXKI8WzfM6kXhh1C9pVkMcPHMf95hznJjs/dAIRXp0AdKs9paDhVy03w/o0V28ny/iEDHL4kbJGvoe8lJMKf/bQcSiO/dv2dicx7kKcMlsOO1ZIYkYnTVOhjhW2kPbJ/4o3C5Gws3Iu0DlNdAq0q9p8jfpnnBGuQO2feN6w2cFlvkeuUVYE9eNHAJFwSXm+Mn4Ukz+zTPcSh/meHgdrgZMqilX8tiZuZNfyLd9pN8dru1eNl/mRpf+7EIOi449rgyligku8WzzGZOEjunEC6N7fxm9Jxe8Ekw8zYIO2su6EUkHkoWDBcyUqAX/MoSDpasvjaewGKY2XIAM+KqC0u7/0fvxRZRpa96VeMgGTkSlogruR96DPkToUvkNv5v/wmu88YYuXYyWYDY+kjLGF5sL4XH8ooNZUXB76rp67llyWP38judPehs1i4WqZyrjxVz9H37pNRn1GXvXVvgTSl1oPxSCd2Icjb3k1Lm2OFNpNEQebztAtdBMybwR38lz9taQVedW+Xjsy8hnYEP4rdo9zoncGROe6/L9rqD5qCNvA1N8NgY3hwMhoD/lvLd9S927/c6Y7cJLT0PT+ILv/LgU4g5AO7Fd+FkUKGHkuFu0j00fi3+7ozBXrDxZynLDyOFc0jTBC4fxZGBivATXKoygtr6bCvJvlLiuFQBroQxG/ALaFHqjyrctFqWrlnkTXyctw+CS2GlsZLFVw3hBp8hJTdRQB0Zih+bbFt9xU3VasrpGejxmt+2/BI9f/hpDhsXY9mc+HKuEsEZG8OvFOZfis/pjYB9R5H+2ccnJ8VEkLsSL5kZV/WFvPrUDX6Ljr6SWb/otT05uiBBnC7caA1blbbkESF534uWnQ7Z6RkEhNSZXAgR8zYO0HJtcuEG/UvdeeDhHZH/KvrZW4ErlW8tV12wQzFn3rPOJWBze/rglWHYMWsns0SvodPtP3UyYqKEdxTaZKiqTdX/oqNXhl/oLRnP4PyyqkvO7GIsJBitu2fYcD/JpXe8vVG1BJfbp8JuauEhDEgzOdM7Yz7Joa4N2NmeOgwYRs/2H42C7mEIr2E9jl8ncmLwkbkMFzadTYmRVXgTc6zfWKCwBVhRU2rVMbz21l7md51gVl9t99B29C76cL9ZD3zFrKrwZbiSDzUVmZZOl+awPxFxYbpBZlOlluZpyJDHpwrc/YBMTF48nVQ1z8YYZipBCuPkP9qNixMkoIBFjeFRNpZU5MYDIPH3N+rm0e7PIb1ko15acE63048o3y6FT9Eq6X66J5fKi/6BMcfGnVgIa2Yf0bcDB8glyNmaMEwUTlBs7GETwReQM3joQVBwqXonA14KBuud21ROlF4Iedbx7W3EwEwfvwOpunL164r7jFTvqJTA8wLlQrRSdNiazfmX4i8mdxMBjwQNG94z30FmR9RuMHthSq4MFaddBp9ExrXWGq9YCqpMlAFd3pN4RGiAFzilBHAlhtRvdivbTgA4eREE+bxfhtZHgzDuA/YzTgWw3+rSWC0ZQal/SGr1uX4xPFsefEgJBaKoAx5ReJW8nSl8SvvV2wotg/nLW9KPeN1TtEHEGgU/IHwxWUWfYJJ6DSgFnTWcIJIQSgf6PsGAQU+/ZtUYQPC/M8ZvjpTAgc/ezsH1Zb42XVu3CeZ0l3+gZSzHams7XSepCoy/lzdL/9I9zpw8x4Nn1VxRntSvVc6TtTOnE9vbryuUJcMGMsOniXeak0XM00swTQN2xXkZDBy1yRuSMW+9AZJD3F1gtOPyUnO/4994yP0F1jh1KE+cEJJ60BT69wEbX4AVV67aqnR2jTsioafscWyghDwhqqFtYBs2qxQVjR1Xglty0W8EXlUwVBJWAIpjfdgXCd/fYOtMFn74eM9ys4SHQ8pO7xJJABGM0XsN2nQfqiBcpgFYlZ86m3ioPuO7WyqAzb7x4FF/+pRpa4u1e/dq9dqS5N6X1lmzOl5kMfCIvf/5fdl4hvg0w41PDHjB2OtLvSRLGKvLAAbEQZiwO0Irs80brEygkCinnDGN+K50K1phUPhBgiMZcGCLn+IWASwg8ajdlsTPMUn3/P2km/jSCYICBANd/r19ANQHFhUZjq3y1V+KtEfYl7ajcxqxzKe3AiGlW6ST1gEocWW5kYxXJecWJIL9M7kCFEzZyP2KfvWr8pUnWR/PxBljcyagEFz17msT+sRwrU4psGNkHgV1D2b2Xs2zsav+35SZK6bjej05ZsawIcgK5qeZX2R2HLvNT8L5ZywUb9YY8Ub6fMMeQmCsQkXC4WGyHQaQ2t23AtXjxznoaFxvvchlZ+E0K/k/k/ZoxwpHlxNbVL+7cTHv/UHzSjn7/i1eImodjJS4Q6hJCBs4x6c1kLYCrnPaWS/2/eX4L1rWDB+OxLwOWT73whCMW7iWIvFmbMrqRj/hAlGpQIxj3DYZy1Cz+4YuR1VBOimMSSitojQHV1pifVPwP6yGJdMVhr2LpXxkgDREu9O+XXcG6VqaXK7y5M83+bd5q8uCUmguN2xukG6f/jWms6cKkMWdn7NJokGzXYvGkRT3xfD+SHoE7i/RR0zEwwsP6vGCPVfnfWrOiYzeJ7J5YpgLm3b3HKVR9p1SLktAfs5A93XhuGktGkYvihrT/6prneie610V0A5E6/MIHUjfr8/vqpvJLvIeAfB9wWLs05JpYF5ODa25iityNguExfarjLzgmbA9wd/x1EEWGu6csdRyx0wMm+4+jXre8oFXIXH7nG1W+Q5UlAJnnia0b0YeWVK/bRBKdXiIhzTetrpCSnNE882eol4uNFbZcdfpYF8RJSVBB8Ax1KFvso0hHum8qkEuLv9GPDq3rL88OoiesnDnZf1W8e+igaoCfhJot9YUioU5XxyKK0Z482NkL6bIaMjiYfGXinOtjKmyRtnvnxjVQCqn5FUQtIbcP5ZiexUFSepjVBXEYS6MiygS+R43fMYhENsNHGAV1iLRGe8PTtf9QV4s0bJhPlpIQCvFjJ0D9k+tR46IqNi1qHZi/M7/JgrHl4nxzA1zDJmUl3W50CHuueE3JlbrZvlXPiLVU+nneOOIdCtJm9MQcZYEskVIgWaPZAQUSNI/h4WzlQRES1C/nR+dbMjVNAFHr7oNZ+sBd3w0pNGILc7WuxV/3pLnXGkQY9Y4p1JaenS+NYURg6jgWuV3q2ALKuCDiMP/IaUFJHbzZXYS+e1CHL5m9hk45cKJmoBZ8r5bqpdj3+pqI9NteNJbt0gvNQl6gcFRnCASddon/gLsNmEfmJrOYofHBCNoQ0k9S4TgnjwTzmvZtTa0cOQ8UQJCKuxaQ7lmEYlOr99aLAPAl1wiNQS/2GDHUvn0x7F2dmuy6CK6QVcUYkammGa/zMyjLTQvgt6UVITx8cU/Qr88ms3ZaivXMY9v63XW2hjsZOfe6TVEh6BeLNrps2Jd/UsDaZVrVvp4VsQmb9e6v5kdHy4R/NoS8aMQsT/2GnISFsX0Kr+aBvkANPQsHAXH3UmHXMNAhz" autocomplete="off" />
+</form><div id="j_idt73" class="ui-outputpanel ui-widget panelWithoutBorder">
+<form id="busquedaBoletinesForm" name="busquedaBoletinesForm" method="post" action="/PortalBOP/buscador/" class="carousel" enctype="application/x-www-form-urlencoded">
+<input type="hidden" name="busquedaBoletinesForm" value="busquedaBoletinesForm" />
+<div id="busquedaBoletinesForm:j_idt74" class="ui-carousel ui-widget carousel ui-carousel-horizontal"><div class="ui-carousel-header">Boletines anteriores</div><div class="ui-carousel-content"><div class="ui-carousel-container"><button class="ui-carousel-prev ui-link" type="button"><span class="ui-carousel-prev-icon pi pi-chevron-left"></span></button><div class="ui-carousel-items-content" style="height:auto"><div class="ui-carousel-items-container ui-items-hidden"><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:0:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:0:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="boletinSelected">
+<tbody>
+<tr>
+<td><span class="text">Nº 152</span></td>
+</tr>
+<tr>
+<td><span class="text">jueves 17</span></td>
+</tr>
+<tr>
+<td><span class="text">Diciembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:0:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_0_j_idt75",{id:"busquedaBoletinesForm:j_idt74:0:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:1:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:1:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 151</span></td>
+</tr>
+<tr>
+<td><span class="text">martes 15</span></td>
+</tr>
+<tr>
+<td><span class="text">Diciembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:1:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_1_j_idt75",{id:"busquedaBoletinesForm:j_idt74:1:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:2:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:2:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 150</span></td>
+</tr>
+<tr>
+<td><span class="text">sábado 12</span></td>
+</tr>
+<tr>
+<td><span class="text">Diciembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:2:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_2_j_idt75",{id:"busquedaBoletinesForm:j_idt74:2:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:3:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:3:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 149</span></td>
+</tr>
+<tr>
+<td><span class="text">jueves 10</span></td>
+</tr>
+<tr>
+<td><span class="text">Diciembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:3:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_3_j_idt75",{id:"busquedaBoletinesForm:j_idt74:3:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:4:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:4:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 148</span></td>
+</tr>
+<tr>
+<td><span class="text">martes 08</span></td>
+</tr>
+<tr>
+<td><span class="text">Diciembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:4:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_4_j_idt75",{id:"busquedaBoletinesForm:j_idt74:4:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:5:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:5:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 147</span></td>
+</tr>
+<tr>
+<td><span class="text">sábado 05</span></td>
+</tr>
+<tr>
+<td><span class="text">Diciembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:5:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_5_j_idt75",{id:"busquedaBoletinesForm:j_idt74:5:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:6:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:6:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 146</span></td>
+</tr>
+<tr>
+<td><span class="text">jueves 03</span></td>
+</tr>
+<tr>
+<td><span class="text">Diciembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:6:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_6_j_idt75",{id:"busquedaBoletinesForm:j_idt74:6:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:7:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:7:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 145</span></td>
+</tr>
+<tr>
+<td><span class="text">martes 01</span></td>
+</tr>
+<tr>
+<td><span class="text">Diciembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:7:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_7_j_idt75",{id:"busquedaBoletinesForm:j_idt74:7:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:8:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:8:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 144</span></td>
+</tr>
+<tr>
+<td><span class="text">sábado 28</span></td>
+</tr>
+<tr>
+<td><span class="text">Noviembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:8:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_8_j_idt75",{id:"busquedaBoletinesForm:j_idt74:8:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:9:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:9:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 143</span></td>
+</tr>
+<tr>
+<td><span class="text">jueves 26</span></td>
+</tr>
+<tr>
+<td><span class="text">Noviembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:9:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_9_j_idt75",{id:"busquedaBoletinesForm:j_idt74:9:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:10:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:10:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 142</span></td>
+</tr>
+<tr>
+<td><span class="text">martes 24</span></td>
+</tr>
+<tr>
+<td><span class="text">Noviembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:10:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_10_j_idt75",{id:"busquedaBoletinesForm:j_idt74:10:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:11:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:11:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 141</span></td>
+</tr>
+<tr>
+<td><span class="text">sábado 21</span></td>
+</tr>
+<tr>
+<td><span class="text">Noviembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:11:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_11_j_idt75",{id:"busquedaBoletinesForm:j_idt74:11:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:12:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:12:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 140</span></td>
+</tr>
+<tr>
+<td><span class="text">jueves 19</span></td>
+</tr>
+<tr>
+<td><span class="text">Noviembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:12:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_12_j_idt75",{id:"busquedaBoletinesForm:j_idt74:12:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:13:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:13:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 139</span></td>
+</tr>
+<tr>
+<td><span class="text">martes 17</span></td>
+</tr>
+<tr>
+<td><span class="text">Noviembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:13:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_13_j_idt75",{id:"busquedaBoletinesForm:j_idt74:13:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:14:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:14:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 138</span></td>
+</tr>
+<tr>
+<td><span class="text">sábado 14</span></td>
+</tr>
+<tr>
+<td><span class="text">Noviembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:14:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_14_j_idt75",{id:"busquedaBoletinesForm:j_idt74:14:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:15:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:15:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 137</span></td>
+</tr>
+<tr>
+<td><span class="text">jueves 12</span></td>
+</tr>
+<tr>
+<td><span class="text">Noviembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:15:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_15_j_idt75",{id:"busquedaBoletinesForm:j_idt74:15:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:16:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:16:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 136</span></td>
+</tr>
+<tr>
+<td><span class="text">martes 10</span></td>
+</tr>
+<tr>
+<td><span class="text">Noviembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:16:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_16_j_idt75",{id:"busquedaBoletinesForm:j_idt74:16:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:17:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:17:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 135</span></td>
+</tr>
+<tr>
+<td><span class="text">sábado 07</span></td>
+</tr>
+<tr>
+<td><span class="text">Noviembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:17:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_17_j_idt75",{id:"busquedaBoletinesForm:j_idt74:17:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:18:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:18:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 134</span></td>
+</tr>
+<tr>
+<td><span class="text">jueves 05</span></td>
+</tr>
+<tr>
+<td><span class="text">Noviembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:18:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_18_j_idt75",{id:"busquedaBoletinesForm:j_idt74:18:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:19:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:19:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 133</span></td>
+</tr>
+<tr>
+<td><span class="text">martes 03</span></td>
+</tr>
+<tr>
+<td><span class="text">Noviembre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:19:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_19_j_idt75",{id:"busquedaBoletinesForm:j_idt74:19:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:20:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:20:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 132</span></td>
+</tr>
+<tr>
+<td><span class="text">sábado 31</span></td>
+</tr>
+<tr>
+<td><span class="text">Octubre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:20:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_20_j_idt75",{id:"busquedaBoletinesForm:j_idt74:20:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:21:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:21:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 131</span></td>
+</tr>
+<tr>
+<td><span class="text">jueves 29</span></td>
+</tr>
+<tr>
+<td><span class="text">Octubre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:21:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_21_j_idt75",{id:"busquedaBoletinesForm:j_idt74:21:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:22:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:22:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 130</span></td>
+</tr>
+<tr>
+<td><span class="text">martes 27</span></td>
+</tr>
+<tr>
+<td><span class="text">Octubre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:22:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_22_j_idt75",{id:"busquedaBoletinesForm:j_idt74:22:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:23:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:23:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 129</span></td>
+</tr>
+<tr>
+<td><span class="text">sábado 24</span></td>
+</tr>
+<tr>
+<td><span class="text">Octubre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:23:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_23_j_idt75",{id:"busquedaBoletinesForm:j_idt74:23:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:24:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:24:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 128</span></td>
+</tr>
+<tr>
+<td><span class="text">jueves 22</span></td>
+</tr>
+<tr>
+<td><span class="text">Octubre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:24:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_24_j_idt75",{id:"busquedaBoletinesForm:j_idt74:24:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:25:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:25:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 127</span></td>
+</tr>
+<tr>
+<td><span class="text">martes 20</span></td>
+</tr>
+<tr>
+<td><span class="text">Octubre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:25:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_25_j_idt75",{id:"busquedaBoletinesForm:j_idt74:25:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:26:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:26:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 126</span></td>
+</tr>
+<tr>
+<td><span class="text">sábado 17</span></td>
+</tr>
+<tr>
+<td><span class="text">Octubre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:26:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_26_j_idt75",{id:"busquedaBoletinesForm:j_idt74:26:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:27:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:27:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 125</span></td>
+</tr>
+<tr>
+<td><span class="text">jueves 15</span></td>
+</tr>
+<tr>
+<td><span class="text">Octubre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:27:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_27_j_idt75",{id:"busquedaBoletinesForm:j_idt74:27:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:28:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:28:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 124</span></td>
+</tr>
+<tr>
+<td><span class="text">martes 13</span></td>
+</tr>
+<tr>
+<td><span class="text">Octubre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:28:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_28_j_idt75",{id:"busquedaBoletinesForm:j_idt74:28:j_idt75"});});</script></div><div class="ui-carousel-item"><a id="busquedaBoletinesForm:j_idt74:29:j_idt75" href="#" class="ui-commandlink ui-widget" onclick="PrimeFaces.ab({s:&quot;busquedaBoletinesForm:j_idt74:29:j_idt75&quot;,f:&quot;busquedaBoletinesForm&quot;,u:&quot;busquedaBoletinesForm&quot;});return false;"><table class="">
+<tbody>
+<tr>
+<td><span class="text">Nº 123</span></td>
+</tr>
+<tr>
+<td><span class="text">lunes 12</span></td>
+</tr>
+<tr>
+<td><span class="text">Octubre</span></td>
+</tr>
+<tr>
+<td><span class="text">2026</span></td>
+</tr>
+</tbody>
+</table>
+</a><script id="busquedaBoletinesForm:j_idt74:29:j_idt75_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandLink","widget_busquedaBoletinesForm_j_idt74_29_j_idt75",{id:"busquedaBoletinesForm:j_idt74:29:j_idt75"});});</script></div></div></div><button class="ui-carousel-next ui-link" type="button"><span class="ui-carousel-next-icon pi pi-chevron-right"></span></button></div><ul class="ui-carousel-indicators ui-reset"></ul></div></div><script id="busquedaBoletinesForm:j_idt74_s" type="text/javascript">$(function(){PrimeFaces.cw("Carousel","widget_busquedaBoletinesForm_j_idt74",{id:"busquedaBoletinesForm:j_idt74",numVisible:10});});</script><div id="busquedaBoletinesForm:resultadoBusquedaBoletines" class="ui-outputpanel ui-widget panelWithBorder"><table id="busquedaBoletinesForm:j_idt85" class="ui-panelgrid ui-widget panelWithoutBorder, tituloBoletinBusqueda" role="grid"><tbody><tr class="ui-widget-content ui-panelgrid-odd"><td role="gridcell" class="ui-panelgrid-cell columnLabelTabGeneral"><label id="busquedaBoletinesForm:j_idt88" class="ui-outputlabel ui-widget labelFormulario">Sumario BOP Nº 152</label></td><td role="gridcell" class="ui-panelgrid-cell"><label id="busquedaBoletinesForm:j_idt90" class="ui-outputlabel ui-widget">17/12/2026</label></td><td role="gridcell" class="ui-panelgrid-cell columnaBoton"><span id="busquedaBoletinesForm:j_idt92" class="ui-linkbutton linkDownloadFileCurrentBoletinIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarBoletin/es/TpXemXpm7x"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt92_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt92",{id:"busquedaBoletinesForm:j_idt92"});});</script></td></tr></tbody></table><div id="busquedaBoletinesForm:j_idt93:0:j_idt94" class="ui-accordion ui-widget ui-helper-reset ui-hidden-container titulo1" role="tablist" data-widget="widget_busquedaBoletinesForm_j_idt93_0_j_idt94"><div id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt95_header" class="ui-accordion-header ui-helper-reset ui-state-default ui-state-active ui-corner-top" role="tab" aria-expanded="true" aria-selected="true" tabindex="0"><span class="ui-icon ui-icon-triangle-1-s"></span>ADMINISTRACIÓ LOCAL / ADMINISTRACIÓN LOCAL</div><div id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt95" class="ui-accordion-content ui-helper-reset ui-widget-content" role="tabpanel" aria-hidden="false"><span class="titulo2">Diputació Provincial de Castelló / Diputación Provincial de Castellón</span>
+										<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:0:j_idt99:0:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/cPwCehW1In"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:0:j_idt99:0:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_0_j_idt99_0_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:0:j_idt99:0:j_idt104"});});</script><span class="titulo4">MODIFICACIÓN BASES PLA EXTRAORDINARI + ESPORT 2026-2027</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:0:j_idt99:1:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/Hn0bZpIs49"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:0:j_idt99:1:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_0_j_idt99_1_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:0:j_idt99:1:j_idt104"});});</script><span class="titulo4">APROBACIÓN DEFINITIVA PRESUPUESTO GENERAL 2027 DIPUTACIÓN PROVINCIAL DE CASTELLÓN</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:0:j_idt99:2:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/g1CgF0aQW5"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:0:j_idt99:2:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_0_j_idt99_2_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:0:j_idt99:2:j_idt104"});});</script><span class="titulo4">Lista definitiva aspirantes, Tribunal y fecha inicio pruebas Ingeniero Industrial</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:0:j_idt99:3:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/dZpBxTvhdf"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:0:j_idt99:3:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_0_j_idt99_3_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:0:j_idt99:3:j_idt104"});});</script><span class="titulo4">Lista provisional aspirantes bolsa trabajo Restaurador</span>
+											<br />
+										<br /><span class="titulo2">Ajuntaments / Ayuntamientos</span>
+										<br /><br /><span class="titulo3">AJUNTAMENT D'ALMASSORA</span>
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:0:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/JQpNlqhwig"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:0:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_0_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:0:j_idt104"});});</script><span class="titulo4">EDICTO RELATIVO DELEGACIÓN FIRMA ALCALDESA CELEBRACIÓN MATRIMONIO CIVIL EXPTE 70/2026/ALCMAT</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:1:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/THZNf20xxE"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:1:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_1_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:1:j_idt104"});});</script><span class="titulo4">Ampliación de la oferta de empleo del 2026</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:2:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/gB9gAyZbnH"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:2:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_2_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:2:j_idt104"});});</script><span class="titulo4">EDICTO RELATIVO DELEGACIÓN FIRMA ALCALDESA CELEBRACIÓN MATRIMONIO CIVIL EXPTE 81/2026/ALCMAT</span>
+											<br /><br /><span class="titulo3">AJUNTAMENT D'ALMENARA</span>
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:3:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/0PagJJMsEM"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:3:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_3_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:3:j_idt104"});});</script><span class="titulo4">Nombramiento funcionaria de carrera ASESORA JURÍDICA (OEP 2023)</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:4:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/EdDj9X6TdX"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:4:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_4_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:4:j_idt104"});});</script><span class="titulo4">Modificación de la Oferta de Empleo Público del Ayuntamiento de Almenara para el año 2026</span>
+											<br /><br /><span class="titulo3">Ayuntamiento de Arañuel</span>
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:5:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/WvYppNgHPy"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:5:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_5_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:5:j_idt104"});});</script><span class="titulo4">ANUNCIO DE APROBACIÓN DEFINITIVA ESTABLECIMIENTO PRECIO PUBLICO FOTOCOPIADORA</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:6:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/RQ2xAhkhOc"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:6:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_6_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:6:j_idt104"});});</script><span class="titulo4">Aprobación definitiva modificación de créditos 15.2026  Crédito extraordinario y Suplemento de crédito</span>
+											<br /><br /><span class="titulo3">AJUNTAMENT DE BENASSAL</span>
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:7:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/HWeY3QSe12"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:7:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_7_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:7:j_idt104"});});</script><span class="titulo4">Aprobación inicial del presupuesto general y plantilla del ejercicio 2027</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:8:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/93OH5wG8Jo"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:8:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_8_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:8:j_idt104"});});</script><span class="titulo4">Aprobación inicial de la relación de puestos de trabajo del ejercicio 2027</span>
+											<br /><br /><span class="titulo3">AJUNTAMENT DE BENICARLÓ</span>
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:9:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/Se1XB5YneG"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:9:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_9_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:9:j_idt104"});});</script><span class="titulo4">Avocación temporal de delegaciones</span>
+											<br /><br /><span class="titulo3">AYUNTAMIENTO DE BENICÀSSIM, AJUNTAMENT DE BENICÀSSIM/ BENICASIM</span>
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:10:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/fD0Tbqnq6q"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:10:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_10_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:10:j_idt104"});});</script><span class="titulo4">Aprobación definitiva Ordenanza reguladora prestación patrimonial carácter público no tributario Centro de día Benicàssim</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:11:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/f6wbdOxXEN"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:11:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_11_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:11:j_idt104"});});</script><span class="titulo4">Aprobación definitiva modificación Ordenanza Fiscal Reguladora del Impuesto sobre Bienes Inmuebles</span>
+											<br /><br /><span class="titulo3">AJUNTAMENT DE BORRIOL</span>
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:12:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/Komsz5mmMn"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:12:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_12_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:12:j_idt104"});});</script><span class="titulo4">Aprobación definitiva modificación puntual nº 36 Normas Subsidiarias Borriol</span>
+											<br /><br /><span class="titulo3">AJUNTAMENT DE CASTELLÓ DE LA PLANA</span>
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:13:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/1HRKdvIXAw"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:13:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_13_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:13:j_idt104"});});</script><span class="titulo4">Bases concurso técnico asesor Recursos Humanos</span>
+											<br /><br /><span class="titulo3">AJUNTAMENT DE FUENTE LA REINA</span>
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:14:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/2eeQL2PzSn"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:14:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_14_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:14:j_idt104"});});</script><span class="titulo4">Informacion publica cuenta general, ejercicio 2025</span>
+											<br /><br /><span class="titulo3">AJUNTAMENT DE MONCOFA</span>
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:15:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/KV1rYznzdm"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:15:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_15_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:15:j_idt104"});});</script><span class="titulo4">CALENDARIO FISCAL DEL EJERCICIO 2027 correspondiente a los tributos de vencimiento periódico y notificación colectiva gestionados por el Ayuntamiento de Moncofa. Exp. 7500/2026</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:16:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/P0mUFLQ1Rk"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:16:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_16_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:16:j_idt104"});});</script><span class="titulo4">ANUNCIO DE DECRETO 2026-5590 DE DELEGACIÓN DE FUNCIONES DE ALCALDÍA EN PRIMER TENIENTE DE ALCALDE LOS DÍAS 09 Y 10 DE DICIEMBRE DE 2026.</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:17:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/dX2sVmwozF"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:17:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_17_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:17:j_idt104"});});</script><span class="titulo4"> ANUNCIO DE DECRETO 2026-5601 DE DELEGACIÓN DE FUNCIONES ESPECIFICAS DE ALCALDÍA EN PRIMER TENIENTE DE ALCALDE 11 DE DICIEMBRE DE 2026.</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:18:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/8YYbiepMv5"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:18:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_18_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:18:j_idt104"});});</script><span class="titulo4"> ANUNCIO DE DECRETO 2026-5611 DE 15-12-2026 DE AVOCACIÓN DE COMPETENCIAS DESDE 20-12-2026 A  07-01-2027 (ambos incluidos).</span>
+											<br /><br /><span class="titulo3">AJUNTAMENT D'ORPESA/OROPESA DEL MAR</span>
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:19:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/ZsUVaA5Jzt"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:19:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_19_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:19:j_idt104"});});</script><span class="titulo4"> EXTRACTO DE LA CONVOCATORIA DE LAS SUBVENCIONES PARA EL FOMENTO DE ACTIVIDADES REALIZADAS POR ENTIDADES DEPORTIVAS EN 2026</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:20:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/8ahksomLVb"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:20:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_20_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:20:j_idt104"});});</script><span class="titulo4"> EXTRACTO DE LA CONVOCATORIA DE LAS SUBVENCIONES PARA EL FOMENTO DE ACTIVIDADES QUE REALICEN LOS DEPORTISTAS LOCALES 2025 Y 2026</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:21:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/RqNHK6onyE"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:21:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_21_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:21:j_idt104"});});</script><span class="titulo4"> EXTRACTO DE LA CONVOCATORIA DE LAS SUBVENCIONES PARA EL FOMENTO DE SUBVENCIONES A ENTIDADES DEPORTIVAS QUE HAYAN REALIZADO ACTIVIDADES DEPOTIVAS PUNTUALES (EVENTOS DEPORTIVOS) EN EL AÑO 2025.</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:22:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/fIOrrwJdI9"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:22:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_22_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:22:j_idt104"});});</script><span class="titulo4">OFERTA DE EMPLEO PÚBLICO (OEP) AÑO 2026</span>
+											<br /><br /><span class="titulo3">AJUNTAMENT DE VILAFAMÉS</span>
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:23:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/cJX9wxMLcg"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:23:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_23_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:23:j_idt104"});});</script><span class="titulo4">Anunci d'aprovació definitiva crèdit extraordinari núm. 2</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:24:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/T5zQph3Kj6"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:24:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_24_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:24:j_idt104"});});</script><span class="titulo4">Anunci d'aprovació definitiva del suplement de crèdit núm. 2</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:25:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/bohOEUJypn"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:25:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_25_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:25:j_idt104"});});</script><span class="titulo4">Anunci d'aprovació definitiva del suplement de crèdit núm. 3</span>
+											<br /><br /><span class="titulo3">AJUNTAMENT DE VILLAMALUR</span>
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:26:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/fB4prQdJWa"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:26:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_26_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:26:j_idt104"});});</script><span class="titulo4">Aprobación inicial del Presupuesto General, Bases de Ejecución y plantilla de personal para el ejercicio 2027.</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:27:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/DmvdgCKsab"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:27:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_1_j_idt99_27_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:1:j_idt99:27:j_idt104"});});</script><span class="titulo4">Aprobación inicial del expediente de modificación de créditos MC n.º 10/SC-CE, mediante créditos extraordinarios y suplementos de crédito financiados con remanente de tesorería para gastos generales.</span>
+											<br />
+										<br /><span class="titulo2">Consorcis / Consorcios</span>
+										<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:2:j_idt99:0:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/MUub2DgPzE"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:2:j_idt99:0:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_2_j_idt99_0_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:2:j_idt99:0:j_idt104"});});</script><span class="titulo4">Anuncio Presupuesto, plantilla y RPT 2027 Consorcio C3V1</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:2:j_idt99:1:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/IDrZjXWNZ2"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:2:j_idt99:1:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_2_j_idt99_1_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:2:j_idt99:1:j_idt104"});});</script><span class="titulo4">CONSORCIO PROVINCIAL DE BOMBEROS DE CASTELLÓN. Aprobación definitiva de la plantilla, relación de puestos de trabajo y catálogo de puestos para el ejercicio 2027.</span>
+											<br />
+									   		<br /><br /><span id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:2:j_idt99:2:j_idt104" class="ui-linkbutton linkDownloadFileCurrentAnuncioIcon ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only"><a href="https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/SCAREX4Pjm"><span class="ui-button-icon-left ui-icon ui-c pi pi-file-pdf pi-1_7x"></span><span class="ui-button-text ui-c">ui-button</span></a></span><script id="busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:2:j_idt99:2:j_idt104_s" type="text/javascript">$(function(){PrimeFaces.cw("LinkButton","widget_busquedaBoletinesForm_j_idt93_0_j_idt94_j_idt96_2_j_idt99_2_j_idt104",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94:j_idt96:2:j_idt99:2:j_idt104"});});</script><span class="titulo4">EDICTO APROBACIÓN DEFINITIVA PRESUPUESTO 2027</span>
+											<br />
+										<br /></div><input id="busquedaBoletinesForm:j_idt93:0:j_idt94_active" name="busquedaBoletinesForm:j_idt93:0:j_idt94_active" type="hidden" autocomplete="off" value="0" /></div><script id="busquedaBoletinesForm:j_idt93:0:j_idt94_s" type="text/javascript">$(function(){PrimeFaces.cw("AccordionPanel","widget_busquedaBoletinesForm_j_idt93_0_j_idt94",{id:"busquedaBoletinesForm:j_idt93:0:j_idt94"});});</script></div><input type="hidden" name="javax.faces.ViewState" id="j_id1:javax.faces.ViewState:4" value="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" autocomplete="off" />
+</form></div></div></div><div id="cierrePie" class="ui-outputpanel ui-widget">
+			<div class="mascara">
+			</div>
+			<div class="logo"><img id="j_idt110" src="/PortalBOP/javax.faces.resource/img/logoNegativo.png.xhtml?ln=1.3.2" alt="" ismap="false" />
+			</div></div>
+		
+		<div id="footer">
+			<div class="footerInferior">
+				<div class="redes">
+		<ul>
+			<li>
+				<a class="facebook" target="_blank" href="https://www.facebook.com/dipcas"></a>
+			</li>
+			<li>
+				<a class="twitter" target="_blank" href="https://twitter.com/#!/dipcas"></a>
+			</li>
+			<li>
+				<a class="youtube" target="_blank" href="https://www.youtube.com/user/prensadipcas"></a>
+			</li>
+			<li>
+				<a class="flickr" target="_blank" href="https://www.flickr.com/photos/diputacion/"></a>
+			</li>
+		</ul>
+				</div>
+				<div class="menuPie">
+			<ul>
+                 <li>
+                     <a href="http://www.dipcas.es/es/contacto.html">Contacto
+					</a>
+                 </li>
+                 <li>
+                     <a href="http://www.dipcas.es/es/aviso-legal.html">Aviso Legal                           
+					</a>
+                 </li>
+                 <li>
+                     <a href="http://www.dipcas.es/es/accesibilidad.html">Accesibilidad
+					</a>
+                 </li>
+                 <li>
+                     <a href="http://www.dipcas.es/es/buzon-de-sugerencias.html">Buzón de sugerencias                           
+					</a>
+                 </li>
+                 <li>
+                     <a href="http://www.dipcas.es/es/mapa-web.html">Mapa web
+					</a>
+                 </li>
+                 <li>
+                     <a href="https://intranet.dipcas.es/">Intranet  
+					</a>
+                 </li>
+			</ul>
+				</div>
+			</div>
+		</div><div id="j_idt129" class="ui-confirm-dialog ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container"><div class="ui-dialog-titlebar ui-widget-header ui-helper-clearfix ui-corner-top"><span id="j_idt129_title" class="ui-dialog-title"></span></div><div class="ui-dialog-content ui-widget-content" id="j_idt129_content"><span class="ui-icon ui-confirm-dialog-severity"></span><span class="ui-confirm-dialog-message"></span></div><div class="ui-dialog-buttonpane ui-dialog-footer ui-widget-content ui-helper-clearfix">
+			<div class="buttons">
+				<div class="buttonsContent"><button id="j_idt131" name="j_idt131" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only button left ui-confirmdialog-yes" onclick="PrimeFaces.ab({s:&quot;j_idt131&quot;});return false;" type="submit"><span class="ui-button-text ui-c">Aceptar</span></button><script id="j_idt131_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_j_idt131",{id:"j_idt131"});});</script><button id="j_idt132" name="j_idt132" class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only button left ui-confirmdialog-no" onclick="PrimeFaces.ab({s:&quot;j_idt132&quot;});return false;" type="submit"><span class="ui-button-text ui-c">Cancelar</span></button><script id="j_idt132_s" type="text/javascript">$(function(){PrimeFaces.cw("CommandButton","widget_j_idt132",{id:"j_idt132"});});</script>
+				</div>
+			</div></div></div><script id="j_idt129_s" type="text/javascript">$(function(){PrimeFaces.cw("ConfirmDialog","widget_j_idt129",{id:"j_idt129",global:true});});</script><div id="j_idt135"></div><script id="j_idt135_s" type="text/javascript">$(function(){PrimeFaces.cw("AjaxStatus","widget_j_idt135",{id:"j_idt135",delay:0,start:function(){mostarDialogoCargando()},error:function(){ajaxErrorHanler(event)},success:function(){ocultarDialogoCargando()}});});</script><div id="loadingDialog" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container"><div class="ui-dialog-content ui-widget-content" id="loadingDialog_content"><img id="j_idt136" src="/PortalBOP/javax.faces.resource/img/loading.gif.xhtml?ln=framework-1.1.4" alt="" ismap="false" />
+		    
+		    <div>Cargando...
+		    </div></div></div><script id="loadingDialog_s" type="text/javascript">$(function(){PrimeFaces.cw("Dialog","loadingDialog",{id:"loadingDialog",draggable:false,resizable:false,modal:true});});</script></body>
+</html>
