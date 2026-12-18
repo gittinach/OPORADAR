@@ -1,0 +1,481 @@
+{
+ "hue GET": "{\"success\":false}\n\n\n\n\n\n\n",
+ "diag BOP Huelva": [
+  6,
+  [
+   "Ayuntamiento de Hinojos",
+   "Aprobación de la Bases de la convocatoria para la contratación de una plaza de Adjunto Técnico Coordinador de ",
+   "bope/anuncios/Anuncio_380108_BOP-202_2026.pdf"
+  ],
+  [
+   "Mancomunidad de Islantilla",
+   "Aprobación de las Bases de la convocatoria para la selección mediante el sistema de concurso-oposición de un e",
+   "bope/anuncios/Anuncio_380213_BOP-202_2026.pdf"
+  ],
+  [
+   "Mancomunidad de Islantilla",
+   "Aprobación de la Oferta de Empleo Público del ejercicio 2026",
+   "bope/anuncios/Anuncio_380157_BOP-202_2026.pdf"
+  ]
+ ],
+ "orgs BOP Huelva": [
+  "Ayuntamiento de Bollullos Par del Condado",
+  "Ayuntamiento de Cumbres de San Bartolomé",
+  "Ayuntamiento de Hinojos",
+  "Ayuntamiento de Zufre",
+  "Mancomunidad de Islantilla"
+ ],
+ "BOP Huelva": {
+  "cuenta": {
+   "fichas": 13,
+   "con_bases": 13,
+   "tasa": 0,
+   "sin_tasa": 6,
+   "fallos": 0,
+   "motivos": {}
+  },
+  "fichas": [
+   {
+    "organismo": "Ayuntamiento de Hinojos (Huelva)",
+    "bases": "https://s2.diphuelva.es/portalweb/bope/anuncios/Anuncio_380108_BOP-202_2026.pdf",
+    "titulo": "Aprobación de la Bases de la convocatoria para la contratación de una plaza de Adjunto Técnico Coordinador de Deporte y seis plazas de Peón de Servicios Múltiples incluidas en la OEP 2025",
+    "inicio": "ANUNCIO\nSUMARIO\nJOAQUINA DEL VALLE ORTEGA DIAZ (1 de 1)\nResolución de Alcaldía n.º 2026/0939, de fecha 03/10/2026, del Ayuntamiento de Hinojos,\nAlcaldesa-Presidenta por la que se aprueban las bases y la convocatoria de la Oferta de Empleo Público de\n2025, para la contratación de una (1) plaza denomi",
+    "puestos": [
+     "Adjunto/a Técnico/a Coordinador/a de Deporte",
+     "Peón/a de Servicios Múltiples"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@2"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Higuera de la Sierra (Huelva)",
+    "bases": "https://s2.diphuelva.es/portalweb/bope/anuncios/Anuncio_384779_BOP-222_2026.pdf",
+    "titulo": "Aprobación de las Bases de la convocatoria para la selección como funcionario de carrera de una plaza de Auxiliar Administrativo",
+    "inicio": "Ayuntamiento de Higuera de la Sierra\nANUNCIO\nMario Domínguez Sánchez (1 de 1)\nSUMARIO\nAlcalde-Presidente Resolución de Alcaldía n.º 2026-0959, de fecha 3 de noviembre de 2026, del\nAyuntamiento de Higuera de la Sierra por la que se aprueban las bases y la convocatoria\nFecha Firma: 04/11/2026 para cub",
+    "puestos": [
+     "Auxiliar Administrativo/a"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@2"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Almonaster la Real (Huelva)",
+    "bases": "https://s2.diphuelva.es/portalweb/bope/anuncios/Anuncio_380705_BOP-205_2026.pdf",
+    "titulo": "Aprobaron de las Bases de la convocatoria para cubrir una plaza de Fontanero, Sepulturero y Servicios Múltiples por promoción interna mediante concurso",
+    "inicio": "Expediente: 1564/2026\nProcedimiento: Selecciones de Personal y Provisiones de Puestos\nANUNCIO\nJACINTO JOSE VÁZQUEZ LOPEZ (1 de 1)\nHabiéndose aprobado por Resolución de Alcaldía n.º 1806 de fecha 07/10/2026, se\naprobaron las bases y la convocatoria para cubrir la plaza de Fontanero, Sepulturero y\nAlc",
+    "puestos": [
+     "Fontanero/a, Sepulturero/a y Servicios Múltiples"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@2"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Almonaster la Real (Huelva)",
+    "bases": "https://s2.diphuelva.es/portalweb/bope/anuncios/Anuncio_380700_BOP-205_2026.pdf",
+    "titulo": "Aprobación de las Bases de la convocatoria para cubrir una plaza de Técnico de Taller de Automoción y Mantenimiento Conductor por promoción interna mediante concurso",
+    "inicio": "Expediente: 1563/2026\nProcedimiento: Selecciones de Personal y Provisiones de Puestos\nANUNCIO\nJACINTO JOSE VÁZQUEZ LOPEZ (1 de 1)\nHabiéndose aprobado por Resolución de Alcaldía n.º 1805 de fecha 07/10/2026, se\naprobaron las bases y la convocatoria para cubrir la plaza de Técnico de Taller de\nAlcalde",
+    "puestos": [
+     "Técnico/a de Taller de Automoción y Mantenimiento conductor/a"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@2"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Almonaster la Real (Huelva)",
+    "bases": "https://s2.diphuelva.es/portalweb/bope/anuncios/Anuncio_381433_BOP-208_2026.pdf",
+    "titulo": "Aprobación de las Bases de la convocatoria para cubrir por promoción interna una plaza de Técnico en Instalaciones Eléctricas y Automáticas Conductor mediante concurso",
+    "inicio": "Expediente: 1562/2026\nProcedimiento: Selecciones de Personal y Provisiones de Puestos\nANUNCIO\nJACINTO JOSE VÁZQUEZ LOPEZ (1 de 1) Habiéndose aprobado por Resolución de Alcaldía n.º 1812 de fecha\n07/10/2026, se aprobaron las bases y la convocatoria para cubrir la plaza de\nAlcalde-Presidente\nTécnico e",
+    "puestos": [
+     "Técnico/a en Electricidad y Automatismos Conductor/a"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@2"
+    }
+   },
+   {
+    "organismo": "Mancomunidad Islantilla (Huelva)",
+    "bases": "https://s2.diphuelva.es/portalweb/bope/anuncios/Anuncio_380787_BOP-205_2026.pdf",
+    "titulo": "Aprobación de las Bases de la convocatoria para cubrir una plaza de Ordenanza/Auxilio Administrativo mediante sistema de concurso-oposición",
+    "inicio": "Ref.: COP/jrf/Departamento de Personal\nExpte: 943/2026\nProcedimiento: Selecciones de personal y provisiones de puestos.\nAsunto: Anuncio BOP: Bases en régimen laboral fijo de Ordenanza / Auxilio Administrativo.\nANUNCIO\nFRANCISCO ZAMUDIO MEDERO (1 de 1)\nPor Resolución de la Presidencia n.º 2026-0806 d",
+    "puestos": [
+     "Ordenanza/Auxiliar Administrativo"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Mancomunidad Islantilla (Huelva)",
+    "bases": "https://s2.diphuelva.es/portalweb/bope/anuncios/Anuncio_385860_BOP-227_2026.pdf",
+    "titulo": "Aprobación de las Bases de la convocatoria para la selección de un funcionario para el desarrollo de las funciones de la Jefatura de la Unidad Administrativa",
+    "inicio": "Ref.: MALS/lcr/Secretaría-Intervención\nExpte: 944/2026\nProcedimiento: Selecciones de personal y provisiones de puestos.\nAsunto: Bases, en régimen funcionarial, de 1 Jefatura de Unidad Administrativa.\nANUNCIO\nPor Resolución de la Presidencia n.º 2026-0879 de fecha 11 de noviembre de 2026,\nFRANCISCO Z",
+    "puestos": [
+     "Jefatura de Unidad Administrativa"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Mancomunidad Islantilla (Huelva)",
+    "bases": "https://s2.diphuelva.es/portalweb/bope/anuncios/Anuncio_385972_BOP-228_2026.pdf",
+    "titulo": "Anulación de las Bases y aprobación de las nuevas Bases de la convocatoria para la selección de un Técnico Superior de Música",
+    "inicio": "Ref.: MALS/lcr/Secretaría-Intervención\nExpte: 938/2026\nProcedimiento: Selecciones de personal y provisiones de puestos.\nAsunto: Anuncio BOP: Bases corregidas, en régimen laboral fijo, de 1 Técnico/a Superior de\nMúsica.\nANUNCIO\nFRANCISCO ZAMUDIO MEDERO (1 de 1) Por Resolución de la Presidencia n.º 20",
+    "puestos": [
+     "Técnico/a Superior de Música."
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@2"
+    }
+   },
+   {
+    "organismo": "Mancomunidad de Islantilla (Huelva)",
+    "bases": "https://s2.diphuelva.es/portalweb/bope/anuncios/Anuncio_385862_BOP-227_2026.pdf",
+    "titulo": "Aprobación de las Bases de la convocatoria para la selección de un empleado laboral fijo para el puesto de Limpiador de Edificios Públicos",
+    "inicio": "Ref.: MALS/lcr/Secretaría-Intervención\nExpte: 941/2026\nProcedimiento: Selecciones de personal y provisiones de puestos.\nAsunto: Anuncio BOP: Bases corregidas, en régimen laboral fijo, de 1 Limpiador/a de Edificios\nPúblicos.\nANUNCIO\nFRANCISCO ZAMUDIO MEDERO (1 de 1) Por Resolución de la Presidencia n",
+    "puestos": [
+     "Limpiador/a de Edificios Públicos"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Mancomunidad de Islantilla (Huelva)",
+    "bases": "https://s2.diphuelva.es/portalweb/bope/anuncios/Anuncio_380213_BOP-202_2026.pdf",
+    "titulo": "Aprobación de las Bases de la convocatoria para la selección mediante el sistema de concurso-oposición de un empleado laboral fijo discontinuo en plaza de Técnico Especialista (Dirección Festival de C",
+    "inicio": "Ref.: COP/jrf/Departamento de Personal\nExpte: 936/2026\nProcedimiento: Selecciones de personal y provisiones de puestos.\nAsunto: Anuncio BOP: Bases en régimen laboral fijo discontinuo de 1 Técnico/a Especialista\n(Dirección Festival de Cine).\nANUNCIO\nFRANCISCO ZAMUDIO MEDERO (1 de 1)\nPor Resolución de",
+    "puestos": [
+     "Técnico/a Especialista (Dirección Festival de Cine)"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Mancomunidad de Islantilla (Huelva)",
+    "bases": "https://s2.diphuelva.es/portalweb/bope/anuncios/Anuncio_380214_BOP-203_2026.pdf",
+    "titulo": "Aprobación de las Bases de la convocatoria para cubrir mediante el sistema de concurso-oposición una plaza de Coordinador de Mantenimiento y Obras",
+    "inicio": "Ref.: COP/jrf/Departamento de Personal\nExpte: 937/2026\nProcedimiento: Selecciones de personal y provisiones de puestos.\nAsunto: Anuncio BOP: Bases en régimen laboral fijo de 1 Coordinador/a de Mantenimiento y\nObras.\nANUNCIO\nFRANCISCO ZAMUDIO MEDERO (1 de 1)\nPor Resolución de la Presidencia n.º 2026-",
+    "puestos": [
+     "Auxiliares Administrativos/as",
+     "Coordinador/a de Mantenimiento y Obras"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Mancomunidad de Islantilla (Huelva)",
+    "bases": "https://s2.diphuelva.es/portalweb/bope/anuncios/Anuncio_380211_BOP-203_2026.pdf",
+    "titulo": "Aprobación de las Bases de la convocatoria para cubrir mediante el sistema de concurso-oposición cuatro plazas de Auxiliar Administrativo",
+    "inicio": "Ref.: COP/jrf/Departamento de Personal\nExpte: 939/2026\nProcedimiento: Selecciones de personal y provisiones de puestos.\nAsunto: Anuncio BOP: Bases en régimen funcionarial de 4 Auxiliares Administrativos/as.\nANUNCIO\nFRANCISCO ZAMUDIO MEDERO (1 de 1)\nPor Resolución de la Presidencia n.º 2026-0799 de f",
+    "puestos": [
+     "Auxiliares Administrativos/as",
+     "Coordinador/a de Mantenimiento y Obras"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Mancomunidad de Islantilla (Huelva)",
+    "bases": "https://s2.diphuelva.es/portalweb/bope/anuncios/Anuncio_380800_BOP-205_2026.pdf",
+    "titulo": "Aprobación de las Bases de la convocatoria para cubrir una plaza de Auxiliar Administrativo de Registro y Atención al Público mediante sistema de concurso-oposición",
+    "inicio": "Ref.: COP/jrf/Departamento de Personal\nExpte: 940/2026\nProcedimiento: Selecciones de personal y provisiones de puestos.\nAsunto: Anuncio BOP: Bases en régimen funcionarial de 1 Auxiliar Administrativo/a de\nRegistro y Atención al Público.\nANUNCIO\nFRANCISCO ZAMUDIO MEDERO (1 de 1)\nPor Resolución de la ",
+    "puestos": [
+     "Auxiliar Administrativo/a de Registro y Atención al Público",
+     "Oficial de Primera de Mantenimiento"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Aracena (Huelva)",
+    "bases": "https://s2.diphuelva.es/portalweb/bope/anuncios/Anuncio_370570_BOP-165_2026.pdf",
+    "titulo": "Aprobación de las Bases para la selección de varias plazas de personal funcionario correspondientes a la Oferta de Empleo Público de 2024",
+    "inicio": "Expediente n.º: 2067/2024.\nAnuncio.\nProcedimiento: Selección de personal y provisión de puestos.\nAsunto: Otras Convocatorias - Convocatoria provisión varias plazas funcionarios OEP\n2024.\nManuel Guerra González (1 de 1)\nAlcalde\nDON MANUEL GUERRA GONZÁLEZ, ALCALDE PRESIDENTE DEL EXCMO.\nAYUNTAMIENTO DE",
+    "puestos": [
+     "Administrativo/a Intervención Tesorería",
+     "Administrativo/a Personal",
+     "Arquitecto/a Técnico/a"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   }
+  ]
+ },
+ "vigilante BOP Huelva": {
+  "estado": "ok",
+  "detalle": "2026-12-18: 18 anuncios"
+ },
+ "diag BOP Valencia": [
+  0
+ ],
+ "orgs BOP Valencia": [],
+ "BOP Valencia": {
+  "cuenta": {
+   "fichas": 17,
+   "con_bases": 0,
+   "tasa": 0,
+   "sin_tasa": 0,
+   "fallos": 0,
+   "motivos": {
+    "boletín del día sin leer": [
+     "Ayuntamiento de Benifaió (Valencia/València) | 2026-11-20 | ['Auxiliar administrativo/a'] | []",
+     "Ayuntamiento de Rafelguaraf (Valencia/València) | 2026-11-23 | ['Agente de Policia Local'] | []",
+     "Ayuntamiento de San Antonio de Benagéber (Valencia/València) | 2026-10-30 | ['Técnico/a de Gestión de Recursos Humanos'] | []",
+     "Ayuntamiento de Sagunt/Sagunto (Valencia/València) | 2026-10-22 | ['Técnico/a Superior de Mantenimiento'] | []",
+     "Ayuntamiento de Alzira (Valencia/València) | 2026-11-05 | ['Oficial/a Primera Obrero/a', 'Trabajador/a Social'] | []",
+     "Ayuntamiento de Manises (Valencia/València) | 2026-10-30 | ['Técnico/a medio de Gestión Cultural'] | []",
+     "Ayuntamiento de Oliva (Valencia/València) | 2026-11-09 | ['Ingeniero/a Técnico/a de Medio Ambiente'] | []",
+     "Ayuntamiento de Bocairent (Valencia/València) | 2026-11-05 | ['Auxiliar administrativo/a'] | []",
+     "Ayuntamiento de Potries (Valencia/València) | 2026-12-01 | ['Operario/a de limpieza viaria y recogida residuos'] | []",
+     "Ayuntamiento de Sagunt/Sagunto (Valencia/València) | 2026-09-07 | ['Técnico/a en Prevención de Riesgos Laborales'] | []",
+     "Ayuntamiento de València (Valencia/València) | 2026-04-30 | ['Técnico/a Auditor/a'] | []",
+     "Ayuntamiento de Foios (Valencia/València) | 2026-10-28 | ['Agente de policía local'] | []",
+     "Ayuntamiento de Alzira (Valencia/València) | 2026-11-11 | ['Director/a de Biblioteca Municipal'] | []",
+     "Ayuntamiento de Bétera (Valencia/València) | 2026-10-15 | ['Coordinador/a de Deportes'] | []",
+     "Ayuntamiento de Bétera (Valencia/València) | 2026-10-15 | ['Psicólogo/a'] | []",
+     "Ayuntamiento de Manises (Valencia/València) | 2026-07-16 | ['Técnico/a de conservación y restauración de bienes culturales'] | []",
+     "Ayuntamiento de Sedaví (Valencia/València) | 2026-12-10 | ['Conductor/a Notificador/a'] | []"
+    ]
+   }
+  },
+  "fichas": []
+ },
+ "vigilante BOP Valencia": {
+  "estado": "fallo",
+  "detalle": "2026-12-18: TimeoutError('Page.wait_for_function: Timeout 25000ms exceeded.')"
+ },
+ "diag BOP Castellón": [
+  34,
+  [
+   "AJUNTAMENT D'ALCALÀ DE XIVERT",
+   "Bases funcionamiento y selección rey/reina de carnaval 2027",
+   "/PortalBOP/api/descargarAnuncio/es/HMJB8ipgvg"
+  ],
+  [
+   "AJUNTAMENT DE CULLA",
+   "Bases y la convocatoria para cubrir la plaza de informador turístico de este Ayuntamiento, mediante sistema de",
+   "/PortalBOP/api/descargarAnuncio/es/WC7wWQOuu8"
+  ],
+  [
+   "PATRONAT MUNICIPAL DE FESTES",
+   "APROBACIÓN BASES AUTORIZACIÓN DEMANIAL, EN RÉGIMEN DE CONCURRENCIA INSTALACIÓN DE SILLAS CON MOTIVO DE LOS DES",
+   "/PortalBOP/api/descargarAnuncio/es/RURze5REJy"
+  ],
+  [
+   "AJUNTAMENT DE VALL D'ALBA",
+   "aprobación bases y convocatoria de pruebas selectivas plaza de Auxiliar de Admon General",
+   "/PortalBOP/api/descargarAnuncio/es/Mf6bFK5KNH"
+  ],
+  [
+   "AJUNTAMENT DE VILA-REAL",
+   "PROCESO SELECTIVO ESTABILIZACIÓN 14E/2022 DOS PLAZAS DE TÉCNICO/A AUXILIAR DE ADMINISTRACIÓN ESPECIAL DEPORTES",
+   "/PortalBOP/api/descargarAnuncio/es/Zr1UTMOBg9"
+  ]
+ ],
+ "orgs BOP Castellón": [
+  "AJUNTAMENT D'ALCALÀ DE XIVERT",
+  "AJUNTAMENT D'ARGELITA",
+  "AJUNTAMENT D'ORPESA/OROPESA DEL MAR",
+  "AJUNTAMENT DE BENICARLÓ",
+  "AJUNTAMENT DE BORRIOL",
+  "AJUNTAMENT DE CABANES",
+  "AJUNTAMENT DE CASTELLÓ DE LA PLANA",
+  "AJUNTAMENT DE CHÓVAR",
+  "AJUNTAMENT DE CULLA",
+  "AJUNTAMENT DE L'ALCORA",
+  "AJUNTAMENT DE LA TORRE D'EN BESORA",
+  "AJUNTAMENT DE LA VALL D'UIXÓ",
+  "AJUNTAMENT DE LES COVES DE VINROMÀ",
+  "AJUNTAMENT DE MONCOFA",
+  "AJUNTAMENT DE NULES",
+  "AJUNTAMENT DE VALL D'ALBA",
+  "AJUNTAMENT DE VILA-REAL",
+  "AJUNTAMENT DE XILXES/CHILCHES",
+  "AYUNTAMIENTO ALQUERÍAS DEL NIÑO PERDIDO",
+  "AYUNTAMIENTO DE BENICÀSSIM, AJUNTAMENT DE BENICÀSSIM/ BENICASIM",
+  "Diputación Provincial de Castellón",
+  "PATRONAT D'ESPORTS DE CASTELLÓ",
+  "PATRONAT MUNICIPAL DE FESTES"
+ ],
+ "BOP Castellón": {
+  "cuenta": {
+   "fichas": 10,
+   "con_bases": 7,
+   "tasa": 5,
+   "sin_tasa": 1,
+   "fallos": 0,
+   "motivos": {
+    "boletín del día sin leer": [
+     "Ayuntamiento de Moncofa (Castellón/Castelló) | 2026-07-25 | ['Auxiliar administrativo/a'] | []",
+     "Consorcio de Bomberos de Castellón (Castellón/Castelló) | 2026-08-29 | ['Técnico/a Medio de Gestión Económico-Presupuestaria'] | []"
+    ],
+    "sin un anuncio claro que nombre el puesto": [
+     "Ayuntamiento de Soneja (Castellón/Castelló) | 2026-10-24 | ['Gerocultor/a'] | ['Anuncio emplazamiento titulares terrenos forestales y agrícolas afecta', 'Bases proceso selección gerocultor/a y constitución bolsa de trabajo']"
+    ]
+   }
+  },
+  "fichas": [
+   {
+    "organismo": "Ayuntamiento de Vall d'Alba (Castellón/Castelló)",
+    "bases": "https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/Mf6bFK5KNH",
+    "titulo": "aprobación bases y convocatoria de pruebas selectivas plaza de Auxiliar de Admon General",
+    "inicio": "Número 133 - 3 de noviembre de 2026\nADMINISTRACIÓ LOCAL / ADMINISTRACIÓN LOCAL\nAjuntaments / Ayuntamientos\n04607-2026\nVALL D'ALBA\nANUNCIO\nPor Resolución del Concejal Delegado de Personal núm. 563, de 19 de octubre del 2026, del\nAyuntamiento de Vall d’Alba, se han aprobado las bases y la convocatoria",
+    "puestos": [
+     "auxiliar administrativo/a"
+    ],
+    "tasa": {
+     "valor": 60.0,
+     "confianza": "verificado",
+     "cita": "Derechos de examen\nLa tasa por participación en procesos selectivos, conforme a la ordenanza fiscal vigente, asciende\npara el subgrupo C2 a 60,00 euros",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Betxí (Castellón/Castelló)",
+    "bases": "https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/epzaNg0fpC",
+    "titulo": "Bases reguladoras de las pruebas selectivas para la provisión en propiedad de una plaza de ordenanza conserje",
+    "inicio": "Número 134 - 5 de noviembre de 2026\nADMINISTRACIÓ LOCAL / ADMINISTRACIÓN LOCAL\nAjuntaments / Ayuntamientos\n04629-2026\nBETXÍ\nPor acuerdo de Junta de Gobierno Local de fecha 22 de octubre de 2026, se aprobaron las Ba-\nses reguladoras de las pruebas selectivas para la provisión en propiedad de una plaz",
+    "puestos": [
+     "Ordenanza-Conserje"
+    ],
+    "tasa": {
+     "valor": 20.0,
+     "confianza": "verificado",
+     "cita": "derechos de examen, que se fijan en 20 euros",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Benicarló (Castellón/Castelló)",
+    "bases": "https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/fjSJZbI22D",
+    "titulo": "Anuncio aprobación bases y convocatoria de 1 plaza de Arquitecto-a (Oposición)",
+    "inicio": "Número 141 - 21 de noviembre de 2026\nADMINISTRACIÓ LOCAL / ADMINISTRACIÓN LOCAL\nAjuntaments / Ayuntamientos\n05109-2026-U\nBENICARLÓ\nANUNCIO PROCESO SELECTIVO ARQUITECTO-A\nLa Junta de Gobierno Local núm. 14/2026, que ha tenido lugar con carácter extraordinario y urgente\nen primera convocatoria el día ",
+    "puestos": [
+     "Arquitecto/a"
+    ],
+    "tasa": {
+     "valor": 38.0,
+     "confianza": "verificado",
+     "cita": "Derechos de examen\nEl importe por participar en el proceso selectivo es de 38 €",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Castelló de la Plana (Castellón/Castelló)",
+    "bases": "https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/MLl0VHpEzl",
+    "titulo": "Anuncio bases celador/a colegio ractificadas",
+    "inicio": "Número 136 - 10 de noviembre de 2026\nADMINISTRACIÓ LOCAL / ADMINISTRACIÓN LOCAL\nAjuntaments / Ayuntamientos\n04946-2026-U\nCASTELLÓ DE LA PLANA / CASTELLÓN DE LA PLANA\nANUNCIO:\nPor la Junta de Gobierno Local, en sesión ordinaria de fecha 5 de noviembre de 2026, se ha\nacordado:\nPrimero. Modificar la ba",
+    "puestos": [
+     "Celador/a de colegio"
+    ],
+    "tasa": {
+     "valor": 8.5,
+     "confianza": "verificado",
+     "cita": "derechos de examen se fijan en ocho euros y cincuenta céntimos de euro (8,50 €",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Cabanes (Castellón/Castelló)",
+    "bases": "https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/etJVC4jnFO",
+    "titulo": "ANUNCIO PROCESO SELECTIVO CONCURSO OPOSICION PARA PROVEER PUESTO VACANTES DE 2 AUXILIARES ADMINISTRATIVOS/AS",
+    "inicio": "Número 146 - 3 de diciembre de 2026\nADMINISTRACIÓ LOCAL / ADMINISTRACIÓN LOCAL\nAjuntaments / Ayuntamientos\n05358-2026-U\nCABANES\nExp.: 3214/26\nPor la Junta de Gobierno Local, con fecha 30 de noviembre de 2026, se han aprobado las ba-\nses reguladoras propuestas por la mesa de negociación de fecha 18 d",
+    "puestos": [
+     "Auxiliar Administrativo/a"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:bases_sin_tasa@2"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Borriana/Burriana (Castellón/Castelló)",
+    "bases": "https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/fecUn8PvkS",
+    "titulo": "Anuncio bases de selección en propiedad de dos plazas de monitor/a del Centro Taller",
+    "inicio": "Número 132 - 31 de octubre de 2026\nADMINISTRACIÓ LOCAL / ADMINISTRACIÓN LOCAL\nAjuntaments / Ayuntamientos\n04559-2026\nBORRIANA/BURRIANA\nANUNCIO\nEsta Alcaldía Presidencia, en fecha 6 de octubre de 2026, adoptó Resolución n.º 3947/2026,\npor la que se aprueban las siguientes bases:\nBASES PARA LA PROVISI",
+    "puestos": [
+     "Monitor/a de centro taller"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Peníscola/Peñíscola (Castellón/Castelló)",
+    "bases": "https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/9ovfgQyxzw",
+    "titulo": "Bases y convocatoria para proveer en propiedad siete plazas de Agente de Policía Local, 4 por turno libre, por el sistema de oposición libre y 3 por movilidad, por el sistema de concurso.",
+    "inicio": "Número 128 - 22 de octubre de 2026\nADMINISTRACIÓ LOCAL / ADMINISTRACIÓN LOCAL\nAjuntaments / Ayuntamientos\n04555-2026-U\nPENÍSCOLA/PEÑÍSCOLA\nANUNCIO\nEL ALCALDE-PRESIDENTE DEL AYUNTAMIENTO DE PEÑÍSCOLA (CASTELLÓN)\nHACE SABER: Que la Junta de Gobierno Local de este Ayuntamiento, en sesión de fecha 24 de",
+    "puestos": [
+     "Agentes de Policía Local"
+    ],
+    "tasa": {
+     "valor": 100.0,
+     "confianza": "verificado",
+     "cita": "tasa por\nderechos de examen, que asciende a la cantidad de 100 euros",
+     "extractor": "bop@1"
+    }
+   }
+  ]
+ },
+ "vigilante BOP Castellón": {
+  "estado": "ok",
+  "detalle": "2026-12-17: 35 anuncios"
+ }
+}
