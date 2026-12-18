@@ -620,5 +620,55 @@ class TestBopToledo(unittest.TestCase):
         self.assertEqual((f["tasa"]["valor"], f["tasa"]["fuente"]), (25.0, "BOP Toledo"))
 
 
+class TestBopGipuzkoaCaceres(unittest.TestCase):
+    DIA_BOG = ('<ul><li class="organismo">\n<a name="88">\nAYUNTAMIENTO DE LEGAZPI\n</a>\n<ul class="anuncios"><li>'
+               '<div class="titulo_anuncio">\nConvocatoria y bases del proceso selectivo para el acceso a una plaza de Oficial/a de '
+               'Mantenimiento.\n</div><div class="enlace_html"><a class="descarga_html" href="../../../../../castell/bog/2026/11/17/c2607411.htm">'
+               'HTML</a></div></li><li><div class="titulo_anuncio">Convocatoria y bases del proceso selectivo para el acceso a tres plazas '
+               'de Pe&oacute;n/a de Cometidos M&uacute;ltiples.</div><div class="enlace_html"><a class="descarga_html" '
+               'href="../../../../../castell/bog/2026/11/17/c2607412.htm">HTML</a></div></li></ul></li></ul>')
+
+    def test_gipuzkoa_unas_bases_por_plaza(self):
+        from motor.fuentes import bases, bop
+        conn, pid, hoy = TestBoletines._registro(self, "Ayuntamiento de Legazpi (Gipuzkoa)", "x", "Oficial/a de Mantenimiento",
+                                                 "«Boletín Oficial de Gipuzkoa» núm. 219, de 17 de noviembre de 2026")
+        conn.execute("INSERT INTO puesto (proceso_id, denominacion, libre) VALUES (?,?,3)", (pid, "Peón/a de Cometidos Múltiples"))
+
+        def get(url):
+            if url.endswith("/2026/11/17/bc261117.htm"):
+                return self.DIA_BOG.encode("iso-8859-15")
+            puesto = "Oficial/a de Mantenimiento" if "c2607411" in url else "Peón/a de Cometidos Múltiples"
+            return f"<p>Bases de {puesto}.</p><p>La tasa es de 20,00 euros.</p>".encode("iso-8859-15")
+        r = bases.enriquecer(conn, bop.gipuzkoa, hoy, get, 0)
+        self.assertEqual((r["con_bases"], r["tasa"]), (1, 1))
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM documento WHERE fuente='BOG'").fetchone()[0], 2)
+
+    def test_caceres_servicio_json(self):
+        import json
+        from motor import exportar
+        from motor.fuentes import bases, bop
+        conn, pid, hoy = TestBoletines._registro(self, "Ayuntamiento de Torrejoncillo (Cáceres)", "x", "Oficial de construcción",
+                                                 "«Boletín Oficial de la Provincia de Cáceres» núm. 220, de 17 de noviembre de 2026")
+        dia = {"data": [
+            {"csv": "BOP-2026-5390", "fechaPublicacion": 1794870000000, "nombreEntidad": "Ayuntamiento de Torrejoncillo",
+             "tituloAnuncio": "BOP-2026-5390 Aprobación inicial Modificación Créditos.", "contenidoHtml": "<p>Créditos.</p>"},
+            {"csv": "BOP-2026-5389", "fechaPublicacion": 1794870000000, "nombreEntidad": "Ayuntamiento de Torrejoncillo",
+             "tituloAnuncio": "BOP-2026-5389 Bases para selección por concurso-oposición 1 plaza de Oficial construcción-laboral fijo.",
+             "contenidoHtml": "<p>Bases.</p><p>Los derechos de examen quedan establecidos en 20,00 euros.</p>"}]}
+        pedidas = []
+
+        def get(url):
+            pedidas.append(url)
+            return json.dumps(dia).encode()
+        r = bases.enriquecer(conn, bop.caceres, hoy, get, 0)
+        self.assertEqual((r["con_bases"], r["tasa"]), (1, 1))
+        self.assertEqual(pedidas, ["https://bop.dip-caceres.es/bop/services/anuncios/fechaPublicacion?fechaPublic=11/17/2026"])
+        f = exportar.ficha(conn, conn.execute("SELECT * FROM proceso").fetchone(), hoy)
+        self.assertEqual((f["tasa"]["valor"], f["bases"]), (20.0, "https://bop.dip-caceres.es/bop/anuncio.html?csv=BOP-2026-5389"))
+        # Un día sin boletín el servicio devuelve otro: no se usa.
+        import datetime
+        self.assertEqual(bop.caceres.anuncios(datetime.date(2026, 11, 15), None, get), [])
+
+
 if __name__ == "__main__":
     unittest.main()
