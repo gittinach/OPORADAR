@@ -23,6 +23,8 @@ queda en `/web/` junto a la actual hasta que se decida sustituirla.
 | `diario.py` | Recolector diario: lee el sumario del BOE (II.B), crea las fichas nuevas, engancha correcciones y ampliaciones a su ficha y anota los descartes. |
 | `exportar.py` | Escribe `data/fichas.json` para la web: cada dato con su confianza, su cita y su documento. |
 | `fuentes/cido.py` | Cataluña: empareja cada ficha con su plaza del CIDO (API abierta de la Diputació de Barcelona) por organismo y por el anuncio de bases que cita el BOE; añade grupo, titulación y fin de plazo con cita, y lee el PDF de las bases para la tasa (o anota que no la mencionan). |
+| `fuentes/bases.py` | Boletines con sumario diario: con el número y la fecha que cita el BOE abre el boletín, busca el anuncio de personal del mismo organismo que nombra el puesto y lo guarda como bases de la ficha; saca la tasa con su cita. Solo dice «las bases no la mencionan» si el texto son las bases completas (no un extracto que remite a la sede electrónica). |
+| `fuentes/bocm.py`, `fuentes/boib.py` | Cómo se lee cada boletín: Madrid (sumario y anuncios en XML) y Baleares (sección II, «Oposiciones y concursos»). Alicante bloquea las descargas automáticas y Valencia no tiene direcciones estables: pendientes. |
 | `web.py` | Genera la web nueva en `web/`: listado con buscador y filtros, y una página estática por ficha (`web/o/<slug>.html`) con la cita de cada dato. Sin dependencias ni JavaScript externo. |
 
 ## Ejecución diaria
