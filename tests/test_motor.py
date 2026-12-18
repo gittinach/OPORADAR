@@ -670,5 +670,140 @@ class TestBopGipuzkoaCaceres(unittest.TestCase):
         self.assertEqual(bop.caceres.anuncios(datetime.date(2026, 11, 15), None, get), [])
 
 
+class TestBopCanarias(unittest.TestCase):
+    """Las Palmas y Santa Cruz de Tenerife: boletín entero en un PDF, recortado con su sumario."""
+
+    SUMARIO = ("                  BOLETÍN OFICIAL DE LA PROVINCIA DE\n                             LAS PALMAS\n"
+               "                                    SUMARIO\nNÚMERO\nREGISTRO                                      PÁGINA\n"
+               "             III. ADMINISTRACIÓN LOCAL\n"
+               "        EXCMO. CABILDO INSULAR DE GRAN CANARIA\n"
+               "2443014 Bases específicas de la convocatoria de 2 plazas de Oficial 1ª de Mantenimiento........      22057\n"
+               "        ILUSTRE AYUNTAMIENTO DE INGENIO\n"
+               " 2452058 Convocatoria del proceso selectivo para cubrir en propiedad 1 plaza de Cuidador/a,\n"
+               "         personal laboral fijo (Grupo OAP) ................................      22058\n"
+               " 2458147 Expediente de Modificación de Créditos número 02/2026..........\n"
+               "\n                 Las inserciones se solicitarán de la Secretaría General Técnica\n")
+
+    def test_sumario(self):
+        from motor.fuentes import bop
+        e = bop.las_palmas.sumario([self.SUMARIO, "   22057        Boletín Oficial de la Provincia de Las Palmas\ntexto", "más"])
+        self.assertEqual([(x["organismo"], x["registro"], x["pagina"]) for x in e],
+                         [("EXCMO. CABILDO INSULAR DE GRAN CANARIA", "2443014", 22057),
+                          ("ILUSTRE AYUNTAMIENTO DE INGENIO", "2452058", 22058)])
+        self.assertTrue(e[1]["titulo"].endswith("personal laboral fijo (Grupo OAP)"))
+
+    def test_paginas(self):
+        p = ["sumario", "   22057        Boletín Oficial de la Provincia de Las Palmas. Número 145\nx",
+             "Boletín Oficial de la Provincia de Las Palmas. Número 145, viernes 4 de diciembre de 2026      22058\ny"]
+        from motor.fuentes import bop
+        self.assertEqual(bop.Canarias.numeros_de_pagina(p), {22057: 1, 22058: 2})
+
+    def test_recorte_marca_al_final(self):
+        a, e, s = {"registro": "2443014", "organismo": "A"}, {"registro": "2452058", "organismo": "B"}, {"registro": "2458147", "organismo": "B"}
+        pags = ["fin del anterior, tasa de 15,00 euros.\n2.443.014\nB\nANUNCIO\nBases de Cuidador. La tasa es de 12,00 euros.", "Firma.\n2.452.058\nOtro anuncio"]
+        from motor.fuentes import bop
+        t = bop.Canarias.recorte(pags, e, a, s)
+        self.assertIn("12,00 euros", t)
+        self.assertNotIn("15,00", t)
+        self.assertNotIn("Otro anuncio", t)
+
+    def test_recorte_marca_al_principio(self):
+        e, s = {"registro": "2311576", "organismo": "A"}, {"registro": "2321938", "organismo": "A"}
+        pags = ["cola del anterior 20 euros\nANUNCIO\n4727 2311576\nBases de Arquitecto.", "sigue\nANUNCIO\n4728 2321938\nBases de Auxiliar"]
+        from motor.fuentes import bop
+        t = bop.Canarias.recorte(pags, e, None, s)
+        self.assertTrue(t.startswith("2311576"))
+        self.assertIn("sigue", t)
+        self.assertNotIn("Auxiliar", t)
+        self.assertNotIn("20 euros", t)
+
+
+class TestBopHuelvaValenciaCastellon(unittest.TestCase):
+    """Huelva (servicio JSON) y las partes sin navegador de Valencia y Castellón."""
+
+    def test_huelva(self):
+        import json
+        from motor.fuentes import bop
+        resp = {"success": True, "fecha_publicacion": "2026-10-20", "TieneAnuncios": True, "Anuncios": [
+            {"id_anuncio": 11471, "fecha_publicacion": "2026-10-20T10:10:10Z", "documento": "Anuncio_380108_BOP-202_2026.pdf",
+             "entidad_anunciante": "Ayuntamiento de Hinojos", "titulo": "Aprobación de la Bases de la convocatoria"}]}
+        pedidas = []
+
+        def get(u):
+            pedidas.append(u)
+            return json.dumps(resp).encode()
+        a = bop.huelva.anuncios(datetime.date(2026, 10, 20), None, get)
+        self.assertIn("tipo=2&fecha=2026-10-20", pedidas[0])
+        self.assertEqual(a, [{"organismo": "Ayuntamiento de Hinojos", "titulo": "Aprobación de la Bases de la convocatoria", "id": "BOPH-11471",
+                              "url": "https://s2.diphuelva.es/portalweb/bope/anuncios/Anuncio_380108_BOP-202_2026.pdf"}])
+        # Si ese día no hubo boletín, el servicio contesta con otro: no vale.
+        self.assertEqual(bop.huelva.anuncios(datetime.date(2026, 10, 18), None, get), [])
+
+    def test_valencia_lista(self):
+        from motor.fuentes import bop_navegador
+        filas = [["Diputación Provincial de Valencia / Gestión de Recursos Humanos y Organización",
+                  "Anuncio sobre la convocatoria de la oposición libre", "Nº registro: 2026/13435Fecha publicación: 30/10/2026Boletín: 209 "],
+                 ["Ayuntamiento de Bétera", "Anuncio de otro día", "Nº registro: 2026/13000Fecha publicación: 29/10/2026Boletín: 208 "],
+                 ["Diputación Provincial de Valencia / Otra", "Repetido", "Nº registro: 2026/13435Fecha publicación: 30/10/2026Boletín: 209 "]]
+        a = bop_navegador.valencia.de_lista(filas, datetime.date(2026, 10, 30))
+        self.assertEqual(a, [{"organismo": "Diputación Provincial de Valencia", "titulo": "Anuncio sobre la convocatoria de la oposición libre",
+                              "id": "BOPV-2026/13435", "url": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/13435&lang=es"}])
+
+    def test_castellon_sumario(self):
+        from motor.fuentes import bop_navegador
+        piezas = [["1", "ADMINISTRACIÓ LOCAL / ADMINISTRACIÓN LOCAL"],
+                  ["2", "Diputació Provincial de Castelló / Diputación Provincial de Castellón"],
+                  ["a", "https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/AAA"], ["4", "Lista provisional"],
+                  ["2", "Ajuntaments / Ayuntamientos"], ["3", "AJUNTAMENT DE BETXÍ"],
+                  ["a", "https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/BBB"], ["4", "Bases Ordenanza-Conserje"]]
+        a = bop_navegador.castellon.de_sumario(piezas)
+        self.assertEqual([(x["organismo"], x["titulo"], x["id"]) for x in a],
+                         [("Diputación Provincial de Castellón", "Lista provisional", "BOPCS-AAA"),
+                          ("AJUNTAMENT DE BETXÍ", "Bases Ordenanza-Conserje", "BOPCS-BBB")])
+
+
+class TestVigilante(unittest.TestCase):
+    class Falso:
+        NOMBRE = "BOP Falso"
+
+        def __init__(self, dias_con_boletin, texto="x" * 500):
+            self.dias, self.t = dias_con_boletin, texto
+
+        def anuncios(self, fecha, numero, get):
+            if fecha.isoformat() not in self.dias:
+                return []
+            return [{"titulo": "Aprobación del presupuesto"}, {"titulo": "Bases de una plaza de peón"}, {"titulo": "Padrón"}]
+
+        def texto(self, d, get):
+            assert d["titulo"].startswith("Bases")
+            return self.t
+
+    def test_comprueba_un_boletin_reciente(self):
+        import datetime
+        from motor import vigilante
+        hoy = datetime.date(2026, 12, 20)        # domingo: el último boletín es del viernes
+        self.assertEqual(vigilante.comprobar(self.Falso({"2026-12-18"}), hoy)["estado"], "ok")
+        self.assertEqual(vigilante.comprobar(self.Falso(set()), hoy)["estado"], "fallo")
+        self.assertEqual(vigilante.comprobar(self.Falso({"2026-12-18"}, texto=""), hoy)["estado"], "fallo")
+
+    def test_avisa_al_segundo_dia(self):
+        import datetime
+        from unittest import mock
+        from motor import vigilante
+        from motor.fuentes import bop
+
+        def roto(url, *a):
+            raise OSError("web caída")
+        from motor.fuentes import bop_navegador
+        with mock.patch.object(bop, "TODOS", ()), mock.patch.object(bop_navegador, "TODOS", ()):
+            d1 = vigilante.vigilar(datetime.date(2026, 12, 18), None, roto)
+            self.assertTrue(all(f["dias_fallando"] == 1 for f in d1["fuentes"]))
+            self.assertEqual(vigilante.caidas(d1), [])
+            otra_vez = vigilante.vigilar(datetime.date(2026, 12, 18), d1, roto)      # la ejecución de la tarde no cuenta doble
+            self.assertEqual(vigilante.caidas(otra_vez), [])
+            d2 = vigilante.vigilar(datetime.date(2026, 12, 19), otra_vez, roto)
+            self.assertEqual({f["fuente"] for f in vigilante.caidas(d2)}, {"CIDO", "BOCM", "BOIB"})
+
+
 if __name__ == "__main__":
     unittest.main()

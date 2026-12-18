@@ -295,11 +295,11 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as e:  # noqa: BLE001 - el CIDO es un complemento: si falla, se publica lo del BOE
             print(f"CIDO no disponible: {e!r}")
     if not a.sin_boletines:
-        from .fuentes import bases, bocm, boib, bop
+        from .fuentes import bases, bocm, boib, bop, bop_navegador
         revisadas = bases.revisar_notas(conn)
         if revisadas:
             print(f"Notas de tasa revisadas: {revisadas}")
-        for boletin in (bocm, boib) + bop.TODOS:
+        for boletin in (bocm, boib) + bop.TODOS + bop_navegador.TODOS:
             try:
                 r = bases.enriquecer(conn, boletin)
                 conn.commit()
@@ -307,6 +307,7 @@ def main(argv: list[str] | None = None) -> int:
                                             for k, v in r.items()})
             except Exception as e:  # noqa: BLE001 - complemento: si falla, se publica lo del BOE
                 print(f"{boletin.NOMBRE} no disponible: {e!r}")
+        bop_navegador.cerrar()
     n = exportar.exportar(conn, a.salida)
     print(f"{n} fichas exportadas a {a.salida}")
     conn.execute("VACUUM")
