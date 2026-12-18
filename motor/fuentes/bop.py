@@ -1,0 +1,85 @@
+"""Boletines provinciales con una página por día: Sevilla y Granada (misma aplicación web) y
+A Coruña. Cada lector da los anuncios de un día (organismo, título, enlace) y el texto de uno."""
+from __future__ import annotations
+
+import datetime
+import html
+import re
+from typing import Callable
+
+from . import cido
+
+
+def _limpio(s: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+
+
+class Saga:
+    """Sevilla y Granada: listado del día en HTML y cada anuncio en un PDF firmado."""
+
+    ITEM_RX = re.compile(
+        r'<a href="(?P<url>/publica/buscador-anuncios/anuncio/[^"]+)"\s+title="(?P<titulo>[^"]*)".*?'
+        r'campo_1">\s*<div class="container">(?P<organismo>.*?)</div>.*?campo_3">(?P<cve>.*?)</div>', re.S)
+
+    def __init__(self, nombre: str, provincia: str, base: str):
+        self.NOMBRE = f"BOP {nombre}"
+        self.VERSION = "bop@1"
+        self.BOLETIN_RX = rf"Bolet[ií]n\s+Oficial\s+de\s+la\s+Provincia\s+de\s+{provincia}"
+        self.base = base
+
+    def anuncios(self, fecha: datetime.date, numero: int | None, get: Callable[[str], bytes]) -> list[dict]:
+        pagina = get(f"{self.base}/publica/consulta-de-bops/buscador/BOP-{fecha:%d-%m-%Y}/").decode("utf-8", "replace")
+        out = []
+        for trozo in pagina.split('<li class="elementoListado')[1:]:
+            m = self.ITEM_RX.search(trozo)
+            if m:
+                out.append({"organismo": _limpio(m.group("organismo")), "titulo": html.unescape(m.group("titulo")).strip(),
+                            "url": self.base + m.group("url"), "id": _limpio(m.group("cve")) or m.group("url")[-80:]})
+        return out
+
+    def texto(self, d: dict, get: Callable[[str], bytes]) -> str:
+        pagina = get(d["url"]).decode("utf-8", "replace")
+        m = re.search(r'href="([^"]*/Documentos-Anuncios-en-PDF/[^"]+\.pdf)"', pagina)
+        if not m:
+            return ""
+        t = cido.texto_pdf(get(m.group(1) if m.group(1).startswith("http") else self.base + m.group(1)))
+        # pdftotext -layout deja márgenes anchos: sin ellos las frases quedan seguidas.
+        return "\n".join(l for l in (re.sub(r"[ \t]{2,}", " ", x).strip() for x in t.split("\n")) if l)
+
+
+class Coruna:
+    """A Coruña: sumario del día y cada anuncio en HTML, en gallego."""
+
+    NOMBRE = "BOP A Coruña"
+    VERSION = "bop@1"
+    BOLETIN_RX = r"Bolet[ií]n\s+Oficial\s+de\s+la\s+Provincia\s+de\s+(?:A|La)\s+Coruña"
+    BASE = "https://bop.dacoruna.gal/bopportal"
+    BLOQUE_RX = re.compile(r'class\s*=\s*"bloqueAnuncio">(.*?)(?=<div id\s*=\s*"\d+"\s+class\s*=\s*"bloqueAnuncio"|<h1 |$)', re.S)
+
+    def anuncios(self, fecha: datetime.date, numero: int | None, get: Callable[[str], bytes]) -> list[dict]:
+        pagina = get(f"{self.BASE}/cambioBoletin?fechaInput={fecha:%d/%m/%Y}").decode("utf-8", "replace")
+        if f'value="/publicado/{fecha:%Y/%m/%d}"' not in pagina:
+            return []          # ese día no hubo boletín y la web enseña otro
+        out = []
+        for b in self.BLOQUE_RX.findall(pagina):
+            niveles = [_limpio(x) for x in re.findall(r'class\s*=\s*"tituloEdicto">(.*?)</h\d>', b, re.S)]
+            m = re.search(r'href\s*=\s*"(\d{4}_\d+)\.pdf"[^>]*>\s*[\d/]+\s*</a>\s*<a[^>]*>(.*?)</a>', b, re.S)
+            if niveles and m:
+                out.append({"organismo": niveles[0], "padre": niveles[1] if len(niveles) > 1 else "",
+                            "titulo": _limpio(m.group(2)), "id": f"BOP-C-{m.group(1)}",
+                            "url": f"{self.BASE}/publicado/{fecha:%Y/%m/%d}/{m.group(1)}.html"})
+        return out
+
+    def texto(self, d: dict, get: Callable[[str], bytes]) -> str:
+        pagina = get(d["url"]).decode("utf-8", "replace")
+        i = pagina.find("</a>", pagina.find('id="enlaceTraductor"')) + 4
+        cuerpo = re.sub(r"<(script|style)\b.*?</\1>", " ", pagina[max(i, 0):], flags=re.S)
+        cuerpo = re.sub(r"<(?:br|/p|/div|/li|/tr|/h\d)\b[^>]*>", "\n", cuerpo)
+        lineas = [re.sub(r"[ \t\xa0]+", " ", l).strip() for l in html.unescape(re.sub(r"<[^>]+>", " ", cuerpo)).split("\n")]
+        return "\n".join(l for l in lineas if l)
+
+
+sevilla = Saga("Sevilla", "Sevilla", "https://bopsevilla.dipusevilla.es")
+granada = Saga("Granada", "Granada", "https://bop.dipgra.es")
+coruna = Coruna()
+TODOS = (sevilla, granada, coruna)

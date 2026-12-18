@@ -5,7 +5,7 @@ día, se buscan los anuncios de personal del mismo organismo y se elige el que n
 la ficha. Solo se acepta cuando queda uno: ante la duda, la ficha se queda como estaba. Del texto
 de las bases sale la tasa, con su cita; si las bases no hablan de tasa, se anota.
 
-Cada boletín es un módulo con: NOMBRE, VERSION, CCAA, BOLETIN_RX, anuncios(fecha, numero, get)
+Cada boletín es un módulo u objeto con: NOMBRE, VERSION, BOLETIN_RX, anuncios(fecha, numero, get)
 → [{organismo, id, titulo, url, ...}] y texto(anuncio, get) → str.
 """
 from __future__ import annotations
@@ -21,12 +21,12 @@ from ..textos import normalizar, sin_tildes
 from . import cido
 
 GENERICAS = cido.GENERICAS | {"madrid", "illes", "balears", "mancomunidad", "municipal", "ayuntamiento", "consejo",
-                              "consell", "insular"}
+                              "consell", "insular", "concello", "excmo", "excelentisimo"}
 CONVOCA_RX = re.compile(r"bases|convocatoria|proceso\s+selectivo|procesos\s+selectivos|ofertas?\s+de\s+empleo"
-                        r"|oposici[oó]n|concurso|plazas?\b|selecci[oó]n", re.I)
+                        r"|oposici[oó]n|concurso|pla[zc]as?\b|prazas?\b|selecci[oó]n", re.I)
 OTRO_ACTO_RX = re.compile(r"nombramiento|lista\s+(?:provisional|definitiva)|admitidos|tribunal\s+calificador"
                           r"|concurso\s+de\s+traslados|libre\s+designaci[oó]n|relaci[oó]n\s+de\s+aprobados"
-                          r"|bolsa|bols[ií]n", re.I)
+                          r"|bolsa|bols[ií]n|nomeamento|listaxe|relaci[oó]n\s+de\s+aspirantes", re.I)
 
 
 # El anuncio solo avisa de que las bases están en otro sitio: no vale para decir que no hay tasa.
@@ -34,6 +34,28 @@ REMITE_RX = re.compile(r"bases[^.]{0,200}?(?:[ií]ntegr|complet|expuest|exposad|
                        r"[^.]{0,200}?(?:sede|seu\s+electr|tabl[oó]n|tauler|web|portal|https?://)", re.I | re.S)
 MINIMO_BASES = 4000   # unas bases completas no caben en menos; un extracto sí
 NOTA_SIN_TASA = "regla:bases_sin_tasa@2"
+
+
+def recortar(texto: str) -> str:
+    """Lo que se guarda de unas bases: el arranque y los pasajes que hablan de la tasa. Unas bases
+    completas ocupan 50-100 KB (temario, baremos) y el registro vive en el repositorio."""
+    from ..diario import MENCIONA_TASA_RX  # import diferido: evita ciclo
+    if len(texto) <= 12000:
+        return texto
+    tramos = [(0, MINIMO_BASES)]
+    for m in MENCIONA_TASA_RX.finditer(texto):
+        a, b = max(0, m.start() - 300), min(len(texto), m.end() + 700)
+        if a <= tramos[-1][1]:
+            tramos[-1] = (tramos[-1][0], max(b, tramos[-1][1]))
+        else:
+            tramos.append((a, b))
+    out, total = [], 0
+    for a, b in tramos:
+        if total + (b - a) > 16000:
+            break
+        out.append(texto[a:b])
+        total += b - a
+    return "\n[…]\n".join(out)
 
 
 def bases_completas(texto: str) -> bool:
@@ -92,9 +114,17 @@ def clave(nombre: str) -> frozenset:
     return frozenset(w for w in re.findall(r"[a-z0-9]+", t) if w not in GENERICAS and len(w) > 1)
 
 
+# Gallego → castellano, a cuatro letras (el BOP de A Coruña se publica en gallego).
+GALLEGO = {"enxe": "inge", "xest": "gest", "xera": "gene", "xuri": "juri", "xefe": "jefe", "xard": "jard",
+           "axud": "ayud", "mest": "maes", "ensi": "ense", "conc": "conc", "emer": "emer", "serv": "serv",
+           "dese": "desa", "econ": "econ", "obra": "obra", "lett": "letr", "avog": "abog", "alba": "alba",
+           "fonta": "font", "carp": "carp", "pint": "pint", "enfe": "enfe", "infa": "infa", "xove": "juve",
+           "xuve": "juve", "deli": "deli", "novas": "nuev", "tecn": "tecn", "rede": "rede", "igua": "igua"}
+
+
 def _raices(texto: str) -> set[str]:
     # Cuatro letras: «peones» y «peón», «operarios» y «operario/a» tienen que casar.
-    return {r[:4] for r in cido._raices(texto)}
+    return {GALLEGO.get(r[:4], r[:4]) for r in cido._raices(texto)}
 
 
 def _nombrados(raices: list[set], texto: str) -> frozenset:
@@ -132,9 +162,9 @@ def enriquecer(conn, boletin, hoy: datetime.date | None = None, get: Callable[[s
     hoy = hoy or datetime.date.today()
     cuenta = {"fichas": 0, "con_bases": 0, "tasa": 0, "sin_tasa": 0, "fallos": 0, "motivos": {}}
     pendientes = [p for p in conn.execute(
-        "SELECT p.id, p.organismo FROM proceso p WHERE p.ccaa=? AND NOT EXISTS ("
+        "SELECT p.id, p.organismo FROM proceso p WHERE NOT EXISTS ("
         " SELECT 1 FROM anuncio a JOIN documento d ON d.id=a.documento_id WHERE a.proceso_id=p.id AND d.fuente=?)",
-        (boletin.CCAA, boletin.NOMBRE)).fetchall() if cido._abierta(conn, p["id"], hoy)]
+        (boletin.NOMBRE,)).fetchall() if cido._abierta(conn, p["id"], hoy)]
     dias: dict[datetime.date, list[dict]] = {}
 
     def leer(d: dict) -> str:
@@ -173,7 +203,7 @@ def enriquecer(conn, boletin, hoy: datetime.date | None = None, get: Callable[[s
             continue
         docs = []
         for d, texto in elegidos:
-            doc_id = cido._guardar_doc(conn, boletin.NOMBRE, d["id"], fecha.isoformat(), d["titulo"], texto, d["url"])
+            doc_id = cido._guardar_doc(conn, boletin.NOMBRE, d["id"], fecha.isoformat(), d["titulo"], recortar(texto), d["url"])
             conn.execute("INSERT OR IGNORE INTO anuncio (proceso_id, documento_id, papel) VALUES (?,?,?)",
                          (p["id"], doc_id, "bases"))
             docs.append((doc_id, texto))
@@ -206,15 +236,15 @@ if __name__ == "__main__":
     import argparse
     import json
     import sqlite3
-    from . import bocm, boib
-    ap = argparse.ArgumentParser(description="Lee las bases en el BOCM y el BOIB")
+    from . import bocm, boib, bop
+    ap = argparse.ArgumentParser(description="Lee las bases en los boletines autonómicos y provinciales")
     ap.add_argument("--registro", default="datos/registro.sqlite")
     ap.add_argument("--informe", help="escribe aquí, en JSON, lo aportado a cada ficha")
     a = ap.parse_args()
     c = sqlite3.connect(a.registro)
     c.row_factory = sqlite3.Row
     salida = {}
-    for b in (bocm, boib):
+    for b in (bocm, boib) + bop.TODOS:
         salida[b.NOMBRE] = {"cuenta": enriquecer(c, b), "fichas": informe(c, b.NOMBRE)}
         c.commit()
         print(b.NOMBRE, json.dumps(salida[b.NOMBRE]["cuenta"], ensure_ascii=False, indent=1))

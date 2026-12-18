@@ -120,13 +120,13 @@ def grupo_de(denominacion: str, texto: str, un_solo_puesto: bool, parrafo: str =
     return "", ""
 
 
-TASA_RX = re.compile(r"(?:derechos?\s+de\s+(?:examen|participaci[oó]n)|drets?\s+d[’']\s*examen|\btasa\b|\btaxa\b)"
-                     r"[^.]{0,160}?(\d{1,3}(?:\.\d{3})*,\d{2}|\d{1,3}\.\d{2}(?=\s*(?:euros|€))|\d{1,3}(?:,\d{2})?)\s*(?:euros|€)",
+TASA_RX = re.compile(r"(?:derechos?\s+de\s+(?:examen|participaci[oó]n)|drets?\s+d[’']\s*examen|dereitos?\s+de\s+exame|\btasa\b|\btaxas?\b)"
+                     r"[^.]{0,160}?(\d{1,3}(?:\.\d{3})*,\d{2}|\d{1,3}\.\d{2}(?=\s*(?:euros|€))|\d{1,3}(?:,\d{2})?)\.?\s*(?:euros|€)",
                      re.I)
 # Las bases hablan de la tasa aunque no den importe («Acreditar el pagament dels drets d'examen»).
 # Ancha a propósito: decir «las bases no la mencionan» cuando sí lo hacen es peor que callar.
 MENCIONA_TASA_RX = re.compile(r"derechos?\s+de\s+(?:examen|participaci[oó]n|inscripci[oó]n)|drets?\s+d[’']\s*(?:examen|inscripci[oó])"
-                              r"|\btasas?\b|\btax(?:a|es)\b|precio\s+p[uú]blico|justificante\s+de(?:l)?\s+(?:pago|ingreso|abono)", re.I)
+                              r"|\btasas?\b|\btax(?:as?|es)\b|dereitos?\s+de\s+exame|precio\s+p[uú]blico|justificante\s+de(?:l)?\s+(?:pago|ingreso|abono)", re.I)
 
 
 def extraer_tasa(texto: str) -> Campo:
@@ -279,7 +279,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--registro", default=REGISTRO)
     ap.add_argument("--salida", default=exportar.SALIDA)
     ap.add_argument("--sin-cido", action="store_true", help="no completar las fichas de Cataluña con el CIDO")
-    ap.add_argument("--sin-boletines", action="store_true", help="no leer las bases en el BOCM y el BOIB")
+    ap.add_argument("--sin-boletines", action="store_true", help="no leer las bases en los boletines autonómicos y provinciales")
     a = ap.parse_args(argv)
     hasta = a.hasta or datetime.date.today()
     desde = a.desde or hasta - datetime.timedelta(days=a.dias - 1)
@@ -295,11 +295,11 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as e:  # noqa: BLE001 - el CIDO es un complemento: si falla, se publica lo del BOE
             print(f"CIDO no disponible: {e!r}")
     if not a.sin_boletines:
-        from .fuentes import bases, bocm, boib
+        from .fuentes import bases, bocm, boib, bop
         revisadas = bases.revisar_notas(conn)
         if revisadas:
             print(f"Notas de tasa revisadas: {revisadas}")
-        for boletin in (bocm, boib):
+        for boletin in (bocm, boib) + bop.TODOS:
             try:
                 r = bases.enriquecer(conn, boletin)
                 conn.commit()
