@@ -1,31 +1,47 @@
-"""Sonda temporal (9): portadas de los BOP de Toledo, Castellón, Las Palmas y Cuenca."""
-import json, os, re, urllib.request
+"""Sonda temporal (12): Toledo sobre una copia del registro; tamaño del PDF entero de Las Palmas."""
+import json, os, shutil, sqlite3, sys, time, urllib.request
+sys.path.insert(0, ".")
+from motor.fuentes import bases, bop, cido
 
-OUT = "exploracion/m11"
+OUT = "exploracion/m12"
 os.makedirs(OUT, exist_ok=True)
-UA = {"User-Agent": "Mozilla/5.0 (compatible; oporadar/1.0; +https://github.com/gittinach/oporadar)"}
-info = {}
+shutil.copy("datos/registro.sqlite", "/tmp/copia.sqlite")
+c = sqlite3.connect("/tmp/copia.sqlite")
+c.row_factory = sqlite3.Row
+vistos = []
 
 
-def get(nombre, url, limite=1_500_000):
+def get(url):
     try:
-        req = urllib.request.Request(url, headers=UA)
-        with urllib.request.urlopen(req, timeout=45) as r:
-            data = r.read(limite)
-            info[nombre] = {"url": url, "final": r.geturl(), "status": r.status,
-                            "tipo": r.headers.get("Content-Type"), "bytes": len(data)}
+        d = cido.descargar(url)
+        vistos.append({"url": url, "bytes": len(d)})
+        return d
     except Exception as e:  # noqa: BLE001
-        data, info[nombre] = b"", {"url": url, "error": repr(e)}
-    if data:
-        open(f"{OUT}/{nombre}", "wb").write(data)
-    print(json.dumps(info[nombre], ensure_ascii=False))
-    return data
+        vistos.append({"url": url, "error": repr(e)})
+        raise
 
 
-URLS = {
-    "tol_dia.html": "https://bop.diputoledo.es/webEbop/ebopResumen.jsp?publication_date=26/10/2026&publication_date_to=26/10/2026",
-    "pal_sum.html": "https://www.boplaspalmas.net/nbop2/sumario.php?codigopub=1&fecha_mas_reciente=2026-11-02",
-}
-for n, u in URLS.items():
-    get(n, u)
-json.dump(info, open(f"{OUT}/info.json", "w"), indent=1, ensure_ascii=False)
+salida = {}
+for b in (bop.toledo,):
+    try:
+        cuenta = bases.enriquecer(c, b, get=get)
+    except Exception as e:  # noqa: BLE001
+        cuenta = {"error": repr(e)}
+    c.commit()
+    salida[b.NOMBRE] = {"cuenta": cuenta, "fichas": bases.informe(c, b.NOMBRE)}
+    print(b.NOMBRE, json.dumps({k: v for k, v in cuenta.items() if k != "motivos"}, ensure_ascii=False))
+t0 = time.time()
+try:
+    req = urllib.request.Request("https://www.boplaspalmas.net/boletines/2026/02-11-26/02-11-26.pdf", headers=cido.UA)
+    with urllib.request.urlopen(req, timeout=120) as r:
+        pdf = r.read(60_000_000)
+    txt = cido.texto_pdf(pdf)
+    i = txt.find("Médico de empresa")
+    j = txt.find("Médico de empresa", i + 2000)
+    salida["laspalmas"] = {"bytes": len(pdf), "seg": round(time.time() - t0, 1), "texto": len(txt), "pos": [i, j]}
+    open(f"{OUT}/pal_trozo.txt", "w", encoding="utf-8").write(txt[:6000] + "\n=====\n" + txt[max(0, j - 1500):j + 5000])
+except Exception as e:  # noqa: BLE001
+    salida["laspalmas"] = {"error": repr(e)}
+print(salida["laspalmas"])
+salida["descargas"] = vistos
+json.dump(salida, open(f"{OUT}/informe.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
