@@ -1,0 +1,645 @@
+[
+ {
+  "organismo": "Ayuntamiento de El Masnou (Barcelona)",
+  "puestos": [
+   {
+    "denominacion": "Ingeniero/a",
+    "grupo": {
+     "id": 5770,
+     "proceso_id": 122,
+     "puesto_id": 150,
+     "nombre": "grupo",
+     "valor": "A1",
+     "confianza": "verificado",
+     "cita": "Grup de titulació: A1 - Grau universitari (correspondència amb llicenciatures)",
+     "documento_id": 659,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:02:10"
+    },
+    "titulacion": {
+     "id": 5772,
+     "proceso_id": 122,
+     "puesto_id": 150,
+     "nombre": "titulacion",
+     "valor": "Grau en enginyeria més màster universitari habilitant en l'àmbit de l'enginyeria, o títol d'Enginyer de l'ordenació universitària anterior",
+     "confianza": "verificado",
+     "cita": "Titulació requerida: Grau en enginyeria més màster universitari habilitant en l'àmbit de l'enginyeria, o títol d'Enginyer de l'ordenació universitària anterior",
+     "documento_id": 659,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:02:10"
+    }
+   }
+  ],
+  "tasa": {
+   "id": 1129,
+   "proceso_id": 122,
+   "puesto_id": null,
+   "nombre": "tasa",
+   "valor": null,
+   "confianza": "sin_dato",
+   "cita": "",
+   "documento_id": null,
+   "extractor": "regla:boe@1",
+   "registrado": "2026-12-17 19:19:24"
+  },
+  "fecha_limite": {
+   "id": 1125,
+   "proceso_id": 122,
+   "puesto_id": null,
+   "nombre": "fecha_limite",
+   "valor": "2026-12-10",
+   "confianza": "calculado",
+   "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
+   "documento_id": 124,
+   "extractor": "regla:boe@1",
+   "registrado": "2026-12-17 19:19:24"
+  },
+  "documentos": [
+   {
+    "fuente": "BOE",
+    "referencia": "BOE-A-2026-23642",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23642"
+   },
+   {
+    "fuente": "CIDO",
+    "referencia": "17031958",
+    "url": "https://cido.diba.cat/oposicions/17031958"
+   },
+   {
+    "fuente": "BOPB",
+    "referencia": "BOPB-0-4009465",
+    "url": "http://bop.diba.cat/anunci/4009465"
+   }
+  ]
+ },
+ {
+  "organismo": "Consejo Comarcal del Vallés Oriental (Barcelona)",
+  "puestos": [
+   {
+    "denominacion": "Ingeniero/a técnico/a",
+    "grupo": {
+     "id": 5773,
+     "proceso_id": 256,
+     "puesto_id": 291,
+     "nombre": "grupo",
+     "valor": "A2",
+     "confianza": "verificado",
+     "cita": "Grup de titulació: A2 - Grau universitari (correspondència amb diplomatures)",
+     "documento_id": 661,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:03:07"
+    },
+    "titulacion": {
+     "id": 5775,
+     "proceso_id": 256,
+     "puesto_id": 291,
+     "nombre": "titulacion",
+     "valor": "Grau universitari en enginyeria industrial o altra titulació equivalent",
+     "confianza": "verificado",
+     "cita": "Titulació requerida: Grau universitari en enginyeria industrial o altra titulació equivalent",
+     "documento_id": 661,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:03:07"
+    }
+   }
+  ],
+  "tasa": {
+   "id": 2268,
+   "proceso_id": 256,
+   "puesto_id": null,
+   "nombre": "tasa",
+   "valor": null,
+   "confianza": "sin_dato",
+   "cita": "",
+   "documento_id": null,
+   "extractor": "regla:boe@1",
+   "registrado": "2026-12-17 19:21:43"
+  },
+  "fecha_limite": {
+   "id": 2264,
+   "proceso_id": 256,
+   "puesto_id": null,
+   "nombre": "fecha_limite",
+   "valor": "2026-12-18",
+   "confianza": "calculado",
+   "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
+   "documento_id": 258,
+   "extractor": "regla:boe@1",
+   "registrado": "2026-12-17 19:21:43"
+  },
+  "documentos": [
+   {
+    "fuente": "BOE",
+    "referencia": "BOE-A-2026-24238",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24238"
+   },
+   {
+    "fuente": "CIDO",
+    "referencia": "22459235",
+    "url": "https://cido.diba.cat/oposicions/22459235"
+   },
+   {
+    "fuente": "BOPB",
+    "referencia": "BOPB-0-3774946",
+    "url": "http://bop.diba.cat/anunci/3774946"
+   }
+  ]
+ },
+ {
+  "organismo": "Ayuntamiento de Puigcerdà (Girona)",
+  "puestos": [
+   {
+    "denominacion": "Agente de Policía Local",
+    "grupo": {
+     "id": 5776,
+     "proceso_id": 294,
+     "puesto_id": 332,
+     "nombre": "grupo",
+     "valor": "C1",
+     "confianza": "verificado",
+     "cita": "Grup de titulació: C1 - Batxillerat, FP 2n grau, cicles formatius grau superior",
+     "documento_id": 663,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:03:11"
+    },
+    "titulacion": {
+     "id": 5778,
+     "proceso_id": 294,
+     "puesto_id": 332,
+     "nombre": "titulacion",
+     "valor": "Batxillerat, de tècnic/a o un altre d'equivalent o superior",
+     "confianza": "verificado",
+     "cita": "Titulació requerida: Batxillerat, de tècnic/a o un altre d'equivalent o superior",
+     "documento_id": 663,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:03:11"
+    }
+   }
+  ],
+  "tasa": {
+   "id": 5779,
+   "proceso_id": 294,
+   "puesto_id": null,
+   "nombre": "tasa",
+   "valor": 22.0,
+   "confianza": "verificado",
+   "cita": "taxa d'examen de 22,00 euros",
+   "documento_id": 664,
+   "extractor": "cido@1",
+   "registrado": "2026-12-18 10:03:14"
+  },
+  "fecha_limite": {
+   "id": 2600,
+   "proceso_id": 294,
+   "puesto_id": null,
+   "nombre": "fecha_limite",
+   "valor": "2026-12-22",
+   "confianza": "calculado",
+   "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
+   "documento_id": 298,
+   "extractor": "regla:boe@1",
+   "registrado": "2026-12-17 19:22:20"
+  },
+  "documentos": [
+   {
+    "fuente": "BOE",
+    "referencia": "BOE-A-2026-24549",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24549"
+   },
+   {
+    "fuente": "CIDO",
+    "referencia": "22450110",
+    "url": "https://cido.diba.cat/oposicions/22450110"
+   },
+   {
+    "fuente": "BOPG",
+    "referencia": "BOPG-214-202621409374-pdf",
+    "url": "https://ssl4.ddgi.cat/bopV1/pdf/2026/214/202621409374.pdf"
+   }
+  ]
+ },
+ {
+  "organismo": "Ayuntamiento de Santa Coloma de Gramenet (Barcelona)",
+  "puestos": [
+   {
+    "denominacion": "técnico/a medio/a",
+    "grupo": {
+     "id": 5780,
+     "proceso_id": 334,
+     "puesto_id": 372,
+     "nombre": "grupo",
+     "valor": "A2",
+     "confianza": "verificado",
+     "cita": "Grup de titulació: A2 - Grau universitari (correspondència amb diplomatures)",
+     "documento_id": 665,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:03:16"
+    },
+    "titulacion": {
+     "id": 5782,
+     "proceso_id": 334,
+     "puesto_id": 372,
+     "nombre": "titulacion",
+     "valor": "Grau universitari, llicenciatura o diplomatura",
+     "confianza": "verificado",
+     "cita": "Titulació requerida: Grau universitari, llicenciatura o diplomatura",
+     "documento_id": 665,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:03:16"
+    }
+   }
+  ],
+  "tasa": {
+   "id": 2940,
+   "proceso_id": 334,
+   "puesto_id": null,
+   "nombre": "tasa",
+   "valor": null,
+   "confianza": "sin_dato",
+   "cita": "",
+   "documento_id": null,
+   "extractor": "regla:boe@1",
+   "registrado": "2026-12-17 19:22:55"
+  },
+  "fecha_limite": {
+   "id": 2936,
+   "proceso_id": 334,
+   "puesto_id": null,
+   "nombre": "fecha_limite",
+   "valor": "2026-12-24",
+   "confianza": "calculado",
+   "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
+   "documento_id": 339,
+   "extractor": "regla:boe@1",
+   "registrado": "2026-12-17 19:22:55"
+  },
+  "documentos": [
+   {
+    "fuente": "BOE",
+    "referencia": "BOE-A-2026-24754",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24754"
+   },
+   {
+    "fuente": "CIDO",
+    "referencia": "16690006",
+    "url": "https://cido.diba.cat/oposicions/16690006"
+   },
+   {
+    "fuente": "DOGC",
+    "referencia": "DOGC-9795-PdfProviderServlet-documentId-1059277-type-01-language-ca_ES",
+    "url": "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1059277"
+   }
+  ]
+ },
+ {
+  "organismo": "Ayuntamiento de Roses (Girona)",
+  "puestos": [
+   {
+    "denominacion": "Agente de la Policía Local",
+    "grupo": {
+     "id": 5783,
+     "proceso_id": 355,
+     "puesto_id": 393,
+     "nombre": "grupo",
+     "valor": "C1",
+     "confianza": "verificado",
+     "cita": "Grup de titulació: C1 - Batxillerat, FP 2n grau, cicles formatius grau superior",
+     "documento_id": 667,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:03:25"
+    },
+    "titulacion": {
+     "id": 5785,
+     "proceso_id": 355,
+     "puesto_id": 393,
+     "nombre": "titulacion",
+     "valor": "Títol de batxillerat o tècnic o d'un altre d'equivalent o superior",
+     "confianza": "verificado",
+     "cita": "Titulació requerida: Títol de batxillerat o tècnic o d'un altre d'equivalent o superior",
+     "documento_id": 667,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:03:25"
+    }
+   }
+  ],
+  "tasa": {
+   "id": 5786,
+   "proceso_id": 355,
+   "puesto_id": null,
+   "nombre": "tasa",
+   "valor": null,
+   "confianza": "sin_dato",
+   "cita": "",
+   "documento_id": 668,
+   "extractor": "regla:bases_sin_tasa@1",
+   "registrado": "2026-12-18 10:03:28"
+  },
+  "fecha_limite": {
+   "id": 3113,
+   "proceso_id": 355,
+   "puesto_id": null,
+   "nombre": "fecha_limite",
+   "valor": "2026-12-28",
+   "confianza": "calculado",
+   "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
+   "documento_id": 361,
+   "extractor": "regla:boe@1",
+   "registrado": "2026-12-17 19:23:16"
+  },
+  "documentos": [
+   {
+    "fuente": "BOE",
+    "referencia": "BOE-A-2026-24868",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24868"
+   },
+   {
+    "fuente": "CIDO",
+    "referencia": "22525243",
+    "url": "https://cido.diba.cat/oposicions/22525243"
+   },
+   {
+    "fuente": "DOGC",
+    "referencia": "DOGC-9798-PdfProviderServlet-documentId-1059616-type-01-language-ca_ES",
+    "url": "https://dogc.gencat.cat/ca/document-del-dogc/?documentId=1059616"
+   }
+  ]
+ },
+ {
+  "organismo": "Diputación Provincial de Lleida",
+  "puestos": [
+   {
+    "denominacion": "Oficial de primera polivalente",
+    "grupo": {
+     "id": 5787,
+     "proceso_id": 491,
+     "puesto_id": 552,
+     "nombre": "grupo",
+     "valor": "C1",
+     "confianza": "verificado",
+     "cita": "Grup de titulació: C1 - Batxillerat, FP 2n grau, cicles formatius grau superior",
+     "documento_id": 669,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:03:53"
+    },
+    "titulacion": {
+     "id": 5789,
+     "proceso_id": 491,
+     "puesto_id": 552,
+     "nombre": "titulacion",
+     "valor": "Vegeu les bases",
+     "confianza": "verificado",
+     "cita": "Titulació requerida: Vegeu les bases",
+     "documento_id": 669,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:03:53"
+    }
+   }
+  ],
+  "tasa": {
+   "id": 4378,
+   "proceso_id": 491,
+   "puesto_id": null,
+   "nombre": "tasa",
+   "valor": null,
+   "confianza": "sin_dato",
+   "cita": "",
+   "documento_id": null,
+   "extractor": "regla:boe@1",
+   "registrado": "2026-12-17 19:25:46"
+  },
+  "fecha_limite": {
+   "id": 4374,
+   "proceso_id": 491,
+   "puesto_id": null,
+   "nombre": "fecha_limite",
+   "valor": "2027-01-08",
+   "confianza": "calculado",
+   "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
+   "documento_id": 499,
+   "extractor": "regla:boe@1",
+   "registrado": "2026-12-17 19:25:46"
+  },
+  "documentos": [
+   {
+    "fuente": "BOE",
+    "referencia": "BOE-A-2026-25672",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25672"
+   },
+   {
+    "fuente": "CIDO",
+    "referencia": "21173202",
+    "url": "https://cido.diba.cat/oposicions/21173202"
+   }
+  ]
+ },
+ {
+  "organismo": "Ayuntamiento de Sant Sadurní d'Anoia (Barcelona)",
+  "puestos": [
+   {
+    "denominacion": "Técnico/a Periodista",
+    "grupo": {
+     "id": 5790,
+     "proceso_id": 494,
+     "puesto_id": 557,
+     "nombre": "grupo",
+     "valor": "A2",
+     "confianza": "verificado",
+     "cita": "Grup de titulació: A2 - Grau universitari (correspondència amb diplomatures)",
+     "documento_id": 670,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:04:01"
+    },
+    "titulacion": {
+     "id": 5792,
+     "proceso_id": 494,
+     "puesto_id": 557,
+     "nombre": "titulacion",
+     "valor": "Grau en Periodisme, Comunicació Audiovisual, Publicitat i Relacions Públiques",
+     "confianza": "verificado",
+     "cita": "Titulació requerida: Grau en Periodisme, Comunicació Audiovisual, Publicitat i Relacions Públiques",
+     "documento_id": 670,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:04:01"
+    }
+   },
+   {
+    "denominacion": "Técnico/a de Comunicación",
+    "grupo": {
+     "id": 4412,
+     "proceso_id": 494,
+     "puesto_id": 556,
+     "nombre": "grupo",
+     "valor": "A2",
+     "confianza": "orientativo",
+     "cita": "",
+     "documento_id": null,
+     "extractor": "regla:boe@1",
+     "registrado": "2026-12-17 19:25:48"
+    },
+    "titulacion": {
+     "id": 4413,
+     "proceso_id": 494,
+     "puesto_id": 556,
+     "nombre": "titulacion",
+     "valor": "Grado universitario",
+     "confianza": "orientativo",
+     "cita": "",
+     "documento_id": null,
+     "extractor": "catalogo@1",
+     "registrado": "2026-12-17 19:25:48"
+    }
+   }
+  ],
+  "tasa": {
+   "id": 5793,
+   "proceso_id": 494,
+   "puesto_id": null,
+   "nombre": "tasa",
+   "valor": 18.0,
+   "confianza": "verificado",
+   "cita": "taxa de 18€",
+   "documento_id": 671,
+   "extractor": "cido@1",
+   "registrado": "2026-12-18 10:04:03"
+  },
+  "fecha_limite": {
+   "id": 4408,
+   "proceso_id": 494,
+   "puesto_id": null,
+   "nombre": "fecha_limite",
+   "valor": "2027-01-08",
+   "confianza": "calculado",
+   "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
+   "documento_id": 502,
+   "extractor": "regla:boe@1",
+   "registrado": "2026-12-17 19:25:48"
+  },
+  "documentos": [
+   {
+    "fuente": "BOE",
+    "referencia": "BOE-A-2026-25675",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25675"
+   },
+   {
+    "fuente": "CIDO",
+    "referencia": "19075371",
+    "url": "https://cido.diba.cat/oposicions/19075371"
+   },
+   {
+    "fuente": "BOPB",
+    "referencia": "BOPB-0-4022756",
+    "url": "http://bop.diba.cat/anunci/4022756"
+   }
+  ]
+ },
+ {
+  "organismo": "Consell Comarcal del Baix Ebre (Tarragona)",
+  "puestos": [
+   {
+    "denominacion": "Administrativo/a",
+    "grupo": {
+     "id": 5552,
+     "proceso_id": 625,
+     "puesto_id": 702,
+     "nombre": "grupo",
+     "valor": "C1",
+     "confianza": "orientativo",
+     "cita": "",
+     "documento_id": null,
+     "extractor": "regla:boe@1",
+     "registrado": "2026-12-17 19:27:36"
+    },
+    "titulacion": {
+     "id": 5553,
+     "proceso_id": 625,
+     "puesto_id": 702,
+     "nombre": "titulacion",
+     "valor": "Bachiller o Técnico de FP",
+     "confianza": "orientativo",
+     "cita": "",
+     "documento_id": null,
+     "extractor": "catalogo@1",
+     "registrado": "2026-12-17 19:27:36"
+    }
+   },
+   {
+    "denominacion": "Operario/a de Tratamiento de Residuos",
+    "grupo": {
+     "id": 5794,
+     "proceso_id": 625,
+     "puesto_id": 703,
+     "nombre": "grupo",
+     "valor": "C2",
+     "confianza": "verificado",
+     "cita": "Grup de titulació: C2 - ESO, graduat escolar, FP 1r grau, cicles formatius grau mitjà",
+     "documento_id": 672,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:04:10"
+    },
+    "titulacion": {
+     "id": 5796,
+     "proceso_id": 625,
+     "puesto_id": 703,
+     "nombre": "titulacion",
+     "valor": "Graduat escolar o graduat en educació secundària obligatòria o equivalent",
+     "confianza": "verificado",
+     "cita": "Titulació requerida: Graduat escolar o graduat en educació secundària obligatòria o equivalent",
+     "documento_id": 672,
+     "extractor": "cido@1",
+     "registrado": "2026-12-18 10:04:10"
+    }
+   },
+   {
+    "denominacion": "Técnico/a de Inspección de Residuos",
+    "grupo": null,
+    "titulacion": null
+   },
+   {
+    "denominacion": "Técnico/a de Tratamiento de Residuos",
+    "grupo": null,
+    "titulacion": null
+   },
+   {
+    "denominacion": "Técnico/a del Ciclo del Agua",
+    "grupo": null,
+    "titulacion": null
+   }
+  ],
+  "tasa": {
+   "id": 5558,
+   "proceso_id": 625,
+   "puesto_id": null,
+   "nombre": "tasa",
+   "valor": null,
+   "confianza": "sin_dato",
+   "cita": "",
+   "documento_id": null,
+   "extractor": "regla:boe@1",
+   "registrado": "2026-12-17 19:27:36"
+  },
+  "fecha_limite": {
+   "id": 5551,
+   "proceso_id": 625,
+   "puesto_id": null,
+   "nombre": "fecha_limite",
+   "valor": "2027-01-18",
+   "confianza": "calculado",
+   "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
+   "documento_id": 635,
+   "extractor": "regla:boe@1",
+   "registrado": "2026-12-17 19:27:36"
+  },
+  "documentos": [
+   {
+    "fuente": "BOE",
+    "referencia": "BOE-A-2026-26397",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26397"
+   },
+   {
+    "fuente": "CIDO",
+    "referencia": "18051726",
+    "url": "https://cido.diba.cat/oposicions/18051726"
+   }
+  ]
+ }
+]
