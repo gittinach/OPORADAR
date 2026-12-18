@@ -1,0 +1,309 @@
+{
+ "val 2026-11-01": [
+  0,
+  10
+ ],
+ "val 2026-11-20": [
+  44,
+  26,
+  [
+   "Diputación Provincial de Valencia",
+   "Anuncio de la Diputación Provincial de Valencia sobre la designación de miembros del tribunal calificador de l"
+  ],
+  [
+   "Diputación Provincial de Valencia",
+   "Anuncio de la Diputación Provincial de Valencia sobre la relación definitiva de personas admitidas y excluidas"
+  ],
+  [
+   "Diputación Provincial de Valencia",
+   "Anuncio de la Diputación Provincial de Valencia sobre el nombramiento como personal funcionario de carrera en "
+  ],
+  [
+   "Ayuntamiento de Agullent",
+   "Anuncio del Ayuntamiento de Agullent sobre las bases que regirán la convocatoria de concesión de ayudas económ"
+  ],
+  [
+   "Ayuntamiento de Albal",
+   "Anuncio del Ayuntamiento de Albal sobre la convocatoria de subvenciones destinadas al concurso de postales de "
+  ],
+  [
+   "Ayuntamiento de Albal",
+   "Anuncio del Ayuntamiento de Albal sobre la convocatoria de subvenciones destinadas al concurso de belenes de N"
+  ],
+  [
+   "Ayuntamiento de Albal",
+   "Anuncio del Ayuntamiento de Albal sobre la aprobación definitiva de personas admitidas y excluidas del proceso"
+  ],
+  [
+   "Ayuntamiento de l'Alcúdia de Crespins",
+   "Anuncio del Ayuntamiento de l'Alcúdia de Crespins sobre la aprobación definitiva de la relación de personas ad"
+  ]
+ ],
+ "val 2026-09-07": [
+  33,
+  21,
+  [
+   "Ayuntamiento de Montserrat",
+   "Anuncio del Ayuntamiento de Montserrat sobre la convocatoria de la subasta para la alienación de un bien muebl"
+  ],
+  [
+   "Ayuntamiento de Oliva",
+   "Anuncio del Ayuntamiento de Oliva sobre la aprobación de la relación provisional de personas admitidas y exclu"
+  ],
+  [
+   "Ayuntamiento de la Pobla de Vallbona",
+   "Anuncio del Ayuntamiento de la Pobla de Vallbona sobre la aprobación de las bases de la convocatoria de cuatro"
+  ],
+  [
+   "Ayuntamiento de Riba-roja de Túria",
+   "Anuncio del Ayuntamiento de Riba-roja de Túria sobre la convocatoria de subvenciones destinadas a deportistas "
+  ],
+  [
+   "Ayuntamiento de Sagunto",
+   "Anuncio del Ayuntamiento de Sagunto sobre la aprobación de la relación provisional de personas admitidas y exc"
+  ],
+  [
+   "Ayuntamiento de Sagunto",
+   "Anuncio del Ayuntamiento de Sagunto sobre la aprobación de las bases de la convocatoria de una plaza de técnic"
+  ],
+  [
+   "Mancomunidad La Serranía",
+   "Anuncio de la Mancomunidad La Serranía sobre la aprobación definitiva de la relación de personas admitidas y e"
+  ],
+  [
+   "Comunidad de Regantes de Albalat dels Tarongers",
+   "Anuncio de la Comunidad de Regantes de Albalat dels Tarongers sobre la convocatoria a la junta general ordinar"
+  ]
+ ],
+ "BOP Valencia": {
+  "cuenta": {
+   "fichas": 17,
+   "con_bases": 14,
+   "tasa": 11,
+   "sin_tasa": 0,
+   "fallos": 0,
+   "motivos": {
+    "sin un anuncio claro que nombre el puesto": [
+     "Ayuntamiento de San Antonio de Benagéber (Valencia/València) | 2026-10-30 | ['Técnico/a de Gestión de Recursos Humanos'] | ['Anuncio del Ayuntamiento de San Antonio de Benagéber sobre la aprobaci']"
+    ],
+    "organismo sin anuncios ese día": [
+     "Ayuntamiento de Sagunt/Sagunto (Valencia/València) | 2026-10-22 | ['Técnico/a Superior de Mantenimiento'] | []",
+     "Ayuntamiento de Sagunt/Sagunto (Valencia/València) | 2026-09-07 | ['Técnico/a en Prevención de Riesgos Laborales'] | []"
+    ]
+   }
+  },
+  "fichas": [
+   {
+    "organismo": "Ayuntamiento de Benifaió (Valencia/València)",
+    "bases": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/14206&lang=es",
+    "titulo": "Anuncio del Ayuntamiento de Benifaió sobre la aprobación de las bases de la convocatoria de una plaza de auxiliar administrativo/a vacante, encuadrada en el grupo C, subgrupo C2, de la escala de admin",
+    "inicio": "Núm. 224 Pàg.\n20-11-2026 1\nMUNICIPIS\nAjuntament de Benifaió\n2026/14206 Anunci de l'Ajuntament de Benifaió sobre l'aprovació de les bases de la\nconvocatòria d'una plaça d'auxiliar administratiu/va vacant,\nenquadrada en el grup C, subgrup C2, de l'escala d'administració\ngeneral, per concurs oposició, ",
+    "puestos": [
+     "Auxiliar administrativo/a"
+    ],
+    "tasa": {
+     "valor": 15.03,
+     "confianza": "verificado",
+     "cita": "Taxa per Concurrència a les Proves Selectives que\nascendix a les quantitats 15,03 euros",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Rafelguaraf (Valencia/València)",
+    "bases": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/14275&lang=es",
+    "titulo": "Anuncio del Ayuntamiento de Rafelguaraf sobre la aprobación de las bases de la convocatoria de oposición libre para cubrir una plaza de agente del cuerpo de la Policía Local.",
+    "inicio": "Núm. 225 Pág.\n23-11-2026 1\nMUNICIPIOS\nAyuntamiento de Rafelguaraf\n2026/14275 Anuncio del Ayuntamiento de Rafelguaraf sobre la aprobación de las\nbases de la convocatoria de oposición libre para cubrir una plaza de\nagente del cuerpo de la Policía Local.\nANUNCIO\nHabiéndose aprobado por Resolución de Al",
+    "puestos": [
+     "Agente de Policia Local"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Alzira (Valencia/València)",
+    "bases": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/13355&lang=es",
+    "titulo": "Anuncio del Ayuntamiento de Alzira sobre la aprobación de las bases del proceso selectivo para la provisión de tres plazas de trabajador/a social, subgrupo A2. Convocatoria 24/2026.",
+    "inicio": "Núm. 213 Pàg.\n5-11-2026 1\nMUNICIPIS\nAjuntament d'Alzira\n2026/13355 Anunci de l'Ajuntament d'Alzira sobre l'aprovació de les bases del\nprocés selectiu per a la provisió de tres places de treballador/a social,\nsubgrup A2. Convocatòria 24/2026.\nANUNCI\nEs posa en general coneixement que per Junta de Gov",
+    "puestos": [
+     "Oficial/a Primera Obrero/a",
+     "Trabajador/a Social"
+    ],
+    "tasa": {
+     "valor": 40.0,
+     "confianza": "verificado",
+     "cita": "DRETS D’EXAMEN:\nD’acord amb l’Ordenança Fiscal reguladora de la Taxa per la concurrència a processos\nselectius de personal de l’Ajuntament d’Alzira, s’hauran de pagar 40,00 €",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Manises (Valencia/València)",
+    "bases": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/13115&lang=es",
+    "titulo": "Anuncio del Ayuntamiento de Manises sobre la aprobación de las bases de la convocatoria para cubrir en propiedad una plaza de técnico/a medio/a de gestión cultural. Convocatoria 2988522A.",
+    "inicio": "Núm. 209 Pág.\n30-10-2026 1\nMUNICIPIOS\nAyuntamiento de Manises\n2026/13115 Anuncio del Ayuntamiento de Manises sobre la aprobación de las\nbases de la convocatoria para cubrir en propiedad una plaza de\ntécnico/a medio/a de gestión cultural. Convocatoria 2988522A.\nANUNCIO\nMediante resolución n.º 3768 de",
+    "puestos": [
+     "Técnico/a medio de Gestión Cultural"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Oliva (Valencia/València)",
+    "bases": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/13494&lang=es",
+    "titulo": "Anuncio del Ayuntamiento de Oliva sobre la aprobación de las bases para una plaza de ingeniero/a técnico/a de medio ambiente, incluida en la oferta de empleo público extraordinaria de 2025.",
+    "inicio": "Núm. 215 Pág.\n9-11-2026 1\nMUNICIPIOS\nAyuntamiento de Oliva\n2026/13494 Anuncio del Ayuntamiento de Oliva sobre la aprobación de las bases\npara una plaza de ingeniero/a técnico/a de medio ambiente, incluida\nen la oferta de empleo público extraordinaria de 2025.\nANUNCIO\nPor Resolución de Alcaldía n.º 4",
+    "puestos": [
+     "Ingeniero/a Técnico/a de Medio Ambiente"
+    ],
+    "tasa": {
+     "valor": 42.0,
+     "confianza": "verificado",
+     "cita": "Derechos de examen\nLos derechos de examen se fijan en cuarenta y dos euros (42 €",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Bocairent (Valencia/València)",
+    "bases": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/13334&lang=es",
+    "titulo": "Anuncio del Ayuntamiento de Bocairent sobre la aprobación de las bases de la convocatoria para la provisión en propiedad de dos plazas de auxiliar administrativo/a, subgrupo C2, mediante el sistema de",
+    "inicio": "Núm. 213 Pág.\n5-11-2026 1\nMUNICIPIOS\nAyuntamiento de Bocairent\n2026/13334 Anuncio del Ayuntamiento de Bocairent sobre la aprobación de las\nbases de la convocatoria para la provisión en propiedad de dos plazas\nde auxiliar administrativo/a, subgrupo C2, mediante el sistema de\noposición libre.\nANUNCIO\n",
+    "puestos": [
+     "Auxiliar administrativo/a"
+    ],
+    "tasa": {
+     "valor": 22.0,
+     "confianza": "verificado",
+     "cita": "taxa per la concurrència als procediments de\nselecció de personal convocats per l'Ajuntament de Bocairent i que ascendix a la quantitat\nde 22,00 euros",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Potries (Valencia/València)",
+    "bases": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/14652&lang=es",
+    "titulo": "Anuncio del Ayuntamiento de Potries sobre la aprobación de las bases de la convocatoria del proceso selectivo para la cobertura de dos plazas de operario/a de limpieza viaria y recogida de residuos, p",
+    "inicio": "Núm. 231 Pàg.\n1-12-2026 1\nMUNICIPIS\nAjuntament de Potries\n2026/14652 Anunci de l'Ajuntament de Potries sobre l'aprovació de les bases de la\nconvocatòria del procés selectiu per a la cobertura de dues places\nd'operari/a de neteja viària i recollida de residus, per torn lliure,\nmitjançant el sistema d",
+    "puestos": [
+     "Operario/a de limpieza viaria y recogida residuos"
+    ],
+    "tasa": {
+     "valor": 40.0,
+     "confianza": "verificado",
+     "cita": "drets d’examen, 40 €",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de València (Valencia/València)",
+    "bases": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/04715&lang=es",
+    "titulo": "Anuncio del Ayuntamiento de València sobre la aprobación de las bases de la convocatoria para proveer en propiedad una plaza de técnico/a auditor/a, por el turno libre.",
+    "inicio": "Núm. 81 Pág.\n30-4-2026 1\nMUNICIPIOS\nAyuntamiento de València\nServicio de Acceso al Empleo Público y Carrera Profesional\n2026/04715 Anuncio del Ayuntamiento de València sobre la aprobación de las\nbases de la convocatoria para proveer en propiedad una plaza de\ntécnico/a auditor/a, por el turno libre.\n",
+    "puestos": [
+     "Técnico/a Auditor/a"
+    ],
+    "tasa": {
+     "valor": 46.87,
+     "confianza": "verificado",
+     "cita": "tasa correspondiente, que asciende a 46,87 €",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Foios (Valencia/València)",
+    "bases": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/13033&lang=es",
+    "titulo": "Anuncio del Ayuntamiento de Foios sobre la aprobación de las bases reguladoras del proceso de selección para la cobertura en propiedad de cinco plazas vacantes de agentes de la Policía Local, tres por",
+    "inicio": "Núm. 207 Pág.\n28-10-2026 1\nMUNICIPIOS\nAyuntamiento de Foios\n2026/13033 Anuncio del Ayuntamiento de Foios sobre la aprobación de las bases\nreguladoras del proceso de selección para la cobertura en propiedad\nde cinco plazas vacantes de agentes de la Policía Local, tres por el\nturno libre mediante el s",
+    "puestos": [
+     "Agente de policía local"
+    ],
+    "tasa": {
+     "valor": null,
+     "confianza": "sin_dato",
+     "cita": "",
+     "extractor": "regla:boe@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Alzira (Valencia/València)",
+    "bases": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/13669&lang=es",
+    "titulo": "Anuncio del Ayuntamiento de Alzira sobre la aprobación de las bases que regirán el proceso selectivo de una plaza de director/a de biblioteca municipal, subgrupo A1, convocatoria 22/2026.",
+    "inicio": "Núm. 217 Pàg.\n11-11-2026 1\nMUNICIPIS\nAjuntament d'Alzira\n2026/13669 Anunci de l'Ajuntament d'Alzira sobre l'aprovació de les bases que\nregiran el procés selectiu d'una plaça de director/a de biblioteca\nmunicipal, subgrup A1, convocatòria 22/2026.\nANUNCI\nEs posa en general coneixement que per Junta d",
+    "puestos": [
+     "Director/a de Biblioteca Municipal"
+    ],
+    "tasa": {
+     "valor": 50.0,
+     "confianza": "verificado",
+     "cita": "DRETS D’EXAMEN:\nD’acord amb l’Ordenança Fiscal reguladora de la Taxa per la concurrència a\nprocessos selectius de personal de l’Ajuntament d’Alzira, s’hauran de pagar 50,00\n€",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Bétera (Valencia/València)",
+    "bases": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/12427&lang=es",
+    "titulo": "Anuncio del Ayuntamiento de Bétera sobre la aprobación de las bases de la convocatoria del proceso selectivo para la cobertura en propiedad de una plaza de de naturaleza funcionarial de coordinador/a ",
+    "inicio": "Núm. 198 Pág.\n15-10-2026 1\nMUNICIPIOS\nAyuntamiento de Bétera\n2026/12427 Anuncio del Ayuntamiento de Bétera sobre la aprobación de las bases\nde la convocatoria del proceso selectivo para la cobertura en\npropiedad de una plaza de de naturaleza funcionarial de\ncoordinador/a de deportes mediante el sist",
+    "puestos": [
+     "Coordinador/a de Deportes"
+    ],
+    "tasa": {
+     "valor": 75.0,
+     "confianza": "verificado",
+     "cita": "derechos de examen ascienden al importe de 75,00 €",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Bétera (Valencia/València)",
+    "bases": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/12430&lang=es",
+    "titulo": "Anuncio del Ayuntamiento de Bétera sobre la aprobación de las bases de la convocatoria del proceso selectivo para la cobertura en propiedad de una plaza de psicólogo/a de naturaleza laboral mediante e",
+    "inicio": "Núm. 198 Pág.\n15-10-2026 1\nMUNICIPIOS\nAyuntamiento de Bétera\n2026/12430 Anuncio del Ayuntamiento de Bétera sobre la aprobación de las bases\nde la convocatoria del proceso selectivo para la cobertura en\npropiedad de una plaza de psicólogo/a de naturaleza laboral mediante\nel sistema de concurso-oposic",
+    "puestos": [
+     "Psicólogo/a"
+    ],
+    "tasa": {
+     "valor": 90.0,
+     "confianza": "verificado",
+     "cita": "derechos de examen ascienden al importe de 90,00 €",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Manises (Valencia/València)",
+    "bases": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/08855&lang=es",
+    "titulo": "Anuncio del Ayuntamiento de Manises sobre la aprobación de las bases de la convocatoria para la cobertura en propiedad de una plaza de técnico/a en conservación y restauración de bienes culturales, me",
+    "inicio": "Núm. 134 Pág.\n16-7-2026 1\nMUNICIPIOS\nAyuntamiento de Manises\n2026/08855 Anuncio del Ayuntamiento de Manises sobre la aprobación de las\nbases de la convocatoria para la cobertura en propiedad de una plaza\nde técnico/a en conservación y restauración de bienes culturales,\nmediante el sistema de oposici",
+    "puestos": [
+     "Técnico/a de conservación y restauración de bienes culturales"
+    ],
+    "tasa": {
+     "valor": 40.0,
+     "confianza": "verificado",
+     "cita": "tasa Subgrupo A2 funcionarios de Pago de la tasa:\ncarrera 40 euros",
+     "extractor": "bop@1"
+    }
+   },
+   {
+    "organismo": "Ayuntamiento de Sedaví (Valencia/València)",
+    "bases": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/14978&lang=es",
+    "titulo": "Anuncio del Ayuntamiento de Sedaví sobre la aprobación de las bases y la convocatoria para cubrir la plaza 40F, del puesto conductor/a-notificador/a, por turno libre, mediante el sistema de concurso-o",
+    "inicio": "Núm. 237 Pág.\n10-12-2026 1\nMUNICIPIOS\nAyuntamiento de Sedaví\n2026/14978 Anuncio del Ayuntamiento de Sedaví sobre la aprobación de las bases\ny la convocatoria para cubrir la plaza 40F, del puesto\nconductor/a-notificador/a, por turno libre, mediante el sistema de\nconcurso-oposición.\nANUNCIO\nHabiéndose",
+    "puestos": [
+     "Conductor/a Notificador/a"
+    ],
+    "tasa": {
+     "valor": 35.0,
+     "confianza": "verificado",
+     "cita": "tasa de 35 €",
+     "extractor": "bop@1"
+    }
+   }
+  ]
+ }
+}
