@@ -1,7 +1,7 @@
 """Sonda temporal (13): portadas de los BOP de S. C. Tenerife, Gipuzkoa, Ciudad Real, Albacete y Cáceres."""
 import json, os, re, urllib.request
 
-OUT = "exploracion/m13"
+OUT = "exploracion/m14"
 os.makedirs(OUT, exist_ok=True)
 UA = {"User-Agent": "Mozilla/5.0 (compatible; oporadar/1.0; +https://github.com/gittinach/oporadar)"}
 info = {}
@@ -23,15 +23,15 @@ def get(nombre, url, limite=1_500_000):
 
 
 URLS = {
-    "tfe_home.html": "https://www.bopsantacruzdetenerife.es/",
-    "tfe_bop.html": "https://www.bopsantacruzdetenerife.es/bopsc2/index.php",
-    "gip_home.html": "https://egoitza.gipuzkoa.eus/es/bog",
-    "gip_gao.html": "https://egoitza.gipuzkoa.eus/gao-bog/castell/index.htm",
-    "cre_home.html": "https://bop.dipucr.es/",
-    "alb_home.html": "https://www.dipualba.es/bop/",
-    "alb_main.html": "https://www.dipualba.es/Main/boletin.aspx",
-    "cac_home.html": "https://bop.dip-caceres.es/bop/",
-    "cac_www.html": "https://bop.dip-caceres.es/",
+    "cac_consultas.js": "https://bop.dip-caceres.es/bop/js/consultas.js",
+    "alb_webbop.html": "https://www.dipualba.es/WebBop",
+    "gip_acceso.html": "https://egoitza.gipuzkoa.eus/es/bog/acceso-boletin",
+    "gip_dia.html": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/17/bc261117.htm",
+    "cre_http.html": "http://bop.dipucr.es/",
+    "cre_www.html": "https://www.dipucr.es/bop",
+    "tfe_main.html": "https://www.bopsantacruzdetenerife.es/bopsc2/main1.php",
+    "tfe_sum.html": "https://www.bopsantacruzdetenerife.es/bopsc2/sumario.php?codigopub=1&fecha_mas_reciente=2026-11-18",
+    "pal_sum.html": "https://www.boplaspalmas.net/nbop2/sumario.php?codigopub=1&fecha_mas_reciente=2026-11-02",
 }
 for n, u in URLS.items():
     get(n, u)
