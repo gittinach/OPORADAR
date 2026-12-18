@@ -1,0 +1,349 @@
+{
+ "0 inicio": {
+  "campos": [
+   "18/12/2026",
+   "18/12/2026"
+  ],
+  "pag": "Mostrando del 1 al 25 de 69",
+  "n": 25,
+  "tras limpiar": "Limpiar\nViernes 18 de diciembre de 2026\nBoletín Nº 243\nCopy Link\nComparteix\nF\nP\n123\nN\nE\n10\n25\n50\n100\nMostrando del 1 al 25 de 69\nDIPUTACIÓN\nDiputación Provincial de Valencia / Servicio de Cultura. Área de Cultura\nAnuncio de la Diputación Provincial de Valencia sobre la declaración desierta de la Sección 5.ª (Bandas Juveniles) del 50 Certamen de Bandas de Música, edición 2027.\nNº registro: 2026/15532Fecha publicación: 18/12/2026Boletín: 243 \nCopy Link\nComparteix\nMUNICIPIOS\nAyuntamiento de Albal\nA",
+  "mensajes": []
+ },
+ "calendarios": [
+  [
+   "calen_panel",
+   "ui-datepicker ui-widget ui-widget-content ui-helper-clearfix ui-corner-all ui-da",
+   "Enero\nFebrero\nMarzo\nAbril\nMayo\nJunio\nJulio\nAgosto\nSeptiembre"
+  ],
+  [
+   "filtroCalendarioIni_panel",
+   "ui-datepicker ui-widget ui-widget-content ui-helper-clearfix ui-corner-all ui-sh",
+   "GenerFebrerMarçAbrilMaigJunyJuliolAgostSetembreOctubreNovemb"
+  ],
+  [
+   "filtroCalendarioFin_panel",
+   "ui-datepicker ui-widget ui-widget-content ui-helper-clearfix ui-corner-all ui-sh",
+   "GenerFebrerMarçAbrilMaigJunyJuliolAgostSetembreOctubreNovemb"
+  ],
+  [
+   "filtroCalendarioIni_panel",
+   "ui-datepicker ui-widget ui-widget-content ui-helper-clearfix ui-corner-all ui-sh",
+   "EneroFebreroMarzoAbrilMayoJunioJulioAgostoSeptiembreOctubreN"
+  ],
+  [
+   "filtroCalendarioFin_panel",
+   "ui-datepicker ui-widget ui-widget-content ui-helper-clearfix ui-corner-all ui-sh",
+   "EneroFebreroMarzoAbrilMayoJunioJulioAgostoSeptiembreOctubreN"
+  ]
+ ],
+ "js 20/11/2026": {
+  "campos": [
+   "20/11/2026",
+   "20/11/2026"
+  ],
+  "pag": "Mostrando del 1 al 25 de 69",
+  "n": 25,
+  "tras limpiar": "Limpiar\nViernes 18 de diciembre de 2026\nBoletín Nº 243\nCopy Link\nComparteix\nF\nP\n123\nN\nE\n10\n25\n50\n100\nMostrando del 1 al 25 de 69\nDIPUTACIÓN\nDiputación Provincial de Valencia / Servicio de Cultura. Área de Cultura\nAnuncio de la Diputación Provincial de Valencia sobre la declaración desierta de la Sección 5.ª (Bandas Juveniles) del 50 Certamen de Bandas de Música, edición 2027.\nNº registro: 2026/15532Fecha publicación: 18/12/2026Boletín: 243 \nCopy Link\nComparteix\nMUNICIPIOS\nAyuntamiento de Albal\nA",
+  "mensajes": [
+   "Desde: Validation Error: Value is not valid.\nHasta: Validation Error: Value is not valid."
+  ]
+ },
+ "teclas 20/11/2026 tras #filtroCalendarioIni_input": {
+  "campos": [
+   "",
+   "20/11/2026"
+  ],
+  "pag": "Mostrando del 1 al 25 de 69",
+  "n": 25,
+  "tras limpiar": "Limpiar\nViernes 18 de diciembre de 2026\nBoletín Nº 243\nCopy Link\nComparteix\nF\nP\n123\nN\nE\n10\n25\n50\n100\nMostrando del 1 al 25 de 69\nDIPUTACIÓN\nDiputación Provincial de Valencia / Servicio de Cultura. Área de Cultura\nAnuncio de la Diputación Provincial de Valencia sobre la declaración desierta de la Sección 5.ª (Bandas Juveniles) del 50 Certamen de Bandas de Música, edición 2027.\nNº registro: 2026/15532Fecha publicación: 18/12/2026Boletín: 243 \nCopy Link\nComparteix\nMUNICIPIOS\nAyuntamiento de Albal\nA",
+  "mensajes": [
+   "Desde: Validation Error: Value is not valid.\nHasta: Validation Error: Value is not valid."
+  ]
+ },
+ "teclas 20/11/2026 tras #filtroCalendarioFin_input": {
+  "campos": [
+   "",
+   "20/11/2026"
+  ],
+  "pag": "Mostrando del 1 al 25 de 69",
+  "n": 25,
+  "tras limpiar": "Limpiar\nViernes 18 de diciembre de 2026\nBoletín Nº 243\nCopy Link\nComparteix\nF\nP\n123\nN\nE\n10\n25\n50\n100\nMostrando del 1 al 25 de 69\nDIPUTACIÓN\nDiputación Provincial de Valencia / Servicio de Cultura. Área de Cultura\nAnuncio de la Diputación Provincial de Valencia sobre la declaración desierta de la Sección 5.ª (Bandas Juveniles) del 50 Certamen de Bandas de Música, edición 2027.\nNº registro: 2026/15532Fecha publicación: 18/12/2026Boletín: 243 \nCopy Link\nComparteix\nMUNICIPIOS\nAyuntamiento de Albal\nA",
+  "mensajes": [
+   "Desde: Validation Error: Value is not valid.\nHasta: Validation Error: Value is not valid."
+  ]
+ },
+ "teclas 20/11/2026": {
+  "campos": [
+   "",
+   "20/11/2026"
+  ],
+  "pag": "Mostrando del 1 al 25 de 69",
+  "n": 25,
+  "tras limpiar": "Limpiar\nViernes 18 de diciembre de 2026\nBoletín Nº 243\nCopy Link\nComparteix\nF\nP\n123\nN\nE\n10\n25\n50\n100\nMostrando del 1 al 25 de 69\nDIPUTACIÓN\nDiputación Provincial de Valencia / Servicio de Cultura. Área de Cultura\nAnuncio de la Diputación Provincial de Valencia sobre la declaración desierta de la Sección 5.ª (Bandas Juveniles) del 50 Certamen de Bandas de Música, edición 2027.\nNº registro: 2026/15532Fecha publicación: 18/12/2026Boletín: 243 \nCopy Link\nComparteix\nMUNICIPIOS\nAyuntamiento de Albal\nA",
+  "mensajes": [
+   "Hasta: Validation Error: Value is not valid."
+  ]
+ },
+ "js 09/11/2026": {
+  "campos": [
+   "09/11/2026",
+   "09/11/2026"
+  ],
+  "pag": "Mostrando del 1 al 25 de 55",
+  "n": 25,
+  "tras limpiar": "Limpiar\nLunes 9 de noviembre de 2026\nBoletín Nº 215\nCopy Link\nComparteix\nF\nP\n123\nN\nE\n10\n25\n50\n100\nMostrando del 1 al 25 de 55\nDELEGACIÓN DEL GOBIERNO\nDelegación del Gobierno en la Comunitat Valenciana\nAnuncio de la Delegación del Gobierno en la Comunitat Valenciana sobre la resolución de 07/10/2026, de la Capitanía Marítima de València, por la cual se establece una limitación de velocidad para los barcos dedicados al suministro de combustible durante su navegación por las aguas interiores de los",
+  "mensajes": []
+ },
+ "teclas 09/11/2026 tras #filtroCalendarioIni_input": {
+  "campos": [
+   "",
+   "09/11/2026"
+  ],
+  "pag": "Mostrando del 1 al 25 de 55",
+  "n": 25,
+  "tras limpiar": "Limpiar\nLunes 9 de noviembre de 2026\nBoletín Nº 215\nCopy Link\nComparteix\nF\nP\n123\nN\nE\n10\n25\n50\n100\nMostrando del 1 al 25 de 55\nDELEGACIÓN DEL GOBIERNO\nDelegación del Gobierno en la Comunitat Valenciana\nAnuncio de la Delegación del Gobierno en la Comunitat Valenciana sobre la resolución de 07/10/2026, de la Capitanía Marítima de València, por la cual se establece una limitación de velocidad para los barcos dedicados al suministro de combustible durante su navegación por las aguas interiores de los",
+  "mensajes": []
+ },
+ "teclas 09/11/2026 tras #filtroCalendarioFin_input": {
+  "campos": [
+   "",
+   "09/11/2026"
+  ],
+  "pag": "Mostrando del 1 al 25 de 55",
+  "n": 25,
+  "tras limpiar": "Limpiar\nLunes 9 de noviembre de 2026\nBoletín Nº 215\nCopy Link\nComparteix\nF\nP\n123\nN\nE\n10\n25\n50\n100\nMostrando del 1 al 25 de 55\nDELEGACIÓN DEL GOBIERNO\nDelegación del Gobierno en la Comunitat Valenciana\nAnuncio de la Delegación del Gobierno en la Comunitat Valenciana sobre la resolución de 07/10/2026, de la Capitanía Marítima de València, por la cual se establece una limitación de velocidad para los barcos dedicados al suministro de combustible durante su navegación por las aguas interiores de los",
+  "mensajes": []
+ },
+ "teclas 09/11/2026": {
+  "campos": [
+   "",
+   "09/11/2026"
+  ],
+  "pag": "Mostrando del 1 al 25 de 600126",
+  "n": 25,
+  "tras limpiar": "Limpiar\nF\nP\n12345678910\nN\nE\n10\n25\n50\n100\nMostrando del 1 al 25 de 600126\nDELEGACIÓN DEL GOBIERNO\nAnuncio de la Secretaría Particular de la Subdelegación de Gobierno en Valencia sobre corrección de errores de las normas de seguridad marítima en zonas de baño.\nNº registro: 2016/08582Fecha publicación: 09/06/2016Boletín: 110Página: 5 \nCopy Link\nComparteix\nAnuncio de la Secretaría Particular Subdelegación de Gobierno en Valencia sobre normas de seguridad marítimo en zonas de baño.\nNº registro: 2016/",
+  "mensajes": []
+ },
+ "cal nov": [
+  [
+   "",
+   " ui-datepicker-other-month ui-datepicker-other-month-hidden",
+   "span"
+  ],
+  [
+   "",
+   " ui-datepicker-other-month ui-datepicker-other-month-hidden",
+   "span"
+  ],
+  [
+   "",
+   " ui-datepicker-other-month ui-datepicker-other-month-hidden",
+   "span"
+  ],
+  [
+   "",
+   " ui-datepicker-other-month ui-datepicker-other-month-hidden",
+   "span"
+  ],
+  [
+   "",
+   " ui-datepicker-other-month ui-datepicker-other-month-hidden",
+   "span"
+  ],
+  [
+   "",
+   " ui-datepicker-other-month ui-datepicker-other-month-hidden",
+   "span"
+  ],
+  [
+   "1",
+   "",
+   "span"
+  ],
+  [
+   "2",
+   "",
+   "a"
+  ],
+  [
+   "3",
+   "",
+   "a"
+  ],
+  [
+   "4",
+   "",
+   "a"
+  ],
+  [
+   "5",
+   "",
+   "a"
+  ],
+  [
+   "6",
+   "",
+   "a"
+  ],
+  [
+   "7",
+   "",
+   "span"
+  ],
+  [
+   "8",
+   "",
+   "span"
+  ],
+  [
+   "9",
+   "",
+   "a"
+  ],
+  [
+   "10",
+   "",
+   "a"
+  ],
+  [
+   "11",
+   "",
+   "a"
+  ],
+  [
+   "12",
+   "",
+   "a"
+  ],
+  [
+   "13",
+   "",
+   "a"
+  ],
+  [
+   "14",
+   "",
+   "span"
+  ],
+  [
+   "15",
+   "",
+   "span"
+  ],
+  [
+   "16",
+   "",
+   "a"
+  ],
+  [
+   "17",
+   "",
+   "a"
+  ],
+  [
+   "18",
+   "",
+   "a"
+  ],
+  [
+   "19",
+   "",
+   "a"
+  ],
+  [
+   "20",
+   "",
+   "a"
+  ],
+  [
+   "21",
+   "",
+   "span"
+  ],
+  [
+   "22",
+   "",
+   "span"
+  ],
+  [
+   "23",
+   "",
+   "a"
+  ],
+  [
+   "24",
+   "",
+   "a"
+  ],
+  [
+   "25",
+   "",
+   "a"
+  ],
+  [
+   "26",
+   "",
+   "a"
+  ],
+  [
+   "27",
+   "",
+   "a"
+  ],
+  [
+   "28",
+   "",
+   "span"
+  ],
+  [
+   "29",
+   "",
+   "span"
+  ],
+  [
+   "30",
+   "",
+   "a"
+  ],
+  [
+   "",
+   " ui-datepicker-other-month ui-datepicker-other-month-hidden",
+   "span"
+  ],
+  [
+   "",
+   " ui-datepicker-other-month ui-datepicker-other-month-hidden",
+   "span"
+  ],
+  [
+   "",
+   " ui-datepicker-other-month ui-datepicker-other-month-hidden",
+   "span"
+  ],
+  [
+   "",
+   " ui-datepicker-other-month ui-datepicker-other-month-hidden",
+   "span"
+  ],
+  [
+   "",
+   " ui-datepicker-other-month ui-datepicker-other-month-hidden",
+   "span"
+  ],
+  [
+   "",
+   " ui-datepicker-other-month ui-datepicker-other-month-hidden",
+   "span"
+  ]
+ ],
+ "cal clic 20": {
+  "campos": [
+   "20/11/2026",
+   "20/11/2026"
+  ],
+  "pag": "Mostrando del 1 al 25 de 44",
+  "n": 26,
+  "tras limpiar": "Limpiar\nViernes 20 de noviembre de 2026\nBoletín Nº 224\nCopy Link\nComparteix\nF\nP\n12\nN\nE\n10\n25\n50\n100\nMostrando del 1 al 25 de 44\nCONSELL DE LA GENERALITAT VALENCIANA\nVicepresidencia Tercera y Conselleria de Medio Ambiente, Infraestructuras, Territorio y de la Recuperación / Servicio Territorial de Urbanismo de Valencia\nAnuncio de la Vicepresidencia Tercera y Conselleria de Medio Ambiente, Infraestructuras, Territorio y de la Recuperación sobre la aprobación definitiva del Plan Especial de protecc",
+  "mensajes": []
+ }
+}
