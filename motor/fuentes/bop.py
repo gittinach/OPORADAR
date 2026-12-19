@@ -273,7 +273,8 @@ class Alicante:
     BASE = "https://www.dip-alicante.es/bop2"
     INSERCION_RX = re.compile(r"N[úu]mero de inserci[óo]n:\s*(\d+)\s*/\s*(\d{4})")
     PIE_RX = re.compile(r"P[áa]g\.\s*\d+\s+(\d+)\s*/\s*(\d{4})\s*$")
-    MARGEN_RX = re.compile(r"Butllet[íi] Oficial de la Prov|edita excma\.|Bolet[íi]n Oficial de la Provincia de Alicante\s+N|^P[áa]g\.\s*\d+", re.I)
+    MARGEN_RX = re.compile(r"Butllet[íi] Oficial de la Prov|edita excma\.|Bolet[íi]n Oficial de la Provincia de Alicante(?:\s+N|\s*$)"
+                           r"|^P[áa]g\.\s*\d+|^N[ºo]\s*\d+ de \d\d/\d\d/\d{4}$|^\d+\s*/\s*\d{4}$", re.I)
     ORGANISMO_RX = re.compile(r"(?:AYUNTAMIENTO|AJUNTAMENT|DIPUTACI[ÓO]N?|MANCOMUNI|CONSORCI|ENTIDAD|INSTITUTO|PATRONATO|ORGANISMO|SUMA\b"
                               r"|UNIVERSI|JUZGADO|TRIBUNAL|CONSELLERIA|SERVICIO|DIRECCI[ÓO]N|MINISTERIO|CONFEDERACI[ÓO]N|COMUNIDAD"
                               r"|AGENCIA|FUNDACI[ÓO]N|EMPRESA|NOTAR[ÍI]A|SUBDELEGACI[ÓO]N|DELEGACI[ÓO]N|TESORER[ÍI]A|GERENCIA|C[ÁA]MARA"
