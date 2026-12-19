@@ -1,0 +1,50 @@
+{
+ "vigilante Alicante": {
+  "estado": "ok",
+  "detalle": "2026-12-18: 35 anuncios"
+ },
+ "citas": [
+  [
+   "Ayuntamiento de Pego (Alicante/Alacant)",
+   75.0,
+   "derechos de examen por\nimporte de 75 €",
+   "https://www.dip-alicante.es/bop2/pdftotal/2026/10/28_205/bop.pdf#page=117"
+  ],
+  [
+   "Ayuntamiento de Almoradí (Alicante/Alacant)",
+   27.0,
+   "derechos de\nexamen, que ascienden a 27,00 euros",
+   "https://www.dip-alicante.es/bop2/pdftotal/2026/10/23_202/bop.pdf#page=87"
+  ],
+  [
+   "Ayuntamiento de Relleu (Alicante/Alacant)",
+   150.0,
+   "derechos de examen, para ser admitido, viene determinado en la\ncorrespondiente ordenanza fiscal reguladora de la tasa, en la cual se fija la cantidad de 150,00\neuros",
+   "https://www.dip-alicante.es/bop2/pdftotal/2025/12/02_230/bop.pdf#page=247"
+  ]
+ ],
+ "columnas": [
+  "id",
+  "fuente",
+  "referencia",
+  "url",
+  "fecha_pub",
+  "titulo",
+  "texto",
+  "original",
+  "huella",
+  "descargado"
+ ],
+ "relleu BOPA-8025/2026": [
+  "https://www.dip-alicante.es/bop2/pdftotal/2026/10/20_199/bop.pdf#page=75",
+  [
+   "o municipal en vigor y la Relación de Puestos de Trabajo del Ayuntamiento de l’Alfàs del Pi. 8025 / 2026 Boletín Oficial de la Provincia de Alicante Nº 199 de 20/10/2026 ESCALA ADMINISTRACIÓN ESPECIAL DENOMINACIÓN PUESTO DOTACIÓN PUESTO FACTORES A-TITULACIÓN NIVEL CE (factor) (puntos) A5 500 T.A.E. C. CULTURA 23 1 Título universitario de grado, licenciatura, ingeniería superior, arquitectura o equivalente ESPECIALIZACIÓN B5 200 Especialización alta C-EXPERIENCIA C3 50 De 7 a 12 meses D-MANDO D6 150 Mando de un grupo importante de trabajadores E-REPERCUSIÓN E5 225 Media-Alta repercusión en resultados F-ESF.INTELECTUAL F4 75 Importante esfuerzo intelectual G-ESF.FISICO G1 0 Prácticamente sin esfuerzo físico especial, con posturas libres H-PENOSIDAD H1 0 Normalmente sin penosidad I-PELIGROSID"
+  ]
+ ],
+ "relleu BOPA-8782/2025": [
+  "https://www.dip-alicante.es/bop2/pdftotal/2025/12/02_230/bop.pdf#page=247",
+  [
+   "e sean encomendadas por sede superior jerá […] artir del día siguiente al de la publicación del anuncio de la convocatoria el Boletín Oficial del Estado. Junto a la solicitud se aportará copia de la documentación justificativa de reunir los requisitos, de la experiencia alegada, del carnet de conducir tipo B y del DNI. El importe en concepto de derechos de examen, para ser admitido, viene determinado en la correspondiente ordenanza fiscal reguladora de la tasa, en la cual se fija la cantidad de 150,00 euros. Quedan exentos del pago de este importe aquellas personas que justifican estar en situación de desempleo, adjunto a la solicitud. 8782 / 2025 Boletín Oficial de la Provincia de Alicante Nº 230 de 02/12/2025 El pago de las referidas tasas tendrá que realizarse por ingreso o transferenci"
+  ]
+ ]
+}
