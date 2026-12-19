@@ -74,7 +74,12 @@ jobs:
             echo "Sin cambios nuevos en el BOE."
           else
             git commit -m "chore(data): actualizar convocatorias BOE"
-            git push
+            # Si alguien ha fusionado un cambio mientras se recogían los datos, se pone encima y se reintenta.
+            for intento in 1 2 3; do
+              if git push; then break; fi
+              if [ "$intento" = 3 ]; then exit 1; fi
+              git pull --rebase origin "${GITHUB_REF_NAME}"
+            done
           fi
 
       # Después de publicar: si un boletín lleva dos días sin leerse, el trabajo falla y GitHub avisa por correo.
