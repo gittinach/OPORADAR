@@ -1,0 +1,23 @@
+name: Sonda Estado (temporal)
+
+on:
+  push:
+    branches: [claude/project-thread-1b8p96]
+    paths: [exploracion/bajar_estado.sh, exploracion/refs_estado.txt, .github/workflows/sonda-estado.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh exploracion/bajar_estado.sh
+      - name: Guardar en la rama
+        run: |
+          git config user.name "OpoRadar Bot"
+          git config user.email "bot@oporadar.local"
+          git add exploracion
+          git commit -m "Sonda Estado: XML" || echo "sin cambios"
+          git push
