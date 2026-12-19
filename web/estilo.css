@@ -33,6 +33,7 @@ main{max-width:1180px;margin:auto;padding:20px max(4vw,16px) 56px}
 .big .hot{background:var(--accs)}.big .hot .v{color:var(--acc)}
 dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:14.5px}
 dt{color:var(--mute)}dd{margin:0;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.falta{margin:10px 0 0;font-size:13px;color:var(--mute)}
 .c{font-size:12px;padding:0 6px;border-radius:6px;white-space:nowrap}
 .c.ver{background:var(--ink);color:var(--card)}.c.ori{border:1px dashed var(--mute);color:var(--mute)}.c.bas{border:1px solid var(--acc);color:var(--acc)}
 .closed{opacity:.55}

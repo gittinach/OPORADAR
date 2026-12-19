@@ -1,0 +1,117 @@
+{
+ "fecha": "2026-12-19",
+ "fuentes": [
+  {
+   "estado": "ok",
+   "detalle": "5 plazas",
+   "fuente": "CIDO",
+   "dias_fallando": 0,
+   "fecha": "2026-12-19"
+  },
+  {
+   "estado": "ok",
+   "detalle": "2026-12-19: 30 anuncios",
+   "fuente": "BOCM",
+   "dias_fallando": 0,
+   "fecha": "2026-12-19"
+  },
+  {
+   "estado": "ok",
+   "detalle": "2026-12-19: 14 anuncios",
+   "fuente": "BOIB",
+   "dias_fallando": 0,
+   "fecha": "2026-12-19"
+  },
+  {
+   "estado": "ok",
+   "detalle": "2026-12-18: 33 anuncios",
+   "fuente": "BOP Sevilla",
+   "dias_fallando": 0,
+   "fecha": "2026-12-19"
+  },
+  {
+   "estado": "fallo",
+   "detalle": "2026-12-10: URLError(TimeoutError('timed out'))",
+   "fuente": "BOP Granada",
+   "dias_fallando": 1,
+   "fecha": "2026-12-19"
+  },
+  {
+   "estado": "ok",
+   "detalle": "2026-12-18: 36 anuncios",
+   "fuente": "BOP A Coruña",
+   "dias_fallando": 0,
+   "fecha": "2026-12-19"
+  },
+  {
+   "estado": "fallo",
+   "detalle": "2026-12-10: URLError(TimeoutError('timed out'))",
+   "fuente": "BOP Toledo",
+   "dias_fallando": 1,
+   "fecha": "2026-12-19"
+  },
+  {
+   "estado": "ok",
+   "detalle": "2026-12-18: 18 anuncios",
+   "fuente": "BOG",
+   "dias_fallando": 0,
+   "fecha": "2026-12-19"
+  },
+  {
+   "estado": "ok",
+   "detalle": "2026-12-18: 18 anuncios",
+   "fuente": "BOP Cáceres",
+   "dias_fallando": 0,
+   "fecha": "2026-12-19"
+  },
+  {
+   "estado": "ok",
+   "detalle": "2026-12-18: 18 anuncios",
+   "fuente": "BOP Huelva",
+   "dias_fallando": 0,
+   "fecha": "2026-12-19"
+  },
+  {
+   "estado": "ok",
+   "detalle": "2026-12-19: 26 anuncios",
+   "fuente": "BOP Ciudad Real",
+   "dias_fallando": 0,
+   "fecha": "2026-12-19"
+  },
+  {
+   "estado": "ok",
+   "detalle": "2026-12-18: 35 anuncios",
+   "fuente": "BOP Alicante",
+   "dias_fallando": 0,
+   "fecha": "2026-12-19"
+  },
+  {
+   "estado": "ok",
+   "detalle": "2026-12-18: 22 anuncios",
+   "fuente": "BOP Las Palmas",
+   "dias_fallando": 0,
+   "fecha": "2026-12-19"
+  },
+  {
+   "estado": "ok",
+   "detalle": "2026-12-18: 30 anuncios",
+   "fuente": "BOP Santa Cruz de Tenerife",
+   "dias_fallando": 0,
+   "fecha": "2026-12-19"
+  },
+  {
+   "estado": "ok",
+   "detalle": "2026-12-18: 69 anuncios",
+   "fuente": "BOP Valencia",
+   "dias_fallando": 0,
+   "fecha": "2026-12-19"
+  },
+  {
+   "estado": "ok",
+   "detalle": "2026-12-19: 54 anuncios",
+   "fuente": "BOP Castellón",
+   "dias_fallando": 0,
+   "fecha": "2026-12-19"
+  }
+ ]
+}
