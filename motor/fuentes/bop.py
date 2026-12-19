@@ -5,7 +5,9 @@ from __future__ import annotations
 import datetime
 import html
 import json
+import os
 import re
+import ssl
 import urllib.request
 from typing import Callable
 
@@ -214,6 +216,144 @@ class Huelva:
         return _sin_margenes(t)
 
 
+class CiudadReal:
+    """Ciudad Real: una página por día con el sumario; cada anuncio es un PDF."""
+
+    NOMBRE = "BOP Ciudad Real"
+    VERSION = "bop@1"
+    BOLETIN_RX = r"Bolet[ií]n\s+Oficial\s+de\s+la\s+Provincia\s+de\s+Ciudad\s+Real"
+    BASE = "https://bop.dipucr.es"
+    # El servidor no envía el certificado intermedio de su cadena (GlobalSign AlphaSSL CA 2025). Es público
+    # y está firmado por una raíz que el sistema ya reconoce: se añade para poder verificar la conexión.
+    INTERMEDIO = os.path.join(os.path.dirname(__file__), "certs", "globalsign-alphassl-2025.pem")
+    BLOQUE_RX = re.compile(r'<h3 class="admons">(?P<admon>.*?)</h3>|<p class="clasificaciones">(?P<org>.*?)</p>'
+                           r'|<li id="(?P<id>\d+)">\s*<p>\s*<a href="(?P<url>[^"]+)"[^>]*>(?P<titulo>.*?)</a>', re.S)
+
+    def anuncios(self, fecha: datetime.date, numero: int | None, get: Callable[[str], bytes]) -> list[dict]:
+        pagina = self.pedir(f"{self.BASE}/bop/{fecha:%Y/%m/%d}", get).decode("iso-8859-15", "replace")
+        out, admon, organismo = [], "", ""
+        for m in self.BLOQUE_RX.finditer(pagina):
+            if m.group("admon") is not None:
+                admon, organismo = _limpio(_texto_html(m.group("admon"))), ""
+            elif m.group("org") is not None:
+                organismo = _limpio(_texto_html(m.group("org")))
+            else:
+                # Bajo «AYUNTAMIENTOS» solo va el nombre del municipio.
+                if admon.upper().startswith("AYUNTAMIENTO") and organismo:
+                    nombre = f"Ayuntamiento de {organismo.title()}"
+                elif admon.upper().startswith("DIPUTACI"):
+                    nombre = "Diputación Provincial de Ciudad Real"      # debajo va el servicio que anuncia
+                else:
+                    nombre = organismo or admon
+                out.append({"organismo": nombre, "titulo": _limpio(_texto_html(m.group("titulo"))),
+                            "id": f"BOPCR-{fecha.year}-{m.group('id')}", "url": html.unescape(m.group("url"))})
+        return out
+
+    @classmethod
+    def pedir(cls, url: str, get: Callable[[str], bytes]) -> bytes:
+        if get is not cido.descargar:
+            return get(url)
+        ctx = ssl.create_default_context()
+        ctx.load_verify_locations(cls.INTERMEDIO)
+        with urllib.request.urlopen(urllib.request.Request(url, headers=cido.UA), timeout=60, context=ctx) as r:
+            return r.read(8_000_000)
+
+    def texto(self, d: dict, get: Callable[[str], bytes]) -> str:
+        return _sin_margenes(cido.texto_pdf(self.pedir(d["url"], get)))
+
+
+class Alicante:
+    """Alicante: solo se descarga el boletín entero en un PDF, cuya dirección lleva la fecha y el número.
+    Las primeras páginas son el sumario (organismo, título y «Número de inserción»), y cada página de
+    un anuncio lleva al pie su número de inserción, con lo que se sabe qué páginas son de cada uno."""
+
+    NOMBRE = "BOP Alicante"
+    VERSION = "bop@1"
+    BOLETIN_RX = r"Bolet[ií]n\s+Oficial\s+de\s+la\s+Provincia\s+de\s+Alicante"
+    BASE = "https://www.dip-alicante.es/bop2"
+    INSERCION_RX = re.compile(r"N[úu]mero de inserci[óo]n:\s*(\d+)\s*/\s*(\d{4})")
+    PIE_RX = re.compile(r"P[áa]g\.\s*\d+\s+(\d+)\s*/\s*(\d{4})\s*$")
+    MARGEN_RX = re.compile(r"Butllet[íi] Oficial de la Prov|edita excma\.|Bolet[íi]n Oficial de la Provincia de Alicante(?:\s+N|\s*$)"
+                           r"|^P[áa]g\.\s*\d+|^N[ºo]\s*\d+ de \d\d/\d\d/\d{4}$|^\d+\s*/\s*\d{4}$", re.I)
+    ORGANISMO_RX = re.compile(r"(?:AYUNTAMIENTO|AJUNTAMENT|DIPUTACI[ÓO]N?|MANCOMUNI|CONSORCI|ENTIDAD|INSTITUTO|PATRONATO|ORGANISMO|SUMA\b"
+                              r"|UNIVERSI|JUZGADO|TRIBUNAL|CONSELLERIA|SERVICIO|DIRECCI[ÓO]N|MINISTERIO|CONFEDERACI[ÓO]N|COMUNIDAD"
+                              r"|AGENCIA|FUNDACI[ÓO]N|EMPRESA|NOTAR[ÍI]A|SUBDELEGACI[ÓO]N|DELEGACI[ÓO]N|TESORER[ÍI]A|GERENCIA|C[ÁA]MARA"
+                              r"|COLEGIO|AUTORIDAD|JUNTA|DEMARCACI[ÓO]N|CAPITAN[ÍI]A)")
+
+    def pie(self, pagina: str) -> str | None:
+        lineas = [l.strip() for l in pagina.split("\n") if l.strip()]
+        m = self.PIE_RX.search(lineas[-1]) if lineas else None
+        return f"{m.group(1)}/{m.group(2)}" if m else None
+
+    def sumario(self, paginas: list[str]) -> list[dict]:
+        """Entradas del sumario: organismo, título e inserción («8130/2026»)."""
+        out, organismo, titulo = [], "", []
+        for pagina in paginas:
+            if self.pie(pagina):
+                break                                  # primera página de un anuncio: se acabó el sumario
+            for linea in pagina.split("\n"):
+                t = linea.strip()
+                if not t or self.MARGEN_RX.search(t) or re.match(r"[IVX]+\.\s", t):
+                    continue
+                m = self.INSERCION_RX.search(t)
+                if m:
+                    if titulo:
+                        out.append({"organismo": organismo, "titulo": _limpio(" ".join(titulo)), "insercion": f"{m.group(1)}/{m.group(2)}"})
+                    titulo = []
+                elif not titulo and t == t.upper() and self.ORGANISMO_RX.match(t):
+                    organismo = t
+                else:
+                    titulo.append(t)
+        return out
+
+    @staticmethod
+    def numeros_probables(fecha: datetime.date) -> list[int]:
+        """Sin el número (el vigilante no lo sabe): sale un boletín por día laborable, así que el número
+        ronda los días laborables transcurridos del año menos los festivos."""
+        if fecha.weekday() >= 5:
+            return []
+        laborables = sum(1 for k in range((fecha - datetime.date(fecha.year, 1, 1)).days + 1)
+                         if (datetime.date(fecha.year, 1, 1) + datetime.timedelta(days=k)).weekday() < 5)
+        return list(range(laborables, max(0, laborables - 18), -1))
+
+    def anuncios(self, fecha: datetime.date, numero: int | None, get: Callable[[str], bytes]) -> list[dict]:
+        pdf, url = b"", ""
+        for n in [numero] if numero else self.numeros_probables(fecha):
+            url = f"{self.BASE}/pdftotal/{fecha:%Y/%m/%d}_{n}/bop.pdf"
+            try:
+                try:
+                    pdf = get(url, 60_000_000)
+                except TypeError:
+                    pdf = get(url)
+                break
+            except urllib.error.HTTPError as e:
+                if numero or e.code != 404:
+                    raise
+        if not pdf:
+            return []
+        maquetadas = cido.texto_pdf(pdf).split("\f")
+        paginas = cido.texto_pdf(pdf, layout=False).split("\f")
+        if len(paginas) != len(maquetadas):
+            return []
+        de = {}
+        for i, p in enumerate(maquetadas):
+            k = self.pie(p)
+            if k:
+                de.setdefault(k, []).append(i)
+        out = []
+        for e in self.sumario(maquetadas):
+            suyas = de.get(e["insercion"])
+            if not suyas:
+                continue
+            cuerpo = "\n".join(l for i in suyas for l in paginas[i].split("\n") if l.strip() and not self.MARGEN_RX.search(l.strip()))
+            out.append({"organismo": e["organismo"], "titulo": e["titulo"], "id": f"BOPA-{e['insercion']}",
+                        "url": f"{url}#page={suyas[0] + 1}", "texto": _sin_margenes(cuerpo)})
+        return out
+
+    def texto(self, d: dict, get: Callable[[str], bytes]) -> str:
+        return d.get("texto", "")
+
+
 class Canarias:
     """Las Palmas y Santa Cruz de Tenerife: solo publican el boletín entero en un PDF. Su sumario da
     el organismo, el título y la página de cada anuncio; con eso se recorta el texto de cada uno."""
@@ -341,6 +481,8 @@ toledo = Toledo()
 gipuzkoa = Gipuzkoa()
 caceres = Caceres()
 huelva = Huelva()
+ciudad_real = CiudadReal()
+alicante = Alicante()
 las_palmas = Canarias("Las Palmas", "Las\\s+Palmas", "https://www.boplaspalmas.net/nbop2")
 tenerife = Canarias("Santa Cruz de Tenerife", "Santa\\s+Cruz\\s+de\\s+Tenerife", "https://www.bopsantacruzdetenerife.es/bopsc2")
-TODOS = (sevilla, granada, coruna, toledo, gipuzkoa, caceres, huelva, las_palmas, tenerife)
+TODOS = (sevilla, granada, coruna, toledo, gipuzkoa, caceres, huelva, ciudad_real, alicante, las_palmas, tenerife)

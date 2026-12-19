@@ -762,6 +762,39 @@ class TestBopHuelvaValenciaCastellon(unittest.TestCase):
                           ("AJUNTAMENT DE BETXÍ", "Bases Ordenanza-Conserje", "BOPCS-BBB")])
 
 
+class TestBopCiudadRealAlicante(unittest.TestCase):
+    def test_ciudad_real(self):
+        from motor.fuentes import bop
+        pagina = ('<h3>Sumario</h3><div id="clasificaciones"><h3 class="admons">DIPUTACI\xd3N PROVINCIAL</h3><div>'
+                  '<p class="clasificaciones">SERVICIO DE PERSONAL</p><ul class="anuncios"><li id="3579"> <p><a href="https://se1.dipucr.es:4443/'
+                  'SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7867781" target="_blank">Bases de una plaza de T\xe9cnico.</a><br></p></li></ul></div>'
+                  '<h3 class="admons">AYUNTAMIENTOS</h3><div><p class="clasificaciones">ARROBA DE LOS MONTES</p><ul class="anuncios">'
+                  '<li id="3581">\n<p><a href="https://se1.dipucr.es:4443/x?entidad=005&amp;doc=7867783" target="_blank">Cuenta general.</a></p></li></ul></div>')
+        a = bop.ciudad_real.anuncios(datetime.date(2026, 11, 6), None, lambda u: pagina.encode("latin-1"))
+        self.assertEqual([(x["organismo"], x["titulo"], x["id"]) for x in a],
+                         [("Diputación Provincial de Ciudad Real", "Bases de una plaza de Técnico.", "BOPCR-2026-3579"),
+                          ("Ayuntamiento de Arroba De Los Montes", "Cuenta general.", "BOPCR-2026-3581")])
+        self.assertTrue(a[1]["url"].endswith("entidad=005&doc=7867783"))
+        self.assertTrue(os.path.exists(bop.CiudadReal.INTERMEDIO))
+
+    def test_alicante_sumario(self):
+        from motor.fuentes import bop
+        cab = ("   Butlletí Oficial de la Província d´Alacant\n   edita excma. diputació provincial d´alacant\n"
+               "   Boletín Oficial de la Provincia de Alicante      Nº 205 de 28/10/2026\n   edita excma. diputación provincial de alicante\n")
+        p0 = cab + ("        III. ADMINISTRACIÓN LOCAL\nAYUNTAMIENTO DÉNIA\nBASES Y CONVOCATORIA PROCESO SELECTIVO POR TURNO LIBRE CUATRO PLAZAS TRABAJADOR/A\n"
+                    "SOCIAL\n      Número de inserción: 7896 / 2026\nAPROBACIÓN DEFINITIVA EXPEDIENTE DE MODIFICACIÓN 4/2026\n"
+                    "      Número de inserción: 8221 / 2026\nAYUNTAMIENTO PEGO\nPLAZA DE COORDINADOR DEPORTIVO\n   Número de inserción: 8069 / 2026\nPág. 1\n")
+        p1 = cab + "texto del anuncio de Dénia\nPág. 1      7896 / 2026\n"
+        e = bop.alicante.sumario([p0, p1])
+        self.assertEqual([(x["organismo"], x["insercion"]) for x in e],
+                         [("AYUNTAMIENTO DÉNIA", "7896/2026"), ("AYUNTAMIENTO DÉNIA", "8221/2026"), ("AYUNTAMIENTO PEGO", "8069/2026")])
+        self.assertEqual(e[0]["titulo"], "BASES Y CONVOCATORIA PROCESO SELECTIVO POR TURNO LIBRE CUATRO PLAZAS TRABAJADOR/A SOCIAL")
+        self.assertEqual(bop.alicante.pie(p1), "7896/2026")
+        self.assertIsNone(bop.alicante.pie(p0))
+        self.assertEqual(bop.alicante.anuncios(datetime.date(2026, 10, 31), None, lambda u: b""), [])     # sábado
+        self.assertIn(205, bop.alicante.numeros_probables(datetime.date(2026, 10, 28)))
+
+
 class TestVigilante(unittest.TestCase):
     class Falso:
         NOMBRE = "BOP Falso"
