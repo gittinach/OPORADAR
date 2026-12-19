@@ -86,8 +86,12 @@ class Historico(unittest.TestCase):
     def test_cuerpo_y_clave(self):
         fila = self.conn.execute("SELECT * FROM cuerpo WHERE referencia='BOE-A-2026-22468'").fetchone()
         self.assertEqual(fila["clave"], "cuerpo de enfermeros de instituciones penitenciarias")
-        self.assertEqual(historico.clave("Las categorías de Técnico/a Superior", "INGESA", "Estatal"), "tecnico a superior")
+        self.assertEqual(historico.clave("Las categorías de Técnico/a Superior", "INGESA", "Estatal"), "ingesa|tecnico a superior")
         self.assertEqual(historico.clave("Administrativo", "Ayuntamiento de Ronda", "Local"), "ayuntamiento de ronda|administrativo")
+        # Las especialidades de un mismo cuerpo son oposiciones distintas.
+        t = "por la que se convoca proceso selectivo ... en el Cuerpo General Administrativo de la Administración del Estado, especialidad de Tráfico."
+        self.assertEqual(historico.clave("Cuerpo General Administrativo de la Administración del Estado", "Subsecretaría", "Estatal", t),
+                         "cuerpo general administrativo de la administracion del estado|trafico")
 
     def test_prevision_desde_convocatorias_anteriores(self):
         previas = historico.anteriores(self.conn, "cuerpo de enfermeros de instituciones penitenciarias", "2027-10-01")

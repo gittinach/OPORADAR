@@ -90,12 +90,19 @@ def _norm(texto: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
-def clave(denominacion: str, organismo: str, ambito: str) -> str:
+ESPECIALIDAD_RX = re.compile(r"\bespecialidad\s+(?:de\s+|en\s+)?([^,.;(]+)", re.I)
+
+
+def clave(denominacion: str, organismo: str, ambito: str, titulo: str = "") -> str:
     """Identidad de un cuerpo o puesto entre convocatorias. En el Estado y en Justicia basta el nombre
-    del cuerpo; en el resto, el mismo puesto en otro organismo es otra oposición."""
+    del cuerpo o escala; en el resto (y para puestos laborales como «Enfermero/a»), el mismo puesto en
+    otro organismo es otra oposición."""
     d = _norm(re.sub(r"^\s*(?:(?:el|la|las|los)\s+)?(?:categor[ií]as?\s+de\s+)?", "", denominacion, flags=re.I))
-    if ambito in ESTATALES:
-        return d
+    if ambito in ESTATALES and re.search(r"\b(?:cuerpo|escala|carrera)\b", d):
+        # Un mismo cuerpo con especialidades (Administrativo de la AGE, de Tráfico, de la AEAT...) son
+        # oposiciones distintas: la especialidad del título forma parte de la identidad.
+        m = ESPECIALIDAD_RX.search(titulo) or ESPECIALIDAD_RX.search(denominacion)
+        return f"{d}|{_norm(m.group(1))}" if m else d
     return f"{_norm(organismo)}|{d}"
 
 
@@ -124,14 +131,15 @@ def anotar(conn, raw_xml: str, doc: dict | None = None, res: boe.Resultado | Non
             for p in puestos:
                 temas = p.extra.get("temas") or unico_temas
                 _cuerpo(conn, res.referencia, p.denominacion, organismo, amb,
-                        p.libre.valor if p.libre.confianza != "sin_dato" else None, temas)
+                        p.libre.valor if p.libre.confianza != "sin_dato" else None, temas,
+                        "" if len(puestos) > 1 else doc["titulo"])
         else:
             from .exportar import nombre_desde_titulo
             nombre = nombre_desde_titulo(doc["titulo"])
             if nombre != "Proceso selectivo":
                 pl = res.plazas_libre
                 _cuerpo(conn, res.referencia, nombre, organismo, amb,
-                        pl.valor if pl and pl.confianza != "sin_dato" else None, unico_temas)
+                        pl.valor if pl and pl.confianza != "sin_dato" else None, unico_temas, doc["titulo"])
     else:
         c = posteriores.fecha_examen(doc, res.fecha_pub)
         if c.confianza == "verificado":
@@ -140,10 +148,10 @@ def anotar(conn, raw_xml: str, doc: dict | None = None, res: boe.Resultado | Non
     return t
 
 
-def _cuerpo(conn, ref, denominacion, organismo, amb, plazas, temas) -> None:
+def _cuerpo(conn, ref, denominacion, organismo, amb, plazas, temas, titulo="") -> None:
     n = temas.valor["temas"] if temas is not None and temas.confianza != "sin_dato" else None
     conn.execute("INSERT OR REPLACE INTO cuerpo VALUES (?,?,?,?,?)",
-                 (ref, clave(denominacion, organismo, amb), denominacion[:300],
+                 (ref, clave(denominacion, organismo, amb, titulo), denominacion[:300],
                   plazas if isinstance(plazas, int) else None, n))
 
 

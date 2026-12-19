@@ -96,7 +96,7 @@ def del_historico(hist, f: dict) -> dict:
             return out
     if not denominacion:
         return out
-    clave = historico.clave(denominacion, f["organismo"], f["ambito"])
+    clave = historico.clave(denominacion, f["organismo"], f["ambito"], f["titulo"] if len(f["puestos"]) <= 1 else "")
     previas = historico.anteriores(hist, clave, f["publicado"] or "9999")
     if not previas:
         return out
