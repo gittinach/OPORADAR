@@ -1,0 +1,26 @@
+name: Sonda histórico (temporal)
+
+on:
+  push:
+    branches: [claude/project-thread-1b8p96]
+    paths: [exploracion/sonda_historico.py, exploracion/refs_historico.txt, .github/workflows/sonda-historico.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python exploracion/sonda_historico.py
+      - name: Guardar en la rama
+        run: |
+          git config user.name "OpoRadar Bot"
+          git config user.email "bot@oporadar.local"
+          git add exploracion
+          git commit -m "Sonda histórico: XML" || echo "sin cambios"
+          git push
