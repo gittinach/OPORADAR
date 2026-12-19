@@ -2,7 +2,8 @@ name: Cargar histórico del BOE (2023 en adelante)
 
 # Carga de una vez las convocatorias de años anteriores y las fechas de examen anunciadas después,
 # para la fecha real de examen y los datos aproximados «según convocatorias anteriores».
-# Después, el recolector diario lo mantiene al día. Se puede volver a lanzar: lo ya cargado se salta.
+# Después, el recolector diario lo mantiene al día. Se puede volver a lanzar: cada tramo se lee de nuevo
+# y sustituye a lo que hubiera.
 on:
   workflow_dispatch:
   push:

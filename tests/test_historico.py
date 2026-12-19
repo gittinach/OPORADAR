@@ -67,6 +67,15 @@ class FechaExamen(unittest.TestCase):
         c = Campo("fecha_examen", "2027-01-11", "verificado", "El primer ejercicio se celebrará el día 10 de enero de 2027.")
         self.assertEqual(validar(c, c.cita).confianza, "sin_dato")
 
+    def test_fecha_por_cuerpo_en_el_anexo(self):
+        # INAP: anexo XI con «– Ejercicios únicos del Cuerpo General Auxiliar ..., del Cuerpo General
+        # Administrativo ...: 23 de mayo de 2026.» y otra línea para los cuerpos de Gestión.
+        raw = xml("BOE-A-2026-6249")
+        todas = posteriores.fechas_examen(boe.leer(raw), boe.extraer(raw).fecha_pub)
+        self.assertEqual({c.valor for c in todas}, {"2026-05-23"})
+        self.assertEqual(len(todas), 2)
+        self.assertTrue(any("General Administrativo" in c.cita for c in todas))
+
     def test_tipo_por_titulo(self):
         self.assertEqual(posteriores.tipo("por la que se aprueba la relación provisional de personas admitidas y excluidas"), "admitidos")
         self.assertEqual(posteriores.tipo("por la que se publica la relación de plazas correspondientes al ámbito de Cataluña"), "destinos")
@@ -104,6 +113,18 @@ class Historico(unittest.TestCase):
 
     def test_sin_historial_no_hay_prevision(self):
         self.assertIsNone(historico.prevision_examen("2027-10-01", []))
+
+    def test_convocatoria_de_varios_cuerpos(self):
+        historico.anotar(self.conn, xml("BOE-A-2026-6249"))
+        self.conn.execute("INSERT INTO disposicion VALUES ('BOE-A-2025-26262','2025-12-22','','','Estatal','convocatoria','')")
+        for d in ("Cuerpo General Administrativo de la Administración del Estado",
+                  "Cuerpo de Gestión de la Administración Civil del Estado", "Cuerpo de Astrónomos"):
+            self.conn.execute("INSERT INTO cuerpo VALUES ('BOE-A-2025-26262',?,?,1,1)", (historico.clave(d, "", "Estatal"), d))
+        historico.olvidar_indice(self.conn)
+        gestion = historico.examenes_de(self.conn, "BOE-A-2025-26262", "Cuerpo de Gestión de la Administración Civil del Estado")
+        self.assertEqual([e.fecha for e in gestion], ["2026-05-23"])
+        self.assertIn("Gestión Administración Civil", gestion[0].cita)
+        self.assertEqual(historico.examenes_de(self.conn, "BOE-A-2025-26262", "Cuerpo de Astrónomos"), [])
 
     def test_unir(self):
         import tempfile

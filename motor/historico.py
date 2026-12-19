@@ -57,11 +57,12 @@ CREATE TABLE IF NOT EXISTS cuerpo (       -- cuerpos o puestos de acceso libre d
     PRIMARY KEY (referencia, clave)
 );
 CREATE INDEX IF NOT EXISTS cuerpo_clave ON cuerpo (clave);
-CREATE TABLE IF NOT EXISTS examen (       -- fecha del primer examen anunciada en un acto posterior
-    referencia  TEXT PRIMARY KEY,
+CREATE TABLE IF NOT EXISTS examen (       -- fechas de primer examen anunciadas en un acto posterior
+    referencia  TEXT NOT NULL,
     fecha       TEXT NOT NULL,
     cita        TEXT NOT NULL,
-    notas       TEXT NOT NULL DEFAULT ''
+    notas       TEXT NOT NULL DEFAULT '',
+    PRIMARY KEY (referencia, cita)
 );
 """
 
@@ -141,10 +142,10 @@ def anotar(conn, raw_xml: str, doc: dict | None = None, res: boe.Resultado | Non
                 _cuerpo(conn, res.referencia, nombre, organismo, amb,
                         pl.valor if pl and pl.confianza != "sin_dato" else None, unico_temas, doc["titulo"])
     else:
-        c = posteriores.fecha_examen(doc, res.fecha_pub)
-        if c.confianza == "verificado":
-            conn.execute("INSERT OR REPLACE INTO examen VALUES (?,?,?,?)",
-                         (res.referencia, c.valor, c.cita, "; ".join(c.notas)))
+        todas = posteriores.fechas_examen(doc, res.fecha_pub)
+        nota = "primera de varias fechas (según categoría, cuerpo, puesto o sede)" if len({c.valor for c in todas}) > 1 else ""
+        for c in todas:
+            conn.execute("INSERT OR REPLACE INTO examen VALUES (?,?,?,?)", (res.referencia, c.valor, c.cita, nota))
     return t
 
 
@@ -226,9 +227,18 @@ def _convocatoria_de(conn, referencia: str, profundidad: int = 4) -> str | None:
     return None
 
 
-def _menciona(titulo: str, denominacion: str) -> bool:
-    d = _norm(denominacion)
-    return bool(d) and d in _norm(titulo)
+_VACIAS = {"de", "la", "del", "el", "los", "las", "y", "en", "a"}
+
+
+def _palabras(texto: str) -> str:
+    return " " + " ".join(w for w in _norm(texto).split() if w not in _VACIAS) + " "
+
+
+def _menciona(texto: str, denominacion: str) -> bool:
+    """El texto nombra el cuerpo, sin contar artículos ni preposiciones («Cuerpo Gestión Administración
+    Civil del Estado» nombra al «Cuerpo de Gestión de la Administración Civil del Estado»)."""
+    d = _palabras(denominacion)
+    return bool(d.strip()) and d in _palabras(texto)
 
 
 _INDICES: dict[int, dict[str, list[tuple[Examen, str]]]] = {}
@@ -254,11 +264,26 @@ def olvidar_indice(conn) -> None:
 
 
 def examenes_de(conn, convocatoria: str, denominacion: str = "") -> list[Examen]:
-    """Fechas de examen anunciadas para una convocatoria, de la más reciente a la más antigua. Si la
-    convocatoria tiene varios cuerpos, solo las de resoluciones que nombran el cuerpo."""
+    """Fecha del primer examen anunciada para una convocatoria por cada resolución posterior, de la
+    más reciente a la más antigua. Si la convocatoria tiene varios cuerpos, vale la frase que nombra
+    el cuerpo o, si ninguna lo nombra, una resolución que lo nombra en el título y da una sola fecha."""
     varios = conn.execute("SELECT COUNT(*) FROM cuerpo WHERE referencia=?", (convocatoria,)).fetchone()[0] > 1
-    return [e for e, titulo in _indice(conn).get(convocatoria, [])
-            if not varios or (denominacion and _menciona(titulo, denominacion))]
+    por_anuncio: dict[str, list[tuple[Examen, str]]] = {}
+    for e, titulo in _indice(conn).get(convocatoria, []):
+        por_anuncio.setdefault(e.referencia, []).append((e, titulo))
+    out = []
+    for filas in por_anuncio.values():
+        if not varios:
+            out.append(min((e for e, _ in filas), key=lambda e: e.fecha))
+            continue
+        if not denominacion:
+            continue
+        nombran = [e for e, _ in filas if _menciona(e.cita, denominacion)]
+        if nombran:
+            out.append(min(nombran, key=lambda e: e.fecha))
+        elif len(filas) == 1 and _menciona(filas[0][1], denominacion):
+            out.append(filas[0][0])
+    return sorted(out, key=lambda e: e.publicado, reverse=True)
 
 
 @dataclass

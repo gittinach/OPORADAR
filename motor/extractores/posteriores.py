@@ -83,24 +83,36 @@ def frases_de_examen(parrafos: list[str]) -> list[str]:
                 continue
             if EXAMEN_RX.search(f) and CELEBRA_RX.search(f):
                 out.append(f.strip())
-            elif en_anexo_fechas and re.search(r"\bfecha\s*:", f, re.I):
+            elif en_anexo_fechas and (re.search(r"\bfecha\s*:", f, re.I) or EXAMEN_RX.search(f)):
+                # «Fecha: 23 de marzo de 2027.» o, por cuerpo, «– Ejercicio único del Cuerpo X: 23 de mayo de 2026.»
                 out.append(f.strip())
     return out
 
 
-def fecha_examen(doc: dict, publicado: datetime.date, version: str = VERSION) -> Campo:
-    """Fecha del primer examen (o del ejercicio único) que anuncia el documento."""
-    candidatas: list[tuple[datetime.date, str]] = []
+def fechas_examen(doc: dict, publicado: datetime.date, version: str = VERSION) -> list[Campo]:
+    """Todas las fechas de primer examen (o ejercicio único) que anuncia el documento, con su frase y
+    validadas. En una resolución de varios cuerpos, cada cita dice a qué cuerpo se refiere."""
+    vistas: dict[tuple[datetime.date, str], None] = {}
     for f in frases_de_examen(doc["parrafos"]):
         ords = {o.lower().rstrip("a") if o.lower().startswith("primer") else o.lower() for o in ORDINAL_RX.findall(f)}
         if ords and not ords & {"primer", "primero", "único", "unico", "única", "unica"}:
             continue  # solo habla del segundo o tercer ejercicio
         for d in fechas(f, publicado):
-            candidatas.append((d, f))
-    if not candidatas:
+            vistas.setdefault((d, f), None)
+    out = []
+    for d, frase in sorted(vistas):
+        c = validar(Campo("fecha_examen", d.isoformat(), "verificado", frase, version), doc["texto"])
+        if c.confianza == "verificado":
+            out.append(c)
+    return out
+
+
+def fecha_examen(doc: dict, publicado: datetime.date, version: str = VERSION) -> Campo:
+    """Fecha del primer examen (o del ejercicio único) que anuncia el documento: la primera."""
+    todas = fechas_examen(doc, publicado, version)
+    if not todas:
         return Campo.vacio("fecha_examen", "el documento no anuncia fecha de examen", version)
-    distintas = sorted({d for d, _ in candidatas})
-    d, frase = min(candidatas)
-    notas = ["primera de varias fechas (según categoría, puesto o sede)"] if len(distintas) > 1 else []
-    c = Campo("fecha_examen", d.isoformat(), "verificado", frase, version, notas)
-    return validar(c, doc["texto"])
+    c = todas[0]
+    if len({c.valor for c in todas}) > 1:
+        c.notas.append("primera de varias fechas (según categoría, cuerpo, puesto o sede)")
+    return c
