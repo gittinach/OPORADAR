@@ -242,6 +242,9 @@ def caja_fecha_examen(f: dict) -> str:
     return ""
 
 
+NUMERACION_RX = re.compile(r"^\d+(?:\.\d+)*\.?\s+")
+
+
 def caja_examen(f: dict) -> str:
     """Temario y examen: número de temas (contado en el programa), fecha del examen y frases literales del BOE."""
     tm, ex, tx = f.get("temas"), f.get("examen"), f.get("temas_aprox")
@@ -260,7 +263,7 @@ def caja_examen(f: dict) -> str:
     if fecha:
         partes.append(fecha)
     if ex:
-        frases = "".join(f"<q>{e(re.sub(r'^\d+(?:\.\d+)*\.?\s+', '', x))}</q>" for x in ex["valor"])
+        frases = "".join(f"<q>{e(NUMERACION_RX.sub('', x))}</q>" for x in ex["valor"])
         partes.append(f'<p><b>Cómo es el examen</b> <span class="c ver">{e(ex.get("fuente") or "BOE")}</span></p>'
                       f'<div class="proof">{frases}</div>')
     return '<section class="box"><h3>Temario y examen</h3>' + "".join(partes) + "</section>"
