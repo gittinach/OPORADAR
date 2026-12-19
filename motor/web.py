@@ -23,6 +23,7 @@ import re
 import shutil
 
 from . import catalogo
+from .extractores import temario
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FICHAS = os.path.join(RAIZ, "data", "fichas.json")
@@ -172,6 +173,8 @@ def resumen(f: dict, hoy: datetime.date) -> dict:
         "tc": 1 if (p0.get("titulacion") or {}).get("confianza") == "verificado" else 0,
         "te": ((f.get("temas") or {}).get("valor") or {}).get("temas"),
         "tx": (f.get("temas_aprox") or {}).get("valor"),
+        "tm": (f.get("temas_minimo") or {}).get("valor"),
+        "ej": " · ".join(temario.tipos((f.get("examen") or {}).get("valor") or [])),
         "ex": (f.get("fecha_examen") or {}).get("valor", ""),
         "ep": (f.get("prevision_examen") or {}).get("mes", ""),
         "su": min(sueldos) if sueldos else None, "ta": f["tasa"]["valor"] if f["tasa"] else None,
@@ -242,14 +245,15 @@ def caja_fecha_examen(f: dict) -> str:
     return ""
 
 
-NUMERACION_RX = re.compile(r"^\d+(?:\.\d+)*\.?\s+")
+# Numeración al principio de una frase literal («4.1.», «1.-», «a)», «•»): no se enseña.
+NUMERACION_RX = re.compile(r"^(?:\d+(?:\.\d+)*\.?\s*[-–.]?|[A-Za-z]\)|[-–•])\s*")
 
 
 def caja_examen(f: dict) -> str:
     """Temario y examen: número de temas (contado en el programa), fecha del examen y frases literales del BOE."""
-    tm, ex, tx = f.get("temas"), f.get("examen"), f.get("temas_aprox")
+    tm, ex, tx, tmin = f.get("temas"), f.get("examen"), f.get("temas_aprox"), f.get("temas_minimo")
     fecha = caja_fecha_examen(f)
-    if not tm and not ex and not tx and not fecha:
+    if not tm and not ex and not tx and not tmin and not fecha:
         return ""
     partes = []
     if tm:
@@ -260,11 +264,18 @@ def caja_examen(f: dict) -> str:
         partes.append(f'<p><b>Unos {tx["valor"]} temas</b> <span class="c ori">Aproximado</span><br><small>Dato aproximado '
                       f'procedente de la <a href="{e(tx["url"])}" rel="noopener">convocatoria de {tx["publicado"][:4]}</a> '
                       f'del mismo cuerpo; esta convocatoria no trae el temario en el BOE.</small></p>')
+    elif tmin:
+        partes.append(f'<p><b>Al menos {tmin["valor"]} temas</b> <span class="c ori">Mínimo legal</span><br><small>Es el mínimo '
+                      f'que fija el <a href="{e(tmin["url"])}" rel="noopener">{e(tmin["norma"])}</a> para funcionarios de la '
+                      f'Administración local del grupo {e(tmin["grupo"])}. No hemos podido leer el temario de esta convocatoria: '
+                      f'consulta las bases.</small></p>')
     if fecha:
         partes.append(fecha)
     if ex:
         frases = "".join(f"<q>{e(NUMERACION_RX.sub('', x))}</q>" for x in ex["valor"])
-        partes.append(f'<p><b>Cómo es el examen</b> <span class="c ver">{e(ex.get("fuente") or "BOE")}</span></p>'
+        resumen_tipos = " · ".join(temario.tipos(ex["valor"]))
+        partes.append(f'<p><b>Cómo es el examen</b> <span class="c ver">{e(NOMBRE_FUENTE.get(ex.get("fuente", ""), ex.get("fuente") or "BOE"))}</span>'
+                      + (f'<br><small>Pruebas: {e(resumen_tipos)}</small>' if resumen_tipos else "") + '</p>'
                       f'<div class="proof">{frases}</div>')
     return '<section class="box"><h3>Temario y examen</h3>' + "".join(partes) + "</section>"
 
@@ -404,7 +415,8 @@ function tarjeta(x){{const [cv,cl,ch]=cierre(x);
  ${{datos(x)}}</a>`;}}
 function datos(x){{const d=[],f=[];
  if(x.t)d.push(['Titulación',esc(x.t)+(x.tc?' <span class="c ver">BOE</span>':' <span class="c ori">Orientativo</span>')]);else f.push('titulación');
- if(x.te)d.push(['Temario',x.te+' temas']);else if(x.tx)d.push(['Temario','unos '+x.tx+' temas <span class="c ori">Aprox.</span>']);
+ if(x.te)d.push(['Temario',x.te+' temas']);else if(x.tx)d.push(['Temario','unos '+x.tx+' temas <span class="c ori">Aprox.</span>']);else if(x.tm)d.push(['Temario','al menos '+x.tm+' temas <span class="c ori">Mínimo legal</span>']);
+ if(x.ej)d.push(['Pruebas',esc(x.ej)]);
  if(x.ex)d.push(['Examen',fechaA(x.ex)+' <span class="c ver">BOE</span>']);else if(x.ep)d.push(['Examen','hacia '+mes(x.ep)+' <span class="c ori">Aprox.</span>']);
  if(x.su)d.push(['Sueldo base',eur(x.su)+'/año <span class="c ori">Orientativo</span>']);else f.push('sueldo');
  if(x.ta!=null)d.push(['Tasa',x.ta.toLocaleString("es-ES",{{minimumFractionDigits:2}})+' € <span class="c ver">'+(x.tf||'BOE')+'</span>']);else if(x.tn)d.push(['Tasa','No figura en las bases']);else f.push('tasa');

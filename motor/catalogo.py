@@ -137,3 +137,9 @@ def titulacion_orientativa(grupo: str) -> str:
 def sueldo_base_orientativo(grupo: str) -> float | None:
     """Sueldo base anual del grupo en 2026 (sin complementos), o None si no se conoce el grupo."""
     return SUELDO_BASE_2026.get(grupo)
+
+
+# Mínimo de temas para el ingreso como funcionario de la Administración local (RD 896/1991, art. 8.3:
+# grupos A, B, C, D y E de entonces, hoy A1, A2, C1, C2 y agrupaciones profesionales).
+TEMAS_MINIMOS_LOCAL = {"A1": 90, "A2": 60, "C1": 40, "C2": 20, "AP": 10}
+FUENTE_TEMAS_MINIMOS = "https://www.boe.es/buscar/act.php?id=BOE-A-1991-15126"

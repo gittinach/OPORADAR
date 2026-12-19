@@ -113,6 +113,27 @@ def del_historico(hist, f: dict) -> dict:
     return out
 
 
+FUNCIONARIO_LOCAL_RX = re.compile(r"escala\s+de\s+administraci[oó]n\s+(?:general|especial)|habilitaci[oó]n\s+(?:de\s+car[aá]cter\s+)?nacional", re.I)
+LABORAL_RX = re.compile(r"personal\s+laboral|laboral\s+fij", re.I)
+
+
+def temas_minimo(conn, pid: int, f: dict) -> dict | None:
+    """Referencia legal cuando las bases no traen temario: el mínimo de temas del RD 896/1991 para
+    funcionarios de la Administración local, según el grupo. Solo si el puesto es de funcionario
+    (escala de Administración general o especial) y el grupo se conoce."""
+    if f["ambito"] != "Local" or f.get("temas") or len(f["puestos"]) != 1:
+        return None
+    g = (f["puestos"][0].get("grupo") or {}).get("valor")
+    if g not in catalogo.TEMAS_MINIMOS_LOCAL:
+        return None
+    textos = " ".join(r["texto"] for r in conn.execute(
+        "SELECT d.texto FROM anuncio a JOIN documento d ON d.id=a.documento_id WHERE a.proceso_id=? AND d.fuente='BOE'", (pid,)))
+    if LABORAL_RX.search(textos) or not FUNCIONARIO_LOCAL_RX.search(textos):
+        return None
+    return {"valor": catalogo.TEMAS_MINIMOS_LOCAL[g], "grupo": g, "confianza": "orientativo",
+            "norma": "Real Decreto 896/1991, art. 8.3", "url": catalogo.FUENTE_TEMAS_MINIMOS}
+
+
 def ficha(conn, p, hoy: datetime.date) -> dict:
     pid = p["id"]
     puestos = []
@@ -139,7 +160,7 @@ def ficha(conn, p, hoy: datetime.date) -> dict:
     nombre = " · ".join(q["denominacion"] for q in puestos[:3])
     if len(puestos) > 3:
         nombre += f" y {len(puestos) - 3} más"
-    return {
+    out = {
         "slug": p["slug"],
         "nombre": nombre or nombre_desde_titulo(titulo),
         "organismo": p["organismo"],
@@ -163,6 +184,8 @@ def ficha(conn, p, hoy: datetime.date) -> dict:
         "documentos": docs,
         "avisos": pendientes,
     }
+    out["temas_minimo"] = temas_minimo(conn, pid, out)
+    return out
 
 
 def exportar(conn, salida: str = SALIDA, hoy: datetime.date | None = None, hist=None) -> int:

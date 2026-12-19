@@ -115,3 +115,12 @@ para el clasificador, y la próxima muestra nueva dirá si las reglas generaliza
   y `temas_aprox` según convocatorias anteriores del mismo cuerpo, siempre con confianza «orientativo»
   y enlace a las convocatorias de las que salen. En el Estado y Justicia un cuerpo se reconoce por su nombre;
   en el resto, por organismo y puesto.
+
+## Temas y examen en las bases (ayuntamientos y CCAA)
+
+- `extractores/temario.py`: cuenta los temas del temario de unas bases en texto libre («Tema 1.»... o lista
+  numerada tras «TEMARIO»/«PROGRAMA», con partes que vuelven a empezar en 1) y toma la primera frase literal
+  de cada ejercicio («Primer ejercicio: ...»). `tipos()` resume las pruebas (Test, Supuesto práctico...).
+- `fuentes/bases.anotar_temario` lo guarda en la ficha al leer las bases; `recortar` conserva esas frases.
+- Si no hay temario, `exportar.temas_minimo` da el mínimo legal del RD 896/1991 (art. 8.3) para funcionarios
+  de la Administración local según el grupo, marcado como «Mínimo legal».
