@@ -41,6 +41,41 @@ FUENTE_SUELDO = ("https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesP
                  "Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20"
                  "Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf")
 
+# Complemento de destino 2026, importe mensual por nivel (misma fuente: tabla «Complemento de
+# destino», Real Decreto-ley 14/2025). Se cobra 14 veces al año: las 2 pagas extra incluyen una
+# mensualidad (la fuente da 16.964,78 €/año para el nivel 30 = 1.211,77 × 14).
+COMPLEMENTO_DESTINO_2026 = {
+    30: 1211.77, 29: 1086.89, 28: 1041.22, 27: 995.47, 26: 873.38, 25: 774.86, 24: 729.14,
+    23: 683.48, 22: 637.73, 21: 592.11, 20: 550.01, 19: 521.94, 18: 493.86, 17: 465.75,
+    16: 437.73, 15: 409.59, 14: 381.57, 13: 353.44, 12: 325.35, 11: 297.24, 10: 269.20,
+    9: 255.17, 8: 241.09, 7: 227.07, 6: 213.02, 5: 198.97, 4: 177.92, 3: 156.91, 2: 135.84,
+    1: 114.81,
+}
+PAGAS_DESTINO = 14
+
+# Nivel mínimo del intervalo de cada grupo (Real Decreto 364/1995, art. 71: grupo A 20-30, B 16-26,
+# C 11-22, D 9-18, E 7-14; hoy A1, A2, C1, C2 y agrupaciones profesionales, TREBEP disp. trans. 3.ª).
+# El grupo B del TREBEP no tiene intervalo en esa norma: sin salario aproximado.
+NIVEL_MINIMO = {"A1": 20, "A2": 16, "C1": 11, "C2": 9, "AP": 7}
+FUENTE_NIVELES = "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+
+
+def salario_orientativo(grupo: str) -> dict | None:
+    """Salario bruto anual mínimo aproximado de un funcionario de carrera recién ingresado.
+
+    Sueldo base (12 mensualidades + sueldo de las 2 pagas extra) + complemento de destino del nivel
+    más bajo de su grupo, 14 veces. Sin complemento específico (depende de cada puesto y suele ser
+    la parte mayor), ni trienios, ni productividad: el salario real es mayor. Cuantías del Estado;
+    una comunidad autónoma puede pagar otro complemento de destino.
+    """
+    nivel = NIVEL_MINIMO.get(grupo)
+    if nivel is None or grupo not in SUELDO_BASE_2026:
+        return None
+    sueldo = SUELDO_BASE_2026[grupo]
+    destino = round(COMPLEMENTO_DESTINO_2026[nivel] * PAGAS_DESTINO, 2)
+    return {"valor": round(sueldo + destino, 2), "sueldo": sueldo, "destino": destino, "nivel": nivel,
+            "grupo": grupo, "confianza": "orientativo", "url": FUENTE_SUELDO, "url_niveles": FUENTE_NIVELES}
+
 
 @dataclass(frozen=True)
 class Cuerpo:

@@ -104,6 +104,7 @@ ol.tl small{display:block;color:var(--mute)}
 .box>p{margin:0 0 10px}
 .foot{font-size:13px;color:var(--mute);margin-top:22px;max-width:80ch}
 .aviso{background:var(--accs);border-radius:12px;padding:10px 14px;font-size:14px}
+.nota{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5}
 """
 
 LOGO = ('<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" '
@@ -155,6 +156,7 @@ def resumen(f: dict, hoy: datetime.date) -> dict:
     p0 = f["puestos"][0] if f["puestos"] else {}
     grupos = sorted({p["grupo"]["valor"] for p in f["puestos"] if p.get("grupo")})
     sueldos = [p["sueldo_base"]["valor"] for p in f["puestos"] if p.get("sueldo_base")]
+    salarios = [p["salario"]["valor"] for p in f["puestos"] if p.get("salario")]
     nombre = f.get("nombre") or f["titulo"]
     fl = f["fecha_limite"]["valor"] if f["fecha_limite"] else ""
     dias = (datetime.date.fromisoformat(fl) - hoy).days if fl else None
@@ -177,7 +179,7 @@ def resumen(f: dict, hoy: datetime.date) -> dict:
         "ej": " · ".join(temario.tipos((f.get("examen") or {}).get("valor") or [])),
         "ex": (f.get("fecha_examen") or {}).get("valor", ""),
         "ep": (f.get("prevision_examen") or {}).get("mes", ""),
-        "su": min(sueldos) if sueldos else None, "ta": f["tasa"]["valor"] if f["tasa"] else None,
+        "su": min(salarios) if salarios else (min(sueldos) if sueldos else None), "sb": 0 if salarios else 1, "ta": f["tasa"]["valor"] if f["tasa"] else None,
         "tn": 1 if f.get("tasa_nota") else 0, "tf": (f["tasa"] or {}).get("fuente", "BOE"),
         "pu": f["publicado"], "x": f["estado"] == "cerrado",
     }
@@ -197,8 +199,23 @@ def cabecera(titulo: str, descripcion: str, raiz: str, canonical: str = "") -> s
 PIE = ('<p class="foot">Los datos salen del Boletín Oficial del Estado y, en Cataluña, también del CIDO de la Diputació de '
        'Barcelona (datos abiertos, CC BY 4.0) y de las bases publicadas en los boletines catalanes, el BOCM (Madrid), el BOIB (Illes Balears) y los boletines provinciales de Sevilla, Granada, A Coruña, Toledo, Gipuzkoa, Cáceres, Huelva, Ciudad Real, Alicante, Valencia, Castellón, Las Palmas y Santa Cruz de Tenerife. Se actualizan cada día. '
        'Un sello negro («BOE», «CIDO», «BOPB»...) indica que el dato aparece literalmente en esa fuente; «Orientativo», que sale de tablas generales por grupo (titulación mínima y '
-       'sueldo base 2026 sin complementos, según Hacienda); «Consultar bases», que el BOE no lo publica. Comprueba '
+       'salario mínimo de entrada 2026 con las tablas de Hacienda, sin complemento específico); «Aprox.», que se '
+       'estima con convocatorias anteriores; «Consultar bases», que el BOE no lo publica. Comprueba '
        'siempre las bases oficiales antes de inscribirte.</p>')
+
+
+def nota_salario(f: dict) -> str:
+    """Cómo se calcula el salario aproximado, con las cifras del primer puesto que lo tiene."""
+    s = next((p["salario"] for p in f["puestos"] if p.get("salario")), None)
+    if not s:
+        return ""
+    return (f'<p class="nota"><span class="c ori">Aprox.</span> Salario bruto anual mínimo de entrada como funcionario de '
+            f'carrera, grupo {e(s["grupo"])}: sueldo base con sus dos pagas extra ({euros(s["sueldo"])}) más el complemento '
+            f'de destino del nivel más bajo del grupo, nivel {s["nivel"]}, en 14 pagas ({euros(s["destino"])}). No incluye el '
+            'complemento específico de cada puesto, que suele ser la parte mayor, ni trienios, así que el salario real es más '
+            'alto. Cuantías de 2026 del Estado; una comunidad autónoma o un ayuntamiento puede pagar otro complemento. '
+            f'Fuentes: <a href="{e(s["url"])}" rel="noopener">Ministerio de Hacienda, retribuciones 2026</a> y '
+            f'<a href="{e(s["url_niveles"])}" rel="noopener">Real Decreto 364/1995, art. 71</a>.</p>')
 
 
 def enlace_inscripcion(f: dict) -> str:
@@ -306,6 +323,7 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
     reserva = f"<br>y {miles(disc)} más reservadas a personas con discapacidad" if disc and r["l"] is not None else ""
     tasa = euros(f["tasa"]["valor"], True) if f["tasa"] else ("No figura" if nota else "Consultar bases")
     sueldo = euros(r["su"]) if r["su"] else "Consultar bases"
+    sueldo_l = "Sueldo base anual" if r["sb"] else "Salario bruto anual mínimo"
 
     filas = []
     for p in f["puestos"]:
@@ -316,9 +334,9 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
             f"<td class=n>{miles(p['discapacidad']['valor']) if p.get('discapacidad') else '—'}</td>"
             f"<td>{e(g['valor']) if g else '—'} {sello(g) if g else ''}</td>"
             f"<td>{e(p['titulacion']['valor']) if p.get('titulacion') else 'Consultar bases'}</td>"
-            f"<td class=n>{euros(p['sueldo_base']['valor']) if p.get('sueldo_base') else '—'}</td></tr>")
+            f"<td class=n>{euros(p['salario']['valor']) if p.get('salario') else (euros(p['sueldo_base']['valor']) + '<br><small>solo sueldo base</small>' if p.get('sueldo_base') else '—')}</td></tr>")
     tabla = ("<table><thead><tr><th>Puesto</th><th>Libre</th><th>Discap.</th><th>Grupo</th><th>Titulación mínima</th>"
-             "<th>Sueldo base/año</th></tr></thead><tbody>" + "".join(filas) + "</tbody></table>") if filas else \
+             "<th>Salario bruto/año</th></tr></thead><tbody>" + "".join(filas) + "</tbody></table>" + nota_salario(f)) if filas else \
         '<p>El BOE no detalla los puestos. <span class="c bas">Consultar bases</span></p>'
 
     pruebas = []
@@ -361,7 +379,7 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
 <div class="kpi hot"><span class="v">{miles(r['l'])}</span><span class="l">Plazas de turno libre {sello(f['plazas_libre'])}{reserva}</span></div>
 <div class="kpi"><span class="v">{cierre}</span><span class="l">{cierre_l} {sello(fl, calculada=True)}</span></div>
 <div class="kpi"><span class="v">{tasa}</span><span class="l">Tasa de examen {sello(f['tasa']) if not nota else '<span class="c ori">Las bases no la mencionan</span>'}</span></div>
-<div class="kpi"><span class="v">{sueldo}</span><span class="l">Sueldo base anual {sello({'confianza': 'orientativo'} if r['su'] else None)}</span></div>
+<div class="kpi"><span class="v">{sueldo}</span><span class="l">{sueldo_l} {sello({'confianza': 'orientativo'} if r['su'] else None)}</span></div>
 {kpi_examen(f)}
 </div>{'<small>' + e(plazo_txt) + '</small>' if plazo_txt else ''}</section>
 <div class="cols">
@@ -418,7 +436,7 @@ function datos(x){{const d=[],f=[];
  if(x.te)d.push(['Temario',x.te+' temas']);else if(x.tx)d.push(['Temario','unos '+x.tx+' temas <span class="c ori">Aprox.</span>']);else if(x.tm)d.push(['Temario','al menos '+x.tm+' temas <span class="c ori">Mínimo legal</span>']);
  if(x.ej)d.push(['Pruebas',esc(x.ej)]);
  if(x.ex)d.push(['Examen',fechaA(x.ex)+' <span class="c ver">BOE</span>']);else if(x.ep)d.push(['Examen','hacia '+mes(x.ep)+' <span class="c ori">Aprox.</span>']);
- if(x.su)d.push(['Sueldo base',eur(x.su)+'/año <span class="c ori">Orientativo</span>']);else f.push('sueldo');
+ if(x.su)d.push([x.sb?'Sueldo base':'Salario',(x.sb?'':'desde ')+eur(x.su)+'/año <span class="c ori">Aprox.</span>']);else f.push('sueldo');
  if(x.ta!=null)d.push(['Tasa',x.ta.toLocaleString("es-ES",{{minimumFractionDigits:2}})+' € <span class="c ver">'+(x.tf||'BOE')+'</span>']);else if(x.tn)d.push(['Tasa','No figura en las bases']);else f.push('tasa');
  return (d.length?'<dl>'+d.map(([a,b])=>`<dt>${{a}}</dt><dd>${{b}}</dd>`).join('')+'</dl>':'')+
   (f.length?`<p class="falta"><span class="c bas">Consultar bases</span> ${{f.join(', ')}}</p>`:'');}}

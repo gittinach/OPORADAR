@@ -350,6 +350,14 @@ class TestDiario(unittest.TestCase):
         self.assertEqual(f["puestos"][0]["grupo"]["valor"], "A1")
         self.assertEqual(f["puestos"][0]["sueldo_base"]["confianza"], "orientativo")
         self.assertEqual(f["estado"], "abierto")
+        sal = f["puestos"][0]["salario"]
+        self.assertEqual((sal["nivel"], sal["valor"], sal["confianza"]), (20, 26059.12, "orientativo"))
+        from motor import web
+        r = web.resumen(f, __import__("datetime").date(2026, 11, 1))
+        self.assertEqual((r["su"], r["sb"]), (26059.12, 0))
+        html = web.pagina_ficha(f, __import__("datetime").date(2026, 11, 1))
+        self.assertIn("Salario bruto anual mínimo", html)
+        self.assertIn("nivel 20", html)
 
     def test_no_se_descarga_dos_veces(self):
         from motor import diario
@@ -840,3 +848,14 @@ class TestVigilante(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SalarioTest(unittest.TestCase):
+    def test_tablas_de_hacienda(self):
+        from motor import catalogo
+        # Hacienda: nivel 30 = 16.964,78 €/año (14 pagas); sueldo anual A1 = 18.358,98.
+        self.assertEqual(round(catalogo.COMPLEMENTO_DESTINO_2026[30] * 14, 2), 16964.78)
+        s = catalogo.salario_orientativo("C1")
+        self.assertEqual((s["nivel"], s["sueldo"], s["destino"], s["valor"]), (11, 12364.40, 4161.36, 16525.76))
+        self.assertIsNone(catalogo.salario_orientativo("B"))
+        self.assertIsNone(catalogo.salario_orientativo(""))
