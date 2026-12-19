@@ -305,14 +305,31 @@ class Alicante:
                     titulo.append(t)
         return out
 
+    @staticmethod
+    def numeros_probables(fecha: datetime.date) -> list[int]:
+        """Sin el número (el vigilante no lo sabe): sale un boletín por día laborable, así que el número
+        ronda los días laborables transcurridos del año menos los festivos."""
+        if fecha.weekday() >= 5:
+            return []
+        laborables = sum(1 for k in range((fecha - datetime.date(fecha.year, 1, 1)).days + 1)
+                         if (datetime.date(fecha.year, 1, 1) + datetime.timedelta(days=k)).weekday() < 5)
+        return list(range(laborables, max(0, laborables - 18), -1))
+
     def anuncios(self, fecha: datetime.date, numero: int | None, get: Callable[[str], bytes]) -> list[dict]:
-        if not numero:
-            return []                                  # sin el número del boletín no hay dirección
-        url = f"{self.BASE}/pdftotal/{fecha:%Y/%m/%d}_{numero}/bop.pdf"
-        try:
-            pdf = get(url, 60_000_000)
-        except TypeError:
-            pdf = get(url)
+        pdf, url = b"", ""
+        for n in [numero] if numero else self.numeros_probables(fecha):
+            url = f"{self.BASE}/pdftotal/{fecha:%Y/%m/%d}_{n}/bop.pdf"
+            try:
+                try:
+                    pdf = get(url, 60_000_000)
+                except TypeError:
+                    pdf = get(url)
+                break
+            except urllib.error.HTTPError as e:
+                if numero or e.code != 404:
+                    raise
+        if not pdf:
+            return []
         maquetadas = cido.texto_pdf(pdf).split("\f")
         paginas = cido.texto_pdf(pdf, layout=False).split("\f")
         if len(paginas) != len(maquetadas):

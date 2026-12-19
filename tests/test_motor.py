@@ -791,7 +791,8 @@ class TestBopCiudadRealAlicante(unittest.TestCase):
         self.assertEqual(e[0]["titulo"], "BASES Y CONVOCATORIA PROCESO SELECTIVO POR TURNO LIBRE CUATRO PLAZAS TRABAJADOR/A SOCIAL")
         self.assertEqual(bop.alicante.pie(p1), "7896/2026")
         self.assertIsNone(bop.alicante.pie(p0))
-        self.assertEqual(bop.alicante.anuncios(datetime.date(2026, 10, 28), None, lambda u: b""), [])
+        self.assertEqual(bop.alicante.anuncios(datetime.date(2026, 10, 31), None, lambda u: b""), [])     # sábado
+        self.assertIn(205, bop.alicante.numeros_probables(datetime.date(2026, 10, 28)))
 
 
 class TestVigilante(unittest.TestCase):
