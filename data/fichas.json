@@ -1267,9 +1267,17 @@
    },
    "tasa": null,
    "tasa_nota": null,
-   "bases": "",
+   "bases": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/BASES-ESPECIFICAS-DE-5-PLAZAS-DE-OFICIAL-DE-1-DE-MEDIO-AMBIENTE/",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-GRA-2026-238002",
+     "fuente": "BOP Granada",
+     "fecha_pub": "2026-12-11",
+     "titulo": "BASES ESPECIFICAS DE 5 PLAZAS DE OFICIAL DE 1ª DE MEDIO AMBIENTE",
+     "url": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/BASES-ESPECIFICAS-DE-5-PLAZAS-DE-OFICIAL-DE-1-DE-MEDIO-AMBIENTE/",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-26608",
      "fuente": "BOE",
@@ -1899,9 +1907,17 @@
    },
    "tasa": null,
    "tasa_nota": null,
-   "bases": "",
+   "bases": "https://bop.diputoledo.es/webEbop/DocGet?id=26125675;0&insert_number=5690&insert_year=2026",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-TO-2026-5690",
+     "fuente": "BOP Toledo",
+     "fecha_pub": "2026-12-10",
+     "titulo": "Proceso selectivo para la cobertura por de 2 plazas de Vigilante/a Controlador/a de la Estación de Autobuses (Subescala Auxiliar de Administración General, Subgrupo de clasificación C2), del personal funcionario del Ayuntamiento de Toledo, por el sistema general de acceso libre.",
+     "url": "https://bop.diputoledo.es/webEbop/DocGet?id=26125675;0&insert_number=5690&insert_year=2026",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-26602",
      "fuente": "BOE",
@@ -3054,11 +3070,26 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26519"
    },
-   "tasa": null,
+   "tasa": {
+    "valor": 30.0,
+    "confianza": "verificado",
+    "cita": "tasa por derechos de examen se fija en la cuantía de 30,00 euros",
+    "documento": "BOP-TO-2026-5159",
+    "fuente": "BOP Toledo",
+    "url": "https://bop.diputoledo.es/webEbop/DocGet?id=26115143;0&insert_number=5159&insert_year=2026"
+   },
    "tasa_nota": null,
-   "bases": "",
+   "bases": "https://bop.diputoledo.es/webEbop/DocGet?id=26115143;0&insert_number=5159&insert_year=2026",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-TO-2026-5159",
+     "fuente": "BOP Toledo",
+     "fecha_pub": "2026-11-10",
+     "titulo": "Bases y convocatoria para 1 plaza de técnico de biblioteca por el sistema de concurso-oposición",
+     "url": "https://bop.diputoledo.es/webEbop/DocGet?id=26115143;0&insert_number=5159&insert_year=2026",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-26519",
      "fuente": "BOE",
@@ -4588,11 +4619,26 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26442"
    },
-   "tasa": null,
+   "tasa": {
+    "valor": 9.24,
+    "confianza": "verificado",
+    "cita": "derechos de examen por participación en el proceso selectivo será de 9,24 euros",
+    "documento": "BOP-TO-2026-5160",
+    "fuente": "BOP Toledo",
+    "url": "https://bop.diputoledo.es/webEbop/DocGet?id=26115144;0&insert_number=5160&insert_year=2026"
+   },
    "tasa_nota": null,
-   "bases": "",
+   "bases": "https://bop.diputoledo.es/webEbop/DocGet?id=26115144;0&insert_number=5160&insert_year=2026",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-TO-2026-5160",
+     "fuente": "BOP Toledo",
+     "fecha_pub": "2026-11-11",
+     "titulo": "PROCESO SELECTIVO 2 PLAZAS ADMINISTRATIVOS (PERSONAL FUNCIONARIO)",
+     "url": "https://bop.diputoledo.es/webEbop/DocGet?id=26115144;0&insert_number=5160&insert_year=2026",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-26442",
      "fuente": "BOE",
@@ -7967,10 +8013,22 @@
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26203"
    },
    "tasa": null,
-   "tasa_nota": null,
-   "bases": "",
+   "tasa_nota": {
+    "texto": "Las bases no fijan tasa",
+    "fuente": "BOP Toledo",
+    "url": "https://bop.diputoledo.es/webEbop/DocGet?id=26115478;0&insert_number=5494&insert_year=2026"
+   },
+   "bases": "https://bop.diputoledo.es/webEbop/DocGet?id=26115478;0&insert_number=5494&insert_year=2026",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-TO-2026-5494",
+     "fuente": "BOP Toledo",
+     "fecha_pub": "2026-12-02",
+     "titulo": "Bases reguladoras del proceso selectivo para la cobertura, mediante promoción interna y sistema de concurso-oposición, de una plaza de Encargado/a de Servicios Múltiples, personal laboral fijo, incluida en la Oferta de Empleo Público de 2026",
+     "url": "https://bop.diputoledo.es/webEbop/DocGet?id=26115478;0&insert_number=5494&insert_year=2026",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-26203",
      "fuente": "BOE",
@@ -9395,11 +9453,26 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26136"
    },
-   "tasa": null,
+   "tasa": {
+    "valor": 83.88,
+    "confianza": "verificado",
+    "cita": "tasa se fija en ochenta y tres\neuros con ochenta y ocho céntimos (83,88 €",
+    "documento": "BOP-GRA-2026-206014",
+    "fuente": "BOP Granada",
+    "url": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/Bases-seleccion-para-la-provision-mediante-el-sistema-de-oposicion-libre-y-turno-de-nuevo-ingreso-de-seis-6-plazas-de-Bombero-a-vacantes-en-la-plantilla-de-personal-funcionario-de-carrera-de-este/"
+   },
    "tasa_nota": null,
-   "bases": "",
+   "bases": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/Bases-seleccion-para-la-provision-mediante-el-sistema-de-oposicion-libre-y-turno-de-nuevo-ingreso-de-seis-6-plazas-de-Bombero-a-vacantes-en-la-plantilla-de-personal-funcionario-de-carrera-de-este/",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-GRA-2026-206014",
+     "fuente": "BOP Granada",
+     "fecha_pub": "2026-10-23",
+     "titulo": "Bases selección para la provisión, mediante el sistema de oposición libre y turno de nuevo ingreso, de seis (6) plazas de Bombero/a, vacantes en la plantilla de personal funcionario de carrera de este Ayuntamiento e incluidas en las Ofertas de Empleo Público de los ejercicios 2024, 2025 y 2026.",
+     "url": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/Bases-seleccion-para-la-provision-mediante-el-sistema-de-oposicion-libre-y-turno-de-nuevo-ingreso-de-seis-6-plazas-de-Bombero-a-vacantes-en-la-plantilla-de-personal-funcionario-de-carrera-de-este/",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-26136",
      "fuente": "BOE",
@@ -12526,9 +12599,25 @@
    },
    "tasa": null,
    "tasa_nota": null,
-   "bases": "",
+   "bases": "https://bop.diputoledo.es/webEbop/DocGet?id=26115452;0&insert_number=5468&insert_year=2026",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-TO-2026-5468",
+     "fuente": "BOP Toledo",
+     "fecha_pub": "2026-11-30",
+     "titulo": "BASES ESPECÍFICAS QUE HAN DE REGIR LA CONVOCATORIA Y EL PROCESO SELECTIVO PARA LA COBERTURA, COMO PERSONAL LABORAL FIJO A JORNADA PARCIAL, DE UNA PLAZA DE OPERARIO/A DE LIMPIEZA DE EDIFICIOS MUNICIPALES, GRUPO OAP, NIVEL 14, INCLUIDA EN LA OFERTA DE EMPLEO PÚBLICO DE 2025",
+     "url": "https://bop.diputoledo.es/webEbop/DocGet?id=26115452;0&insert_number=5468&insert_year=2026",
+     "papel": "bases"
+    },
+    {
+     "referencia": "BOP-TO-2026-5484",
+     "fuente": "BOP Toledo",
+     "fecha_pub": "2026-11-30",
+     "titulo": "BASES ESPECÍFICAS QUE HAN DE REGIR LA CONVOCATORIA Y EL PROCESO SELECTIVO PARA LA COBERTURA, COMO PERSONAL LABORAL FIJO-DISCONTINUO, DE UNA PLAZA DE MONITOR/A DE GIMNASIA PARA PERSONAS MAYORES, GRUPO C2, NIVEL DE DESTINO 16, INCLUIDA EN LA OFERTA DE EMPLEO PÚBLICO DE 2025.",
+     "url": "https://bop.diputoledo.es/webEbop/DocGet?id=26115467;0&insert_number=5484&insert_year=2026",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-25878",
      "fuente": "BOE",
@@ -12715,9 +12804,17 @@
    },
    "tasa": null,
    "tasa_nota": null,
-   "bases": "",
+   "bases": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/BASES-ESPECIFICAS-PARA-LA-PROVISION-DE-UNA-PLAZA-DE-OFICIAL-DE-1-DE-JARDINERIA/",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-GRA-2026-233007",
+     "fuente": "BOP Granada",
+     "fecha_pub": "2026-12-02",
+     "titulo": "BASES ESPECÍFICAS PARA LA PROVISIÓN DE UNA PLAZA DE OFICIAL DE 1ª DE JARDINERÍA",
+     "url": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/BASES-ESPECIFICAS-PARA-LA-PROVISION-DE-UNA-PLAZA-DE-OFICIAL-DE-1-DE-JARDINERIA/",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-25875",
      "fuente": "BOE",
@@ -17434,11 +17531,26 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25682"
    },
-   "tasa": null,
+   "tasa": {
+    "valor": 18.0,
+    "confianza": "verificado",
+    "cita": "derechos de examen, de conformidad con lo previsto en la Ordenanza Fiscal\nnº 35 del Ayuntamiento de Baza, reguladora de las tasas por derechos de examen, cuyo importe es de\n18€",
+    "documento": "BOP-GRA-2026-168005",
+    "fuente": "BOP Granada",
+    "url": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/BASES-SELECCION-1-PLAZA-ORDENANZA-NOTIFICADOR-DE-ADMINISTRACION-GENERAL/"
+   },
    "tasa_nota": null,
-   "bases": "",
+   "bases": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/BASES-SELECCION-1-PLAZA-ORDENANZA-NOTIFICADOR-DE-ADMINISTRACION-GENERAL/",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-GRA-2026-168005",
+     "fuente": "BOP Granada",
+     "fecha_pub": "2026-09-01",
+     "titulo": "BASES SELECCIÓN 1 PLAZA ORDENANZA-NOTIFICADOR DE ADMINISTRACIÓN GENERAL",
+     "url": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/BASES-SELECCION-1-PLAZA-ORDENANZA-NOTIFICADOR-DE-ADMINISTRACION-GENERAL/",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-25682",
      "fuente": "BOE",
@@ -19829,10 +19941,22 @@
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25599"
    },
    "tasa": null,
-   "tasa_nota": null,
-   "bases": "",
+   "tasa_nota": {
+    "texto": "Las bases no fijan tasa",
+    "fuente": "BOP Toledo",
+    "url": "https://bop.diputoledo.es/webEbop/DocGet?id=26115286;0&insert_number=5302&insert_year=2026"
+   },
+   "bases": "https://bop.diputoledo.es/webEbop/DocGet?id=26115286;0&insert_number=5302&insert_year=2026",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-TO-2026-5302",
+     "fuente": "BOP Toledo",
+     "fecha_pub": "2026-11-20",
+     "titulo": "Bases de selección de una plaza de Jardinero correspondiente a la Oferta de Empleo Público 2026",
+     "url": "https://bop.diputoledo.es/webEbop/DocGet?id=26115286;0&insert_number=5302&insert_year=2026",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-25599",
      "fuente": "BOE",
@@ -22603,9 +22727,17 @@
    },
    "tasa": null,
    "tasa_nota": null,
-   "bases": "",
+   "bases": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/BASES-PARA-LA-PROVISION-DE-UNA-PLAZA-DE-TRABAJADOR-A-SOCIAL/",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-GRA-2026-230006",
+     "fuente": "BOP Granada",
+     "fecha_pub": "2026-11-27",
+     "titulo": "BASES  PARA LA PROVISIÓN DE UNA PLAZA DE TRABAJADOR/A SOCIAL",
+     "url": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/BASES-PARA-LA-PROVISION-DE-UNA-PLAZA-DE-TRABAJADOR-A-SOCIAL/",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-25422",
      "fuente": "BOE",
@@ -24406,11 +24538,26 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25312"
    },
-   "tasa": null,
+   "tasa": {
+    "valor": 31.8,
+    "confianza": "verificado",
+    "cita": "derechos de examen que ascienden a 31,80€",
+    "documento": "BOP-GRA-2026-163007",
+    "fuente": "BOP Granada",
+    "url": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/Bases-Convocatoria-una-plaza-vacante-de-Arquitecto-a-Tecnico-a-concurso-oposicion-turno-libre/"
+   },
    "tasa_nota": null,
-   "bases": "",
+   "bases": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/Bases-Convocatoria-una-plaza-vacante-de-Arquitecto-a-Tecnico-a-concurso-oposicion-turno-libre/",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-GRA-2026-163007",
+     "fuente": "BOP Granada",
+     "fecha_pub": "2026-08-25",
+     "titulo": "Bases Convocatoria una plaza vacante de Arquitecto/a Técnico/a concurso-oposición turno libre",
+     "url": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/Bases-Convocatoria-una-plaza-vacante-de-Arquitecto-a-Tecnico-a-concurso-oposicion-turno-libre/",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-25312",
      "fuente": "BOE",
@@ -27899,10 +28046,22 @@
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25054"
    },
    "tasa": null,
-   "tasa_nota": null,
-   "bases": "",
+   "tasa_nota": {
+    "texto": "Las bases no fijan tasa",
+    "fuente": "BOP Granada",
+    "url": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/BASES-ESPECIFICAS-PARA-LA-PROVISION-DE-UNA-PLAZA-DE-INGENIERO-A-TECNICO-A-INDUSTRIAL/"
+   },
+   "bases": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/BASES-ESPECIFICAS-PARA-LA-PROVISION-DE-UNA-PLAZA-DE-INGENIERO-A-TECNICO-A-INDUSTRIAL/",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-GRA-2026-227008",
+     "fuente": "BOP Granada",
+     "fecha_pub": "2026-11-24",
+     "titulo": "BASES ESPECÍFICAS PARA LA PROVISIÓN DE UNA PLAZA DE INGENIERO/A TÉCNICO/A INDUSTRIAL",
+     "url": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/BASES-ESPECIFICAS-PARA-LA-PROVISION-DE-UNA-PLAZA-DE-INGENIERO-A-TECNICO-A-INDUSTRIAL/",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-25054",
      "fuente": "BOE",
@@ -27987,9 +28146,17 @@
    },
    "tasa": null,
    "tasa_nota": null,
-   "bases": "",
+   "bases": "https://bop.diputoledo.es/webEbop/DocGet?id=26104930;0&insert_number=4944&insert_year=2026",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-TO-2026-4944",
+     "fuente": "BOP Toledo",
+     "fecha_pub": "2026-10-29",
+     "titulo": "Bases proceso selectivo de dos plazas de Administrativo (Administración General) por turno libre por concurso-oposición, como funcionario de carrera",
+     "url": "https://bop.diputoledo.es/webEbop/DocGet?id=26104930;0&insert_number=4944&insert_year=2026",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-25053",
      "fuente": "BOE",
@@ -34431,9 +34598,17 @@
    },
    "tasa": null,
    "tasa_nota": null,
-   "bases": "",
+   "bases": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/Aprobacion-de-las-bases-y-la-convocatoria-para-cubrir-la-plaza-de-Tecnico-a-de-Inclusion-Socialde-este-Ayuntamiento-mediante-sistema-de-concurso-oposicion-/",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-GRA-2026-220010",
+     "fuente": "BOP Granada",
+     "fecha_pub": "2026-11-13",
+     "titulo": "Aprobación de las bases y la convocatoria para cubrir la plaza de Técnico/a de Inclusión Social de este Ayuntamiento, mediante sistema de concurso-oposición.",
+     "url": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/Aprobacion-de-las-bases-y-la-convocatoria-para-cubrir-la-plaza-de-Tecnico-a-de-Inclusion-Socialde-este-Ayuntamiento-mediante-sistema-de-concurso-oposicion-/",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-24665",
      "fuente": "BOE",
@@ -34518,9 +34693,17 @@
    },
    "tasa": null,
    "tasa_nota": null,
-   "bases": "",
+   "bases": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/BASES-Y-CONVOCATORIA-PARA-CUBRIR-EN-PROPIEDAD-UNA-PLAZA-DE-TECNICO-A-MEDIO-A-DE-SERVICIOS/",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-GRA-2026-214033",
+     "fuente": "BOP Granada",
+     "fecha_pub": "2026-11-05",
+     "titulo": "BASES Y CONVOCATORIA  PARA CUBRIR EN PROPIEDAD UNA PLAZA DE TECNICO/A MEDIO/A DE SERVICIOS",
+     "url": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/BASES-Y-CONVOCATORIA-PARA-CUBRIR-EN-PROPIEDAD-UNA-PLAZA-DE-TECNICO-A-MEDIO-A-DE-SERVICIOS/",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-24664",
      "fuente": "BOE",
@@ -36801,11 +36984,26 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24547"
    },
-   "tasa": null,
+   "tasa": {
+    "valor": 40.0,
+    "confianza": "verificado",
+    "cita": "derechos de examen, que se fijan en 40,00 €",
+    "documento": "BOP-GRA-2026-221006",
+    "fuente": "BOP Granada",
+    "url": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/BASES-PARA-LA-PROVISION-MEDIANTE-EL-SISTEMA-DE-OPOSICION-DE-UNA-PLAZA-DE-ADMINISTRATIVO-ADSCRITO-AL-AREA-DE-RECURSOS-HUMANOS/"
+   },
    "tasa_nota": null,
-   "bases": "",
+   "bases": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/BASES-PARA-LA-PROVISION-MEDIANTE-EL-SISTEMA-DE-OPOSICION-DE-UNA-PLAZA-DE-ADMINISTRATIVO-ADSCRITO-AL-AREA-DE-RECURSOS-HUMANOS/",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-GRA-2026-221006",
+     "fuente": "BOP Granada",
+     "fecha_pub": "2026-11-16",
+     "titulo": "BASES PARA LA PROVISIÓN, MEDIANTE EL SISTEMA DE OPOSICIÓN, DE UNA PLAZA DE ADMINISTRATIVO ADSCRITO AL ÁREA DE RECURSOS HUMANOS",
+     "url": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/BASES-PARA-LA-PROVISION-MEDIANTE-EL-SISTEMA-DE-OPOSICION-DE-UNA-PLAZA-DE-ADMINISTRATIVO-ADSCRITO-AL-AREA-DE-RECURSOS-HUMANOS/",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-24547",
      "fuente": "BOE",
@@ -38950,11 +39148,26 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24354"
    },
-   "tasa": null,
+   "tasa": {
+    "valor": 7.0,
+    "confianza": "verificado",
+    "cita": "Tasa por participación en el proceso selectivo\nLa tasa por participación en el proceso de selección objeto de la presente convocatoria será de\n7,00€",
+    "documento": "BOP-TO-2026-4789",
+    "fuente": "BOP Toledo",
+    "url": "https://bop.diputoledo.es/webEbop/DocGet?id=26104773;0&insert_number=4789&insert_year=2026"
+   },
    "tasa_nota": null,
-   "bases": "",
+   "bases": "https://bop.diputoledo.es/webEbop/DocGet?id=26104773;0&insert_number=4789&insert_year=2026",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-TO-2026-4789",
+     "fuente": "BOP Toledo",
+     "fecha_pub": "2026-10-21",
+     "titulo": "BASES Y CONVOCATORIA PARA LA PROVISION EN PROPIEDAD DE UNA PLAZA DE SEPULTURERO COMO FUNCIONARIO DE CARRERA DEL SERVICIO DE CEMENTERIO DEL MEDIANTE CONCURSO OPOSICION.",
+     "url": "https://bop.diputoledo.es/webEbop/DocGet?id=26104773;0&insert_number=4789&insert_year=2026",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-24354",
      "fuente": "BOE",
@@ -39037,11 +39250,26 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24353"
    },
-   "tasa": null,
+   "tasa": {
+    "valor": 12.0,
+    "confianza": "verificado",
+    "cita": "tasa recogida en la\nOrdenanza Reguladora de la tasa por Derechos de Examen (BOP nº 30, del 14 de febrero de 2022), que\nen su artículo 4, recoge que será de 12 euros",
+    "documento": "BOP-TO-2026-5153",
+    "fuente": "BOP Toledo",
+    "url": "https://bop.diputoledo.es/webEbop/DocGet?id=26115137;0&insert_number=5153&insert_year=2026"
+   },
    "tasa_nota": null,
-   "bases": "",
+   "bases": "https://bop.diputoledo.es/webEbop/DocGet?id=26115137;0&insert_number=5153&insert_year=2026",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-TO-2026-5153",
+     "fuente": "BOP Toledo",
+     "fecha_pub": "2026-11-12",
+     "titulo": "BASES PARA CUBRIR UNA PLAZA DE AUXILIAR ADMINISTRATIVO EN RÉGIMEN DE PERSONAL LABORAL EN EL EXCMO. AYUNTAMIENTO DE PANTOJA",
+     "url": "https://bop.diputoledo.es/webEbop/DocGet?id=26115137;0&insert_number=5153&insert_year=2026",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-24353",
      "fuente": "BOE",
@@ -39448,11 +39676,26 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24345"
    },
-   "tasa": null,
+   "tasa": {
+    "valor": 30.0,
+    "confianza": "verificado",
+    "cita": "Derechos de examen: En base a la vigente Ordenanza Fiscal Nº 22, reguladora de la tasa por\nderechos de examen se fijan en la cantidad de 30,00 €",
+    "documento": "BOP-TO-2026-5248",
+    "fuente": "BOP Toledo",
+    "url": "https://bop.diputoledo.es/webEbop/DocGet?id=26115231;0&insert_number=5248&insert_year=2026"
+   },
    "tasa_nota": null,
-   "bases": "",
+   "bases": "https://bop.diputoledo.es/webEbop/DocGet?id=26115231;0&insert_number=5248&insert_year=2026",
    "estado": "abierto",
    "documentos": [
+    {
+     "referencia": "BOP-TO-2026-5248",
+     "fuente": "BOP Toledo",
+     "fecha_pub": "2026-11-13",
+     "titulo": "BASES GENERALES DE FECHA 10-11-2026 QUE REGIRAN EL PROCESO SELECTIVO DE UNA (1) PLAZA DE FUNCIONARIO C2 AUXILIAR ADMINISTRATIVO POR CONCURSO OPOSICIÓN.",
+     "url": "https://bop.diputoledo.es/webEbop/DocGet?id=26115231;0&insert_number=5248&insert_year=2026",
+     "papel": "bases"
+    },
     {
      "referencia": "BOE-A-2026-24345",
      "fuente": "BOE",

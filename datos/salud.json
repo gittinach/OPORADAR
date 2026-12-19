@@ -24,16 +24,16 @@
   },
   {
    "estado": "ok",
-   "detalle": "2026-12-18: 33 anuncios",
+   "detalle": "2026-12-18: 34 anuncios",
    "fuente": "BOP Sevilla",
    "dias_fallando": 0,
    "fecha": "2026-12-19"
   },
   {
-   "estado": "fallo",
-   "detalle": "2026-12-10: URLError(TimeoutError('timed out'))",
+   "estado": "ok",
+   "detalle": "2026-12-18: 40 anuncios",
    "fuente": "BOP Granada",
-   "dias_fallando": 1,
+   "dias_fallando": 0,
    "fecha": "2026-12-19"
   },
   {
@@ -44,10 +44,10 @@
    "fecha": "2026-12-19"
   },
   {
-   "estado": "fallo",
-   "detalle": "2026-12-10: URLError(TimeoutError('timed out'))",
+   "estado": "ok",
+   "detalle": "2026-12-18: 43 anuncios",
    "fuente": "BOP Toledo",
-   "dias_fallando": 1,
+   "dias_fallando": 0,
    "fecha": "2026-12-19"
   },
   {
