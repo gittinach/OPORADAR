@@ -1,0 +1,82 @@
+name: Cargar histórico del BOE (2023 en adelante)
+
+# Carga de una vez las convocatorias de años anteriores y las fechas de examen anunciadas después,
+# para la fecha real de examen y los datos aproximados «según convocatorias anteriores».
+# Después, el recolector diario lo mantiene al día. Se puede volver a lanzar: lo ya cargado se salta.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-1b8p96]
+    paths: [.github/workflows/historico.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  carga:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        tramo:
+          - [2023-01-01, 2023-06-30]
+          - [2023-07-01, 2023-12-31]
+          - [2024-01-01, 2024-06-30]
+          - [2024-07-01, 2024-12-31]
+          - [2025-01-01, 2025-06-30]
+          - [2025-07-01, 2025-12-31]
+          - [2026-01-01, 2026-06-30]
+          - [2026-07-01, hoy]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Leer el BOE del tramo
+        run: |
+          HASTA=${{ matrix.tramo[1] }}
+          if [ "$HASTA" = hoy ]; then HASTA=$(date -u +%F); fi
+          python -m motor.historico --desde ${{ matrix.tramo[0] }} --hasta "$HASTA" --salida "tramo-${{ matrix.tramo[0] }}.sqlite"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tramo-${{ matrix.tramo[0] }}
+          path: tramo-${{ matrix.tramo[0] }}.sqlite
+          retention-days: 3
+
+  unir:
+    needs: carga
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          path: tramos
+      - name: Unir los tramos al histórico
+        run: |
+          python -m motor.historico --unir datos/historico.sqlite tramos/*/*.sqlite
+          python - <<'PY'
+          import sqlite3
+          c = sqlite3.connect("datos/historico.sqlite")
+          for t in ("disposicion", "enlace", "cuerpo", "examen"):
+              print(t, c.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0])
+          print(c.execute("SELECT tipo, COUNT(*) FROM disposicion GROUP BY 1").fetchall())
+          print(c.execute("SELECT substr(fecha_pub,1,4), COUNT(*) FROM disposicion GROUP BY 1").fetchall())
+          PY
+          ls -la datos/historico.sqlite
+      - name: Publicar
+        run: |
+          git config user.name "OpoRadar Bot"
+          git config user.email "bot@oporadar.local"
+          git add datos/historico.sqlite
+          git commit -m "chore(data): histórico del BOE desde 2023" || exit 0
+          for intento in 1 2 3; do
+            if git push; then break; fi
+            if [ "$intento" = 3 ]; then exit 1; fi
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+          done

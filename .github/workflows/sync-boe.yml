@@ -67,7 +67,7 @@ jobs:
           git config user.name "OpoRadar Bot"
           git config user.email "bot@oporadar.local"
           git add data/convocatorias.json data/descartadas.json
-          for f in data/fichas.json datos/registro.sqlite datos/version_motor datos/salud.json web; do
+          for f in data/fichas.json datos/registro.sqlite datos/historico.sqlite datos/version_motor datos/salud.json web; do
             if [ -e "$f" ]; then git add "$f"; fi
           done
           if git diff --staged --quiet; then

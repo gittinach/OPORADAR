@@ -77,6 +77,10 @@ def valor_en_cita(nombre: str, valor: object, cita: str) -> bool:
         return True  # una fecha explícita se comprueba en fechas_en_cita; una calculada no es literal
     if nombre == "inscripcion":
         return str(valor).split("://", 1)[-1].rstrip("/").lower() in cita.lower()
+    if nombre == "fecha_examen":
+        d = datetime.date.fromisoformat(str(valor))
+        return any(int(m.group(1)) == d.day and m.group(2).lower() == MESES[d.month - 1]
+                   and (not m.group(3) or int(m.group(3)) == d.year) for m in _FECHA_RX.finditer(cita))
     if nombre == "examen":
         return isinstance(valor, list) and bool(valor) and normalizar(valor[0]) in normalizar(cita)
     return False

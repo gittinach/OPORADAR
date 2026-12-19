@@ -24,7 +24,7 @@ import re
 import sys
 from typing import Callable
 
-from . import catalogo, exportar, registro, textos
+from . import catalogo, exportar, historico, registro, textos
 from .citas import Campo
 from .extractores import boe
 
@@ -291,10 +291,16 @@ def _enlazar_a(conn, pid: int, res: boe.Resultado, doc: dict, url: str) -> int:
     return pid
 
 
-def procesar(conn, raw_xml: str, url: str = "") -> tuple[str, str]:
-    """Procesa una disposición. Devuelve (resultado, referencia): nuevo, posterior o descartado."""
+def procesar(conn, raw_xml: str, url: str = "", hist=None) -> tuple[str, str]:
+    """Procesa una disposición. Devuelve (resultado, referencia): nuevo, posterior o descartado.
+    Si se da el histórico, la disposición se anota también allí (convocatorias y fechas de examen)."""
     res = boe.extraer(raw_xml)
     doc = boe.leer(raw_xml)
+    if hist is not None:
+        try:
+            historico.anotar(hist, raw_xml, doc, res)
+        except Exception as exc:  # noqa: BLE001 - el histórico es un complemento
+            print(f"[{res.referencia}] histórico: {exc!r}")
     if res.abierta:
         guardar_nuevo(conn, res, doc, url)
         return "nuevo", res.referencia
@@ -308,7 +314,7 @@ def procesar(conn, raw_xml: str, url: str = "") -> tuple[str, str]:
 
 def recolectar(conn, desde: datetime.date, hasta: datetime.date,
                sumario: Callable[[datetime.date], tuple[list[dict], bool]] = sync_boe.fetch_summary_day,
-               descargar: Callable[[str], str] = sync_boe.fetch_url) -> dict:
+               descargar: Callable[[str], str] = sync_boe.fetch_url, hist=None) -> dict:
     """Recorre los sumarios en orden de fecha (las correcciones llegan después que su convocatoria)."""
     cuenta = {"nuevo": 0, "posterior": 0, "descartado": 0, "ya": 0, "fallo": 0, "dias_fallidos": 0}
     dia = desde
@@ -323,7 +329,7 @@ def recolectar(conn, desde: datetime.date, hasta: datetime.date,
             url = sync_boe.detail_url(it["id"], it.get("url_xml", ""))
             try:
                 raw = descargar(url)
-                r, _ = procesar(conn, raw, f"https://www.boe.es/diario_boe/txt.php?id={it['id']}")
+                r, _ = procesar(conn, raw, f"https://www.boe.es/diario_boe/txt.php?id={it['id']}", hist)
                 cuenta[r] += 1
             except Exception as exc:  # noqa: BLE001 - un documento roto no para la recogida
                 print(f"[{it['id']}] {exc}")
@@ -340,13 +346,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--hasta", type=datetime.date.fromisoformat)
     ap.add_argument("--registro", default=REGISTRO)
     ap.add_argument("--salida", default=exportar.SALIDA)
+    ap.add_argument("--historico", default=historico.HISTORICO)
     ap.add_argument("--sin-cido", action="store_true", help="no completar las fichas de Cataluña con el CIDO")
     ap.add_argument("--sin-boletines", action="store_true", help="no leer las bases en los boletines autonómicos y provinciales")
     a = ap.parse_args(argv)
     hasta = a.hasta or datetime.date.today()
     desde = a.desde or hasta - datetime.timedelta(days=a.dias - 1)
     conn = abrir(a.registro)
-    cuenta = recolectar(conn, desde, hasta)
+    hist = historico.abrir(a.historico)
+    cuenta = recolectar(conn, desde, hasta, hist=hist)
+    hist.commit()
     print(f"{desde} → {hasta}: {cuenta}")
     if not a.sin_cido:
         from .fuentes import cido
@@ -370,7 +379,8 @@ def main(argv: list[str] | None = None) -> int:
             except Exception as e:  # noqa: BLE001 - complemento: si falla, se publica lo del BOE
                 print(f"{boletin.NOMBRE} no disponible: {e!r}")
         bop_navegador.cerrar()
-    n = exportar.exportar(conn, a.salida)
+    n = exportar.exportar(conn, a.salida, hist=hist)
+    hist.close()
     print(f"{n} fichas exportadas a {a.salida}")
     conn.execute("VACUUM")
     conn.close()

@@ -103,3 +103,15 @@ para el clasificador, y la próxima muestra nueva dirá si las reglas generaliza
 - Extractor: convocatorias del Estado y de universidades que no siguen la plantilla local
   («Es objeto de la presente convocatoria…», «Número de plazas convocadas: 1») y el plazo
   redactado como «La presentación de solicitudes… en el plazo de veinte días hábiles».
+
+## Histórico y fecha de examen
+
+- `extractores/posteriores.py`: tipo de acto posterior (admitidos, aprobados, destinos...) y fecha del primer examen
+  que anuncia, con la frase literal (campo `fecha_examen`, validado como el resto).
+- `historico.py`: `datos/historico.sqlite`, que no se rehace al cambiar las reglas. Guarda convocatorias
+  (cuerpos, plazas, temas), enlaces de actos posteriores y fechas de examen desde 2023. Lo carga
+  `.github/workflows/historico.yml` (por tramos de medio año) y lo mantiene `diario.py`.
+- En la ficha (`exportar.del_historico`): `fecha_examen` real si el BOE ya la anunció; si no, `prevision_examen`
+  y `temas_aprox` según convocatorias anteriores del mismo cuerpo, siempre con confianza «orientativo»
+  y enlace a las convocatorias de las que salen. En el Estado y Justicia un cuerpo se reconoce por su nombre;
+  en el resto, por organismo y puesto.
