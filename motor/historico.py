@@ -74,6 +74,8 @@ SIN_INTERES_RX = re.compile(
     r"comisiones?\s+(?:juzgadoras|de\s+selecci[oó]n)\s+de\s+plazas", re.I)
 
 ESTATALES = ("Estatal", "Justicia")
+# Un temario de más temas suele ser la suma de varias especialidades: no se usa como aproximación.
+MAX_TEMAS_APROX = 200
 
 
 def abrir(ruta: str = HISTORICO) -> sqlite3.Connection:
@@ -295,14 +297,23 @@ class Anterior:
 
 
 def anteriores(conn, clave_cuerpo: str, antes_de: str, limite: int = 3) -> list[Anterior]:
-    """Convocatorias anteriores del mismo cuerpo, de la más reciente a la más antigua."""
+    """Convocatorias anteriores del mismo cuerpo, de la más reciente a la más antigua. Si el mismo día
+    salen varias con la misma clave (suelen ser especialidades que el título no distingue), no se usa
+    ninguna de ese día: no se sabe cuál es la comparable."""
+    filas = conn.execute("SELECT c.referencia, c.denominacion, c.temas, d.fecha_pub FROM cuerpo c "
+                         "JOIN disposicion d USING (referencia) WHERE c.clave=? AND d.fecha_pub < ? "
+                         "ORDER BY d.fecha_pub DESC", (clave_cuerpo, antes_de)).fetchall()
+    por_dia: dict[str, int] = {}
+    for c in filas:
+        por_dia[c["fecha_pub"]] = por_dia.get(c["fecha_pub"], 0) + 1
     out = []
-    for c in conn.execute("SELECT c.referencia, c.denominacion, c.temas, d.fecha_pub FROM cuerpo c "
-                          "JOIN disposicion d USING (referencia) WHERE c.clave=? AND d.fecha_pub < ? "
-                          "ORDER BY d.fecha_pub DESC", (clave_cuerpo, antes_de)):
+    for c in filas:
+        if por_dia[c["fecha_pub"]] > 1:
+            continue
         ex = examenes_de(conn, c["referencia"], c["denominacion"])
         primero = min(ex, key=lambda e: e.fecha) if ex else None
-        out.append(Anterior(c["referencia"], c["fecha_pub"], c["temas"], primero))
+        temas = c["temas"] if c["temas"] and c["temas"] <= MAX_TEMAS_APROX else None
+        out.append(Anterior(c["referencia"], c["fecha_pub"], temas, primero))
         if len(out) >= limite:
             break
     return out
