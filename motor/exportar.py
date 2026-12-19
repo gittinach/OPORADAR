@@ -149,6 +149,11 @@ def ficha(conn, p, hoy: datetime.date) -> dict:
             "titulacion": _dato(conn, pid, "titulacion", q["id"]),
             "sueldo_base": _dato(conn, pid, "sueldo", q["id"]),
         })
+        g = puestos[-1]["grupo"]
+        # Solo funcionarios: el personal laboral cobra por convenio, no por estas tablas.
+        laboral = p["regimen"] == "Laboral"
+        puestos[-1]["salario"] = None if laboral or not g or not puestos[-1]["sueldo_base"] \
+            else catalogo.salario_orientativo(g["valor"])
     docs = [dict(d) for d in conn.execute(
         "SELECT d.referencia, d.fuente, d.fecha_pub, d.titulo, d.url, a.papel FROM anuncio a "
         "JOIN documento d ON d.id=a.documento_id WHERE a.proceso_id=? ORDER BY d.fecha_pub, d.id", (pid,))]
