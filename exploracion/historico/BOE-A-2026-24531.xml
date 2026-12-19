@@ -1,0 +1,1544 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento fecha_actualizacion="20261124082601">
+  <metadatos>
+    <identificador>BOE-A-2026-24531</identificador>
+    <origen_legislativo codigo="1">Estatal</origen_legislativo>
+    <departamento codigo="9573">Ministerio de Trabajo y Economía Social</departamento>
+    <rango codigo="1370">Resolución</rango>
+    <fecha_disposicion>20261112</fecha_disposicion>
+    <numero_oficial/>
+    <titulo>Resolución de 12 de noviembre de 2026, de la Subsecretaría, por la que se aprueba la relación definitiva de personas admitidas y excluidas del proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, como personal laboral fijo, en los grupos profesionales M2, M1 y E2, sujetos al IV Convenio colectivo único para el personal laboral de la Administración General del Estado, convocado por Resolución de 3 de julio de 2026.</titulo>
+    <diario codigo="BOE">Boletín Oficial del Estado</diario>
+    <fecha_publicacion>20261123</fecha_publicacion>
+    <diario_numero>291</diario_numero>
+    <seccion>2</seccion>
+    <subseccion>B</subseccion>
+    <pagina_inicial>158769</pagina_inicial>
+    <pagina_final>158779</pagina_final>
+    <suplemento_pagina_inicial/>
+    <suplemento_pagina_final/>
+    <url_pdf>https://www.boe.es/boe/dias/2026/11/23/pdfs/BOE-A-2026-24531.pdf</url_pdf>
+    <url_epub/>
+    <url_pdf_catalan/>
+    <url_pdf_euskera/>
+    <url_pdf_gallego/>
+    <url_pdf_valenciano/>
+    <estatus_legislativo/>
+    <fecha_vigencia/>
+    <estatus_derogacion>N</estatus_derogacion>
+    <fecha_derogacion/>
+    <judicialmente_anulada>N</judicialmente_anulada>
+    <fecha_anulacion/>
+    <vigencia_agotada>N</vigencia_agotada>
+    <estado_consolidacion codigo="0"/>
+    <letra_imagen>A</letra_imagen>
+    <suplemento_letra_imagen/>
+  </metadatos>
+  <analisis>
+    <materias/>
+    <notas/>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-2026-18780" orden="4100">
+          <palabra codigo="420">APRUEBA</palabra>
+          <texto>la relación definitiva de personas admitidas y excluidas del proceso selectivo convocado por Resolución de 3 de septiembre de 2026</texto>
+        </anterior>
+      </anteriores>
+      <posteriores>
+        <posterior referencia="BOE-A-2026-24632" orden="">
+          <palabra codigo="201">CORRECCIÓN de errores</palabra>
+          <texto>en BOE núm. 292 de 24 de noviembre de 2026</texto>
+        </posterior>
+      </posteriores>
+    </referencias>
+    <alertas>
+      <alerta codigo="140" orden="1">Oposiciones</alerta>
+    </alertas>
+  </analisis>
+  <texto>
+    <p class="parrafo">Por Resolución de 3 de septiembre de 2026 (BOE de 8 de septiembre) de la Subsecretaría, se aprobó la relación provisional de personas admitidas y excluidas y se anunció el lugar, fecha y hora de celebración del primer y segundo ejercicios y ejercicio único de la fase de oposición del proceso selectivo para el ingreso, por acceso libre y promoción interna, como personal laboral fijo, en los grupos profesionales M2, M1, E2 y E1 en el Ministerio de Trabajo y Economía Social, convocado por Resolución de 3 de julio de 2026. En el apartado tercero de la mencionada Resolución de 3 de septiembre de 2026 se otorgaba un plazo de diez días hábiles tanto a las personas excluidas como a las omitidas, por no figurar en las listas de personas admitidas ni en la de excluidas, para subsanar los defectos que hubieran motivado su no admisión o la omisión simultánea en las listas de personas admitidas y excluidas. Transcurrido el citado plazo y, una vez subsanados los defectos u omisiones correspondientes,</p>
+    <p class="parrafo">Esta Subsecretaría acuerda:</p>
+    <p class="articulo">Primero.</p>
+    <p class="parrafo">Aprobar las modificaciones producidas en las relaciones de personas aspirantes admitidas y excluidas al citado proceso publicadas por Resolución de 3 de septiembre de 2026 (BOE de 8 de septiembre). Las listas de personas aspirantes admitidas con las modificaciones correspondientes se encontrarán expuestas en las páginas web: del Ministerio de Trabajo y Economía Social www.mites.gob.es, así como en el punto de acceso general www.administracion.gob.es.</p>
+    <p class="articulo">Segundo.</p>
+    <p class="parrafo">Publicar como anexo a la presente resolución la lista de personas aspirantes excluidas, con expresión de las causas de exclusión, incorporando las modificaciones a que se ha hecho referencia en el apartado anterior.</p>
+    <p class="articulo">Tercero.</p>
+    <p class="parrafo">De conformidad con lo dispuesto en la base 6.6. de la convocatoria, los requisitos de las personas aspirantes admitidas podrán ser revisados a lo largo de todo el proceso selectivo, procediéndose a la exclusión de aquellas personas que no cumplan con los mismos.</p>
+    <p class="parrafo_2">Contra la presente resolución podrán interponerse demanda ante los Juzgados de lo Social de Madrid, de conformidad con la dispuesto en el artículo 6.2 de la Ley 36/2011, de 10 de octubre, reguladora de la jurisdicción social.</p>
+    <p class="parrafo_2">Madrid, 12 de noviembre de 2026.–La Subsecretaria de Trabajo y Economía Social, María Concepción Peinado Reillo.</p>
+    <p class="anexo_num">ANEXO</p>
+    <p class="anexo_tit">Relación de personas aspirantes excluidas</p>
+    <p class="centro_redonda">GRUPO PROFESIONAL: M2</p>
+    <p class="centro_negrita">Especialidad: Física</p>
+    <p class="centro_cursiva">Turno: Acceso libre</p>
+    <table class="tabla" data-omitir-repetir-tfoot="true">
+      <caption>
+        <p class="centro_redonda">Cupo: General</p>
+      </caption>
+      <colgroup>
+        <col width="20%"/>
+        <col width="60%"/>
+        <col width="20%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">Causa de exclusión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7799**</td>
+          <td class="cuerpo_tabla_izq">MOLINA FERNANDEZ, JOAQUIN</td>
+          <td class="cuerpo_tabla_centro">1,3 y 6</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_negrita">Especialidad: Psicología</p>
+    <p class="centro_cursiva">Turno: Acceso libre</p>
+    <table class="tabla" data-omitir-repetir-tfoot="true">
+      <caption>
+        <p class="centro_redonda">Cupo: General</p>
+      </caption>
+      <colgroup>
+        <col width="20%"/>
+        <col width="60%"/>
+        <col width="20%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">Causa de exclusión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5505**</td>
+          <td class="cuerpo_tabla_izq">ALMAGRO PADILLA, JULIA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***6976**</td>
+          <td class="cuerpo_tabla_izq">CASADO CALLE, ANA</td>
+          <td class="cuerpo_tabla_centro">6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4386**</td>
+          <td class="cuerpo_tabla_izq">DE LA PEÑA RODRIGUEZ, JESUS ALEJANDRO</td>
+          <td class="cuerpo_tabla_centro">1, 3 y 7</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9037**</td>
+          <td class="cuerpo_tabla_izq">SANCHEZ ELGARBAY, ZUBEROA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_cursiva">Turno: Promoción interna</p>
+    <table class="tabla">
+      <caption>
+        <p class="centro_redonda">Cupo: General</p>
+      </caption>
+      <colgroup>
+        <col width="20%"/>
+        <col width="60%"/>
+        <col width="20%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">Causa de exclusión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9379**</td>
+          <td class="cuerpo_tabla_izq">CARVAJAL VIDAL, ALMUDENA</td>
+          <td class="cuerpo_tabla_centro">1PI</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_negrita">Especialidad: Química</p>
+    <p class="centro_cursiva">Turno: Acceso libre</p>
+    <table class="tabla" data-omitir-repetir-tfoot="true">
+      <caption>
+        <p class="centro_redonda">Cupo: General</p>
+      </caption>
+      <colgroup>
+        <col width="20%"/>
+        <col width="60%"/>
+        <col width="20%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">Causa de exclusión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">***8967**</td>
+          <td class="cuerpo_tabla_izq">BARCENILLA RODRIGUEZ-MANZANEQUE, JON</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4093**</td>
+          <td class="cuerpo_tabla_izq">GARCIA MONTE, INES</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5358**</td>
+          <td class="cuerpo_tabla_izq">OREGGIONI GADEA, DANIELA AIELEN</td>
+          <td class="cuerpo_tabla_centro">3 y 7</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3037**</td>
+          <td class="cuerpo_tabla_izq">SANCHEZ SUAREZ, MARIO</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***8501**</td>
+          <td class="cuerpo_tabla_izq">VILLAR MONTERDE, ANA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_negrita">Especialidad: Trabajo Social</p>
+    <p class="centro_cursiva">Turno: Acceso libre</p>
+    <table class="tabla" data-omitir-repetir-tfoot="true">
+      <caption>
+        <p class="centro_redonda">Cupo: General</p>
+      </caption>
+      <colgroup>
+        <col width="20%"/>
+        <col width="60%"/>
+        <col width="20%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">Causa de exclusión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0130**</td>
+          <td class="cuerpo_tabla_izq">CLAVO RUIZ, ANABEL</td>
+          <td class="cuerpo_tabla_centro">1 y 3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0893**</td>
+          <td class="cuerpo_tabla_izq">DOMINGO MANCHADO, LAURA</td>
+          <td class="cuerpo_tabla_centro">5</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***6453**</td>
+          <td class="cuerpo_tabla_izq">MARTIN CAMPS, RUTH</td>
+          <td class="cuerpo_tabla_centro">3 y 6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4467**</td>
+          <td class="cuerpo_tabla_izq">MARTIN BUITRAGO DIAZ, MARIA PILAR</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3951**</td>
+          <td class="cuerpo_tabla_izq">VEGA ALITE, MARIA DOLORES</td>
+          <td class="cuerpo_tabla_centro">3 y 6</td>
+        </tr>
+      </tbody>
+    </table>
+    <table class="tabla" data-omitir-repetir-tfoot="true">
+      <caption>
+        <p class="centro_redonda">Cupo: Reserva discapacidad</p>
+      </caption>
+      <colgroup>
+        <col width="20%"/>
+        <col width="60%"/>
+        <col width="20%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">Causa de exclusión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2263**</td>
+          <td class="cuerpo_tabla_izq">AOURAGHE EL BOUMEDIANI, SIHAM</td>
+          <td class="cuerpo_tabla_centro">6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5547**</td>
+          <td class="cuerpo_tabla_izq">ESQUILICHE VAZQUEZ, MARIA MILAGROS</td>
+          <td class="cuerpo_tabla_centro">8</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_cursiva">Turno: Promoción interna</p>
+    <table class="tabla" data-omitir-repetir-tfoot="true">
+      <caption>
+        <p class="centro_redonda">Cupo: General</p>
+      </caption>
+      <colgroup>
+        <col width="20%"/>
+        <col width="60%"/>
+        <col width="20%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">Causa de exclusión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0893**</td>
+          <td class="cuerpo_tabla_izq">DOMINGO MANCHADO, LAURA</td>
+          <td class="cuerpo_tabla_centro">1PI y 2PI</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5974**</td>
+          <td class="cuerpo_tabla_izq">RODRIGUEZ RODRIGUEZ, MARIA PILAR</td>
+          <td class="cuerpo_tabla_centro">1PI</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4099**</td>
+          <td class="cuerpo_tabla_izq">RUIZ LAIN, LIDIA</td>
+          <td class="cuerpo_tabla_centro">1PI</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_redonda">GRUPO PROFESIONAL: M1</p>
+    <p class="centro_negrita">Especialidad: Diseño y Gestión de la Producción Gráfica</p>
+    <p class="centro_cursiva">Turno: Acceso libre</p>
+    <table class="tabla" data-omitir-repetir-tfoot="true">
+      <caption>
+        <p class="centro_redonda">Cupo: General</p>
+      </caption>
+      <colgroup>
+        <col width="20%"/>
+        <col width="60%"/>
+        <col width="20%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">Causa de exclusión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7751**</td>
+          <td class="cuerpo_tabla_izq">FERNANDEZ AVILES, MARIA BEATRIZ</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1871**</td>
+          <td class="cuerpo_tabla_izq">GARCIA ABRIL, MARIA DOLORES</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3535**</td>
+          <td class="cuerpo_tabla_izq">PEREZ GORDO, NEREA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3302**</td>
+          <td class="cuerpo_tabla_izq">ROBLES GUTIERREZ, SUSANA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0542**</td>
+          <td class="cuerpo_tabla_izq">RODRIGUEZ SANCHEZ, ANDREA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3634**</td>
+          <td class="cuerpo_tabla_izq">ROMERO BOZA, CARLA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5783**</td>
+          <td class="cuerpo_tabla_izq">ROMERO REDONDO, LAURA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1083**</td>
+          <td class="cuerpo_tabla_izq">SAIZ SANCHEZ, CARLOS</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***8208**</td>
+          <td class="cuerpo_tabla_izq">SOLER PLA, FRANCESC-XAVIER</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+      </tbody>
+    </table>
+    <table class="tabla" data-omitir-repetir-tfoot="true">
+      <caption>
+        <p class="centro_redonda">Cupo: Reserva discapacidad</p>
+      </caption>
+      <colgroup>
+        <col width="20%"/>
+        <col width="60%"/>
+        <col width="20%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">Causa de exclusión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1550**</td>
+          <td class="cuerpo_tabla_izq">GARCIA PETISCO, JAIME</td>
+          <td class="cuerpo_tabla_centro">3 y 6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5836**</td>
+          <td class="cuerpo_tabla_izq">MANTECON NISTAL, SEILA</td>
+          <td class="cuerpo_tabla_centro">3 y 6</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_negrita">Especialidad: Dirección de Servicios de Restauración</p>
+    <p class="centro_cursiva">Turno: Acceso libre</p>
+    <table class="tabla" data-omitir-repetir-tfoot="true">
+      <caption>
+        <p class="centro_redonda">Cupo: General</p>
+      </caption>
+      <colgroup>
+        <col width="20%"/>
+        <col width="60%"/>
+        <col width="20%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">Causa de exclusión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2621**</td>
+          <td class="cuerpo_tabla_izq">ESTEVEZ ALCAIDE, CARLOS</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_cursiva">Turno: Promoción interna</p>
+    <table class="tabla" data-omitir-repetir-tfoot="true">
+      <caption>
+        <p class="centro_redonda">Cupo: General</p>
+      </caption>
+      <colgroup>
+        <col width="20%"/>
+        <col width="60%"/>
+        <col width="20%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">Causa de exclusión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5710**</td>
+          <td class="cuerpo_tabla_izq">BARBA VEGA, KATIA ALEXANDRA</td>
+          <td class="cuerpo_tabla_centro">1PI</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_negrita">Especialidad: Química</p>
+    <p class="centro_cursiva">Turno: Acceso libre</p>
+    <table class="tabla" data-omitir-repetir-tfoot="true">
+      <caption>
+        <p class="centro_redonda">Cupo: General</p>
+      </caption>
+      <colgroup>
+        <col width="20%"/>
+        <col width="60%"/>
+        <col width="20%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">Causa de exclusión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2874**</td>
+          <td class="cuerpo_tabla_izq">LORENZO GARCIA, ADRIANA-MARIA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9290**</td>
+          <td class="cuerpo_tabla_izq">MADRIGAL SANTIAGO, ROCIO</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9805**</td>
+          <td class="cuerpo_tabla_izq">URIETA NOFUENTES, ARIANE</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_redonda">GRUPO PROFESIONAL: E2</p>
+    <p class="centro_negrita">Especialidad: Hostelería</p>
+    <p class="centro_cursiva">Turno: Acceso libre</p>
+    <table class="tabla" data-omitir-repetir-tfoot="true">
+      <caption>
+        <p class="centro_redonda">Cupo: General</p>
+      </caption>
+      <colgroup>
+        <col width="20%"/>
+        <col width="60%"/>
+        <col width="20%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">Causa de exclusión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2504**</td>
+          <td class="cuerpo_tabla_izq">ALVAREZ PARRA, LAURA</td>
+          <td class="cuerpo_tabla_centro">6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4723**</td>
+          <td class="cuerpo_tabla_izq">DE PABLOS FERNANDEZ, BEATRIZ</td>
+          <td class="cuerpo_tabla_centro">3 y 6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0169**</td>
+          <td class="cuerpo_tabla_izq">HERNANDEZ RODRIGUEZ, SERGIO</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5836**</td>
+          <td class="cuerpo_tabla_izq">MANTECON NISTAL, SEILA</td>
+          <td class="cuerpo_tabla_centro">3 y 6</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_cursiva">Turno: Promoción interna</p>
+    <table class="tabla" data-omitir-repetir-tfoot="true">
+      <caption>
+        <p class="centro_redonda">Cupo: General</p>
+      </caption>
+      <colgroup>
+        <col width="20%"/>
+        <col width="60%"/>
+        <col width="20%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">Causa de exclusión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0837**</td>
+          <td class="cuerpo_tabla_izq">SAINZ LOPEZ, ANTONIO</td>
+          <td class="cuerpo_tabla_centro">1PI</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_redonda">GRUPO PROFESIONAL: E1</p>
+    <p class="centro_negrita">Especialidad: Hostelería</p>
+    <p class="centro_cursiva">Turno: Acceso libre</p>
+    <table class="tabla" data-omitir-repetir-tfoot="true">
+      <caption>
+        <p class="centro_redonda">Cupo: General</p>
+      </caption>
+      <colgroup>
+        <col width="20%"/>
+        <col width="60%"/>
+        <col width="20%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">Causa de exclusión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0005**</td>
+          <td class="cuerpo_tabla_izq">ABDELKADER ISMAIL, MOHAMED</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9274**</td>
+          <td class="cuerpo_tabla_izq">BRIONES PALAZUELOS, MARIA</td>
+          <td class="cuerpo_tabla_centro">1 y 4</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7579**</td>
+          <td class="cuerpo_tabla_izq">CARBONI, GIOVANNI BATTISTA</td>
+          <td class="cuerpo_tabla_centro">4</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1589**</td>
+          <td class="cuerpo_tabla_izq">CUSTODIO PORTELA, DIEGO</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2917**</td>
+          <td class="cuerpo_tabla_izq">GUTIERREZ MONJE, FRANCISCO</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7164**</td>
+          <td class="cuerpo_tabla_izq">MONTES PEREZ, ENRIQUE</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9084**</td>
+          <td class="cuerpo_tabla_izq">PEREZ OROZCO, JOANA</td>
+          <td class="cuerpo_tabla_centro">1 y 3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9706**</td>
+          <td class="cuerpo_tabla_izq">SANCHEZ CELA, CARLOS JAVIER</td>
+          <td class="cuerpo_tabla_centro">10</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_negrita">Especialidad: Servicios Administrativos</p>
+    <p class="centro_cursiva">Turno: Acceso libre</p>
+    <table class="tabla" data-omitir-repetir-tfoot="true">
+      <caption>
+        <p class="centro_redonda">Cupo: General</p>
+      </caption>
+      <colgroup>
+        <col width="20%"/>
+        <col width="60%"/>
+        <col width="20%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">Causa de exclusión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4487**</td>
+          <td class="cuerpo_tabla_izq">ACEVEDO MORALES, DULCE MILAGRO</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***8153**</td>
+          <td class="cuerpo_tabla_izq">ADELIA DOS SANTOS, ELIANE</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9422**</td>
+          <td class="cuerpo_tabla_izq">AGUILAR RUEDA, ROCIO</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***8039**</td>
+          <td class="cuerpo_tabla_izq">ALCON FARRONA, IRINA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0088**</td>
+          <td class="cuerpo_tabla_izq">ALIAGA COCA, DOMINGO GUZMAN</td>
+          <td class="cuerpo_tabla_centro">1 y 3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5051**</td>
+          <td class="cuerpo_tabla_izq">ALVARADO HERRERO, MARÍA DEL PILAR</td>
+          <td class="cuerpo_tabla_centro">1 y 3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2504**</td>
+          <td class="cuerpo_tabla_izq">ALVAREZ PARRA, LAURA</td>
+          <td class="cuerpo_tabla_centro">6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0152**</td>
+          <td class="cuerpo_tabla_izq">ARAUZ BARBEYTO, YANDIRA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***6130**</td>
+          <td class="cuerpo_tabla_izq">BACI, CRISTINA VIOLETA</td>
+          <td class="cuerpo_tabla_centro">3 y 4</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2394**</td>
+          <td class="cuerpo_tabla_izq">BAKKALI TAHIRI BAKKALI KASMI, OUMAIMA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0916**</td>
+          <td class="cuerpo_tabla_izq">BARBERAN ROMERO, IRA GINESA</td>
+          <td class="cuerpo_tabla_centro">4</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9397**</td>
+          <td class="cuerpo_tabla_izq">BAREA MOLINA, MARIA ISABEL</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0375**</td>
+          <td class="cuerpo_tabla_izq">BAUDOT PALOMAR, ALICIA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9708**</td>
+          <td class="cuerpo_tabla_izq">BENGOCHEA MARTINEZ, MARIA MERCEDES</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***6354**</td>
+          <td class="cuerpo_tabla_izq">BERMUDEZ OROZCO, MARTA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1594**</td>
+          <td class="cuerpo_tabla_izq">BLANCA FERNANDEZ, AIDA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2585**</td>
+          <td class="cuerpo_tabla_izq">BLANCO BARROS, ALINA-ROCIO</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4924**</td>
+          <td class="cuerpo_tabla_izq">BOULAICH BOURASS, LOUTFIA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0722**</td>
+          <td class="cuerpo_tabla_izq">BRAZON UGAS, NIDIA JOSEFINA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5509**</td>
+          <td class="cuerpo_tabla_izq">CALATAYUD ESTRADA, MARIA LUISA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7159**</td>
+          <td class="cuerpo_tabla_izq">CAMPOY MARIN, BLANCA MARIA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4212**</td>
+          <td class="cuerpo_tabla_izq">CANTOS GONZALEZ, MARIA PILAR</td>
+          <td class="cuerpo_tabla_centro">1 y 3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3555**</td>
+          <td class="cuerpo_tabla_izq">CARDOS DEL FRESNO, MARIA DOLORES</td>
+          <td class="cuerpo_tabla_centro">1 Y 3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***6976**</td>
+          <td class="cuerpo_tabla_izq">CASADO CALLE, ANA</td>
+          <td class="cuerpo_tabla_centro">6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0201**</td>
+          <td class="cuerpo_tabla_izq">CASTAÑO AGUADO, CRISTINA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0760**</td>
+          <td class="cuerpo_tabla_izq">CASTAÑO TAFUR, AURA MILENA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2926**</td>
+          <td class="cuerpo_tabla_izq">CEREZO MONTES, CELESTE JACINTA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3809**</td>
+          <td class="cuerpo_tabla_izq">COMPANY ORTOLA, DAVINIA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***8885**</td>
+          <td class="cuerpo_tabla_izq">CORDERO GARCIA, CARLENY</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2384**</td>
+          <td class="cuerpo_tabla_izq">CORNELIO MORALES, SADITH DEL ROSARIO</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1539**</td>
+          <td class="cuerpo_tabla_izq">CORONADO GARCÍA, ELENA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1980**</td>
+          <td class="cuerpo_tabla_izq">CRESPO CANAL, ANTONIO</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4899**</td>
+          <td class="cuerpo_tabla_izq">CRIHANA, NICOLETA</td>
+          <td class="cuerpo_tabla_centro">1, 3 y 4</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4999**</td>
+          <td class="cuerpo_tabla_izq">CUENCA MARTIN, PATRICIA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5416**</td>
+          <td class="cuerpo_tabla_izq">CUQUERELLA PLA, RICARDO</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***8137**</td>
+          <td class="cuerpo_tabla_izq">DANGELO DE LA CALVA, INES MARIA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9722**</td>
+          <td class="cuerpo_tabla_izq">DANIEL GARCES, ROSA ANA</td>
+          <td class="cuerpo_tabla_centro">9</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***6560**</td>
+          <td class="cuerpo_tabla_izq">DE DOMPABLO GUERRERO, ANA ISABEL</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***6102**</td>
+          <td class="cuerpo_tabla_izq">DE LA ROSA CORDON, ALICIA</td>
+          <td class="cuerpo_tabla_centro">3 y 4</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4723**</td>
+          <td class="cuerpo_tabla_izq">DE PABLOS FERNANDEZ, BEATRIZ</td>
+          <td class="cuerpo_tabla_centro">6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9640**</td>
+          <td class="cuerpo_tabla_izq">DIAZ LAZARO, ALBERTO CARLOS</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3587**</td>
+          <td class="cuerpo_tabla_izq">DIAZ RODRIGUEZ, ESTELA</td>
+          <td class="cuerpo_tabla_centro">4</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9701**</td>
+          <td class="cuerpo_tabla_izq">EIJO MEITIN, JOSE MANUEL</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***6060**</td>
+          <td class="cuerpo_tabla_izq">FALCO RUIZ, MARIA DE LOS ANGELES</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2683**</td>
+          <td class="cuerpo_tabla_izq">FERNANDEZ LUPIAÑEZ, VANESA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4936**</td>
+          <td class="cuerpo_tabla_izq">FERREYRA MUÑOZ, MARIA AMALIA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3850**</td>
+          <td class="cuerpo_tabla_izq">GARCIA ALHAMBRA, ALICIA MARIA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3927**</td>
+          <td class="cuerpo_tabla_izq">GARCIA MARTINEZ, LUCIA</td>
+          <td class="cuerpo_tabla_centro">4</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5898**</td>
+          <td class="cuerpo_tabla_izq">GARCIA MATEO, SONIA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3158**</td>
+          <td class="cuerpo_tabla_izq">GARCIA PELLO, NATALIA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9857**</td>
+          <td class="cuerpo_tabla_izq">GARCIA RODRIGUEZ, MARIA ESTHER</td>
+          <td class="cuerpo_tabla_centro">1 y 3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3638**</td>
+          <td class="cuerpo_tabla_izq">GIL MORENO, LUIS IGNACIO</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0873**</td>
+          <td class="cuerpo_tabla_izq">GOMEZ DAVILA, VIRGINIA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7470**</td>
+          <td class="cuerpo_tabla_izq">GONDRA GARCIA, ISABEL</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7739**</td>
+          <td class="cuerpo_tabla_izq">GONZALEZ GUTIERREZ, ANTONIA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3908**</td>
+          <td class="cuerpo_tabla_izq">GONZALEZ SOTO, ANA IRIS</td>
+          <td class="cuerpo_tabla_centro">4 y 7</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7421**</td>
+          <td class="cuerpo_tabla_izq">GRANADO SANTAELLA, DANIEL</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7879**</td>
+          <td class="cuerpo_tabla_izq">HAMED MOHAMED, NABIL</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5406**</td>
+          <td class="cuerpo_tabla_izq">HELGUERO LOAYZA, KATERINA LOURDES</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***8962**</td>
+          <td class="cuerpo_tabla_izq">HERNANDEZ MUÑOZ, EVA VANESSA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0998**</td>
+          <td class="cuerpo_tabla_izq">HERNANDEZ MUÑOZ, JAZMIN YULIZA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***8500**</td>
+          <td class="cuerpo_tabla_izq">HERRERA GALLEGO, MARIA TERESA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2253**</td>
+          <td class="cuerpo_tabla_izq">HIDALGO GARRIDO, ISABEL</td>
+          <td class="cuerpo_tabla_centro">4</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2567**</td>
+          <td class="cuerpo_tabla_izq">HOSSEIN HERNANDEZ, MIGUEL ANGEL</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1099**</td>
+          <td class="cuerpo_tabla_izq">IBAÑEZ PEREZ, JAIME</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1861**</td>
+          <td class="cuerpo_tabla_izq">IGLESIAS CUBILLO, ANA EUGENIA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2905**</td>
+          <td class="cuerpo_tabla_izq">JEREZ VAZ, PATRICIA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1828**</td>
+          <td class="cuerpo_tabla_izq">JIMENEZ AREVALO, LETICIA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7454**</td>
+          <td class="cuerpo_tabla_izq">JUAREZ MANZANO, JUAN</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***6543**</td>
+          <td class="cuerpo_tabla_izq">LEBENFISZ BAQUERIZA, CECILIA VICTORIA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1902**</td>
+          <td class="cuerpo_tabla_izq">LOPEZ GAY, XOSE</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5639**</td>
+          <td class="cuerpo_tabla_izq">LOPEZ GUTIERREZ, MARIA BELEN</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2203**</td>
+          <td class="cuerpo_tabla_izq">LUMBRERAS HIDALGO, MARGARITA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0816**</td>
+          <td class="cuerpo_tabla_izq">MARQUEZ, EMILCE</td>
+          <td class="cuerpo_tabla_centro">7</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***6453**</td>
+          <td class="cuerpo_tabla_izq">MARTIN CAMPS, RUTH</td>
+          <td class="cuerpo_tabla_centro">6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2973**</td>
+          <td class="cuerpo_tabla_izq">MARTIN MONTALVO, MARIA JESICA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5934**</td>
+          <td class="cuerpo_tabla_izq">MARTINEZ DE JESUS, CINDY</td>
+          <td class="cuerpo_tabla_centro">7</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1417**</td>
+          <td class="cuerpo_tabla_izq">MARTINEZ GARCIA, MARINA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9715**</td>
+          <td class="cuerpo_tabla_izq">MEHROLIA MEWATI, JYOTI</td>
+          <td class="cuerpo_tabla_centro">1 y 3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5454**</td>
+          <td class="cuerpo_tabla_izq">MILLAN PERLAZA, NADIA CATALINA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9385**</td>
+          <td class="cuerpo_tabla_izq">MIROSEVICH, BARBARA</td>
+          <td class="cuerpo_tabla_centro">3 y 4</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7799**</td>
+          <td class="cuerpo_tabla_izq">MOLINA FERNANDEZ, JOAQUIN</td>
+          <td class="cuerpo_tabla_centro">1 y 6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***6263**</td>
+          <td class="cuerpo_tabla_izq">MORA GARRIDO, MARIA TERESA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7676**</td>
+          <td class="cuerpo_tabla_izq">MORENO ALVAREZ, AMAYA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0797**</td>
+          <td class="cuerpo_tabla_izq">MUÑOZ FERNANDEZ, ROSARIO</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7459**</td>
+          <td class="cuerpo_tabla_izq">NARANJO GUERRERO, MARIA CRISTINA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7821**</td>
+          <td class="cuerpo_tabla_izq">NOVO ARIAS, RUBEN</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7547**</td>
+          <td class="cuerpo_tabla_izq">OGALLA MANCHEÑO, ELISA</td>
+          <td class="cuerpo_tabla_centro">4</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5075**</td>
+          <td class="cuerpo_tabla_izq">OLMOS SACRISTAN, MARIA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3007**</td>
+          <td class="cuerpo_tabla_izq">PADRON REYES, TINIXARA</td>
+          <td class="cuerpo_tabla_centro">2</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2480**</td>
+          <td class="cuerpo_tabla_izq">PASCUAL SANZ, VANESA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***8161**</td>
+          <td class="cuerpo_tabla_izq">PEÑA MAGRO, NURIA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***8536**</td>
+          <td class="cuerpo_tabla_izq">PICAZO PEREZ, MARIA CARMEN</td>
+          <td class="cuerpo_tabla_centro">2</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4604**</td>
+          <td class="cuerpo_tabla_izq">PINEDA RODRIGUEZ, ALICIA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2885**</td>
+          <td class="cuerpo_tabla_izq">PLATA RODRIGUEZ, JOSE</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4494**</td>
+          <td class="cuerpo_tabla_izq">POZA GOMEZ, MARIA CRISTINA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1291**</td>
+          <td class="cuerpo_tabla_izq">PRADO PARRILLA, ESPERANZA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0962**</td>
+          <td class="cuerpo_tabla_izq">RACIONERO HERNANDEZ, MARTA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2864**</td>
+          <td class="cuerpo_tabla_izq">REYNAUD, JEAN MICHEL</td>
+          <td class="cuerpo_tabla_centro">4 y 3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4294**</td>
+          <td class="cuerpo_tabla_izq">RICO SUAREZ, ISAAC</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***8408**</td>
+          <td class="cuerpo_tabla_izq">RIVERO GONZALEZ, MARIA ELENA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7124**</td>
+          <td class="cuerpo_tabla_izq">ROBLES BARTOLOME, CAROLINA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1982**</td>
+          <td class="cuerpo_tabla_izq">RODRIGUEZ MARIN, MARIA DOLORES</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0995**</td>
+          <td class="cuerpo_tabla_izq">RODRIGUEZ ROCHA, MARIA DEL CARMEN</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***8393**</td>
+          <td class="cuerpo_tabla_izq">RODRIGUEZ RODRIGUEZ, BRENDA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0291**</td>
+          <td class="cuerpo_tabla_izq">RODRIGUEZ VEGA, JAMILIE CECILIA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***6103**</td>
+          <td class="cuerpo_tabla_izq">ROSA CORDON, MARIA MERCEDES</td>
+          <td class="cuerpo_tabla_centro">1 y 3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1674**</td>
+          <td class="cuerpo_tabla_izq">RUIBERRIZ DE TORRES GARCIA, MARIA ARACELI</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4912**</td>
+          <td class="cuerpo_tabla_izq">RUIZ-MOYANO PEREZ, MARIA DE LAS MERCEDES</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2707**</td>
+          <td class="cuerpo_tabla_izq">SABIDO ALVAREZ, MARIA SOLEDAD</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3625**</td>
+          <td class="cuerpo_tabla_izq">SAMBRANO, CINDY MARIELA</td>
+          <td class="cuerpo_tabla_centro">3 y 7</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4042**</td>
+          <td class="cuerpo_tabla_izq">SANCHEZ DOMINGUEZ, AITANA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9270**</td>
+          <td class="cuerpo_tabla_izq">SEGARRA SALAS, ANDREA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1307**</td>
+          <td class="cuerpo_tabla_izq">SHAHRASEBI SOLER, PATRICK</td>
+          <td class="cuerpo_tabla_centro">7</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***6955**</td>
+          <td class="cuerpo_tabla_izq">SOSA CID, GLORIA ESTHER</td>
+          <td class="cuerpo_tabla_centro">2 y 3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2272**</td>
+          <td class="cuerpo_tabla_izq">SULKOWSKA, ELZBIETA</td>
+          <td class="cuerpo_tabla_centro">4</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4802**</td>
+          <td class="cuerpo_tabla_izq">TEJEDA AQUINO, JOHANNA ROXANNA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1621**</td>
+          <td class="cuerpo_tabla_izq">TIMOTEO SAEZ, MARIA JOSE</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1276**</td>
+          <td class="cuerpo_tabla_izq">TOLEDANO MARCOS, MARIA VANESA</td>
+          <td class="cuerpo_tabla_centro">1</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3951**</td>
+          <td class="cuerpo_tabla_izq">VEGA ALITE, MARIA DOLORES</td>
+          <td class="cuerpo_tabla_centro">3 y 6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3827**</td>
+          <td class="cuerpo_tabla_izq">ZURITA VIERA, MARIA TIBISAY</td>
+          <td class="cuerpo_tabla_centro">1, 3 y 7</td>
+        </tr>
+      </tbody>
+    </table>
+    <table class="tabla" data-omitir-repetir-tfoot="true">
+      <caption>
+        <p class="centro_redonda">Cupo: Reserva discapacidad</p>
+      </caption>
+      <colgroup>
+        <col width="20%"/>
+        <col width="60%"/>
+        <col width="20%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">Causa de exclusión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2263**</td>
+          <td class="cuerpo_tabla_izq">AOURAGHE EL BOUMEDIANI, SIHAM</td>
+          <td class="cuerpo_tabla_centro">6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3381**</td>
+          <td class="cuerpo_tabla_izq">ARAGON EXOJO, ALMUDENA</td>
+          <td class="cuerpo_tabla_centro">8</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5924**</td>
+          <td class="cuerpo_tabla_izq">ASSOUSSI AHMED, NOUR</td>
+          <td class="cuerpo_tabla_centro">3 y 5</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7941**</td>
+          <td class="cuerpo_tabla_izq">BUENO RODRIGUEZ BRUSCO, MIGUELA</td>
+          <td class="cuerpo_tabla_centro">8</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2158**</td>
+          <td class="cuerpo_tabla_izq">BUSTOS GARCIA, MARIA IDOYA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9162**</td>
+          <td class="cuerpo_tabla_izq">CAMACHO DIAZ, IGNACIO</td>
+          <td class="cuerpo_tabla_centro">5</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2483**</td>
+          <td class="cuerpo_tabla_izq">CASANOVA ISTURIZ, YINOHE MARIA</td>
+          <td class="cuerpo_tabla_centro">3 y 8</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7562**</td>
+          <td class="cuerpo_tabla_izq">CHENOLL MOLINA, MARIA ARANZAZU</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0658**</td>
+          <td class="cuerpo_tabla_izq">FORTADO PEDRAZA, CANDIDA</td>
+          <td class="cuerpo_tabla_centro">3 y 8</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0116**</td>
+          <td class="cuerpo_tabla_izq">GALLEGO NOVILLO, BEATRIZ</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1550**</td>
+          <td class="cuerpo_tabla_izq">GARCIA PETISCO, JAIME</td>
+          <td class="cuerpo_tabla_centro">3 y 6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2045**</td>
+          <td class="cuerpo_tabla_izq">GARCIA RAMOS, IVAN JESUS</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9555**</td>
+          <td class="cuerpo_tabla_izq">GONZALEZ COBO, EMILIO JOSE</td>
+          <td class="cuerpo_tabla_centro">8</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1533**</td>
+          <td class="cuerpo_tabla_izq">LOPEZ DE LA OSSA, MARIA NIEVES</td>
+          <td class="cuerpo_tabla_centro">3 Y 8</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5836**</td>
+          <td class="cuerpo_tabla_izq">MANTECON NISTAL, SEILA</td>
+          <td class="cuerpo_tabla_centro">6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9524**</td>
+          <td class="cuerpo_tabla_izq">MARTIN SANCHEZ, MARIA DEL PILAR</td>
+          <td class="cuerpo_tabla_centro">8</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5389**</td>
+          <td class="cuerpo_tabla_izq">MOLINA MARTINEZ, DAVID</td>
+          <td class="cuerpo_tabla_centro">8</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7659**</td>
+          <td class="cuerpo_tabla_izq">OLMOS COMINO, ANTONIO JOSE</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5148**</td>
+          <td class="cuerpo_tabla_izq">ORTIZ LIZANA, ESPERANZA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9855**</td>
+          <td class="cuerpo_tabla_izq">PANEBIANCO, FABIO</td>
+          <td class="cuerpo_tabla_centro">3 y 4</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1286**</td>
+          <td class="cuerpo_tabla_izq">PEÑA CEJUDO, ALVARO</td>
+          <td class="cuerpo_tabla_centro">8</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1427**</td>
+          <td class="cuerpo_tabla_izq">PEREZ CARRASCO, PATXI</td>
+          <td class="cuerpo_tabla_centro">8</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0758**</td>
+          <td class="cuerpo_tabla_izq">PEREZ FERNANDEZ, LETICIA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***7003**</td>
+          <td class="cuerpo_tabla_izq">PEREZ RUBIO, ALICIA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***8669**</td>
+          <td class="cuerpo_tabla_izq">ROMERO GÓMEZ, MÓNICA</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2190**</td>
+          <td class="cuerpo_tabla_izq">ROSAL FRAGA, MARIA ISABEL</td>
+          <td class="cuerpo_tabla_centro">4 y 8</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2555**</td>
+          <td class="cuerpo_tabla_izq">RUBIO MARTIN, JUAN MANUEL</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1576**</td>
+          <td class="cuerpo_tabla_izq">SANZ CAMPOS, NATALIA</td>
+          <td class="cuerpo_tabla_centro">8</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3110**</td>
+          <td class="cuerpo_tabla_izq">SERRANO GARCIA, JAVIER</td>
+          <td class="cuerpo_tabla_centro">3 y 5</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***8779**</td>
+          <td class="cuerpo_tabla_izq">TOJEIRO PICO, MARÍA SANDRA</td>
+          <td class="cuerpo_tabla_centro">8</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1628**</td>
+          <td class="cuerpo_tabla_izq">TORIBIO BERMUDEZ, SALVADOR MANUEL</td>
+          <td class="cuerpo_tabla_centro">3</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***1514**</td>
+          <td class="cuerpo_tabla_izq">VELA MARTIN, SOFIA</td>
+          <td class="cuerpo_tabla_centro">8</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5976**</td>
+          <td class="cuerpo_tabla_izq">YONGA MESRA, AARON ARMSTRONG</td>
+          <td class="cuerpo_tabla_centro">4</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_cursiva">Turno: Promoción interna</p>
+    <table class="tabla" data-omitir-repetir-tfoot="true">
+      <caption>
+        <p class="centro_redonda">Cupo: Reserva discapacidad intelectual</p>
+      </caption>
+      <colgroup>
+        <col width="20%"/>
+        <col width="60%"/>
+        <col width="20%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">Causa de exclusión</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">***8592**</td>
+          <td class="cuerpo_tabla_izq">AGUILERA FREITAS, NOELIA</td>
+          <td class="cuerpo_tabla_centro">3PI</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0380**</td>
+          <td class="cuerpo_tabla_izq">ALCAÑIZ CABRERO, SERGIO</td>
+          <td class="cuerpo_tabla_centro">3PI</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5924**</td>
+          <td class="cuerpo_tabla_izq">ASSOUSSI AHMED, NOUR</td>
+          <td class="cuerpo_tabla_centro">1PI y 2PI</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***4819**</td>
+          <td class="cuerpo_tabla_izq">BUSTAMANTE RUIZ, DIEGO</td>
+          <td class="cuerpo_tabla_centro">1PI</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***9162**</td>
+          <td class="cuerpo_tabla_izq">CAMACHO DIAZ, IGNACIO</td>
+          <td class="cuerpo_tabla_centro">1PI y 2PI</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2264**</td>
+          <td class="cuerpo_tabla_izq">FRESNADILLO RAMOS, NOELIA</td>
+          <td class="cuerpo_tabla_centro">1PI</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***2458**</td>
+          <td class="cuerpo_tabla_izq">GÓMEZ JIMÉNEZ, PABLO</td>
+          <td class="cuerpo_tabla_centro">1PI</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5652**</td>
+          <td class="cuerpo_tabla_izq">MORENO CUESTA, MARTA</td>
+          <td class="cuerpo_tabla_centro">3PI</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***5779**</td>
+          <td class="cuerpo_tabla_izq">ORTIZ ARJONA, ANDRES</td>
+          <td class="cuerpo_tabla_centro">3PI</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***3110**</td>
+          <td class="cuerpo_tabla_izq">SERRANO GARCIA, JAVIER</td>
+          <td class="cuerpo_tabla_centro">1PI y 2PI</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***8829**</td>
+          <td class="cuerpo_tabla_izq">VIDAL LÓPEZ, BERNAT LLUÍS</td>
+          <td class="cuerpo_tabla_centro">1PI</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0188**</td>
+          <td class="cuerpo_tabla_izq">VINAGRE MAQUEDA, CRISTIAN</td>
+          <td class="cuerpo_tabla_centro">3PI</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">***0879**</td>
+          <td class="cuerpo_tabla_izq">ZAPATA JIMENEZ, INES</td>
+          <td class="cuerpo_tabla_centro">1PI</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="parrafo_2">Causas de exclusión (acceso libre).</p>
+    <p class="parrafo_2">1. No acreditar y/o no se puede verificar la condición de demandante de empleo (justificante de los servicios públicos de empleo donde figure como demandante de empleo, al menos, el mes anterior a la fecha de publicación de la convocatoria. anexo I de las bases).</p>
+    <p class="parrafo">2. No acreditar y/o no poder verificar la condición de familia numerosa.</p>
+    <p class="parrafo">3. No alegar poseer la titulación exigida en el anexo II de la Convocatoria o no poder verificarla.</p>
+    <p class="parrafo">4. No consignar en la instancia la fecha de nacimiento, consignarla incorrectamente o no poder verificarla.</p>
+    <p class="parrafo">5. Optar por más de un turno de acceso.</p>
+    <p class="parrafo">6. Optar por más de un grupo y/o especialidad.</p>
+    <p class="parrafo">7. No acreditar la nacionalidad o el permiso de residencia.</p>
+    <p class="parrafo">8. No acreditar y/o no poder verificar el grado de discapacidad igual o superior al 33 % (anexo I de las bases).</p>
+    <p class="parrafo">9. No haber abonado la tasa de examen.</p>
+    <p class="parrafo">10. Instancia fuera de plazo.</p>
+    <p class="parrafo_2">Causas de exclusión (promoción interna).</p>
+    <p class="parrafo_2">1PI. No cumplir los requisitos de la convocatoria para acceso por promoción interna (base 2.1.3).</p>
+    <p class="parrafo">2PI. Optar por más de un turno de acceso.</p>
+    <p class="parrafo">3PI. No alegar poseer la titulación exigida en el anexo II de la convocatoria o no poder verificarla.</p>
+    <p class="parrafo">4PI. No acreditar y/o no poder verificar el grado de discapacidad igual o superior al 33 % (anexo I de las bases).</p>
+  </texto>
+</documento>

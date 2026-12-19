@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento fecha_actualizacion="20261201082601">
+  <metadatos>
+    <identificador>BOE-A-2026-25219</identificador>
+    <origen_legislativo codigo="1">Estatal</origen_legislativo>
+    <departamento codigo="9575">Ministerio para la Transición Ecológica y el Reto Demográfico</departamento>
+    <rango codigo="1370">Resolución</rango>
+    <fecha_disposicion>20261120</fecha_disposicion>
+    <numero_oficial/>
+    <titulo>Resolución de 20 de noviembre de 2026, de la Subsecretaría, por la que se corrigen errores en la de 6 de noviembre de 2026, por la que se publica la relación de personas aprobadas en la fase de oposición del proceso selectivo para ingreso, por el sistema general de acceso libre, en el Cuerpo de Observadores de Meteorología del Estado, convocado por Resolución de 30 de diciembre de 2025.</titulo>
+    <diario codigo="BOE">Boletín Oficial del Estado</diario>
+    <fecha_publicacion>20261201</fecha_publicacion>
+    <diario_numero>298</diario_numero>
+    <seccion>2</seccion>
+    <subseccion>B</subseccion>
+    <pagina_inicial>164187</pagina_inicial>
+    <pagina_final>164187</pagina_final>
+    <suplemento_pagina_inicial/>
+    <suplemento_pagina_final/>
+    <url_pdf>https://www.boe.es/boe/dias/2026/12/01/pdfs/BOE-A-2026-25219.pdf</url_pdf>
+    <url_epub/>
+    <url_pdf_catalan/>
+    <url_pdf_euskera/>
+    <url_pdf_gallego/>
+    <url_pdf_valenciano/>
+    <estatus_legislativo/>
+    <fecha_vigencia/>
+    <estatus_derogacion>N</estatus_derogacion>
+    <fecha_derogacion/>
+    <judicialmente_anulada>N</judicialmente_anulada>
+    <fecha_anulacion/>
+    <vigencia_agotada>N</vigencia_agotada>
+    <estado_consolidacion codigo="0"/>
+    <letra_imagen>A</letra_imagen>
+    <suplemento_letra_imagen/>
+  </metadatos>
+  <analisis>
+    <materias/>
+    <notas/>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-2026-23919" orden="2140">
+          <palabra codigo="203">CORRIGE errores</palabra>
+          <texto>de la Resolución de 6 de noviembre de 2026</texto>
+        </anterior>
+      </anteriores>
+      <posteriores/>
+    </referencias>
+    <alertas>
+      <alerta codigo="140" orden="1">Oposiciones</alerta>
+    </alertas>
+  </analisis>
+  <texto>
+    <p class="parrafo">Advertidos errores en la Resolución de 6 de noviembre de 2026 (BOE núm. 285, de 16 de noviembre de 2026), de la Subsecretaría, por la que se publica la relación de aspirantes que han superado el proceso selectivo para ingreso, por el sistema general de acceso libre, en el Cuerpo de Observadores de Meteorología del Estado, convocado por Resolución de 30 de diciembre de 2025 (BOE de 21 de enero de 2026), se transcribe a continuación la siguiente rectificación:</p>
+    <p class="parrafo_2">En la página 153941, en el anexo I que contiene la relación de aspirantes aprobados en las pruebas selectivas para ingreso en el Cuerpo de Observadores de Meteorología del Estado por el sistema general de acceso libre, por el cupo de reserva base específica 13.</p>
+    <p class="parrafo">Donde dice:</p>
+    <table class="tabla">
+      <colgroup>
+        <col/>
+        <col/>
+        <col/>
+        <col/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">«N.º orden</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Puntuación fase de oposición</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_izq">TOMÉ VEIRA, NIS</td>
+          <td class="cuerpo_tabla_centro">***1558**</td>
+          <td class="cuerpo_tabla_centro">39,36»</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="parrafo_2">Debe decir:</p>
+    <table class="tabla">
+      <colgroup>
+        <col/>
+        <col/>
+        <col/>
+        <col/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">«N.º orden</th>
+          <th class="cabeza_tabla">Apellidos y nombre</th>
+          <th class="cabeza_tabla">DNI</th>
+          <th class="cabeza_tabla">Puntuación fase de oposición</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">1</td>
+          <td class="cuerpo_tabla_izq">TOMÉ VEIRA, NIS</td>
+          <td class="cuerpo_tabla_centro">***1558**</td>
+          <td class="cuerpo_tabla_centro">71,06»</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="parrafo_2">Madrid, 20 de noviembre de 2026.–El Subsecretario para la Transición Ecológica y el Reto Demográfico, Miguel González Suela.</p>
+  </texto>
+</documento>
