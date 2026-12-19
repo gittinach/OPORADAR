@@ -19,7 +19,10 @@ import datetime
 import html
 import json
 import os
+import re
 import shutil
+
+from . import catalogo
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FICHAS = os.path.join(RAIZ, "data", "fichas.json")
@@ -88,7 +91,7 @@ dt{color:var(--mute)}dd{margin:0;display:flex;gap:6px;align-items:baseline;flex-
 table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mute);font-weight:500;font-size:13px}td.n{text-align:right;font-variant-numeric:tabular-nums}
 .proof{display:grid;gap:12px;font-size:14.5px}.proof q{quotes:none;display:block;border-left:3px solid var(--acc);padding-left:10px;margin-top:4px}
-.proof small{color:var(--mute)}
+.proof small{color:var(--mute)}.proof q{overflow-wrap:anywhere}
 ol.tl{list-style:none;margin:0;padding:0}
 ol.tl li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:12px;padding-bottom:14px;position:relative}
 ol.tl li:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--ink);margin-top:5px}
@@ -97,6 +100,7 @@ ol.tl small{display:block;color:var(--mute)}
 .links{display:grid;gap:8px}
 .links a{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;background:var(--bg);text-decoration:none;font-weight:500}
 .links a.main{background:var(--acc);color:#fff}
+.box>p{margin:0 0 10px}
 .foot{font-size:13px;color:var(--mute);margin-top:22px;max-width:80ch}
 .aviso{background:var(--accs);border-radius:12px;padding:10px 14px;font-size:14px}
 """
@@ -112,6 +116,12 @@ e = html.escape
 def fecha_larga(iso: str) -> str:
     d = datetime.date.fromisoformat(iso)
     return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
+
+
+def miles(n: int | None) -> str:
+    if n is None:
+        return "—"
+    return str(n) if abs(n) < 10000 else f"{n:,}".replace(",", ".")  # 2077, 12.364: norma de la RAE
 
 
 def euros(v: float, decimales: bool = False) -> str:
@@ -157,6 +167,10 @@ def resumen(f: dict, hoy: datetime.date) -> dict:
         "s": f["slug"], "n": nombre, "o": f["organismo"], "a": f["ambito"], "p": f["provincia"], "r": f["ccaa"],
         "l": f["plazas_libre"]["valor"] if f["plazas_libre"] else None,
         "f": fl, "d": dias, "g": grupos, "t": (p0.get("titulacion") or {}).get("valor", ""),
+        # Para el filtro: la titulación mínima del grupo (la literal del BOE es demasiado variada).
+        "tg": catalogo.titulacion_orientativa(grupos[0]) if len(grupos) == 1 else (p0.get("titulacion") or {}).get("valor", ""),
+        "tc": 1 if (p0.get("titulacion") or {}).get("confianza") == "verificado" else 0,
+        "te": ((f.get("temas") or {}).get("valor") or {}).get("temas"),
         "su": min(sueldos) if sueldos else None, "ta": f["tasa"]["valor"] if f["tasa"] else None,
         "tn": 1 if f.get("tasa_nota") else 0, "tf": (f["tasa"] or {}).get("fuente", "BOE"),
         "pu": f["publicado"], "x": f["estado"] == "cerrado",
@@ -181,6 +195,32 @@ PIE = ('<p class="foot">Los datos salen del Boletín Oficial del Estado y, en Ca
        'siempre las bases oficiales antes de inscribirte.</p>')
 
 
+def enlace_inscripcion(f: dict) -> str:
+    d = f.get("inscripcion")
+    if not d or not str(d.get("valor", "")).startswith(("https://", "http://")):
+        return ""
+    url = d["valor"]
+    sitio = "Inscripción en Pruebas Selectivas (IPS)" if "ips.redsara.es" in url else url.split("://", 1)[1].split("/")[0]
+    return f'<a class="main" href="{e(url)}" rel="noopener">Inscribirse · {e(sitio)} <span>→</span></a>'
+
+
+def caja_examen(f: dict) -> str:
+    """Temario y examen: número de temas (contado en el programa) y frases literales del BOE."""
+    tm, ex = f.get("temas"), f.get("examen")
+    if not tm and not ex:
+        return ""
+    partes = []
+    if tm:
+        v = tm["valor"]
+        bloques = f" en {v['bloques']} bloques" if v.get("bloques", 1) > 1 else ""
+        partes.append(f'<p><b>{v["temas"]} temas</b>{bloques} <span class="c ori">Contados en el programa</span></p>')
+    if ex:
+        frases = "".join(f"<q>{e(re.sub(r'^\d+(?:\.\d+)*\.?\s+', '', x))}</q>" for x in ex["valor"])
+        partes.append(f'<p><b>Cómo es el examen</b> <span class="c ver">{e(ex.get("fuente") or "BOE")}</span></p>'
+                      f'<div class="proof">{frases}</div>')
+    return '<section class="box"><h3>Temario y examen</h3>' + "".join(partes) + "</section>"
+
+
 def pagina_ficha(f: dict, hoy: datetime.date) -> str:
     r = resumen(f, hoy)
     titulo = r["n"]
@@ -203,6 +243,8 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
     if f["plazo"] and isinstance(f["plazo"]["valor"], dict) and (f["plazo"]["valor"].get("dias") or f["plazo"]["valor"].get("meses")):
         plazo_txt = texto_plazo(f["plazo"]["valor"])
     nota = f.get("tasa_nota")
+    disc = sum(p["discapacidad"]["valor"] for p in f["puestos"] if p.get("discapacidad") and p["discapacidad"]["valor"])
+    reserva = f"<br>y {miles(disc)} más reservadas a personas con discapacidad" if disc and r["l"] is not None else ""
     tasa = euros(f["tasa"]["valor"], True) if f["tasa"] else ("No figura" if nota else "Consultar bases")
     sueldo = euros(r["su"]) if r["su"] else "Consultar bases"
 
@@ -211,8 +253,8 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
         g = p.get("grupo")
         filas.append(
             f"<tr><td>{e(p['denominacion'])}{'<br><small>' + e(p['cuerpo']) + '</small>' if p['cuerpo'] and p['cuerpo'] != p['denominacion'] else ''}</td>"
-            f"<td class=n>{p['libre']['valor'] if p.get('libre') else '—'}</td>"
-            f"<td class=n>{p['discapacidad']['valor'] if p.get('discapacidad') else '—'}</td>"
+            f"<td class=n>{miles(p['libre']['valor']) if p.get('libre') else '—'}</td>"
+            f"<td class=n>{miles(p['discapacidad']['valor']) if p.get('discapacidad') else '—'}</td>"
             f"<td>{e(g['valor']) if g else '—'} {sello(g) if g else ''}</td>"
             f"<td>{e(p['titulacion']['valor']) if p.get('titulacion') else 'Consultar bases'}</td>"
             f"<td class=n>{euros(p['sueldo_base']['valor']) if p.get('sueldo_base') else '—'}</td></tr>")
@@ -224,7 +266,8 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
     vistos = set()
     for nombre, d in [("Plazas de turno libre", p.get("libre")) for p in f["puestos"]] + \
             [("Grupo", p.get("grupo")) for p in f["puestos"]] + [("Titulación", p.get("titulacion")) for p in f["puestos"]] + \
-            [("Plazo de inscripción", f["plazo"]), ("Fecha límite", fl), ("Tasa", f["tasa"])]:
+            [("Plazo de inscripción", f["plazo"]), ("Fecha límite", fl), ("Tasa", f["tasa"]),
+             ("Dónde inscribirse", f.get("inscripcion"))]:
         if d and d.get("cita") and d["cita"] not in vistos and d.get("confianza") == "verificado":
             vistos.add(d["cita"])
             fuente = NOMBRE_FUENTE.get(d.get("fuente", ""), d.get("fuente", ""))
@@ -256,16 +299,17 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
 <main><a class="back" href="../index.html">← Todas las convocatorias</a>
 <section class="dhead"><div class="meta">{tags}</div><h2>{e(titulo)}</h2><div class="org">{e(f['organismo'])}</div>{aviso}
 <div class="kpis">
-<div class="kpi hot"><span class="v">{r['l'] if r['l'] is not None else '—'}</span><span class="l">Plazas de turno libre {sello(f['plazas_libre'])}</span></div>
+<div class="kpi hot"><span class="v">{miles(r['l'])}</span><span class="l">Plazas de turno libre {sello(f['plazas_libre'])}{reserva}</span></div>
 <div class="kpi"><span class="v">{cierre}</span><span class="l">{cierre_l} {sello(fl, calculada=True)}</span></div>
 <div class="kpi"><span class="v">{tasa}</span><span class="l">Tasa de examen {sello(f['tasa']) if not nota else '<span class="c ori">Las bases no la mencionan</span>'}</span></div>
 <div class="kpi"><span class="v">{sueldo}</span><span class="l">Sueldo base anual {sello({'confianza': 'orientativo'} if r['su'] else None)}</span></div>
 </div>{'<small>' + e(plazo_txt) + '</small>' if plazo_txt else ''}</section>
 <div class="cols">
 <section class="box" style="grid-column:1/-1"><h3>Puestos</h3>{tabla}</section>
+{caja_examen(f)}
 <section class="box"><h3>De dónde sale cada dato</h3><div class="proof">{''.join(pruebas) or '<p>Sin citas.</p>'}</div></section>
 <section class="box"><h3>Anuncios publicados</h3><ol class="tl">{docs}</ol>
-<div class="links"><a class="main" href="{e(enlace_boe)}" rel="noopener">Ver en el BOE <span>→</span></a>{'<a href="' + e(f['bases']) + '" rel="noopener">Ver las bases <span>→</span></a>' if f.get('bases') else ''}</div></section>
+<div class="links">{enlace_inscripcion(f)}<a class="{'main' if not f.get('inscripcion') else ''}" href="{e(enlace_boe)}" rel="noopener">Ver en el BOE <span>→</span></a>{'<a href="' + e(f['bases']) + '" rel="noopener">Ver las bases <span>→</span></a>' if f.get('bases') else ''}</div></section>
 </div>{PIE}</main></body></html>"""
 
 
@@ -294,7 +338,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({{"&":"&amp;","<":"&lt;",">":"&
 const eur=v=>v==null?"":Math.round(v).toLocaleString("es-ES")+" €";
 const fecha=s=>s?new Date(s+"T12:00").toLocaleDateString("es-ES",{{day:"numeric",month:"short"}}):"";
 const norm=s=>String(s||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
-for(const t of [...new Set(D.map(x=>x.t).filter(Boolean))].sort()) $("tit").add(new Option(t,t));
+for(const t of [...new Set(D.map(x=>x.tg).filter(Boolean))].sort()) $("tit").add(new Option(t,t));
 for(const p of [...new Set(D.map(x=>x.p).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"))) $("prov").add(new Option(p,p));
 $("chips").innerHTML=AMB.map(a=>`<button type="button" class="chip" aria-pressed="${{a===amb}}">${{a}}</button>`).join("");
 $("chips").onclick=ev=>{{const b=ev.target.closest(".chip");if(!b)return;amb=b.textContent;[...$("chips").children].forEach(c=>c.setAttribute("aria-pressed",c===b));pinta();}};
@@ -305,16 +349,17 @@ function cierre(x){{if(!x.f)return x.pz?['Plazo',esc(x.pz),'']:['—','Fecha lí
 function tarjeta(x){{const [cv,cl,ch]=cierre(x);
  return `<a class="card${{x.x?' closed':''}}" href="o/${{x.s}}.html"><div><div class="meta"><span class="tag amb">${{esc(x.a)}}</span>${{x.p?`<span class="tag">${{esc(x.p)}}</span>`:''}}</div>
  <h3 style="margin-top:8px">${{esc(x.n)}}</h3><div class="org">${{esc(x.o)}}</div></div>
- <div class="big"><div class="hot"><div class="v">${{x.l??'—'}}</div><div class="l">plazas libres</div></div><div class="${{ch}}"><div class="v">${{cv}}</div><div class="l">${{cl}}</div></div></div>
+ <div class="big"><div class="hot"><div class="v">${{x.l==null?'—':x.l.toLocaleString("es-ES")}}</div><div class="l">plazas libres</div></div><div class="${{ch}}"><div class="v">${{cv}}</div><div class="l">${{cl}}</div></div></div>
  ${{datos(x)}}</a>`;}}
 function datos(x){{const d=[],f=[];
- if(x.t)d.push(['Titulación',esc(x.t)+' <span class="c ori">Orientativo</span>']);else f.push('titulación');
+ if(x.t)d.push(['Titulación',esc(x.t)+(x.tc?' <span class="c ver">BOE</span>':' <span class="c ori">Orientativo</span>')]);else f.push('titulación');
+ if(x.te)d.push(['Temario',x.te+' temas']);
  if(x.su)d.push(['Sueldo base',eur(x.su)+'/año <span class="c ori">Orientativo</span>']);else f.push('sueldo');
  if(x.ta!=null)d.push(['Tasa',x.ta.toLocaleString("es-ES",{{minimumFractionDigits:2}})+' € <span class="c ver">'+(x.tf||'BOE')+'</span>']);else if(x.tn)d.push(['Tasa','No figura en las bases']);else f.push('tasa');
  return (d.length?'<dl>'+d.map(([a,b])=>`<dt>${{a}}</dt><dd>${{b}}</dd>`).join('')+'</dl>':'')+
   (f.length?`<p class="falta"><span class="c bas">Consultar bases</span> ${{f.join(', ')}}</p>`:'');}}
 function pinta(){{const q=norm($("q").value).split(/\\s+/).filter(Boolean),t=$("tit").value,p=$("prov").value,c=$("cerr").checked;
- let L=D.filter(x=>(amb==="Todas"||x.a===amb)&&(!t||x.t===t)&&(!p||x.p===p)&&(c||!x.x)&&q.every(w=>norm(x.n+" "+x.o+" "+x.p+" "+x.r).includes(w)));
+ let L=D.filter(x=>(amb==="Todas"||x.a===amb)&&(!t||x.tg===t)&&(!p||x.p===p)&&(c||!x.x)&&q.every(w=>norm(x.n+" "+x.o+" "+x.p+" "+x.r).includes(w)));
  const s=$("sort").value;
  L.sort(s==="plazas"?(a,b)=>(b.l??0)-(a.l??0):s==="recientes"?(a,b)=>b.pu.localeCompare(a.pu):(a,b)=>(a.x-b.x)||((a.d??999)-(b.d??999)));
  $("count").textContent=L.length+(L.length===1?" convocatoria":" convocatorias");

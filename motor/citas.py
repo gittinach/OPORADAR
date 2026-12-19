@@ -75,6 +75,10 @@ def valor_en_cita(nombre: str, valor: object, cita: str) -> bool:
         return bool(normalizar(str(valor)))
     if nombre == "fecha_limite":
         return True  # una fecha explícita se comprueba en fechas_en_cita; una calculada no es literal
+    if nombre == "inscripcion":
+        return str(valor).split("://", 1)[-1].rstrip("/").lower() in cita.lower()
+    if nombre == "examen":
+        return isinstance(valor, list) and bool(valor) and normalizar(valor[0]) in normalizar(cita)
     return False
 
 
@@ -88,6 +92,8 @@ def validar(campo: Campo, texto_documento: str) -> Campo:
         return Campo.vacio(campo.nombre, "la cita no aparece en el documento", campo.extractor)
     if not valor_en_cita(campo.nombre, campo.valor, campo.cita):
         return Campo.vacio(campo.nombre, "el valor no se lee en la cita", campo.extractor)
+    if campo.nombre == "examen" and not all(cita_en_texto(f, texto_documento) for f in campo.valor):
+        return Campo.vacio(campo.nombre, "alguna frase del examen no aparece en el documento", campo.extractor)
     if campo.nombre == "fecha_limite" and isinstance(campo.valor, str):
         if campo.valor not in fechas_en_cita(campo.cita):
             return Campo.vacio(campo.nombre, "la fecha no se lee en la cita", campo.extractor)

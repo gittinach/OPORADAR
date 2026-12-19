@@ -14,6 +14,7 @@ queda en `/web/` junto a la actual hasta que se decida sustituirla.
 | `calendario.py` | Fin de plazo en días hábiles o naturales (Ley 39/2015, art. 30) con festivos nacionales. |
 | `textos.py` | Normalización de texto y números escritos en letra («Noventa y tres»). |
 | `extractores/boe.py` | Reglas para el BOE: plazas de turno libre y de discapacidad por puesto, plazo y fecha límite. |
+| `extractores/estado.py` | Modelo común de convocatoria del Estado. Si un documento convoca varios cuerpos, uno por anexo («Normas específicas ... ingreso libre en el Cuerpo X»), crea **una ficha por cuerpo** con sus plazas, su subgrupo (tabla «Cuerpo/Escala · Subgrupo · Anexo»), su tasa y su titulación. En todos los documentos lee además: la tasa de acceso libre aunque el BOE dé también la reducida o la de promoción interna (y por subgrupo), la titulación literal, las plazas del cuadro «Número de plazas convocadas» del turno libre, el número de temas del programa, frases literales que describen el examen y el enlace de inscripción (IPS). Si el dato depende de la categoría o la especialidad, no se da. |
 | `catalogo.py` | Catálogo de cuerpos: agrupa denominaciones distintas del mismo puesto y da la titulación orientativa por grupo. |
 | `conjunto_prueba/boe.jsonl` | 23 convocatorias revisadas a mano con las que se escribieron las reglas (conjunto de desarrollo). |
 | `conjunto_prueba/muestra.csv` | 100 documentos elegidos al azar entre todo el BOE 2B de septiembre y octubre de 2026, por estratos. |
@@ -53,6 +54,8 @@ muestra si el BOE da un único importe; si no, «Consultar bases».
 - `calculado`: se deriva de datos verificados (suma de plazas, fecha límite contada desde la publicación).
 - `orientativo`: tablas generales, como el sueldo base del grupo.
 - `sin_dato`: no hay prueba; la ficha dice «Consultar bases».
+
+El número de temas es `calculado`: se cuentan los temas numerados del programa (la numeración vuelve a 1 en cada bloque). Si la numeración salta o el programa suma secciones o especialidades, no se da.
 
 ## Medir
 
