@@ -22,7 +22,9 @@ from . import estado
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 import sync_boe  # noqa: E402
 
-VERSION = "regla:boe@3"
+# Al cambiar la versión, el workflow rehace el registro (45 días) y vuelve a leer las bases de los boletines.
+# @4: temas y ejercicios del examen en las bases de ayuntamientos y CCAA (extractores/temario.py).
+VERSION = "regla:boe@4"
 
 NUM = rf"(?:\d{{1,3}}(?:\.\d{{3}})+|\d+|(?:(?:{PALABRAS_NUMERO}|mil)\s*(?:y\s+)?)+)"
 

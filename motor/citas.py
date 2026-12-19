@@ -39,7 +39,7 @@ class Campo:
 
 def cita_en_texto(cita: str, texto: str) -> bool:
     """La cita aparece literalmente en el texto (sin distinguir espacios, comillas ni mayúsculas)."""
-    c = normalizar(cita).strip(' ."')
+    c = normalizar(cita).strip(' ."…')
     return bool(c) and c in normalizar(texto)
 
 

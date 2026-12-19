@@ -17,6 +17,7 @@ from typing import Callable
 
 from .. import registro
 from ..citas import Campo, MESES
+from ..extractores import temario
 from ..textos import normalizar, sin_tildes
 from . import cido
 
@@ -37,25 +38,55 @@ NOTA_SIN_TASA = "regla:bases_sin_tasa@2"
 
 
 def recortar(texto: str) -> str:
-    """Lo que se guarda de unas bases: el arranque y los pasajes que hablan de la tasa. Unas bases
-    completas ocupan 50-100 KB (temario, baremos) y el registro vive en el repositorio."""
+    """Lo que se guarda de unas bases: el arranque, los pasajes que hablan de la tasa y los que
+    describen los ejercicios. Unas bases completas ocupan 50-100 KB (temario, baremos) y el registro
+    vive en el repositorio."""
     from ..diario import MENCIONA_TASA_RX  # import diferido: evita ciclo
     if len(texto) <= 12000:
         return texto
+    trozos = [(max(0, m.start() - 300), min(len(texto), m.end() + 700)) for m in MENCIONA_TASA_RX.finditer(texto)]
+    ex = temario.examen(texto)
+    for f in ex.valor or []:
+        i = _posicion(texto, f)
+        if i is not None:
+            trozos.append((max(0, i - 100), min(len(texto), i + len(f) * 2 + 200)))
     tramos = [(0, MINIMO_BASES)]
-    for m in MENCIONA_TASA_RX.finditer(texto):
-        a, b = max(0, m.start() - 300), min(len(texto), m.end() + 700)
+    for a, b in sorted(trozos):
         if a <= tramos[-1][1]:
             tramos[-1] = (tramos[-1][0], max(b, tramos[-1][1]))
         else:
             tramos.append((a, b))
     out, total = [], 0
     for a, b in tramos:
-        if total + (b - a) > 16000:
+        if total + (b - a) > 24000:
             break
         out.append(texto[a:b])
         total += b - a
     return "\n[…]\n".join(out)
+
+
+def _posicion(texto: str, frase: str) -> int | None:
+    """Dónde empieza en el texto original una frase guardada con los espacios normalizados."""
+    palabras = frase.rstrip("…").split()[:6]
+    if not palabras:
+        return None
+    m = re.search(r"\s+".join(re.escape(p) for p in palabras), texto)
+    return m.start() if m else None
+
+
+def anotar_temario(conn, pid: int, texto: str, doc_id: int, version: str) -> list[str]:
+    """Número de temas y ejercicios del examen según las bases, si la ficha aún no los tiene."""
+    hechos = []
+    for campo in (temario.temas(texto), temario.examen(texto)):
+        if campo.confianza == "sin_dato":
+            continue
+        actual = registro.campo_vigente(conn, pid, campo.nombre)
+        if actual and actual["confianza"] != "sin_dato":
+            continue
+        registro.guardar_campo(conn, pid, Campo(campo.nombre, campo.valor, campo.confianza, campo.cita, version,
+                                                campo.notas), doc_id)
+        hechos.append(campo.nombre)
+    return hechos
 
 
 def bases_completas(texto: str) -> bool:
@@ -160,7 +191,7 @@ def enriquecer(conn, boletin, hoy: datetime.date | None = None, get: Callable[[s
                pausa: float = 0.3) -> dict:
     from ..diario import extraer_tasa  # import diferido: evita ciclo
     hoy = hoy or datetime.date.today()
-    cuenta = {"fichas": 0, "con_bases": 0, "tasa": 0, "sin_tasa": 0, "fallos": 0, "motivos": {}}
+    cuenta = {"fichas": 0, "con_bases": 0, "tasa": 0, "sin_tasa": 0, "temas": 0, "examen": 0, "fallos": 0, "motivos": {}}
     pendientes = [p for p in conn.execute(
         "SELECT p.id, p.organismo FROM proceso p WHERE NOT EXISTS ("
         " SELECT 1 FROM anuncio a JOIN documento d ON d.id=a.documento_id WHERE a.proceso_id=p.id AND d.fuente=?)",
@@ -209,6 +240,8 @@ def enriquecer(conn, boletin, hoy: datetime.date | None = None, get: Callable[[s
             docs.append((doc_id, texto))
         cuenta["con_bases"] += 1
         if len(docs) == 1:
+            for h in anotar_temario(conn, p["id"], docs[0][1], docs[0][0], boletin.VERSION):
+                cuenta[h] += 1
             r = anotar_tasa(conn, p["id"], docs[0][1], docs[0][0], boletin.VERSION)
         else:
             # Unas bases por plaza: la ficha solo lleva tasa si todas fijan la misma.

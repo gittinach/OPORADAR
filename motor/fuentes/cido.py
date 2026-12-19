@@ -227,6 +227,7 @@ def leer_bases(conn, pid: int, doc: dict, get: Callable[[str], bytes] = descarga
     conn.execute("INSERT OR IGNORE INTO anuncio (proceso_id, documento_id, papel) VALUES (?,?,?)",
                  (pid, doc_id, "bases"))
     bases.anotar_tasa(conn, pid, texto, doc_id, VERSION)
+    bases.anotar_temario(conn, pid, texto, doc_id, VERSION)
 
 
 def html_a_texto(s: str) -> str:
