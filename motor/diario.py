@@ -26,7 +26,7 @@ from typing import Callable
 
 from . import catalogo, exportar, historico, registro, textos
 from .citas import Campo
-from .extractores import boe
+from .extractores import boe, posteriores
 
 sync_boe = boe.sync_boe
 
@@ -275,6 +275,14 @@ def enlazar_posterior(conn, res: boe.Resultado, doc: dict, url: str) -> int | No
 def _enlazar_a(conn, pid: int, res: boe.Resultado, doc: dict, url: str) -> int:
     palabras = " ".join(a["palabra"] for a in doc["anteriores"]).lower()
     papel = next((p for rx, p in PAPEL_POR_PALABRA if re.search(rx, palabras)), "otro")
+    # Listas de admitidos, fechas de examen y aprobados siguen el proceso: no son correcciones.
+    tipo = posteriores.tipo(doc["titulo"])
+    if posteriores.fecha_examen(doc, res.fecha_pub).confianza == "verificado":
+        papel = "fechas_examen"
+    elif tipo in ("admitidos", "fecha_examen"):
+        papel = "listas"
+    elif tipo == "aprobados":
+        papel = "nombramiento"
     doc_id = registro.guardar_documento(conn, "BOE", res.referencia, res.fecha_pub.isoformat(), res.texto,
                                         titulo=doc["titulo"], url=url)
     conn.execute("INSERT OR IGNORE INTO anuncio (proceso_id, documento_id, papel) VALUES (?,?,?)",
@@ -285,8 +293,9 @@ def _enlazar_a(conn, pid: int, res: boe.Resultado, doc: dict, url: str) -> int:
         registro.guardar_campo(conn, pid, res.plazo, doc_id)
         if res.fecha_limite is not None:
             registro.guardar_campo(conn, pid, res.fecha_limite, doc_id if res.fecha_limite.cita else None)
-    conn.execute("INSERT INTO revision (proceso_id, documento_id, motivo, detalle) VALUES (?,?,?,?)",
-                 (pid, doc_id, f"acto posterior: {papel}", doc["titulo"][:300]))
+    if papel in ("correccion", "ampliacion", "otro"):
+        conn.execute("INSERT INTO revision (proceso_id, documento_id, motivo, detalle) VALUES (?,?,?,?)",
+                     (pid, doc_id, f"acto posterior: {papel}", doc["titulo"][:300]))
     conn.execute("UPDATE proceso SET actualizado=datetime('now') WHERE id=?", (pid,))
     return pid
 

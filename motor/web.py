@@ -34,8 +34,8 @@ NOMBRE_FUENTE = {"BOE": "BOE", "CIDO": "CIDO (Diputació de Barcelona)", "DOGC":
                  "BOPG": "BOP de Girona", "BOPT": "BOP de Tarragona", "BOPL": "BOP de Lleida",
                  "BOCM": "BOCM (Comunidad de Madrid)", "BOG": "Boletín Oficial de Gipuzkoa", "BOIB": "BOIB (Illes Balears)"}
 NOMBRE_PAPEL = {"extracto": "Convocatoria", "convocatoria": "Convocatoria", "bases": "Bases",
-                "correccion": "Corrección", "ampliacion": "Ampliación", "listas": "Listas",
-                "fechas_examen": "Fecha de examen", "nombramiento": "Nombramientos", "otro": "Otro anuncio",
+                "correccion": "Corrección", "ampliacion": "Ampliación", "listas": "Listas de admitidos",
+                "fechas_examen": "Fecha de examen", "nombramiento": "Aprobados", "otro": "Otro anuncio",
                 "oferta": "Oferta de empleo"}
 
 CSS = """
