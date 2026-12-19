@@ -17,11 +17,12 @@ from dataclasses import dataclass, field
 from ..calendario import fin_de_plazo, fin_de_plazo_meses
 from ..citas import Campo, fechas_en_cita, validar
 from ..textos import PALABRAS_NUMERO, normalizar, numero_desde_texto
+from . import estado
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 import sync_boe  # noqa: E402
 
-VERSION = "regla:boe@2"
+VERSION = "regla:boe@3"
 
 NUM = rf"(?:\d{{1,3}}(?:\.\d{{3}})+|\d+|(?:(?:{PALABRAS_NUMERO}|mil)\s*(?:y\s+)?)+)"
 
@@ -103,6 +104,8 @@ class Puesto:
     regimen: str
     libre: Campo
     discapacidad: Campo
+    # Datos propios del puesto que da el modelo común del Estado (grupo, titulación, tasa, temas, examen).
+    extra: dict[str, Campo] = field(default_factory=dict)
 
 
 @dataclass
@@ -114,15 +117,22 @@ class Resultado:
     motivo: str
     puestos: list[Puesto] = field(default_factory=list)
     plazas_libre: Campo | None = None
+    plazas_discapacidad: Campo | None = None
     plazo: Campo | None = None
     fecha_limite: Campo | None = None
     revision: list[str] = field(default_factory=list)
+    # True si el documento convoca varios cuerpos, cada uno en su anexo: una ficha por cuerpo.
+    por_cuerpo: bool = False
+    # Lo que se lee del documento entero (tasas y titulaciones por subgrupo, temas, examen, inscripción).
+    extras: dict = field(default_factory=dict)
 
 
 def leer(raw_xml: str) -> dict:
     doc = sync_boe.parse_detail_xml(raw_xml)
-    # Texto completo sobre el que se comprueban las citas: título, notas del análisis y cuerpo.
-    doc["texto"] = "\n".join([doc["titulo"], *doc["notas"], *doc["parrafos"]])
+    doc["tablas"] = estado.tablas(raw_xml)
+    # Texto completo sobre el que se comprueban las citas: título, notas del análisis, cuerpo y
+    # las filas de las tablas (una por línea).
+    doc["texto"] = "\n".join([doc["titulo"], *doc["notas"], *doc["parrafos"], *estado.lineas_de_tablas(doc["tablas"])])
     return doc
 
 
@@ -219,6 +229,12 @@ def extraer_plazas(doc: dict, res: Resultado) -> None:
     if turnos and turnos <= {"promocion_interna", "movilidad", "otro"}:
         res.abierta, res.motivo = False, "solo promoción interna o movilidad"
         return
+    tabla = estado.plazas_de_tablas(doc.get("tablas", []), doc["parrafos"])
+    if tabla is not None:
+        libre, disc = (validar(c, res.texto) for c in tabla)
+        if libre.confianza != "sin_dato":
+            res.plazas_libre, res.plazas_discapacidad = libre, disc
+            return
     m = ACCESO_LIBRE_RX.search(" ".join(doc["parrafos"]))
     if m:
         n = numero_desde_texto(m.group("num").strip())
@@ -318,7 +334,40 @@ def extraer(raw_xml: str) -> Resultado:
     res = Resultado(doc["id"], pub, doc["texto"], abierta, motivo)
     if not abierta:
         return res
-    extraer_plazas(doc, res)
+    if not extraer_cuerpos(doc, res):
+        extraer_plazas(doc, res)
     if res.abierta:
         extraer_plazo(doc, res)
+        extraer_extras(doc, res)
     return res
+
+
+def extraer_cuerpos(doc: dict, res: Resultado) -> bool:
+    """Convocatorias del Estado con varios cuerpos, uno por anexo («Normas específicas ... ingreso
+    libre en el Cuerpo X»): un puesto por cuerpo, con sus propios datos. False si no es el caso."""
+    cs = estado.cuerpos(doc, res.texto)
+    if not cs:
+        return False
+    for c in cs:
+        extra = {k: v for k, v in (("grupo", c.grupo), ("tasa", c.tasa), ("titulacion", c.titulacion),
+                                   ("temas", c.temas), ("examen", c.examen)) if v is not None}
+        res.puestos.append(Puesto(c.denominacion, "", c.libre, c.discapacidad, extra))
+    res.por_cuerpo = True
+    if any(p.libre.confianza == "sin_dato" for p in res.puestos):
+        res.plazas_libre = Campo.vacio("plazas_libre", "algún cuerpo sin dato", VERSION)
+    else:
+        res.plazas_libre = Campo("plazas_libre", sum(p.libre.valor for p in res.puestos), "calculado", "", VERSION,
+                                 ["suma de los cuerpos"])
+    return True
+
+
+def extraer_extras(doc: dict, res: Resultado) -> None:
+    """Datos del documento entero según el modelo común del Estado. Se aplican en el registro
+    solo cuando no hay duda de a qué puesto corresponden (ver diario.guardar_nuevo)."""
+    res.extras = {
+        "tasas": {k: validar(v, res.texto) for k, v in estado.tasas(doc["parrafos"]).items()},
+        "titulaciones": {k: validar(v, res.texto) for k, v in estado.titulaciones(doc["parrafos"]).items()},
+        "temas": estado.temas(estado.parrafos_programa(doc["parrafos"])),
+        "examen": estado.examen(estado.parrafos_examen(doc["parrafos"]), res.texto),
+        "inscripcion": validar(estado.inscripcion(doc["parrafos"]), res.texto),
+    }

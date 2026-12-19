@@ -67,7 +67,7 @@ CREATE TABLE IF NOT EXISTS campo (
     puesto_id     INTEGER REFERENCES puesto(id) ON DELETE CASCADE,  -- NULL = del proceso entero
     nombre        TEXT NOT NULL CHECK (nombre IN
                     ('plazas_libre','plazas_discapacidad','tasa','fecha_limite','plazo',
-                     'titulacion','sueldo','grupo')),
+                     'titulacion','sueldo','grupo','temas','examen','inscripcion')),
     valor         TEXT,                       -- JSON; NULL = sin dato
     confianza     TEXT NOT NULL CHECK (confianza IN
                     ('verificado','calculado','orientativo','sin_dato')),

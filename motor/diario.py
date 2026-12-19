@@ -17,6 +17,7 @@ Después exporta las fichas a JSON para la web (motor/exportar.py).
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import datetime
 import os
 import re
@@ -157,60 +158,121 @@ def puesto_unico(res: boe.Resultado, doc: dict) -> boe.Puesto | None:
     if len(grupos) > 1:
         return None
     libre = res.plazas_libre if res.plazas_libre is not None else Campo.vacio("plazas_libre", "sin dato", boe.VERSION)
-    return boe.Puesto(denom, "", libre, Campo.vacio("plazas_discapacidad", "no aparece en el resumen", boe.VERSION))
+    disc = res.plazas_discapacidad or Campo.vacio("plazas_discapacidad", "no aparece en el resumen", boe.VERSION)
+    return boe.Puesto(denom, "", libre, disc)
 
 
 def guardar_nuevo(conn, res: boe.Resultado, doc: dict, url: str) -> int:
+    """Crea la ficha de una convocatoria. Si el documento convoca varios cuerpos, cada uno en su
+    anexo, crea una ficha por cuerpo (una oposición = una ficha) y devuelve la primera."""
     organismo, provincia, ccaa = organismo_y_lugar(doc)
+    if res.por_cuerpo:
+        pids = []
+        for p in res.puestos:
+            sub = dataclasses.replace(res, puestos=[p], plazas_libre=p.libre, revision=list(res.revision))
+            pids.append(_guardar_proceso(conn, sub, doc, url, organismo, provincia, ccaa, p.denominacion))
+        return pids[0]
     if not res.puestos:
         unico = puesto_unico(res, doc)
         if unico:
             res.puestos.append(unico)
-    pid = registro.guardar_extraccion(conn, res, organismo, ambito(doc), nombre_de(res, doc))
+    return _guardar_proceso(conn, res, doc, url, organismo, provincia, ccaa, nombre_de(res, doc))
+
+
+def _guardar_proceso(conn, res: boe.Resultado, doc: dict, url: str, organismo: str, provincia: str,
+                     ccaa: str, nombre: str) -> int:
+    pid = registro.guardar_extraccion(conn, res, organismo, ambito(doc), nombre)
     conn.execute("UPDATE proceso SET provincia=?, ccaa=?, regimen=? WHERE id=?",
                  (provincia, ccaa, "Laboral" if any(p.regimen == "laboral" for p in res.puestos) else "", pid))
     conn.execute("UPDATE documento SET titulo=?, url=? WHERE fuente='BOE' AND referencia=?",
                  (doc["titulo"], url, res.referencia))
     doc_id = conn.execute("SELECT id FROM documento WHERE fuente='BOE' AND referencia=?",
                           (res.referencia,)).fetchone()["id"]
-    texto = "\n".join([doc["titulo"], *doc["notas"], *doc["parrafos"]])
-    parrafos = {p.denominacion: p.libre.cita for p in res.puestos}
+    texto = res.texto
+    extras = res.extras or {}
+    tasas_doc = {k: v for k, v in extras.get("tasas", {}).items() if v.confianza != "sin_dato"}
+    tit_doc = {k: v for k, v in extras.get("titulaciones", {}).items() if v.confianza != "sin_dato"}
+    por_denom = {p.denominacion: p for p in res.puestos}
+    un_puesto = len(res.puestos) == 1
+    grupos = []
     for fila in conn.execute("SELECT id, denominacion FROM puesto WHERE proceso_id=?", (pid,)).fetchall():
-        grupo, cita = grupo_de(fila["denominacion"], texto, len(res.puestos) == 1,
-                               parrafos.get(fila["denominacion"], ""))
+        p = por_denom.get(fila["denominacion"])
+        extra = p.extra if p else {}
+        g_campo = extra.get("grupo")
+        if g_campo is not None and g_campo.confianza == "verificado":
+            grupo, cita = g_campo.valor, g_campo.cita
+        else:
+            grupo, cita = grupo_de(fila["denominacion"], texto, un_puesto, p.libre.cita if p else "")
+        grupos.append(grupo)
         cuerpo = catalogo.cuerpo_de(fila["denominacion"])
         conn.execute("UPDATE puesto SET grupo=?, cuerpo=? WHERE id=?",
                      (grupo, cuerpo.clave if cuerpo else "", fila["id"]))
         if grupo:
             conf = "verificado" if cita else "orientativo"
-            registro.guardar_campo(conn, pid, Campo("grupo", grupo, conf, cita, boe.VERSION),
+            registro.guardar_campo(conn, pid, Campo("grupo", grupo, conf, cita, g_campo.extractor if g_campo else boe.VERSION),
                                    doc_id if cita else None, fila["id"])
-            tit = catalogo.titulacion_orientativa(grupo)
-            if tit:
-                registro.guardar_campo(conn, pid, Campo("titulacion", tit, "orientativo", "", "catalogo@1"),
+        # Titulación literal del BOE si se sabe a qué puesto corresponde; si no, la mínima del grupo.
+        tit = extra.get("titulacion")
+        if tit is None and un_puesto:
+            tit = tit_doc.get(grupo) if grupo in tit_doc else (tit_doc.get(None) if len(tit_doc) == 1 else None)
+        if tit is not None and tit.confianza == "verificado":
+            registro.guardar_campo(conn, pid, tit, doc_id, fila["id"])
+        elif grupo:
+            orient = catalogo.titulacion_orientativa(grupo)
+            if orient:
+                registro.guardar_campo(conn, pid, Campo("titulacion", orient, "orientativo", "", "catalogo@1"),
                                        None, fila["id"])
+        if grupo:
             sueldo = catalogo.sueldo_base_orientativo(grupo)
             if sueldo:
                 registro.guardar_campo(conn, pid, Campo("sueldo", sueldo, "orientativo", "", "catalogo@1"),
                                        None, fila["id"])
-    tasa = extraer_tasa(texto)
+    # Tasa: la del cuerpo; si no, la del documento cuando no hay duda de a qué puesto se aplica
+    # (un único importe general, o el del subgrupo del único puesto); si no, la regla antigua.
+    p0 = res.puestos[0] if un_puesto else None
+    tasa = p0.extra.get("tasa") if p0 else None
+    if tasa is None and len(res.puestos) <= 1:
+        tasa = boe.estado.tasa_para(tasas_doc, grupos[0] if grupos else "")
+    if tasa is None and len(tasas_doc) == 1 and None in tasas_doc:
+        tasa = tasas_doc[None]
+    if (tasa is None or tasa.confianza != "verificado") and any(k is not None for k in tasas_doc):
+        # El BOE fija la tasa por subgrupo y no se sabe el de este puesto (o hay varios).
+        tasa = Campo.vacio("tasa", "importe distinto según el subgrupo; ver bases", boe.VERSION)
+    elif tasa is None or tasa.confianza != "verificado":
+        tasa = extraer_tasa(texto)
     registro.guardar_campo(conn, pid, tasa, doc_id if tasa.confianza == "verificado" else None)
+    # Temas y examen: los del cuerpo, o los del documento si convoca un solo puesto y una sola tasa
+    # (las convocatorias de varias categorías describen un examen para cada una).
+    un_proceso = len(res.puestos) <= 1 and len(tasas_doc) <= 1
+    for nombre in ("temas", "examen"):
+        c = p0.extra.get(nombre) if p0 and nombre in p0.extra else (extras.get(nombre) if un_proceso else None)
+        if c is not None and c.confianza != "sin_dato":
+            registro.guardar_campo(conn, pid, c, doc_id)
+    insc = extras.get("inscripcion")
+    if insc is not None and insc.confianza == "verificado":
+        registro.guardar_campo(conn, pid, insc, doc_id)
     return pid
 
 
 def enlazar_posterior(conn, res: boe.Resultado, doc: dict, url: str) -> int | None:
     """Engancha una corrección o ampliación a la ficha que modifica. None si esa ficha no existe."""
     refs = [a["referencia"] for a in doc["anteriores"] if a["referencia"]]
-    fila = None
+    pids: list[int] = []
     for ref in refs:
-        fila = conn.execute(
-            "SELECT a.proceso_id FROM anuncio a JOIN documento d ON d.id=a.documento_id "
-            "WHERE d.fuente='BOE' AND d.referencia=? LIMIT 1", (ref,)).fetchone()
-        if fila:
+        pids = [f["proceso_id"] for f in conn.execute(
+            "SELECT DISTINCT a.proceso_id FROM anuncio a JOIN documento d ON d.id=a.documento_id "
+            "WHERE d.fuente='BOE' AND d.referencia=? ORDER BY a.proceso_id", (ref,))]
+        if pids:
             break
-    if not fila:
+    if not pids:
         return None
-    pid = fila["proceso_id"]
+    # Una convocatoria de varios cuerpos tiene una ficha por cuerpo: el acto posterior va a todas.
+    for pid in pids[1:]:
+        _enlazar_a(conn, pid, res, doc, url)
+    return _enlazar_a(conn, pids[0], res, doc, url)
+
+
+def _enlazar_a(conn, pid: int, res: boe.Resultado, doc: dict, url: str) -> int:
     palabras = " ".join(a["palabra"] for a in doc["anteriores"]).lower()
     papel = next((p for rx, p in PAPEL_POR_PALABRA if re.search(rx, palabras)), "otro")
     doc_id = registro.guardar_documento(conn, "BOE", res.referencia, res.fecha_pub.isoformat(), res.texto,

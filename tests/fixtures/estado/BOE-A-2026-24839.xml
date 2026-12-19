@@ -1,0 +1,1023 @@
+<?xml version='1.0' encoding='utf-8'?>
+<documento fecha_actualizacion="20261126082601">
+  <metadatos>
+    <identificador>BOE-A-2026-24839</identificador>
+    <origen_legislativo codigo="1">Estatal</origen_legislativo>
+    <departamento codigo="9595">Ministerio para la Transformación Digital y de la Función Pública</departamento>
+    <rango codigo="1370">Resolución</rango>
+    <fecha_disposicion>20261124</fecha_disposicion>
+    <numero_oficial />
+    <titulo>Resolución de 24 de noviembre de 2026, de la Secretaría de Estado de Función Pública, por la que se convocan procesos selectivos para el ingreso y el acceso en Cuerpos de la Administración General del Estado, y se encarga su realización a la Comisión Permanente de Selección.</titulo>
+    <diario codigo="BOE">Boletín Oficial del Estado</diario>
+    <fecha_publicacion>20261126</fecha_publicacion>
+    <diario_numero>294</diario_numero>
+    <seccion>2</seccion>
+    <subseccion>B</subseccion>
+    <pagina_inicial>160976</pagina_inicial>
+    <pagina_final>161064</pagina_final>
+    <suplemento_pagina_inicial />
+    <suplemento_pagina_final />
+    <url_pdf>https://www.boe.es/boe/dias/2026/11/26/pdfs/BOE-A-2026-24839.pdf</url_pdf>
+    <url_epub />
+    <url_pdf_catalan />
+    <url_pdf_euskera />
+    <url_pdf_gallego />
+    <url_pdf_valenciano />
+    <estatus_legislativo />
+    <fecha_vigencia />
+    <estatus_derogacion>N</estatus_derogacion>
+    <fecha_derogacion />
+    <judicialmente_anulada>N</judicialmente_anulada>
+    <fecha_anulacion />
+    <vigencia_agotada>N</vigencia_agotada>
+    <estado_consolidacion codigo="0" />
+    <letra_imagen>A</letra_imagen>
+    <suplemento_letra_imagen />
+  </metadatos>
+  <analisis>
+    <materias />
+    <notas>
+      <nota codigo="0" orden="999">Convocatoria. Auxiliar: Turno libre 1450 plazas. Promoción interna 475 plazas. Administrativo: Turno libre 2300 plazas. Promoción interna: 4490 plazas. Auxiliares de Informática: Turno libre 1103 plazas. Promoción interna 310 plazas. Cuerpo de Gestión de la Administración Civil del Estado: Turno libre 1255 plazas. Promoción interna 2200 plazas. Cuerpo de Gestión de Sistemas e Informática: Turno libre 400 plazas. Promoción interna 390 plazas.</nota>
+    </notas>
+    <referencias>
+      <anteriores />
+      <posteriores />
+    </referencias>
+    <alertas>
+      <alerta codigo="140" orden="1">Oposiciones</alerta>
+    </alertas>
+  </analisis>
+  <texto>
+    <p class="parrafo">Con el fin de atender las necesidades de personal de la Administración del Estado, esta Secretaría de Estado, de acuerdo con las competencias atribuidas en el artículo 8 del Real Decreto 210/2024, de 27 de febrero, por el que se establece la estructura orgánica básica del Ministerio para la Transformación Digital y de la Función Pública, acuerda convocar procesos selectivos para el ingreso libre y el acceso por promoción interna en los cuerpos adscritos a este centro directivo. En los correspondientes anexos se encarga la realización de las pruebas a la Comisión Permanente de Selección. Esta convocatoria se realiza en cumplimiento de lo dispuesto en el Real Decreto 387/2026 de 6 de mayo, por el que se aprueba la oferta de empleo público correspondiente a 2026. Esta resolución se dicta previo informe favorable de la Dirección General de la Función Pública.</p>
+    <table class="tabla">
+      <colgroup>
+        <col />
+        <col />
+        <col />
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Cuerpo/Escala</th>
+          <th class="cabeza_tabla">Subgrupo</th>
+          <th class="cabeza_tabla">Anexo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_izq">Cuerpo General Auxiliar de la Administración del Estado (ingreso libre).</td>
+          <td class="cuerpo_tabla_centro">C2</td>
+          <td class="cuerpo_tabla_centro">I</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Cuerpo General Auxiliar de la Administración del Estado (promoción interna).</td>
+          <td class="cuerpo_tabla_centro">C2</td>
+          <td class="cuerpo_tabla_centro">II</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Cuerpo General Administrativo de la Administración del Estado (ingreso libre).</td>
+          <td class="cuerpo_tabla_centro">C1</td>
+          <td class="cuerpo_tabla_centro">III</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Cuerpo General Administrativo de la Administración del Estado (promoción interna).</td>
+          <td class="cuerpo_tabla_centro">C1</td>
+          <td class="cuerpo_tabla_centro">IV</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Cuerpo de Técnicos Auxiliares de Informática de la Administración del Estado (ingreso libre).</td>
+          <td class="cuerpo_tabla_centro">C1</td>
+          <td class="cuerpo_tabla_centro">V</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Cuerpo de Técnicos Auxiliares de Informática de la Administración del Estado (promoción interna).</td>
+          <td class="cuerpo_tabla_centro">C1</td>
+          <td class="cuerpo_tabla_centro">VI</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Cuerpo Gestión de la Administración Civil del Estado (ingreso libre).</td>
+          <td class="cuerpo_tabla_centro">A2</td>
+          <td class="cuerpo_tabla_centro">VII</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Cuerpo Gestión de la Administración Civil del Estado (promoción interna).</td>
+          <td class="cuerpo_tabla_centro">A2</td>
+          <td class="cuerpo_tabla_centro">VIII</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Cuerpo Gestión de Sistemas e Informática de la Administración del Estado (ingreso libre).</td>
+          <td class="cuerpo_tabla_centro">A2</td>
+          <td class="cuerpo_tabla_centro">IX</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Cuerpo Gestión de Sistemas e Informática de la Administración del Estado (promoción interna).</td>
+          <td class="cuerpo_tabla_centro">A2</td>
+          <td class="cuerpo_tabla_centro">X</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="parrafo_2">Resultará de aplicación a la presente convocatoria el libro segundo del Real Decreto-ley 6/2023, de 19 de diciembre, por el que se aprueban </p>
+    <p class="parrafo">Asimismo, esta convocatoria tendrá en cuenta el principio de igualdad de trato entre mujeres y hombres por lo que se refiere al acceso al em</p>
+    <p class="centro_negrita">Normas comunes para todos los procesos</p>
+    <p class="parrafo_2">Las normas comunes de la convocatoria serán de aplicación para todos los procesos selectivos objeto de esta convocatoria, mientras que las n</p>
+    <p class="parrafo">La presente convocatoria se desarrollará de conformidad con las siguientes normas comunes y anexos:</p>
+    <p class="centro_cursiva">1. Publicación</p>
+    <p class="parrafo_2">1.1 La presente convocatoria, así como los actos que se deriven de su ejecución, se publicarán en la sede electrónica del Instituto Nacional de Administración Pública O.A., en adelante, INAP, O.A. (https://www.inap.es/es/seleccion/procesos-selectivos-de-cuerposescalas-generales así como en el Punto de Acceso General (http://administracion.gob.es), y, en los procesos de promoción interna, en el Portal del empleado público Funciona, así como en aquellos lugares que se estime conveniente. Serán válidas a los efectos del artículo 45.1.b) de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, las publicaciones realizadas en la sede electrónica del INAP, O. A.) https://www.inap.es/es/seleccion/procesos-selectivos-de-cuerposescalas-generales.</p>
+    <p class="parrafo">Las notificaciones se practicarán por medios electrónicos a través de su puesta a disposición en la sede electrónica del Punto de Acceso General, a través de la Carpeta Ciudadana (https://sede.administracion.gob.es/carpeta/clave.htm), enviándose el correspondiente aviso de notificación a la dirección de correo electrónico del interesado que este haya indicado en la solicitud de inscripción.</p>
+    <p class="parrafo">Por otra parte, toda la información relacionada con los diferentes aspectos del desarrollo del procedimiento de nombramiento como funcionari</p>
+    <p class="parrafo">En todo caso, solo tendrán efectos jurídicos las comunicaciones realizadas por las personas interesadas remitidas por los medios de notifica</p>
+    <p class="parrafo">El nombramiento como funcionario de carrera y la asignación de destino inicial se efectuará por la persona titular de la Secretaría de Estad</p>
+    <p class="parrafo">Conforme a los principios de transparencia y protección de datos, la Comisión Permanente de Selección podrá hacer pública una muestra representativa extraída de entre los mejores ejercicios de carácter práctico, o bien una combinación de ellos.</p>
+    <p class="centro_cursiva">2. Descripción de las plazas</p>
+    <p class="parrafo_2">2.1 Las plazas convocadas para los procesos selectivos especificados se ajustan a lo dispuesto en los siguientes cuadros. Las plazas derivadas de las Ofertas de Empleo Público del año 2025 y 2024 se convocan por no haberse cubierto en ejecución de su correspondiente convocatoria:</p>
+    <p class="centro_negrita">Cuerpo General Auxiliar de la Administración del Estado</p>
+    <p class="centro_cursiva">Turno libre</p>
+    <table class="tabla">
+      <caption>
+        <p class="centro_redonda">Número de plazas convocadas</p>
+      </caption>
+      <colgroup>
+        <col width="34%" />
+        <col width="34%" />
+        <col width="32%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Acceso general</th>
+          <th class="cabeza_tabla">Discapacidad</th>
+          <th class="cabeza_tabla">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_coma">1.309</td>
+          <td class="cuerpo_tabla_coma">141</td>
+          <td class="cuerpo_tabla_coma">1.450</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_cursiva">Promoción interna</p>
+    <table class="tabla">
+      <caption>
+        <p class="centro_redonda">Número de plazas convocadas</p>
+      </caption>
+      <colgroup>
+        <col width="25%" />
+        <col width="25%" />
+        <col width="25%" />
+        <col width="25%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Acceso general</th>
+          <th class="cabeza_tabla">Discapacidad Intelectual</th>
+          <th class="cabeza_tabla">Discapacidad</th>
+          <th class="cabeza_tabla">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">106</td>
+          <td class="cuerpo_tabla_coma">325</td>
+          <td class="cuerpo_tabla_coma">44</td>
+          <td class="cuerpo_tabla_coma">475</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_negrita">Cuerpo General Administrativo de la Administración del Estado</p>
+    <p class="centro_cursiva">Turno libre</p>
+    <table class="tabla">
+      <caption>
+        <p class="centro_redonda">Número de plazas convocadas</p>
+      </caption>
+      <colgroup>
+        <col width="34%" />
+        <col width="34%" />
+        <col width="32%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Acceso general</th>
+          <th class="cabeza_tabla">Discapacidad</th>
+          <th class="cabeza_tabla">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_coma">2.077</td>
+          <td class="cuerpo_tabla_coma">223</td>
+          <td class="cuerpo_tabla_coma">2.300</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_cursiva">Promoción interna</p>
+    <table class="tabla">
+      <caption>
+        <p class="centro_redonda">Número de plazas convocadas</p>
+      </caption>
+      <colgroup>
+        <col width="34%" />
+        <col width="34%" />
+        <col width="32%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Acceso general</th>
+          <th class="cabeza_tabla">Discapacidad</th>
+          <th class="cabeza_tabla">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_coma">4.114</td>
+          <td class="cuerpo_tabla_coma">376</td>
+          <td class="cuerpo_tabla_coma">4.490</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_negrita">Cuerpo de Técnicos Auxiliares de Informática de la Administración del Estado</p>
+    <p class="centro_cursiva">Turno libre</p>
+    <table class="tabla">
+      <caption>
+        <p class="centro_redonda">Número de plazas convocadas</p>
+      </caption>
+      <colgroup>
+        <col width="34%" />
+        <col width="34%" />
+        <col width="32%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Acceso general</th>
+          <th class="cabeza_tabla">Discapacidad</th>
+          <th class="cabeza_tabla">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_coma">920</td>
+          <td class="cuerpo_tabla_coma">183</td>
+          <td class="cuerpo_tabla_coma">1.103</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_cursiva">Promoción interna</p>
+    <table class="tabla">
+      <caption>
+        <p class="centro_redonda">Número de plazas convocadas</p>
+      </caption>
+      <colgroup>
+        <col width="34%" />
+        <col width="34%" />
+        <col width="32%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Acceso general</th>
+          <th class="cabeza_tabla">Discapacidad</th>
+          <th class="cabeza_tabla">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_coma">285</td>
+          <td class="cuerpo_tabla_coma">25</td>
+          <td class="cuerpo_tabla_coma">310</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_negrita">Cuerpo de Gestión de la Administración Civil del Estado</p>
+    <p class="centro_cursiva">Turno libre</p>
+    <table class="tabla">
+      <caption>
+        <p class="centro_redonda">Número de plazas convocadas</p>
+      </caption>
+      <colgroup>
+        <col width="34%" />
+        <col width="34%" />
+        <col width="32%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Acceso general</th>
+          <th class="cabeza_tabla">Discapacidad</th>
+          <th class="cabeza_tabla">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_coma">1.133</td>
+          <td class="cuerpo_tabla_coma">122</td>
+          <td class="cuerpo_tabla_coma">1.255</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_cursiva">Promoción interna</p>
+    <table class="tabla">
+      <caption>
+        <p class="centro_redonda">Número de plazas convocadas</p>
+      </caption>
+      <colgroup>
+        <col width="34%" />
+        <col width="34%" />
+        <col width="32%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Acceso general</th>
+          <th class="cabeza_tabla">Discapacidad</th>
+          <th class="cabeza_tabla">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_coma">2.024</td>
+          <td class="cuerpo_tabla_coma">176</td>
+          <td class="cuerpo_tabla_coma">2.200</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_negrita">Cuerpo de Gestión de Sistemas e Informática de la Administración del Estado</p>
+    <p class="centro_cursiva">Turno libre</p>
+    <table class="tabla">
+      <caption>
+        <p class="centro_redonda">Número de plazas convocadas</p>
+      </caption>
+      <colgroup>
+        <col width="34%" />
+        <col width="34%" />
+        <col width="32%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Acceso general</th>
+          <th class="cabeza_tabla">Discapacidad</th>
+          <th class="cabeza_tabla">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_coma">368</td>
+          <td class="cuerpo_tabla_coma">32</td>
+          <td class="cuerpo_tabla_coma">400</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_cursiva">Promoción interna</p>
+    <table class="tabla">
+      <caption>
+        <p class="centro_redonda">Número de plazas convocadas</p>
+      </caption>
+      <colgroup>
+        <col width="34%" />
+        <col width="34%" />
+        <col width="32%" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla">Acceso general</th>
+          <th class="cabeza_tabla">Discapacidad</th>
+          <th class="cabeza_tabla">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_coma">358</td>
+          <td class="cuerpo_tabla_coma">32</td>
+          <td class="cuerpo_tabla_coma">390</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="centro_cursiva">3. Requisitos de las personas aspirantes</p>
+    <p class="parrafo_2">3.1 Las personas aspirantes deberán poseer los requisitos exigidos en el día de finalización del plazo de presentación de solicitudes, y mantenerlos hasta el momento de la toma de posesión como personal funcionario de carrera.</p>
+    <p class="centro_redonda">Requisitos generales de participación</p>
+    <p class="parrafo_2">3.2 Nacionalidad: Las personas aspirantes deberán tener la nacionalidad española.</p>
+    <p class="parrafo">También podrán participar, como personal funcionario, en igualdad de condiciones que los españoles, con excepción de aquellos empleos públicos que directa o indirectamente impliquen una participación en el ejercicio del poder público o en la salvaguardia de los intereses generales del Estado y de las Administraciones Públicas:</p>
+    <p class="parrafo_2">a. Las personas nacionales de los Estados miembros de la Unión Europea.</p>
+    <p class="parrafo">b. El/la cónyuge de los españoles y de los nacionales de otros Estados miembros de la Unión Europea, cualquiera que sea su nacionalidad, sie</p>
+    <p class="parrafo">c. Las personas incluidas en el ámbito de aplicación de los Tratados Internacionales celebrados por la Unión Europea y ratificados por Españ</p>
+    <p class="parrafo_2">Las personas aspirantes no residentes en España incluidas en el apartado b), así como las personas extranjeras incluidas en el apartado c), deberán adjuntar a su solicitud el documento que acredite las condiciones que se alegan, Todo ello en aplicación de lo dispuesto en el Real Decreto 543/2001, de 18 de mayo, sobre acceso al empleo público de la Administración General del Estado y sus Organismos públicos de nacionales de otros Estados a los que es de aplicación el derecho a la libre circulación de trabajadores.</p>
+    <p class="parrafo">3.3 Capacidad: Poseer la capacidad funcional para el desempeño de las tareas.</p>
+    <p class="parrafo">3.4 Edad: Tener cumplidos dieciséis años y no exceder, en su caso, de la edad máxima de jubilación forzosa.</p>
+    <p class="parrafo">3.5 Habilitación: No haber sido separado/a mediante expediente disciplinario del servicio de cualquiera de las Administraciones Públicas o d</p>
+    <p class="parrafo">En caso de ser nacional de otro Estado, no hallarse inhabilitado/a o en situación equivalente ni haber sido sometido/a a sanción disciplinar</p>
+    <p class="parrafo">3.6 El personal funcionario español de Organismos Internacionales podrá acceder al empleo público siempre que posea la titulación requerida </p>
+    <p class="parrafo">Este personal tiene derecho a solicitar a la Comisión Permanente de Homologación la exención de la realización de pruebas encaminadas a acreditar conocimientos ya exigidos para el desempeño de sus puestos de origen. Esta petición deberá efectuarse con anterioridad al último día del plazo de presentación de solicitudes para participar en el proceso correspondiente y se acompañará de la acreditación de convocatorias, programas y pruebas superadas, así como de la correspondiente certificación expedida por el Organismo Internacional en cuestión. A estos efectos, se tendrá en cuenta lo establecido en el Real Decreto 182/1993, de 5 de febrero, sobre el acceso de funcionarios de nacionalidad española de Organismos internacionales a los Cuerpos y Escalas de la Administración General del Estado.</p>
+    <p class="centro_redonda">Titulación</p>
+    <p class="parrafo_2">3.7 Las personas aspirantes deberán estar en posesión o en condiciones de obtener el título exigible según el proceso selectivo al que quieran acceder a la fecha de fin del plazo de presentación de solicitudes. Se entenderá que se está en condiciones de obtener dicho título mediante el certificado del órgano educativo competente que acredite la superación de todas las asignaturas o créditos ECTS exigidos y, en su caso, el abono de las tasas académicas correspondientes a la expedición del título.</p>
+    <p class="parrafo_2">3.7.1 Procesos selectivos correspondientes al Subgrupo C2:</p>
+    <p class="parrafo_2">Estar en posesión o en condiciones de obtener el título de Graduado en Educación Secundaria. Asimismo, se estará a lo dispuesto en la Orden EDU/1603/2009, de 10 de junio, por la que se establecen equivalencias con los títulos de Graduado en Educación Secundaria Obligatoria y de Bachiller regulados en la Ley Orgánica 2/2006, de 3 de mayo, de Educación, modificada mediante la Orden EDU/520/2011, de 7 de marzo.</p>
+    <p class="parrafo">Se podrá participar en el proceso selectivo en el caso en el que se esté en posesión o en condiciones de obtener un título superior al exigido para la participación en el proceso selectivo.En la solicitud de participación se indicará una de las siguientes opciones, de acuerdo con la titulación académica superior que posea la persona aspirante, con independencia de la exigida para el ingreso en el cuerpo:</p>
+    <p class="parrafo_2">– Título de Licenciado, Ingeniero o Arquitecto.</p>
+    <p class="parrafo">– Título de Grado.</p>
+    <p class="parrafo">– Título de Diplomado Universitario, Ingeniero Técnico o Arquitecto Técnico.</p>
+    <p class="parrafo">– Título de Técnico Superior.</p>
+    <p class="parrafo">– Título de Bachiller-LOE, de Bachiller-LOGSE, de Bachillerato Unificado Polivalente, de Bachiller Superior o tener aprobadas las pruebas de acceso a la Universidad para mayores de 25 años.</p>
+    <p class="parrafo">– Título de Técnico.</p>
+    <p class="parrafo">– Título de Graduado en Educación Secundaria Obligatoria, Graduado en Educación Secundaria, Graduado Escolar o Bachiller Elemental.</p>
+    <p class="parrafo_2">3.7.2 Procesos selectivos correspondientes al Subgrupo C1:</p>
+    <p class="parrafo_2">Estar en posesión o en condiciones de obtener el título de Bachiller o Técnico. Asimismo, se estará a lo dispuesto en la Orden EDU/1603/2009, de 10 de junio, modificada mediante la Orden EDU/520/2011, de 7 de marzo.</p>
+    <p class="parrafo">Se podrá participar en el proceso selectivo en el caso en el que se esté en posesión o en condiciones de obtener un título superior al exigido para la participación en el proceso selectivo.En la solicitud de participación se indicará una de las siguientes opciones, de acuerdo con la titulación académica superior que posea la persona aspirante, con independencia de la exigida para el ingreso en el cuerpo:</p>
+    <p class="parrafo_2">– Título de Licenciado, Ingeniero o Arquitecto.</p>
+    <p class="parrafo">– Título de Grado.</p>
+    <p class="parrafo">– Título de Diplomado Universitario, Ingeniero Técnico o Arquitecto Técnico.</p>
+    <p class="parrafo">– Título de Técnico Superior.</p>
+    <p class="parrafo">– Título de Bachiller-LOE, de Bachiller-LOGSE, de Bachillerato Unificado Polivalente, de Bachiller Superior o tener aprobadas las pruebas de acceso a la Universidad para mayores de 25 años.</p>
+    <p class="parrafo">– Título de Técnico.</p>
+    <p class="parrafo_2">En el caso del personal funcionario, según lo previsto en la disposición adicional novena del Real Decreto 364/1995, de 10 de marzo, se podrá poseer, en lugar de la titulación, una antigüedad de diez años en cuerpos o escalas del subgrupo C2 de la Administración General del Estado, o de cinco años y haber superado el curso específico de formación previsto en la disposición adicional novena del Real Decreto 364/1995, de 10 de marzo.</p>
+    <p class="parrafo">Los servicios reconocidos al amparo de la Ley 70/1978, de 26 de diciembre, de reconocimiento de servicios previos en la Administración Pública, en cuerpos o escalas del subgrupo C2 de la Administración General del Estado serán computables a efectos de la antigüedad referida en este apartado.</p>
+    <p class="parrafo_2">3.7.3 Procesos selectivos correspondientes al Subgrupo A2:</p>
+    <p class="parrafo_2">Estar en posesión o en condiciones de obtener el título de Diplomado Universitario, Ingeniero Técnico, Arquitecto Técnico o Grado, según lo previsto en el Real Decreto Legislativo 5/2015, de 30 de octubre, y conforme a lo establecido en la disposición adicional primera del Real Decreto 1272/2003, de 10 de octubre, por el que se regulan las condiciones para la declaración de equivalencia de títulos españoles de enseñanza superior universitaria o no universitaria a los títulos universitarios de carácter oficial y validez en todo el territorio nacional, o título superior.</p>
+    <p class="parrafo">En la solicitud de participación se indicará una de las siguientes opciones, de acuerdo con la titulación académica superior que posea la persona aspirante, con independencia de la exigida para el ingreso en el cuerpo:</p>
+    <p class="parrafo_2">– Título de Licenciado, Ingeniero o Arquitecto.</p>
+    <p class="parrafo">– Título de Grado.</p>
+    <p class="parrafo">– Título de Diplomado Universitario, Ingeniero Técnico o Arquitecto Técnico.</p>
+    <p class="parrafo_2">3.8 A la fecha de finalización del plazo de presentación de solicitudes, las personas aspirantes con titulaciones obtenidas en el extranjero deberán estar en posesión de la correspondiente credencial de homologación o, en su caso, del correspondiente certificado de equivalencia. Este requisito no se aplicará a aquellas personas que hubieran obtenido el reconocimiento de su cualificación profesional, en el ámbito de las profesiones reguladas, al amparo de las disposiciones de derecho de la Unión Europea.</p>
+    <p class="parrafo">3.9 Sin perjuicio de lo dispuesto en la base 3.4, en relación con la prolongación del servicio activo se estará a lo dispuesto en el corresp</p>
+    <p class="centro_redonda">Requisitos específicos para el acceso por promoción interna</p>
+    <p class="parrafo_2">Las personas aspirantes que concurran por promoción interna deberán cumplir, además de todos los anteriores, los requisitos específicos contemplados en el anexo correspondiente al proceso selectivo que figuran en esta convocatoria.</p>
+    <p class="centro_cursiva">4. Solicitudes</p>
+    <p class="centro_redonda">Presentación por medios electrónicos</p>
+    <p class="parrafo_2">4.1 De acuerdo con el artículo 14.3 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, y con el Real Decreto 203/2021, de 30 de marzo, por el que se aprueba el Reglamento de actuación y funcionamiento del sector público por medios electrónicos, las personas aspirantes deberán realizar la presentación de las solicitudes y documentación y, en su caso, la subsanación, por medios electrónicos a través del servicio de Inscripción en Pruebas Selectivas (IPS) del Punto de Acceso General, de acuerdo con las instrucciones que se indican en el anexo XII. Asimismo, los procedimientos de impugnación de las actuaciones de estos procesos selectivos deberán realizarse por medios electrónicos.</p>
+    <p class="parrafo">4.2 Para participar en estas pruebas selectivas se deberá cumplimentar y presentar electrónicamente la solicitud de admisión en el modelo oficial 790, en el Punto de Acceso General (https://ips.redsara.es/IPSC/secure/buscarConvocatorias). La no presentación de la solicitud en tiempo y forma supondrá la exclusión de la persona aspirante.</p>
+    <p class="parrafo">La presentación por esta vía permitirá:</p>
+    <p class="parrafo_2">– La inscripción en línea en el modelo oficial (obligatorio).</p>
+    <p class="parrafo">– Anexar documentos a la solicitud (opcional).</p>
+    <p class="parrafo">– El pago electrónico de las tasas, si procede (obligatorio).</p>
+    <p class="parrafo">– El registro electrónico de la solicitud (obligatorio).</p>
+    <p class="parrafo">– La modificación, durante el plazo de inscripción, de la solicitud registrada (opcional).</p>
+    <p class="parrafo">– La subsanación de la solicitud, en su caso, durante el plazo otorgado a estos efectos, permitiendo completar o modificar los datos subsanables relacionados con la causa de exclusión, y/o adjuntar la documentación que se requiera para legitimar la subsanación.</p>
+    <p class="parrafo_2">4.3 Los sistemas de identificación y firma admitidos para realizar la inscripción serán los que determine el servicio de IPS.</p>
+    <p class="parrafo">4.4 En el caso de que se produzca alguna incidencia técnica durante el proceso de inscripción, deberán rellenar el siguiente formulario: htt</p>
+    <p class="parrafo">4.5 Únicamente se tendrá en cuenta una solicitud por persona aspirante en cada proceso selectivo. Igualmente, quienes soliciten participar por el cupo de reserva de personas con discapacidad (CRD), bien general (G) o bien intelectual (I), únicamente podrán presentar una solicitud por este cupo convocado.</p>
+    <p class="parrafo">En el supuesto de que se presentara más de una solicitud, se tendrá en cuenta a todos los efectos la última solicitud presentada.</p>
+    <p class="centro_redonda">Plazo de presentación</p>
+    <p class="parrafo_2">4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado». En el supuesto de que haya de subsanarse la presentación electrónica de la solicitud, se considerará como fecha de presentación de la solicitud aquella en la que haya sido realizada la subsanación.</p>
+    <p class="parrafo">4.7 Las personas aspirantes quedan vinculadas a los datos consignados en su solicitud registrada telemáticamente, que podrán modificar dentro del plazo establecido para la presentación de solicitudes. El error en la identificación de la persona aspirante, en la elección del cuerpo o escala o en la forma de acceso, no serán subsanables. Asimismo, no serán subsanables los errores que impliquen la exclusión de la persona aspirante una vez se publique la resolución definitiva de admitidos y excluidos.</p>
+    <p class="parrafo">4.8 Los errores de hecho, materiales o aritméticos, que pudieran advertirse en la solicitud podrán subsanarse en cualquier momento de oficio o a petición del interesado.</p>
+    <p class="parrafo">4.9 De acuerdo con el artículo 32.4 de la Ley 39/2015, de 1 de octubre, si una incidencia técnica debidamente acreditada imposibilitara el funcionamiento ordinario de los sistemas, el órgano de selección podrá acordar la ampliación del plazo de presentación de solicitudes, siempre y cuando este no hubiera vencido, debiendo publicar en la sede electrónica tanto la incidencia técnica acontecida como la ampliación concreta del plazo acordada.</p>
+    <p class="parrafo">4.10 Las personas aspirantes que legalmente tengan el reconocimiento de ser víctimas de violencia de género podrán solicitar la anonimización de sus datos personales acompañando a su solicitud el documento oficial que le reconozca como víctima de violencia de género. No obstante, a lo anterior, esta anonimización podrá solicitarse en cualquier momento durante todo el proceso selectivo.</p>
+    <p class="centro_redonda">Pago de las tasas</p>
+    <p class="parrafo_2">4.11 El importe de la tasa por derechos de examen será el siguiente según el proceso selectivo de esta convocatoria:</p>
+    <p class="parrafo_2">Procesos selectivos correspondientes al Subgrupo C2:</p>
+    <p class="parrafo_2">El importe de la tasa por derechos de examen será de 11,66 euros para el sistema general de acceso libre y de 5,83 euros para el sistema de promoción interna. El importe reducido para familias numerosas de categoría general será de 5,83 euros y de 2,92 euros respectivamente.</p>
+    <p class="parrafo_2">Procesos selectivos correspondientes al Subgrupo C1:</p>
+    <p class="parrafo_2">El importe de la tasa por derechos de examen será de 15,57 euros para el sistema general de acceso libre y de 7,79 euros para el sistema de promoción interna. El importe reducido para familias numerosas de categoría general será de 7,79 euros y de 3,90 euros respectivamente.</p>
+    <p class="parrafo_2">Procesos selectivos correspondientes al Subgrupo A2:</p>
+    <p class="parrafo_2">El importe de la tasa por derechos de examen será de 23,33 euros para el sistema general de acceso libre y de 11,67 euros para el sistema de promoción interna. El importe reducido para familias numerosas de categoría general será de 11,67 euros y de 5,84 euros respectivamente.</p>
+    <p class="parrafo_2">4.12 El pago electrónico de la tasa de derechos de examen se realizará en los términos previstos en la Orden HAC/729/2003, de 28 de marzo, por la que se establecen los supuestos y las condiciones generales para el pago por vía telemática de las tasas que constituyen recursos de la Administración General del Estado y sus Organismos Públicos. La constancia del pago correcto de las tasas estará avalada por el Número de Referencia Completo (NRC) que figurará en el justificante de registro.</p>
+    <p class="parrafo">4.13 Estarán exentas del pago de esta tasa:</p>
+    <p class="parrafo_2">a) Las personas con un grado de discapacidad igual o superior al 33 %, que deberán acompañar a la solicitud el certificado acreditativo de tal condición. No será necesario presentar este certificado cuando la condición de discapacidad haya sido reconocida en alguna de las Comunidades Autónomas que figuran en la dirección https://ips.redsara.es/IPSC/secure/tablaComunidades En este caso, salvo que conste oposición expresa de la persona interesada, el órgano gestor podrá verificar esta condición mediante el acceso a la Plataforma de Intermediación de Datos de las Administraciones Públicas ofrecido a través del servicio Inscripción en Pruebas Selectivas.</p>
+    <p class="parrafo">b) Las personas que figurasen como demandantes de empleo durante el plazo, al menos, de un mes anterior a la fecha de publicación de la conv</p>
+    <p class="parrafo_2">– Que, en el plazo de que se trate, no hubieran rechazado oferta de empleo adecuado ni se hubiesen negado a participar, salvo causa justific</p>
+    <p class="parrafo">– Que carezcan de rentas superiores, en cómputo mensual, al Salario Mínimo Interprofesional en vigor a la fecha de publicación de esta convo</p>
+    <p class="parrafo_2">Estos extremos deberán verificarse, en todo caso y salvo que conste oposición expresa de la persona interesada, por el órgano gestor mediant</p>
+    <p class="parrafo">En caso de oposición, la certificación relativa a la condición de demandante de empleo, con los requisitos señalados, deberá ser solicitada </p>
+    <p class="parrafo">En cuanto a la acreditación de las rentas, en caso de oposición, la persona interesada deberá presentar anexo a la solicitud certificado de la declaración presentada del Impuesto sobre la Renta de las Personas Físicas correspondiente al año 2025 o, en su caso, el certificado del nivel de renta del mismo ejercicio. La valoración de las rentas para comprobar si exceden del umbral establecido se realizará de acuerdo con los datos reflejados en la declaración o en los certificados indicados, con independencia de que se haya optado por la tributación conjunta o individual.</p>
+    <p class="parrafo">c) Las familias numerosas, en los términos del artículo 12.1.c) de la Ley 40/2003, de 18 de noviembre, de Protección a las Familias Numerosas. Tendrán derecho a una exención del 100 % de la tasa los miembros de familias de la categoría especial y a una bonificación del 50 % los que fueran de la categoría general. La condición de familia numerosa se acreditará mediante el correspondiente título actualizado.</p>
+    <p class="parrafo">La aportación del título de familia numerosa no será necesaria cuando el mismo haya sido obtenido en alguna de las Comunidades Autónomas que figuran en la dirección http://administracion.gob.es/PAG/PID. En este caso, y salvo que conste oposición expresa de la persona interesada, el órgano gestor podrá verificar esta condición mediante el acceso a la Plataforma de Intermediación de Datos de las Administraciones Públicas.</p>
+    <p class="parrafo">d) Las víctimas del terrorismo, entendiendo por tales, las personas que hayan sufrido daños físicos o psíquicos como consecuencia de la acti</p>
+    <p class="parrafo_2">En el caso de exención del pago de la tasa o de reducción de esta, deberá adjuntarse escaneada la documentación justificativa si no se ha otorgado la conformidad al órgano gestor para la verificación de datos en la plataforma de intermediación.</p>
+    <p class="parrafo">4.14 Durante el plazo de subsanación de solicitudes, cuando la causa de exclusión estuviera relacionada con la exención del pago de la tasa, será necesario adjuntar a través de IPS la documentación requerida que legitime la subsanación de la misma, independientemente de si se autorizó en la solicitud la consulta de datos.</p>
+    <p class="parrafo">4.15 El abono de los derechos de examen o, en su caso, la justificación de la concurrencia de alguna de las causas de exención total o parcial del mismo deberá hacerse dentro del plazo de presentación de solicitudes. La falta de justificación del abono de las tasas por derechos de examen o de encontrarse exento del pago determinará la exclusión de la persona aspirante.</p>
+    <p class="parrafo">4.16 En ningún caso el pago de la tasa de los derechos de examen o la justificación de la concurrencia de alguna de las causas de exención total o parcial del mismo supondrá la sustitución del trámite de presentación, en tiempo y forma, de la solicitud de participación en el proceso selectivo.</p>
+    <p class="parrafo">4.17 No procederá la devolución de la tasa por derechos de examen en los supuestos de exclusión de las pruebas selectivas por causa imputable a la persona interesada, ni en caso de inasistencia al ejercicio.</p>
+    <p class="centro_redonda">Protección de datos personales</p>
+    <p class="parrafo_2">4.18 El tratamiento de la información se ajustará a lo establecido en la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Pers</p>
+    <p class="parrafo">4.19 Los datos personales recogidos en la solicitud de admisión serán tratados con la finalidad de la gestión de las pruebas selectivas y las comunicaciones necesarias para ello y del análisis y estudio de los datos relativos a estos procesos selectivos.</p>
+    <p class="parrafo">4.20 El nombre, apellidos y número del documento de identidad se publicarán respetando la seudonimización exigida en la Ley Orgánica 3/2018,</p>
+    <p class="parrafo">4.21 El INAP, O. A. es responsable del tratamiento de esos datos, y publica su política de protección de datos en https://sede.inap.gob.es/p</p>
+    <p class="parrafo">4.22 Los derechos de protección de datos de las personas aspirantes se podrán ejercer dirigiéndose al responsable del tratamiento por vía el</p>
+    <p class="parrafo">4.23 En caso de incumplimiento del responsable del tratamiento, las personas interesadas podrán reclamar ante la Agencia Española de Protecc</p>
+    <p class="centro_cursiva">5. Admisión de aspirantes</p>
+    <p class="parrafo_2">5.1 Expirado el plazo de presentación de solicitudes, la persona titular de la Dirección del INAP, O. A., dictará resolución, en el plazo máximo de un mes, por la que declarará aprobada la lista provisional de personas admitidas y excluidas, sin perjuicio de que por razones acreditadas pueda excepcionalmente acordarse la ampliación de dicho plazo por un mes, en los términos establecidos en el artículo 23 de la Ley 39/2015, de 1 de octubre, s, en atención al elevado número de plazas ofertadas y al número previsto de solicitudes de participación en los procesos selectivos convocados por esta resolución. En dicha resolución, que se publicará en el «Boletín Oficial del Estado» y en los lugares previstos en la norma común1.1, se indicará la relación de personas aspirantes excluidas, los lugares en los que se encuentran expuestas al público las listas completas de personas aspirantes admitidas y excluidas, así como el lugar, fecha y hora de comienzo de los ejercicios.</p>
+    <p class="parrafo">5.2 Las personas aspirantes dispondrán de un plazo de diez días hábiles computados desde el día siguiente a la publicación de la resolución </p>
+    <p class="parrafo">5.3 Finalizado dicho plazo, se expondrá la relación definitiva de personas admitidas y excluidas en los mismos lugares en que lo fueron las </p>
+    <p class="centro_cursiva">6. Proceso selectivo</p>
+    <p class="parrafo_2">6.1 Los procesos selectivos se realizarán mediante el sistema de oposición para las personas aspirantes que se presenten por el turno de ingreso libre, y mediante el sistema de concurso-oposición para aquellas que lo hagan por el turno de acceso por promoción interna, con las valoraciones, ejercicios y calificaciones que se especifican en el anexo correspondiente de cada proceso selectivo de esta convocatoria.</p>
+    <p class="parrafo">6.2 Los procesos selectivos del subgrupo A2 incluirán la superación de un curso selectivo, cuyo contenido y desarrollo diferirá de lo valorado en las fases previas. Para la realización de este curso selectivo, las personas aspirantes que hayan superado la fase de oposición y, en su caso, la de concurso serán nombradas personal funcionario en prácticas por la autoridad convocante.</p>
+    <p class="parrafo">6.3 Descripción de la fase de oposición.</p>
+    <p class="parrafo">La descripción de la fase de oposición figura en el anexo correspondiente de cada proceso selectivo de esta convocatoria.</p>
+    <p class="parrafo">6.4 Descripción de la fase de concurso.</p>
+    <p class="parrafo">La descripción de la fase de concurso figura en el anexo correspondiente de cada proceso selectivo de esta convocatoria.</p>
+    <p class="parrafo">6.5 Curso selectivo y/o periodo de prácticas.</p>
+    <p class="parrafo">Para los procesos selectivos del subgrupo A2, el curso selectivo será organizado por el INAP, O. A. y tendrá como finalidad primordial la adquisición y refuerzo de competencias de carácter general para el ejercicio de sus funciones en la Administración, con un enfoque práctico.</p>
+    <p class="parrafo">La Subdirección de Aprendizaje constituye el órgano de dirección y organización del curso selectivo.</p>
+    <p class="parrafo">La persona titular de la Dirección del INAP, O.A. establecerá el calendario, programa y normas internas que regulen esta fase, la cual tendr</p>
+    <p class="parrafo">El carácter selectivo del curso exigirá la superación de las pruebas o prácticas que, en su caso, se establezcan. La calificación final será</p>
+    <p class="parrafo">Las personas aspirantes que no superen el curso selectivo perderán el derecho a su nombramiento como personal funcionario de carrera, median</p>
+    <p class="parrafo">La persona titular de la Dirección del INAP, O.A. elevará a la Secretaría de Estado de Función Pública los resultados del curso selectivo.</p>
+    <p class="parrafo">En caso de no poder realizar el curso selectivo por causa de fuerza mayor debidamente justificada y apreciada por la Administración, se podr</p>
+    <p class="parrafo">En el caso de presentarse al curso selectivo y no haber obtenido la calificación de apto, se le conservarán las calificaciones obtenidas en la fase de oposición. En caso de no presentarse, no se conservarán las calificaciones, con excepción de la admisión en caso de no poder realizar el curso selectivo por causa de fuerza mayor debidamente justificada y apreciada por la Administración.</p>
+    <p class="centro_cursiva">7. Duración del proceso selectivo</p>
+    <p class="parrafo_2">7.1 De acuerdo con lo establecido en el artículo 108.2 del Real Decreto-ley 6/2023, de 19 de diciembre, esta convocatoria deberá ejecutarse </p>
+    <p class="parrafo">No obstante, el desarrollo de estos procesos selectivos exige el cumplimiento de determinados plazos en concordancia con lo establecido en e</p>
+    <p class="parrafo">A la vista de las dificultades que entraña el cumplimiento de los referidos plazos durante el mes de agosto, y a fin de garantizar el correcto desarrollo de aquellos, se declara inhábil dicho mes, a efectos del cómputo de plazos en las pruebas selectivas de la presente convocatoria, así como en los recursos administrativos que puedan interponerse frente a los actos y resoluciones dictados durante el curso de estos procesos. Esta previsión no será de aplicación para los plazos establecidos en las fases de inscripción y subsanación de solicitudes a las pruebas selectivas.</p>
+    <p class="parrafo">7.2 Con el fin de respetar los principios de publicidad, transparencia, objetividad y seguridad jurídica que deben regir el acceso al empleo</p>
+    <p class="centro_cursiva">8. Desarrollo del proceso selectivo</p>
+    <p class="parrafo_2">8.1 El orden de actuación de las personas aspirantes se iniciará alfabéticamente por aquellas cuyo primer apellido comience por la letra B d</p>
+    <p class="parrafo">8.2 En el supuesto de que no exista ninguna persona aspirante cuyo primer apellido comience por la letra B, el orden de actuación se iniciar</p>
+    <p class="parrafo">8.3 Una vez comenzado el proceso selectivo, los anuncios de celebración de los restantes ejercicios se harán públicos con, al menos, doce horas de antelación a la señalada para su inicio, si se trata del mismo ejercicio, o con veinticuatro horas, si se trata de uno nuevo. Estos anuncios se difundirán en los lugares previstos en la norma común1.1, así como por cualquier otro medio que se juzgue conveniente para facilitar su máxima divulgación.</p>
+    <p class="parrafo">8.4 Entre la total conclusión de un ejercicio o prueba y el comienzo del siguiente, el plazo máximo a transcurrir será de cuarenta y cinco días naturales, conforme al artículo 16. j) del Real Decreto 364/1995, de 10 de marzo.</p>
+    <p class="parrafo">8.5 Con el fin de dotar de celeridad y agilidad al desarrollo de este proceso selectivo, se posibilita la realización de pruebas coincidente</p>
+    <p class="parrafo">8.6 Asimismo, el desarrollo de este proceso selectivo podrá ser coincidente en el tiempo con el desarrollo de otros procesos selectivos, en cualquiera de sus fases, incluida la celebración o lectura de ejercicios, realización de cursos selectivos, periodos de prácticas o cualquier otra fase previa al nombramiento como personal funcionario de carrera.</p>
+    <p class="parrafo">En relación con la celebración de los ejercicios de los procesos selectivos convocados por esta resolución se dispone lo siguiente:</p>
+    <p class="parrafo_2">– Todos los primeros ejercicios, o ejercicios únicos, de los procesos selectivos incluidos en la presente convocatoria se celebrarán el mismo día y a la misma hora.</p>
+    <p class="parrafo">– El primer y el segundo ejercicio de los procesos selectivos del Cuerpo de Gestión de la Administración Civil del Estado, así como el primer y el segundo ejercicio de los procesos del Cuerpo de Gestión de Sistemas e Informática de la Administración del Estado, se celebrarán en el mismo día.</p>
+    <p class="parrafo_2">8.7 Las personas aspirantes serán convocadas en llamamiento único, quedando decaídos en su derecho quienes no comparezcan a realizarlo, sin perjuicio de lo dispuesto en la norma común 14. En el caso de tener que realizarse algún ejercicio en llamamiento extraordinario, este se realizaría en la sede del INAP, O. A.</p>
+    <p class="parrafo">8.8 Las plantillas correctoras de aquellos procesos selectivos que incluyan la realización de pruebas con respuestas alternativas se harán p</p>
+    <p class="parrafo">8.9 La Comisión Permanente de Selección fijará la puntuación mínima necesaria para superar cada uno de los ejercicios, o las pruebas en que estos consistan. Podrán establecerse baremos de evaluación diferenciados entre el sistema de acceso general y el sistema de acceso reservado a personas con discapacidad, garantizándose el carácter individual de los mismos.</p>
+    <p class="parrafo">8.10 Para cualquier consulta o incidencia relacionada con el servicio de Inscripción en Pruebas Selectivas (IPS), las personas aspirantes po</p>
+    <p class="parrafo">8.11 A los efectos de comunicaciones y otras incidencias relativas al proceso selectivo ya en curso, las personas aspirantes deberán dirigirse a la sede electrónica del INAP, O. A.: https://sede.inap.gob.es/es/presentacion-de-solicitudes-en-el-inap.</p>
+    <p class="centro_cursiva">9. Acceso por promoción interna</p>
+    <p class="parrafo_2">9.1 A efectos de lo dispuesto en el artículo 79 del Real Decreto 364/1995, de 10 de marzo, se consideran independientes ambos procesos selectivos, por lo que las plazas convocadas por el sistema de promoción interna que, en su caso, queden vacantes, no podrán acumularse a las del sistema de acceso libre.</p>
+    <p class="parrafo">9.2 Las personas aspirantes que superen la fase de oposición deberán solicitar y presentar o registrar, en el plazo de veinte días hábiles, contados a partir del día siguiente al de publicación de las listas de aprobados de la fase de oposición, el certificado de requisitos y méritos que corresponda según los modelos de esta convocatoria.</p>
+    <p class="parrafo">9.3 Los certificados de requisitos y méritos deberán ser cumplimentados electrónicamente por los servicios centrales de personal o equivalen</p>
+    <p class="parrafo">La solicitud del certificado de requisitos y méritos, y su correcta generación y registro en el SIGP en los términos descritos en esta norma y en el plazo indicado, equivaldrán, a los efectos de esta convocatoria, a su presentación, eximiendo a la persona aspirante de su remisión al órgano de selección.</p>
+    <p class="parrafo">Excepcionalmente, en aquellos supuestos en los que la solicitud electrónica no resulte posible o si el organismo que debe expedir dicha certificación no se encuentra en el ámbito del SIGP, el certificado deberá ser cumplimentado por la máxima autoridad de gestión de recursos humanos y ser presentado, en el plazo de veinte días hábiles indicado, por la persona aspirante ante el órgano de selección. El órgano de selección verificará la información recibida y la cotejará con los datos obrantes en el Registro Central de Personal, considerándose éstos últimos como prevalentes en caso de discrepancia.</p>
+    <p class="parrafo">9.4 En el caso de que las personas participantes sean funcionarios/as en servicio activo en la Administración del Estado en el cuerpo o esca</p>
+    <p class="parrafo">9.5 La no presentación o registro, según el caso, del certificado de requisitos y méritos previsto en el anexo correspondiente en el plazo s</p>
+    <p class="parrafo">9.6 Los méritos a valorar deberán poseerse a la fecha de finalización del plazo de presentación de solicitudes.</p>
+    <p class="parrafo">9.7 El órgano de selección publicará en la sede electrónica del INAP, O. A. la relación que contenga la valoración provisional de méritos de</p>
+    <p class="parrafo">9.8 Las personas aspirantes dispondrán de un plazo de diez días hábiles, a contar a partir del siguiente al de la publicación de dicha relac</p>
+    <p class="parrafo">9.9 Las personas que participen por el turno de promoción interna que superen la fase de oposición, pero no aprueben por no reunir méritos suficientes en la fase de concurso, quedarán exentas de realizar en la siguiente convocatoria los ejercicios de la fase de oposición. Si optaran por presentarse a la fase de oposición, de la que están exentas, quedará sin efecto el resultado obtenido en la convocatoria inmediata anterior.</p>
+    <p class="parrafo">9.10 Las personas aspirantes que estén exentas de realizar la fase de oposición en la presente convocatoria deberán:</p>
+    <p class="parrafo_2">– Presentar la solicitud de participación en el proceso selectivo correspondiente, según el procedimiento previsto en la norma común 4.</p>
+    <p class="parrafo">– Presentar o registrar, según el caso, y una vez finalizada la fase de oposición, el certificado de requisitos y méritos previsto en el anexo correspondiente, de conformidad con lo establecido en el apartado siguiente, y en el plazo y en la forma establecidos en las normas comunes 9.2 y 9.3, respectivamente.</p>
+    <p class="parrafo_2">9.11 Asimismo, las personas aspirantes que estén exentas de realizar la fase de oposición en la presente convocatoria, así como las que hicieran uso del derecho a la exención de la realización de alguno de los ejercicios, deberán acreditar el cumplimiento de los requisitos referidos a la convocatoria que generó la exención, mediante el certificado de requisitos de aquella convocatoria, salvo que previamente se hubiese realizado dicha acreditación o se encuentren en el caso especificado en la norma común 9.4 anterior.</p>
+    <p class="centro_cursiva">10. Superación del proceso selectivo y nombramiento</p>
+    <p class="parrafo_2">10.1 Finalizada la fase de oposición y, en su caso, de concurso-oposición, el órgano de selección hará pública en la sede electrónica del INAP, O. A. la relación de personas aspirantes que la hayan superado, por riguroso orden de puntuación y con indicación expresa de la misma.</p>
+    <p class="parrafo">10.2 La relación de personas aspirantes que han superado la fase de oposición y, en su caso, la fase de concurso-oposición se elevará a la autoridad convocante, que la publicará en el «Boletín Oficial del Estado», disponiendo las personas aspirantes propuestas de un plazo de veinte días hábiles, desde el día siguiente al de la publicación en el «Boletín Oficial del Estado», para la presentación de la documentación acreditativa del cumplimiento de los requisitos exigidos en la convocatoria.</p>
+    <p class="parrafo">10.3 De acuerdo con lo establecido en el artículo 61.8 del Real Decreto Legislativo 5/2015, de 30 de octubre, el órgano de selección no podrá proponer el acceso a la condición de personal funcionario de un número superior de aprobados al de plazas convocadas.</p>
+    <p class="parrafo">10.4 Si el proceso selectivo no consta de más fases que las de oposición o concurso-oposición, se nombrará personal funcionario de carrera a</p>
+    <p class="parrafo">10.5 Si el proceso selectivo incluye una fase de curso selectivo y/o periodo de prácticas, a las personas aspirantes que hayan acreditado el</p>
+    <p class="parrafo">10.6 La adjudicación de los puestos entre las personas aspirantes que superen el proceso selectivo se efectuará según la petición de destino</p>
+    <p class="parrafo">10.7 De acuerdo con lo dispuesto en el artículo 14.3 de la Ley 39/2015, de 1 de octubre, y el Real Decreto 203/2021, de 30 de marzo, por el </p>
+    <p class="parrafo">10.8 La persona titular de la Secretaría de Estado de Función Pública nombrará personal funcionario de carrera y asignará destino inicial a </p>
+    <p class="parrafo">10.9 Los nombramientos y la asignación de destino inicial se publicarán en el «Boletín Oficial del Estado».</p>
+    <p class="centro_cursiva">11. Programas</p>
+    <p class="parrafo_2">11.1 El programa que ha de regir cada proceso selectivo es el que figura en el anexo correspondiente de esta convocatoria, siendo la legislación aplicable la que esté vigente a la fecha de celebración de cada ejercicio del proceso selectivo.</p>
+    <p class="centro_cursiva">12. Órgano de selección</p>
+    <p class="parrafo_2">12.1 El órgano de selección de estos procesos selectivos será la Comisión Permanente de Selección.</p>
+    <p class="parrafo">12.2 La Subdirección de Selección del INAP, O. A. constituye el órgano de apoyo a la Comisión Permanente de Selección en la organización y ejecución de los procesos selectivos.</p>
+    <p class="parrafo">La Subdirección de Aprendizaje del INAP, O. A. constituye el órgano de dirección y organización de los cursos selectivos.</p>
+    <p class="parrafo">12.3 Se publicará en la página web del INAP, O.A. un breve currículum profesional de las personas que forman parte de este órgano de selección.</p>
+    <p class="parrafo">12.4 El órgano de selección actuará conforme a los principios de agilidad y eficiencia a la hora de ordenar el desarrollo de los procesos selectivos, sin perjuicio del cumplimiento de los principios de actuación de acuerdo con lo establecido en el Real Decreto Legislativo 5/2015, de 30 de octubre.</p>
+    <p class="parrafo">12.5 El procedimiento de actuación del órgano de selección se ajustará en todo momento a lo dispuesto en el artículo 112 del Real Decreto-ley 6/2023, de 19 de diciembre, en la Ley 39/2015, de 1 de octubre, en la Ley 40/2015, de 1 de octubre, en la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, en la normativa que regula la composición y funcionamiento de la Comisión Permanente de Selección y en las demás disposiciones vigentes. Sus competencias serán las necesarias para su adecuado funcionamiento, incluyendo la calificación de los ejercicios. En particular, los miembros del órgano de selección deberán abstenerse y podrán ser recusados de conformidad con lo establecido en los artículos 23 y 24 de la Ley 40/2015, de 1 de octubre.</p>
+    <p class="parrafo">12.6 El órgano de selección, de acuerdo con el artículo 14 de la Constitución Española, velará por el estricto cumplimiento del principio de igualdad de oportunidades entre ambos sexos.</p>
+    <p class="parrafo">12.7 El órgano de selección adoptará las medidas necesarias para garantizar que los ejercicios de la fase de oposición que sean escritos y no deban ser leídos ante el mismo, sean corregidos sin que se conozca la identidad de las personas aspirantes. Asimismo, podrá excluir a aquellas personas aspirantes en cuyas hojas de examen figuren nombres, rasgos, marcas o signos que permitan conocer su identidad.</p>
+    <p class="parrafo">12.8 Sin perjuicio de que a la finalización del proceso selectivo se requiera a quienes hayan superado el mismo la acreditación documental del cumplimiento de los requisitos de participación, si en cualquier momento del proceso selectivo el órgano de selección tuviera conocimiento de que alguna de las personas aspirantes no cumple cualquiera de dichos requisitos o resultara que su solicitud adolece de errores o falsedades que imposibilitaran su acceso al Cuerpo correspondiente en los términos establecidos en la presente convocatoria, previa audiencia de la persona interesada, deberá proponer su exclusión a la persona titular de la Dirección del INAP, O. A. para que esta resuelva al respecto.</p>
+    <p class="parrafo">En el caso de acceso por promoción interna, el órgano de selección, además, propondrá a aquella la exclusión de las personas candidatas que, a la vista de la certificación aportada o verificada para la valoración de sus méritos, no reúnan los requisitos para participar por este turno, de acuerdo con el punto Decimotercero de la Orden TDF/469/2024, de 9 de mayo, sobre fijación de límites para la administración de determinados créditos para gastos y de delegación de competencias.</p>
+    <p class="parrafo">12.9 Corresponderá al órgano de selección la consideración, verificación y apreciación de las incidencias que pudieran surgir en el desarrollo de los ejercicios, y adoptará al respecto las decisiones que estime pertinentes.</p>
+    <p class="parrafo">12.10 El órgano de selección actuará de acuerdo con el principio de transparencia. En las actas de sus reuniones y de los ejercicios celebrados deberá dejar constancia de todo acuerdo que afecte a la determinación de las calificaciones otorgadas a cada ejercicio en desarrollo de los criterios de valoración previstos en esta convocatoria.</p>
+    <p class="parrafo">12.11 Se difundirán, con anterioridad a la realización de cada prueba, los criterios generales y aspectos a considerar en la valoración que no estén expresamente establecidos en las bases de la convocatoria y, en el caso de ejercicios con respuestas alternativas, la penalización que suponga cada respuesta errónea.</p>
+    <p class="parrafo">12.12 Igualmente, en las actas del órgano de selección deberá quedar constancia del cálculo y del desglose de las puntuaciones otorgadas a las personas aspirantes por cada uno de los criterios de valoración establecidos para los ejercicios de la convocatoria.</p>
+    <p class="parrafo">12.13 Se habilita al órgano de selección para la adopción de cuantas medidas, instrucciones o resoluciones sean precisas para el normal desarrollo de las pruebas o de alguna de sus fases. Del mismo modo, se le habilita para el desarrollo descentralizado de las pruebas selectivas o de alguna de las fases del proceso selectivo, incluyendo el uso de medios electrónicos o telemáticos, entre ellos los audiovisuales. También podrá disponer la incorporación a sus trabajos de asesores/as especialistas para todos o alguno de los ejercicios, en los casos en que sea necesario.</p>
+    <p class="parrafo">12.14 Cualquier incumplimiento de las medidas, instrucciones o resoluciones adoptadas por el órgano de selección para garantizar, durante la realización de los ejercicios, la igualdad de condiciones entre todas las personas aspirantes podrá suponer la anulación del ejercicio o ejercicios realizados y la consecuente exclusión del proceso.Asimismo, se habilita al órgano de selección para establecer la forma y procedimientos a seguir en el uso de medios electrónicos o telemáticos, incluidos los audiovisuales, para el desarrollo de las pruebas o de alguna de sus fases, así como para la digitalización, cifrado, almacenamiento y custodia, por medios electrónicos, de los exámenes realizados por escrito que así lo requieran, garantizando en todo momento el secreto de aquellos hasta su apertura y lectura pública por las personas aspirantes.</p>
+    <p class="parrafo">12.15 La persona titular de la Dirección del INAP, O.A. podrá nombrar y cesar personal colaborador de la Comisión Permanente de Selección para estos procesos selectivos. Este personal colaborador estará adscrito a la Comisión Permanente de Selección, asistirá a las reuniones de esta a las que se les convoque, y ejercerá sus funciones de conformidad con las instrucciones que se le cursen.</p>
+    <p class="parrafo">12.16 A efectos de comunicaciones y demás incidencias relativas al proceso selectivo ya en curso, el órgano de selección tendrá su sede en Madrid (Instituto Nacional de Administración Pública, O.A., DIR3: EA0040125) y las personas aspirantes deberán dirigirse a la sede electrónica del INAP dando de alta un registro dirigido a la Comisión Permanente de Selección.</p>
+    <p class="centro_cursiva">13. Acceso de personas con discapacidad</p>
+    <p class="parrafo_2">13.1 El órgano de selección adoptará las medidas oportunas que permitan participar a las personas aspirantes con discapacidad en las pruebas del proceso selectivo en igualdad de condiciones que el resto de participantes, siempre que así lo hubieran indicado expresamente en la solicitud, de acuerdo con lo previsto en el Real Decreto 2271/2004, de 3 de diciembre.</p>
+    <p class="parrafo">13.2 Las personas con un grado de discapacidad igual o superior al 33 % podrán participar bien por el sistema de acceso general o bien por el cupo de reserva de personas con discapacidad, debiendo indicarlo en el formulario de solicitud de participación en el proceso selectivo.</p>
+    <p class="parrafo">13.3 Con independencia del sistema por el que opten, las personas aspirantes que presenten un grado de discapacidad igual o superior al 33 %, podrán requerir en el formulario de solicitud las adaptaciones y los ajustes razonables de tiempos y medios oportunos en las pruebas del proceso selectivo.</p>
+    <p class="parrafo">13.4 Las personas interesadas deberán indicar expresamente en el formulario de participación las adaptaciones de tiempo y/o medios que soliciten para cada uno de los ejercicios del proceso selectivo. Para que el órgano de selección pueda valorar la procedencia o no de la adaptación solicitada, las personas interesadas deberán adjuntar necesariamente, en el plazo de presentación de solicitudes, copia del dictamen técnico facultativo emitido por el órgano técnico de calificación del grado de discapacidad en el que quede acreditado de forma fehaciente la o las deficiencias permanentes que hayan dado origen al grado de discapacidad reconocido, sin que sea válido, a estos efectos, ningún otro documento.</p>
+    <p class="parrafo">El órgano de selección aplicará las adaptaciones de tiempos que correspondan previstas en la Orden PJC/804/2025, de 23 de julio, por la que se establecen criterios generales para la adaptación de medios y tiempos y la realización de otros ajustes razonables en los procesos selectivos para el acceso al empleo público de personas con discapacidad, e informará a las personas aspirantes afectadas sobre la concesión de tiempos y medios otorgada en su caso.</p>
+    <p class="parrafo">13.5 A las personas que participen por el turno de reserva de discapacidad en los ejercicios que superen con una nota directa igual o superior al 50 % de la puntuación directa máxima obtenible, se les conservará la calificación en la convocatoria inmediata siguiente, siempre y cuando los ejercicios sean análogos en el contenido del temario, en la naturaleza de los mismos y en la forma de calificación. El mero hecho de que se produzca una actualización normativa no implica, por sí mismo, una modificación del contenido del temario.</p>
+    <p class="parrafo">Se entiende por nota directa la puntuación directa obtenida con carácter previo, en su caso, a la aplicación por parte del órgano de selección de fórmulas matemáticas que transformen la puntuación obtenida al objeto de determinar la superación del ejercicio y por calificación, la nota, una vez transformada conforme a dichas fórmulas.</p>
+    <p class="parrafo">En el supuesto de que alguna de las personas aspirantes que se haya presentado por el cupo de reserva de personas con discapacidad superase los ejercicios correspondientes, pero no obtuviese plaza y su puntuación fuese superior a la obtenida por otras personas aspirantes del sistema de acceso general, este será incluido por su orden de puntuación en el sistema de acceso general.</p>
+    <p class="parrafo">Para hacer uso de los derechos especificados en este punto, se deberá presentar solicitud de participación a las pruebas selectivas. No obstante, si optan por realizar el ejercicio del que hubieran quedado exentas, quedará sin efecto el resultado obtenido en la convocatoria inmediata anterior.</p>
+    <p class="parrafo">En el caso de las personas aspirantes que accedan por el turno de promoción interna deberán además acreditar, conforme a la norma común 9, el cumplimiento de los requisitos de acceso referidos a la convocatoria que generó la exención.</p>
+    <p class="parrafo">No se podrá hacer uso de los derechos especificados en los puntos anteriores en el caso de que la persona candidata no cumpla los requisitos de participación exigidos conforme a las normas comunes 3 y 9, desista del proceso selectivo, renuncie a la plaza que le correspondería por haber superado el proceso selectivo, no presente la documentación correspondiente en el plazo establecido, o, en su caso, no se presente al curso selectivo, con excepción de la admisión en caso de no poder realizar el curso selectivo por causa de fuerza mayor debidamente justificada y apreciada por la Administración.</p>
+    <p class="parrafo">13.6 De acuerdo con lo previsto en el Real Decreto 2271/2004, de 3 de diciembre, las plazas reservadas para las personas con discapacidad que queden desiertas en el caso de acceso libre no se podrán acumular al turno general.</p>
+    <p class="parrafo">En el caso de la promoción interna, las plazas no cubiertas en el cupo de reserva para personas con discapacidad se acumularán a las del turno general. Si alguna de las personas aspirantes presentadas por el cupo de reserva para personas con discapacidad intelectual superase los ejercicios y no obtuviese plaza en el citado cupo, será incluida, por su orden de puntuación, en el cupo general de reserva para personas con discapacidad, siempre que hayan quedado vacantes en este cupo general o, en su caso, en igualdad de condiciones, en las de acceso general. Las plazas no cubiertas del cupo de reserva para personas con discapacidad intelectual se acumularán al cupo general para personas con discapacidad.</p>
+    <p class="centro_cursiva">14. Embarazo de riesgo o parto</p>
+    <p class="parrafo_2">14.1 Si a causa de una situación debidamente acreditada de embarazo de riesgo o parto, alguna de las personas aspirantes no pudiera completar el proceso selectivo o realizar algún ejercicio del mismo, su situación quedará condicionada a la finalización del proceso y a la superación de las fases que hayan quedado aplazadas. La realización de estas pruebas no podrá conllevar una demora que menoscabe el derecho del resto de las personas aspirantes a una resolución del proceso ajustada a tiempos razonables, lo que deberá ser valorado por el órgano de selección. En todo caso, la realización de las citadas pruebas tendrá lugar antes de la publicación de la lista de personas aspirantes que han superado el proceso selectivo.</p>
+    <p class="centro_cursiva">15. Selección de personal funcionario interino</p>
+    <p class="parrafo_2">15.1 Con objeto de reducir los plazos de incorporación del personal funcionario interino y hacer efectiva la aplicación de los principios de mérito y capacidad en la selección de este personal, una vez finalizado el proceso selectivo, la Comisión Permanente de Selección podrá elaborar listas de candidatos, de conformidad con lo establecido en la Resolución de 7 de mayo de 2014, de la Secretaría de Estado de Administraciones Públicas, por la que se establece el procedimiento de aprobación y gestión de listas de candidatos a personal funcionario interino de los Cuerpos de la Administración General del Estado, cuya selección se encomienda a la Comisión Permanente de Selección (BOE de 23 de mayo).</p>
+    <p class="parrafo">En estas listas se integrarán aquellas personas candidatas procedentes de los procesos de ingreso libre que hayan obtenido la calificación que la Comisión Permanente de Selección considere suficiente.</p>
+    <p class="parrafo">Para poder formar parte de la lista, las personas candidatas deberán poseer todos los requisitos que se exijan en las correspondientes convocatorias.</p>
+    <p class="parrafo">15.2 La Comisión Permanente de Selección, en función de lo dispuesto en la norma común 15.1, elaborará listas de candidatos en los cuerpos convocados por la presente resolución, en función de la provincia del domicilio que los candidatos indiquen en la solicitud de participación en los procesos selectivos. No obstante, posteriormente, los candidatos que lo deseen podrán optar por un ámbito provincial distinto, atendiendo a las instrucciones establecidas al efecto.</p>
+    <p class="parrafo">15.3 La lista tendrá validez hasta la publicación de una nueva lista de personas candidatas resultantes del desarrollo de un nuevo proceso selectivo ordinario.</p>
+    <p class="parrafo">15.4 Una vez aprobadas, las listas de personas candidatas serán gestionadas por las Delegaciones y Subdelegaciones del Gobierno, en los términos establecidos por la Resolución de 7 de mayo de 2014, de la Secretaría de Estado de Administraciones Públicas.</p>
+    <p class="centro_cursiva">16. Conservación de calificaciones y exención de ejercicios</p>
+    <p class="parrafo_2">La conservación de las calificaciones en los diversos procesos selectivos vinculados a esta convocatoria vendrá determinada por lo siguiente:</p>
+    <p class="parrafo_2">16.1 Procesos selectivos pertenecientes a los Subgrupos C1 y C2.</p>
+    <p class="parrafo">A las personas que, habiendo superado el ejercicio único con una nota directa igual o superior al 50 % de la puntuación directa máxima obtenible, pero no hubieran superado el proceso selectivo en aplicación de los criterios previstos en las normas específicas de los anexos correspondientes al proceso selectivo, se les conservará la calificación en la convocatoria inmediata siguiente, siempre y cuando los ejercicios sean análogos en el contenido del temario, en la naturaleza de los mismos y en la forma de calificación. El mero hecho de que se produzca una actualización normativa no implica, por sí mismo, una modificación del contenido del temario.</p>
+    <p class="parrafo">Se entiende por nota directa la puntuación directa obtenida con carácter previo, en su caso, a la aplicación por parte del órgano de selección de fórmulas matemáticas que transformen la puntuación obtenida al objeto de determinar la superación del ejercicio y por calificación, la nota, una vez transformada conforme a dichas fórmulas.</p>
+    <p class="parrafo">16.2 Procesos selectivos pertenecientes al Subgrupo A2.</p>
+    <p class="parrafo">A las personas que, habiendo superado el primer ejercicio con una nota directa igual o superior al 50 % de la puntuación directa máxima obtenible, se les conservará la calificación en la convocatoria inmediata siguiente, siempre y cuando los ejercicios sean análogos en el contenido del temario, en la naturaleza de los mismos y en la forma de calificación. El mero hecho de que se produzca una actualización normativa no implica, por sí mismo, una modificación del contenido del temario.</p>
+    <p class="parrafo">Se entiende por nota directa la puntuación directa obtenida con carácter previo, en su caso, a la aplicación por parte del órgano de selección de fórmulas matemáticas que transformen la puntuación obtenida al objeto de determinar la superación del ejercicio y por calificación, la nota, una vez transformada conforme a dichas fórmulas.</p>
+    <p class="parrafo">A las personas que, habiendo superado el segundo ejercicio con una nota directa igual o superior al 50 % de la puntuación directa máxima obtenible, pero no hubieran superado el proceso selectivo en aplicación de los criterios previstos en la norma específica sobre la calificación final de la fase de oposición, o del concurso-oposición, del anexo correspondiente al proceso selectivo, se les conservará la calificación total en la convocatoria inmediata siguiente, siempre y cuando esta sea análoga en el contenido del temario y la forma de calificación. El mero hecho de que se produzca una actualización normativa no implica, por sí mismo, una modificación del contenido del temario.</p>
+    <p class="parrafo">16.3 Para hacer uso de los derechos especificados en los puntos anteriores, se deberá presentar solicitud de participación a las pruebas selectivas. No obstante, si optan por realizar el ejercicio del que hubieran quedado exentos, quedará sin efecto el resultado obtenido en la convocatoria inmediata anterior.</p>
+    <p class="parrafo">En el caso de las personas aspirantes que accedan por el turno de promoción interna deberán además acreditar, conforme a la norma común 9, el cumplimiento de los requisitos de acceso referidos a la convocatoria que generó la exención.</p>
+    <p class="parrafo">No se podrá hacer uso de los derechos especificados en los puntos anteriores en el caso de que la persona candidata no cumpla los requisitos de participación exigidos conforme a las normas comunes 3 y 9, desista del proceso selectivo, renuncie a la plaza que le correspondería por haber superado el proceso selectivo, no presente la documentación correspondiente en el plazo establecido, o, en su caso, no se presente al curso selectivo, con excepción de la admisión en caso de no poder realizar el curso selectivo por causa de fuerza mayor debidamente justificada y apreciada por la Administración.</p>
+    <p class="centro_cursiva">17. Distribución territorial de plazas para el Cuerpo de Ges</p>
+    <p class="parrafo_2">A los efectos previstos en el artículo 3.6 del Real Decreto 387/2026, de 6 de mayo, por el que se aprueba la oferta de empleo público correspondiente al ejercicio 2026, la previsión orientativa de la distribución territorial de las plazas de turno libre será la contenida en el cuadro siguiente. La oferta final de destinos podrá variar respecto a esta previsión orientativa, para responder a las necesidades de personal en el momento de ejecución de la convocatoria.</p>
+    <p class="centro_cursiva">18. Pie de recurso</p>
+    <p class="parrafo_2">Contra la presente resolución, que pone fin a la vía administrativa, podrá interponerse, con carácter potestativo, recurso de reposición ante la persona titular de la Secretaría de Estado de Función Pública en el plazo de un mes desde su publicación en el «Boletín Oficial del Estado», o bien recurso contencioso-administrativo, en el plazo de dos meses desde su publicación en el «Boletín Oficial del Estado», ante los juzgados centrales de lo contencioso-administrativo, de conformidad con lo dispuesto en la Ley 39/2015, de 1 de octubre, y la Ley 29/1998, de 13 de julio, reguladora de la Jurisdicción Contencioso-administrativa. En el caso de interponer un recurso de reposición, no se podrá interponer un recurso contencioso-administrativo hasta que aquel sea resuelto expresamente o se haya producido su desestimación presunta.</p>
+    <p class="parrafo_2">Madrid, 24 de noviembre de 2026.–La Secretaria de Estado de Función Pública, Consuelo Sánchez Naranjo.</p>
+    <p class="anexo_num">ANEXO I</p>
+    <p class="anexo_tit">Normas específicas de la convocatoria de las pruebas selectivas para el ingreso libre en el Cuerpo General Auxiliar de la Administración del Estado</p>
+    <p class="parrafo_2">1. El número de plazas convocadas en el Cuerpo General Auxiliar de la Administración del Estado por el sistema de ingreso libre, código 1146, será de 1.450 plazas, de las que 141 se reservarán para ser cubiertas por personas con discapacidad con un grado igual o superior al 33 %.</p>
+    <p class="parrafo">2. Proceso de selección. El proceso de selección estará formado por un ejercicio único, que constará de las dos partes que a continuación se indican, ambas obligatorias y eliminatorias, y que se realizarán conjuntamente.</p>
+    <p class="parrafo_2">2.1 Primera parte: consistirá en contestar por escrito un cuestionario de un máximo de 60 preguntas.</p>
+    <p class="parrafo">De estas, 30 versarán sobre las materias previstas en el bloque I del programa recogido en el punto 5 del presente anexo, y 30 serán de carácter psicotécnico, dirigidas a evaluar aptitudes administrativas, numéricas o verbales propias de las tareas desempeñadas por el Cuerpo General Auxiliar de la Administración del Estado; podrán preverse 5 preguntas adicionales de reserva que serán valoradas, por su orden, en el caso de que se anule alguna de las 60 anteriores.</p>
+    <p class="parrafo">2.2 Segunda parte: consistirá en contestar por escrito un cuestionario de un máximo de 50 preguntas sobre las materias previstas en el bloque II del programa recogido en el punto 5 del presente anexo; podrán preverse 5 preguntas adicionales de reserva que serán valoradas, por su orden, en el caso de que se anule alguna de las 50 anteriores.</p>
+    <p class="parrafo">Las preguntas sobre el bloque II relacionadas con Windows y Office estarán referidas, en concreto, a las siguientes versiones: Windows 11 y Microsoft 365 versión de escritorio.</p>
+    <p class="parrafo">El tiempo máximo para la realización de este ejercicio será de ciento diez minutos.</p>
+    <p class="parrafo">El cuestionario de ambas partes estará compuesto por preguntas con respuestas alternativas, de las cuales solo una de ellas será correcta. Para su realización, las personas aspirantes deberán señalar en la hoja de examen las opciones de respuesta que estimen válidas de acuerdo con las instrucciones que se faciliten. Todas las preguntas tendrán el mismo valor y cada contestación errónea se penalizará descontando un tercio del valor de una respuesta correcta. Las respuestas en blanco no penalizan.</p>
+    <p class="parrafo">No se corregirán aquellas respuestas cuyas marcas no hayan sido cumplimentadas según las instrucciones que figurarán al dorso de la hoja de </p>
+    <p class="parrafo">2.3 Calificación del ejercicio único.</p>
+    <p class="parrafo_2">2.3.1 El ejercicio único se calificará de 0 a 100 puntos de acuerdo con lo siguiente:</p>
+    <p class="parrafo_2">a) Primera parte: se calificará de 0 a 50 puntos, y será necesario obtener una calificación mínima de 25 puntos para superarla. La Comisión </p>
+    <p class="parrafo">b) Segunda parte: se calificará de 0 a 50 puntos, y será necesario obtener una calificación mínima de 25 puntos para superarla. La Comisión Permanente de Selección fijará la puntuación directa mínima necesaria que se debe alcanzar en esta segunda parte para superar el ejercicio.</p>
+    <p class="parrafo_2">2.3.2 En cada una de las partes del ejercicio, la calificación resultará de la transformación de las puntuaciones directas que se deriven de los baremos establecidos por la Comisión Permanente de Selección, teniendo en cuenta lo siguiente:</p>
+    <p class="parrafo">Las puntuaciones directas mínimas que la Comisión Permanente de Selección fije para superar cada parte del ejercicio equivaldrán a las calificaciones mínimas necesarias para superarlas. Las puntuaciones directas mínimas no podrán ser inferiores al 30 % de la puntuación directa máxima obtenible.</p>
+    <p class="parrafo">Las puntuaciones directas máximas obtenibles equivaldrán a las calificaciones máximas del ejercicio.</p>
+    <p class="parrafo">Con el fin de respetar los principios de publicidad, transparencia, objetividad y seguridad jurídica que deben regir el acceso al empleo púb</p>
+    <p class="parrafo">2.3.3 La calificación final de las personas aspirantes vendrá determinada por la calificación obtenida en el ejercicio único.</p>
+    <p class="parrafo">En el supuesto de que dos o más personas aspirantes obtuvieran la misma calificación total, el orden se establecerá atendiendo a los siguientes criterios referidos al ejercicio único:</p>
+    <p class="parrafo_2">Primero: la mayor calificación obtenida en la segunda parte; segundo: el mayor número de respuestas correctas obtenidas en la segunda parte;</p>
+    <p class="parrafo_2">Por último, se aplicará el orden de actuación de las personas aspirantes indicado en las normas comunes 8.1 y 8.2.</p>
+    <p class="parrafo_2">3. Programa.</p>
+    <p class="centro_cursiva">I. Organización pública</p>
+    <p class="parrafo_2">1. La Constitución Española de 1978. Características. Los pr</p>
+    <p class="parrafo">2. El Tribunal Constitucional. La reforma de la Constitución</p>
+    <p class="parrafo">3. Las Cortes Generales: composición, atribuciones y funcion</p>
+    <p class="parrafo">4. El Poder Judicial. El Consejo General del Poder Judicial.</p>
+    <p class="parrafo">5. El Gobierno y la Administración. El Presidente del Gobier</p>
+    <p class="parrafo">6. El Gobierno Abierto: concepto y principios informadores. </p>
+    <p class="parrafo">7. La Ley 19/2013, de 9 de diciembre, de transparencia, acce</p>
+    <p class="parrafo">8. La Administración General del Estado. Órganos centrales. </p>
+    <p class="parrafo">9. La organización territorial del Estado. Las Comunidades A</p>
+    <p class="parrafo">10. La organización de la Unión Europea. El Consejo Europeo,</p>
+    <p class="parrafo">11. Las Leyes del Procedimiento Administrativo Común de las </p>
+    <p class="parrafo">12. La protección de datos personales y su régimen jurídico:</p>
+    <p class="parrafo">13. El personal funcionario al servicio de las Administracio</p>
+    <p class="parrafo">14. Derechos y deberes de los funcionarios. La carrera admin</p>
+    <p class="parrafo">15. El presupuesto del Estado en España. Contenido, elaborac</p>
+    <p class="parrafo">16. Políticas de igualdad y contra la violencia de género. P</p>
+    <p class="centro_cursiva">II. Actividad administrativa y ofimática</p>
+    <p class="parrafo_2">1. Atención al público: acogida e información al ciudadano. </p>
+    <p class="parrafo">2. Los servicios de información administrativa. Información </p>
+    <p class="parrafo">3. Concepto de documento, registro y archivo. Funciones del </p>
+    <p class="parrafo">4. Administración electrónica y servicios al ciudadano. La i</p>
+    <p class="parrafo">5. Informática básica: conceptos fundamentales sobre el hard</p>
+    <p class="parrafo">6. Introducción al sistema operativo: el entorno Windows. Fu</p>
+    <p class="parrafo">7. El explorador de Windows. Gestión de carpetas y archivos.</p>
+    <p class="parrafo">8. Procesadores de texto: Word 365. Principales funciones y </p>
+    <p class="parrafo">9. Hojas de cálculo: Excel 365. Principales funciones y util</p>
+    <p class="parrafo">10. Bases de datos: Access 365. Principales funciones y util</p>
+    <p class="parrafo">11. Correo electrónico: Outlook 365. Conceptos elementales y</p>
+    <p class="parrafo">12. Internet. Funcionalidades básicas de los navegadores web</p>
+    <p class="anexo_num">ANEXO II</p>
+    <p class="anexo_tit">Normas específicas de la convocatoria de las pruebas selectivas para el acceso, por promoción interna para personal funcionario y personal laboral fijo, al Cuerpo General Auxiliar de la Administración del Estado</p>
+    <p class="anexo_num">ANEXO III</p>
+    <p class="anexo_tit">Normas específicas de la convocatoria de las pruebas selectivas para el ingreso libre en el Cuerpo General Administrativo de la Administración del Estado</p>
+    <p class="parrafo_2">1. El número de plazas convocadas en el Cuerpo General Administrativo de la Administración del Estado por el sistema de ingreso libre, código 1135, será de 2.300 plazas, de las que 223 se reservarán para ser cubiertas por personas con discapacidad con un grado igual o superior al 33 %.</p>
+    <p class="parrafo">2. Proceso de selección. El proceso de selección estará formado por un ejercicio único que constará de las dos partes que a continuación se indican, ambas obligatorias y eliminatorias y que se realizarán conjuntamente.</p>
+    <p class="parrafo_2">2.1 Primera parte: consistirá en contestar por escrito un cuestionario de un máximo de 70 preguntas.</p>
+    <p class="parrafo">De estas, 40 versarán sobre las materias previstas en los bloques I, II, III, IV y V del programa recogido en el punto 6 del presente anexo, y 30 serán del bloque VI; podrán preverse 5 preguntas adicionales de reserva que serán valoradas, por su orden, en el caso de que se anule alguna de las 70 anteriores.</p>
+    <p class="parrafo">Las preguntas sobre temas de ofimática del bloque VI relacionados con Windows y Office estarán referidas, en concreto, a las siguientes versiones: Windows 11 y Microsoft 365 versión de escritorio.</p>
+    <p class="parrafo">2.2 Segunda parte: consistirá en contestar por escrito un supuesto de carácter práctico a elegir entre dos propuestos, relacionados con materias de los bloques II, III, IV y V del programa. Cada supuesto práctico se desglosará en 20 preguntas, y podrán preverse 5 preguntas adicionales de reserva que serán valoradas, por su orden, en el caso de que se anule alguna de las 20 anteriores.</p>
+    <p class="parrafo">El tiempo máximo de realización de este ejercicio será de cien minutos.</p>
+    <p class="parrafo">El cuestionario de ambas partes estará compuesto por preguntas con respuestas alternativas, de las cuales solo una de ellas es correcta. Para su realización, las personas aspirantes deberán señalar en la hoja de examen las opciones de respuesta que estimen válidas de acuerdo con las instrucciones que se faciliten. Todas las preguntas tendrán el mismo valor y cada contestación errónea se penalizará descontando un tercio del valor de una respuesta correcta. Las respuestas en blanco no penalizan.</p>
+    <p class="parrafo">No será corregida la segunda parte del ejercicio en el caso de que no tenga señalado el supuesto elegido, que se señalen ambos supuestos o que la marca no sea válida.</p>
+    <p class="parrafo">No se corregirán aquellas respuestas cuyas marcas no hayan sido cumplimentadas según las instrucciones que figurarán al dorso de la hoja de </p>
+    <p class="parrafo">2.3 Calificación del ejercicio único.</p>
+    <p class="parrafo_2">2.3.1 El ejercicio único se calificará de 0 a 100 puntos de acuerdo con lo siguiente:</p>
+    <p class="parrafo_2">a) Primera parte: se calificará de 0 a 50 puntos, y será necesario obtener una calificación mínima de 25 puntos para superarla. La Comisión </p>
+    <p class="parrafo">b) Segunda parte: se calificará de 0 a 50 puntos, y será necesario obtener una calificación mínima de 25 puntos para superarla. La Comisión Permanente de Selección fijará la puntuación directa mínima necesaria que se debe alcanzar en esta segunda parte para superar el ejercicio.</p>
+    <p class="parrafo_2">2.3.2 En cada una de las partes del ejercicio, la calificación resultará de la transformación de las puntuaciones directas que se deriven de los baremos establecidos por la Comisión Permanente de Selección, teniendo en cuenta lo siguiente:</p>
+    <p class="parrafo_2">Las puntuaciones directas mínimas que la Comisión Permanente de Selección fije para superar cada parte del ejercicio equivaldrán a las calificaciones mínimas necesarias para superarlas. Las puntuaciones directas mínimas no podrán ser inferiores al 30 % de la puntuación directa máxima obtenible.</p>
+    <p class="parrafo">Las puntuaciones directas máximas obtenibles equivaldrán a las calificaciones máximas del ejercicio.</p>
+    <p class="parrafo_2">Con el fin de respetar los principios de publicidad, transparencia, objetividad y seguridad jurídica que deben regir el acceso al empleo púb</p>
+    <p class="parrafo_2">2.3.3 La calificación final de las personas aspirantes vendrá determinada por la calificación obtenida en el ejercicio único.</p>
+    <p class="parrafo_2">En el supuesto de que dos o más personas aspirantes obtuvieran la misma calificación total, el orden se establecerá atendiendo a los siguientes criterios referidos al ejercicio único:</p>
+    <p class="parrafo_2">Primero: la mayor calificación obtenida en la primera parte; segundo: el mayor número de respuestas correctas obtenidas en la primera parte;</p>
+    <p class="parrafo">Por último, se aplicará el orden de actuación de las personas aspirantes indicado en los puntos 8.1 y 8.2 de las normas comunes.</p>
+    <p class="parrafo_2">3. Programa.</p>
+    <p class="centro_cursiva">I. Organización del Estado y de la Administración pública</p>
+    <p class="parrafo_2">1. La Constitución Española de 1978: estructura y contenido.</p>
+    <p class="parrafo">2. La Jefatura del Estado. La Corona: funciones constitucion</p>
+    <p class="parrafo">3. Las Cortes Generales: composición, atribuciones y funcion</p>
+    <p class="parrafo">4. El Poder Judicial. El Consejo General del Poder Judicial.</p>
+    <p class="parrafo">5. El Gobierno y la Administración. El Presidente del Gobier</p>
+    <p class="parrafo">6. El Gobierno Abierto: concepto y principios informadores. </p>
+    <p class="parrafo">7. La Ley 19/2013, de 9 de diciembre, de transparencia, acce</p>
+    <p class="parrafo">8. La Administración General del Estado. Órganos centrales. </p>
+    <p class="parrafo">9. La organización territorial del Estado: las Comunidades A</p>
+    <p class="parrafo">10. La Administración local: entidades que la integran. La p</p>
+    <p class="parrafo">11. La organización de la Unión Europea. El Consejo Europeo,</p>
+    <p class="centro_cursiva">II. Organización de oficinas públicas</p>
+    <p class="parrafo_2">1. Atención al público. Atención de personas con discapacida</p>
+    <p class="parrafo">2. Concepto de documento, registro y archivo. Funciones del </p>
+    <p class="parrafo">3. Administración electrónica y servicios al ciudadano. Anál</p>
+    <p class="parrafo">4. La protección de datos personales y su régimen jurídico: </p>
+    <p class="centro_cursiva">III. Derecho administrativo general</p>
+    <p class="parrafo_2">1. Las fuentes del derecho administrativo. La jerarquía de l</p>
+    <p class="parrafo">2. El acto administrativo: concepto, clases y elementos. Efi</p>
+    <p class="parrafo">3. Las leyes del Procedimiento Administrativo Común de las A</p>
+    <p class="parrafo">4. Los contratos del sector público: concepto y clases. Prep</p>
+    <p class="parrafo">5. Procedimientos y formas de la actividad administrativa. L</p>
+    <p class="parrafo">6. La responsabilidad patrimonial de las Administraciones pú</p>
+    <p class="parrafo">7. Políticas de igualdad y contra la violencia de género. Po</p>
+    <p class="centro_cursiva">IV. Gestión de personal</p>
+    <p class="parrafo_2">1. El personal al servicio de las Administraciones públicas:</p>
+    <p class="parrafo">2. Selección de personal. Los procesos selectivos en la Admi</p>
+    <p class="parrafo">3. El personal funcionario al servicio de las Administracion</p>
+    <p class="parrafo">4. Adquisición y pérdida de la condición de funcionario. Sit</p>
+    <p class="parrafo">5. Provisión de puestos de trabajo en la función pública. Lo</p>
+    <p class="parrafo">6. Las incompatibilidades. Régimen disciplinario: faltas, sa</p>
+    <p class="parrafo">7. El régimen de la Seguridad Social de los funcionarios. La</p>
+    <p class="parrafo">8. El personal laboral al servicio de las Administraciones p</p>
+    <p class="parrafo">9. El régimen de la Seguridad Social del personal laboral. L</p>
+    <p class="centro_cursiva">V. Gestión financiera</p>
+    <p class="parrafo_2">1. El presupuesto: concepto. Los principios presupuestarios.</p>
+    <p class="parrafo">2. El presupuesto del Estado en España: concepto y estructur</p>
+    <p class="parrafo">3. El procedimiento administrativo de ejecución del presupue</p>
+    <p class="parrafo">4. Las retribuciones e indemnizaciones de los funcionarios p</p>
+    <p class="parrafo">5. Gastos para la compra de bienes y servicios. Gastos de in</p>
+    <p class="parrafo">6. Gestión económica y financiera de los contratos del secto</p>
+    <p class="centro_cursiva">VI. Informática básica y ofimática</p>
+    <p class="parrafo_2">1. Informática básica: conceptos fundamentales sobre el hard</p>
+    <p class="parrafo">2. Introducción al sistema operativo: el entorno Windows. Fu</p>
+    <p class="parrafo">3. El explorador de Windows. Gestión de carpetas y archivos.</p>
+    <p class="parrafo">4. Procesadores de texto: Word 365. Principales funciones y </p>
+    <p class="parrafo">5. Hojas de cálculo: Excel 365. Principales funciones y util</p>
+    <p class="parrafo">6. Bases de datos: Access 365. Principales funciones y utili</p>
+    <p class="parrafo">7. Correo electrónico: Outlook 365. Conceptos elementales y </p>
+    <p class="parrafo">8. Internet. Funcionalidades básicas de los navegadores web.</p>
+    <p class="anexo_num">ANEXO IV</p>
+    <p class="anexo_tit">Normas específicas de la convocatoria de las pruebas selectivas para el acceso, por promoción interna para personal funcionario y personal laboral fijo, al Cuerpo General Administrativo de la Administración del Estado</p>
+    <p class="anexo_num">ANEXO V</p>
+    <p class="anexo_tit">Normas específicas de la convocatoria de las pruebas selectivas para el ingreso libre en el Cuerpo de Técnicos Auxiliares de Informática de la Administración del Estado</p>
+    <p class="parrafo_2">1. El número de plazas convocadas en el Cuerpo de Técnicos Auxiliares de Informática de la Administración del Estado por el sistema de ingreso libre, código 1188, será de 1.103 plazas, de las que 183 se reservarán para ser cubiertas por personas con discapacidad con un grado igual o superior al 33 %.</p>
+    <p class="parrafo">2. Proceso de selección. El proceso de selección estará formado por un ejercicio único que constará de las dos partes que a continuación se indican y que se realizarán conjuntamente, ambas obligatorias y eliminatorias.</p>
+    <p class="parrafo_2">2.1 Primera parte: consistirá en contestar por escrito un cuestionario de un máximo de 80 preguntas basado en las materias que figuran en el programa de estas normas específicas, y podrán preverse 5 preguntas adicionales de reserva que serán valoradas, por su orden, en el caso de que se anule alguna de las 80 anteriores.</p>
+    <p class="parrafo">2.2 Segunda parte: consistirá en la resolución de un supuesto de carácter práctico elegido entre dos propuestos correspondientes a los bloques II y III o bien II y IV del programa, respectivamente. Las personas aspirantes deberán optar por contestar a las preguntas correspondientes a uno solo de los supuestos propuestos.</p>
+    <p class="parrafo">Cada supuesto práctico se desglosará en 20 preguntas, y podrán preverse 5 preguntas adicionales de reserva que serán valoradas, por su orden, en el caso de que se anule alguna de las 20 anteriores.</p>
+    <p class="parrafo">El tiempo máximo de realización de este ejercicio será de ciento veinte minutos.</p>
+    <p class="parrafo">El cuestionario de ambas partes estará compuesto por preguntas con respuestas alternativas, de las cuales solo una de ellas es correcta. Para su realización, las personas aspirantes deberán señalar en la hoja de examen las opciones de respuesta que estimen válidas de acuerdo con las instrucciones que se faciliten.</p>
+    <p class="parrafo">Todas las preguntas tendrán el mismo valor y cada contestación errónea se penalizará descontando un tercio del valor de una respuesta correcta.</p>
+    <p class="parrafo">Las respuestas en blanco no penalizan.</p>
+    <p class="parrafo">No será corregida la segunda parte del ejercicio en el caso de que no tenga señalado el supuesto elegido, que se señalen ambos supuestos o que la marca no sea válida.</p>
+    <p class="parrafo">No se corregirán aquellas respuestas cuyas marcas no hayan sido cumplimentadas según las instrucciones que figurarán al dorso de la hoja de </p>
+    <p class="parrafo">2.3 Calificación del ejercicio único.</p>
+    <p class="parrafo_2">2.3.1 El ejercicio único se calificará de 0 a 100 puntos de acuerdo con lo siguiente:</p>
+    <p class="parrafo_2">a) Primera parte: se calificará de 0 a 50 puntos, y será necesario obtener una calificación mínima de 25 puntos para superarla. La Comisión </p>
+    <p class="parrafo">b) Segunda parte: se calificará de 0 a 50 puntos, y será necesario obtener una calificación mínima de 25 puntos para superarla. La Comisión Permanente de Selección fijará la puntuación directa mínima necesaria que se debe alcanzar en esta segunda parte para superar el ejercicio.</p>
+    <p class="parrafo_2">2.3.2 En cada una de las partes del ejercicio la calificación resultará de la transformación de las puntuaciones directas que se deriven de los baremos establecidos por la Comisión Permanente de Selección, teniendo en cuenta lo siguiente:</p>
+    <p class="parrafo_2">Las puntuaciones directas mínimas que la Comisión Permanente de Selección fije para superar cada parte del ejercicio equivaldrán a las calificaciones mínimas necesarias para superarlas. Las puntuaciones directas mínimas no podrán ser inferiores al 30 % de la puntuación directa máxima obtenible.</p>
+    <p class="parrafo">Las puntuaciones directas máximas obtenibles equivaldrán a las calificaciones máximas del ejercicio.</p>
+    <p class="parrafo">Con el fin de respetar los principios de publicidad, transparencia, objetividad y seguridad jurídica que deben regir el acceso al empleo púb</p>
+    <p class="parrafo_2">2.3.3 La calificación final de las personas aspirantes vendrá determinada por la calificación obtenida en el ejercicio único.</p>
+    <p class="parrafo">En el supuesto de que dos o más personas aspirantes obtuvieran la misma calificación total, el orden se establecerá atendiendo a los siguientes criterios referidos al ejercicio único:</p>
+    <p class="parrafo_2">Primero: la mayor puntuación directa obtenida en la segunda parte; segundo: el mayor número de respuestas correctas obtenidas en la segunda </p>
+    <p class="parrafo">De persistir el empate, se aplicará el orden de actuación de las personas aspirantes indicado en los puntos 8.1 y 8.2 de las normas comunes.</p>
+    <p class="parrafo_2">3. Programa.</p>
+    <p class="centro_cursiva">I. Organización del Estado y Administración electrónica</p>
+    <p class="parrafo_2">1. La Constitución Española de 1978. Derechos y deberes fund</p>
+    <p class="parrafo">2. Las Cortes Generales: atribuciones del Congreso de los Di</p>
+    <p class="parrafo">3. El Gobierno: composición, nombramiento y cese. Las funcio</p>
+    <p class="parrafo">4. El texto refundido del Estatuto Básico del Empleado Públi</p>
+    <p class="parrafo">5. Políticas de igualdad y contra la violencia de género. Po</p>
+    <p class="parrafo">6. La sociedad de la información. Identidad y firma electrón</p>
+    <p class="parrafo">7. La protección de datos personales y su régimen jurídico: </p>
+    <p class="parrafo">8. Acceso electrónico de los ciudadanos a los servicios públ</p>
+    <p class="parrafo">9. Instrumentos para el acceso electrónico a las Administrac</p>
+    <p class="centro_cursiva">II. Tecnología básica</p>
+    <p class="parrafo_2">1. Informática básica. Representación y comunicación de la i</p>
+    <p class="parrafo">2. Periféricos: conectividad y administración. Elementos de </p>
+    <p class="parrafo">3. Tipos abstractos y estructuras de datos. Organizaciones d</p>
+    <p class="parrafo">4. Sistemas operativos. Características y elementos constitu</p>
+    <p class="parrafo">5. Sistemas de gestión de bases de datos relacionales, orien</p>
+    <p class="parrafo">6. Fundamentos de inteligencia artificial, tecnologías asoci</p>
+    <p class="centro_cursiva">III. Desarrollo de sistemas</p>
+    <p class="parrafo_2">1. Modelado de datos, metodologías y reglas. Entidades, atri</p>
+    <p class="parrafo">2. Lenguajes de programación. Representación de tipos de dat</p>
+    <p class="parrafo">3. Lenguajes de interrogación de bases de datos. Estándar AN</p>
+    <p class="parrafo">4. Diseño y programación orientada a objetos. Elementos y co</p>
+    <p class="parrafo">5. Arquitectura Java EE/Jakarta EE y plataforma.NET: compone</p>
+    <p class="parrafo">6. Arquitectura de sistemas cliente/servidor y multicapas: c</p>
+    <p class="parrafo">7. Aplicaciones web. Desarrollo web front-end y en servidor,</p>
+    <p class="parrafo">8. Accesibilidad, diseño universal y usabilidad. Acceso y us</p>
+    <p class="parrafo">9. Repositorios: estructura y actualización. Generación de c</p>
+    <p class="centro_cursiva">IV. Sistemas y comunicaciones</p>
+    <p class="parrafo_2">1. Administración del sistema operativo y software de base. </p>
+    <p class="parrafo">2. Administración de bases de datos. Sistemas de almacenamie</p>
+    <p class="parrafo">3. Administración de servidores de correo electrónico y sus </p>
+    <p class="parrafo">4. Administración de redes de área local. Gestión de usuario</p>
+    <p class="parrafo">5. Conceptos de seguridad de los sistemas de información. Se</p>
+    <p class="parrafo">6. Comunicaciones. Medios de transmisión. Modos de comunicac</p>
+    <p class="parrafo">7. El modelo TCP/IP y el modelo de referencia de interconexi</p>
+    <p class="parrafo">8. Internet: arquitectura de red. Origen, evolución y estado</p>
+    <p class="parrafo">9. Seguridad y protección en redes de comunicaciones. Seguri</p>
+    <p class="parrafo">10. Redes locales. Tipología. Técnicas de transmisión. Métod</p>
+    <p class="anexo_num">ANEXO VI</p>
+    <p class="anexo_tit">Normas específicas de la convocatoria de las pruebas selectivas para el acceso, por promoción interna para personal funcionario y personal laboral fijo, al Cuerpo de Técnicos Auxiliares de Informática de la Administración del Estado</p>
+    <p class="anexo_num">ANEXO VII</p>
+    <p class="anexo_tit">Normas específicas de la convocatoria de las pruebas selectivas para el ingreso libre en el Cuerpo de Gestión de la Administración Civil del Estado</p>
+    <p class="parrafo_2">1. El número de plazas convocadas en el Cuerpo de Gestión de la Administración Civil del Estado por el sistema de ingreso libre, código 1122, será de 1.255 plazas, de las que 122 se reservarán para ser cubiertas por personas con discapacidad con un grado igual o superior al 33 %.</p>
+    <p class="parrafo">2. Proceso de selección. El proceso selectivo consistirá en una fase de oposición y en un curso selectivo con las pruebas y puntuaciones que se especifican a continuación.</p>
+    <p class="parrafo_2">2.1 Fase de oposición. La fase de oposición constará de los siguientes ejercicios obligatorios y eliminatorios:</p>
+    <p class="parrafo_2">2.1.1 Primer ejercicio: consistirá en contestar por escrito un cuestionario de un máximo de 100 preguntas basado en las materias que figuran en el programa de estas normas específicas, y podrán preverse 5 preguntas adicionales de reserva que serán valoradas, por su orden, en el caso de que se anule alguna de las 100 anteriores.</p>
+    <p class="parrafo">El cuestionario estará compuesto por preguntas con respuestas alternativas, de las cuales solo una de ellas es la correcta. Para su realización, las personas aspirantes deberán señalar en la hoja de examen las opciones de respuesta que estimen válidas de acuerdo con las instrucciones que se faciliten. Todas las preguntas tendrán el mismo valor y cada contestación errónea se penalizará descontando un tercio del valor de una respuesta correcta. Las respuestas en blanco no penalizan.</p>
+    <p class="parrafo">El tiempo máximo para la realización de este ejercicio será de cien minutos.</p>
+    <p class="parrafo">No se corregirán aquellas respuestas cuyas marcas no hayan sido cumplimentadas según las instrucciones que figurarán al dorso de la hoja de </p>
+    <p class="parrafo">2.1.2 Segundo ejercicio: consistirá en la resolución por escrito de un supuesto práctico de 5 preguntas, a elegir entre dos propuestos relacionados con materias de los bloques IV, V y VI del programa.</p>
+    <p class="parrafo">En este ejercicio se valorará la capacidad para aplicar los conocimientos a las situaciones prácticas que se planteen, la sistemática, la capacidad de análisis y la capacidad de expresión escrita de la persona aspirante.</p>
+    <p class="parrafo">El tiempo para la realización del segundo ejercicio será de un máximo de ciento cincuenta minutos.</p>
+    <p class="parrafo">El ejercicio será valorado por el órgano de selección de manera anónima mediante un sistema de plataforma web. El ejercicio deberá escribirse de tal modo que permita su lectura por cualquier miembro de la Comisión Permanente de Selección, evitando la utilización de abreviaturas o signos no usuales en el lenguaje escrito. En todo caso, se garantizará la autenticidad, integridad y conservación de los documentos.</p>
+    <p class="parrafo">No serán corregidos aquellos ejercicios que incorporen datos personales, firma o información adicional no solicitada ni vinculada con el supuesto elegido de forma que con ello se pueda determinar la identidad de la persona aspirante. Asimismo, tampoco serán corregidos aquellos ejercicios que incorporen las soluciones de los dos supuestos propuestos.</p>
+    <p class="parrafo_2">2.2 Los ejercicios de la fase de oposición se calificarán de la siguiente manera:</p>
+    <p class="parrafo_2">2.2.1 Primer ejercicio: se calificará de 0 a 50 puntos, y será necesario obtener una calificación mínima de 25 puntos para superarlo.</p>
+    <p class="parrafo">La Comisión Permanente de Selección fijará la puntuación directa mínima necesaria que se debe alcanzar para superar el ejercicio. La puntuación directa mínima no podrá ser inferior al 30 % de la puntuación máxima obtenible.</p>
+    <p class="parrafo">Con el fin de respetar los principios de publicidad, transparencia, objetividad y seguridad jurídica que deben regir el acceso al empleo púb</p>
+    <p class="parrafo">2.2.2 Segundo ejercicio: se calificará de 0 a 50 puntos, y será necesario obtener una calificación mínima de 25 puntos para superarlo. La Comisión Permanente de Selección fijará la puntuación directa mínima necesaria que se debe alcanzar para superar el ejercicio que garantice, en todo caso, el cumplimiento de los principios de mérito y capacidad de las personas aspirantes, sin que pueda ser inferior al 35 % de la puntuación máxima obtenible.</p>
+    <p class="parrafo">Se distribuirán los 50 puntos de puntuación máxima directa de la forma siguiente:</p>
+    <p class="parrafo_2">a. Capacidad para aplicar los conocimientos a las situaciones prácticas que se planteen, de 0 a 30 puntos.</p>
+    <p class="parrafo">b. Capacidad de análisis, de 0 a 10 puntos.</p>
+    <p class="parrafo">c. Sistemática, de 0 a 5 puntos.</p>
+    <p class="parrafo">d. Capacidad de expresión escrita, de 0 a 5 puntos.</p>
+    <p class="parrafo_2">La Comisión Permanente de Selección valorará las soluciones propuestas por las personas aspirantes a los supuestos prácticos de manera conjunta para los conceptos b), c) y d), y de manera individual por pregunta para el concepto a), teniendo en este último caso todas las preguntas el mismo valor.</p>
+    <p class="parrafo">2.2.3 En los ejercicios de la fase de oposición, las calificaciones resultarán de la transformación de las puntuaciones directas que se deriven de los baremos establecidos por la Comisión Permanente de Selección, teniendo en cuenta lo siguiente:</p>
+    <p class="parrafo_2">Las puntuaciones directas mínimas que la Comisión Permanente de Selección fije para superar cada ejercicio equivaldrán a las calificaciones mínimas necesarias para superarlos.</p>
+    <p class="parrafo">Las puntuaciones directas máximas obtenibles equivaldrán a las calificaciones máximas de cada ejercicio.</p>
+    <p class="parrafo_2">2.2.4 La calificación final de la fase de oposición de las personas aspirantes vendrá determinada por la suma de las calificaciones obtenidas en los diferentes ejercicios de dicha fase.</p>
+    <p class="parrafo">En el supuesto de que dos o más personas aspirantes obtuvieran la misma calificación total, el orden se establecerá atendiendo a los siguien</p>
+    <p class="parrafo_2">Primero: la mayor calificación obtenida en el segundo ejercicio; segundo: la mayor calificación obtenida en el primer ejercicio; tercero: el mayor número de respuestas correctas obtenidas en el primer ejercicio; cuarto: el menor número de contestaciones erróneas realizadas en el primer ejercicio.</p>
+    <p class="parrafo">De persistir el empate, se aplicará el orden de actuación de las personas aspirantes indicado en los puntos 8.1 y 8.2 de las normas comunes.</p>
+    <p class="parrafo_2">3. Calificación final.</p>
+    <p class="parrafo_2">La calificación final de las personas aspirantes que superen el curso selectivo será la calificación final de la fase de oposición.</p>
+    <p class="parrafo_2">4. Programa.</p>
+    <p class="centro_cursiva">I. Organización del Estado y de la Administración Pública</p>
+    <p class="parrafo_2">1. La Constitución Española de 1978: estructura y contenido.</p>
+    <p class="parrafo">2. Derechos y deberes fundamentales. Su garantía y suspensió</p>
+    <p class="parrafo">3. El Tribunal Constitucional. Organización, composición y a</p>
+    <p class="parrafo">4. La Corona. Funciones constitucionales del Rey. Sucesión y</p>
+    <p class="parrafo">5. El poder legislativo. Las Cortes Generales. Composición y</p>
+    <p class="parrafo">6. El poder ejecutivo. El Presidente del Gobierno y el Conse</p>
+    <p class="parrafo">7. El Poder Judicial. El principio de unidad jurisdiccional.</p>
+    <p class="parrafo">8. La Administración General del Estado. Principios de organ</p>
+    <p class="parrafo">9. El sector público institucional: entidades que lo integra</p>
+    <p class="parrafo">10. Organización territorial (I): las Comunidades Autónomas.</p>
+    <p class="parrafo">11. Organización territorial (II): la Administración local: </p>
+    <p class="centro_cursiva">II. Unión Europea</p>
+    <p class="parrafo_2">1. La Unión Europea: antecedentes. Objetivos y naturaleza ju</p>
+    <p class="parrafo">2. La organización de la Unión Europea (I): el Consejo Europ</p>
+    <p class="parrafo">3. La organización de la Unión Europea (II): el Parlamento E</p>
+    <p class="parrafo">4. Las fuentes del derecho de la Unión Europea. Derecho orig</p>
+    <p class="parrafo">5. El presupuesto comunitario. Los fondos europeos. La cohes</p>
+    <p class="parrafo">6. Políticas de la Unión Europea: mercado interior. Política</p>
+    <p class="centro_cursiva">III. Políticas públicas</p>
+    <p class="parrafo_2">1. Políticas de modernización de la Administración General d</p>
+    <p class="parrafo">2. Política económica actual. Política presupuestaria. Evolu</p>
+    <p class="parrafo">3. Política ambiental. Distribución de competencias. Conserv</p>
+    <p class="parrafo">4. La Seguridad Social: estructura y financiación. Problemas</p>
+    <p class="parrafo">5. La evolución del empleo en España. Los servicios públicos</p>
+    <p class="parrafo">6. Política de inmigración. Régimen de los extranjeros en Es</p>
+    <p class="parrafo">7. El Gobierno Abierto: concepto, principios informadores y </p>
+    <p class="parrafo">8. La protección de datos personales y su régimen jurídico: </p>
+    <p class="parrafo">9. Políticas de igualdad y contra la violencia de género: ré</p>
+    <p class="parrafo">10. Otras políticas públicas. El sistema sanitario: distribu</p>
+    <p class="centro_cursiva">IV. Derecho administrativo general</p>
+    <p class="parrafo_2">1. Las fuentes del derecho administrativo: concepto y clases</p>
+    <p class="parrafo">2. El reglamento: concepto, clases y límites. Los principios</p>
+    <p class="parrafo">3. El acto administrativo: concepto, clases y elementos. Efi</p>
+    <p class="parrafo">4. Los contratos del sector público (I): concepto, clases y </p>
+    <p class="parrafo">5. Los contratos regulados por la Ley de Contratos del Secto</p>
+    <p class="parrafo">6. Procedimientos y formas de la actividad administrativa. L</p>
+    <p class="parrafo">7. La expropiación forzosa: concepto, naturaleza y elementos</p>
+    <p class="parrafo">8. El régimen patrimonial de las Administraciones públicas. </p>
+    <p class="parrafo">9. La responsabilidad patrimonial de las Administraciones pú</p>
+    <p class="parrafo">10. Las leyes del Procedimiento Administrativo Común de las </p>
+    <p class="parrafo">11. Los derechos de los ciudadanos en el procedimiento admin</p>
+    <p class="parrafo">12. La Administración electrónica. Acceso electrónico de los</p>
+    <p class="parrafo">13. La jurisdicción contencioso-administrativa: funciones, ó</p>
+    <p class="centro_cursiva">V. Administración de recursos humanos</p>
+    <p class="parrafo_2">1. El personal al servicio de las Administraciones públicas:</p>
+    <p class="parrafo">2. Derechos y deberes del personal al servicio de las Admini</p>
+    <p class="parrafo">3. Planificación de recursos humanos. Ofertas de empleo públ</p>
+    <p class="parrafo">4. Formas de provisión de puestos de trabajo y movilidad en </p>
+    <p class="parrafo">5. Situaciones administrativas del personal al servicio de l</p>
+    <p class="parrafo">6. El sistema de retribuciones de los funcionarios. Retribuc</p>
+    <p class="parrafo">7. El personal laboral al servicio de las Administraciones p</p>
+    <p class="parrafo">8. Negociación colectiva, representación y participación ins</p>
+    <p class="parrafo">9. El régimen especial de la Seguridad Social de los funcion</p>
+    <p class="parrafo">10. Acceso al empleo público y provisión de puestos de traba</p>
+    <p class="centro_cursiva">VI. Gestión financiera y Seguridad Social</p>
+    <p class="parrafo_2">1. El presupuesto. Concepto y clases. La Ley General Presupu</p>
+    <p class="parrafo">2. Las leyes anuales de presupuestos. Su contenido. El presu</p>
+    <p class="parrafo">3. Gastos plurianuales. Modificaciones de los créditos inici</p>
+    <p class="parrafo">4. Control del gasto público en España. La Intervención Gene</p>
+    <p class="parrafo">5. El procedimiento administrativo de ejecución del presupue</p>
+    <p class="parrafo">6. Gastos para la compra de bienes y servicios. Gastos de in</p>
+    <p class="parrafo">7. Los ingresos públicos: concepto y clasificación. El siste</p>
+    <p class="parrafo">8. Retribuciones de los funcionarios públicos. Nóminas: estr</p>
+    <p class="anexo_num">ANEXO VIII</p>
+    <p class="anexo_tit">Normas específicas de la convocatoria de las pruebas selectivas para el acceso, por promoción interna para personal funcionario y personal laboral fijo, al Cuerpo de Gestión de la Administración Civil del Estado</p>
+    <p class="anexo_num">ANEXO IX</p>
+    <p class="anexo_tit">Normas específicas de la convocatoria de las pruebas selectivas para el ingreso libre en el Cuerpo de Gestión de Sistemas e Informática de la Administración del Estado</p>
+    <p class="parrafo_2">1. El número de plazas convocadas en el Cuerpo de Gestión de Sistemas e Informática de la Administración del Estado por el sistema de ingreso libre, código 1177, será de 400 plazas, de las que 32 se reservarán para ser cubiertas por personas con discapacidad con un grado igual o superior al 33 %.</p>
+    <p class="parrafo">2. Proceso de selección. El proceso selectivo consistirá en una fase de oposición y en un curso selectivo con las pruebas y puntuaciones que se especifican a continuación.</p>
+    <p class="parrafo_2">2.1 Fase de oposición. La fase de oposición constará de los siguientes ejercicios obligatorios y eliminatorios:</p>
+    <p class="parrafo_2">2.1.1 Primer ejercicio: consistirá en contestar por escrito un cuestionario de un máximo de 100 preguntas basado en las materias que figuran en el programa de estas normas específicas, y podrán preverse 5 preguntas adicionales de reserva que serán valoradas, por su orden, en el caso de que se anule alguna de las 100 preguntas anteriores.</p>
+    <p class="parrafo">El cuestionario estará compuesto por preguntas con respuestas alternativas, de las cuales solo una de ellas es correcta. Para su realización, las personas aspirantes deberán señalar en la hoja de examen las opciones de respuesta que estimen válidas de acuerdo con las instrucciones que se faciliten. Todas las preguntas tendrán el mismo valor y cada contestación errónea se penalizará descontando un tercio del valor de una respuesta correcta. Las respuestas en blanco no penalizan.</p>
+    <p class="parrafo">El tiempo máximo para la realización del ejercicio será de cien minutos.</p>
+    <p class="parrafo">No se corregirán aquellas respuestas cuyas marcas no hayan sido cumplimentadas según las instrucciones que figurarán al dorso de la hoja de </p>
+    <p class="parrafo">2.1.2 Segundo ejercicio: consistirá en la resolución por escrito de un supuesto práctico, a elegir entre dos propuestos relacionados con las materias del programa incluido en este anexo, con 5 preguntas, valorándose estas de manera conjunta.</p>
+    <p class="parrafo">En las soluciones propuestas se valorará la capacidad para aplicar los conocimientos técnicos a las situaciones prácticas que se planteen, l</p>
+    <p class="parrafo">El tiempo para la realización del segundo ejercicio será de un máximo de ciento ochenta minutos.</p>
+    <p class="parrafo">El ejercicio será valorado por la Comisión Permanente de Selección de manera anónima mediante un sistema de plataforma web. El ejercicio deberá escribirse de tal modo que permita su lectura por cualquier miembro de la Comisión Permanente de Selección, evitando la utilización de abreviaturas o signos no usuales en el lenguaje escrito. En todo caso, se garantizará la autenticidad, integridad y conservación de los documentos.</p>
+    <p class="parrafo">No serán corregidos aquellos ejercicios que incorporen datos personales, firma o información adicional no solicitada ni vinculada con el supuesto elegido de forma que con ello se pueda determinar la identidad de la persona aspirante. Asimismo, tampoco serán corregidos aquellos ejercicios que incorporen las soluciones de los dos supuestos propuestos.</p>
+    <p class="parrafo_2">2.2 Los ejercicios de la fase de oposición se calificarán de la siguiente manera:</p>
+    <p class="parrafo_2">2.2.1 Primer ejercicio: se calificará de 0 a 50 puntos, y será necesario obtener una calificación mínima de 25 puntos para superarlo.</p>
+    <p class="parrafo">La Comisión Permanente de Selección fijará la puntuación directa mínima necesaria que se debe alcanzar para superar el ejercicio. La puntuación directa mínima no podrá ser inferior al 30 % de la puntuación máxima obtenible.</p>
+    <p class="parrafo">Con el fin de respetar los principios de publicidad, transparencia, objetividad y seguridad jurídica que deben regir el acceso al empleo púb</p>
+    <p class="parrafo">2.2.2 Segundo ejercicio: se calificará de 0 a 50 puntos de acuerdo con lo siguiente, y será necesario obtener una calificación mínima de 25 puntos para superarlo. La Comisión Permanente de Selección fijará la puntuación directa mínima necesaria que se debe alcanzar para superar el ejercicio que garantice, en todo caso, el cumplimiento de los principios de mérito y capacidad de las personas aspirantes, sin que pueda ser inferior al 35 % de la puntuación máxima obtenible.</p>
+    <p class="parrafo">Se distribuirán los 50 puntos de puntuación máxima directa de la forma siguiente:</p>
+    <p class="parrafo_2">a. Capacidad para aplicar los conocimientos técnicos a las situaciones prácticas que se planteen, de 0 a 30 puntos.</p>
+    <p class="parrafo">b. Capacidad de análisis, de 0 a 10 puntos.</p>
+    <p class="parrafo">c. Sistemática, de 0 a 5 puntos.</p>
+    <p class="parrafo">d. Capacidad de expresión escrita, de 0 a 5 puntos.</p>
+    <p class="parrafo_2">La Comisión Permanente de Selección valorará las soluciones propuestas por las personas aspirantes a los supuestos prácticos de manera conjunta para los conceptos b), c) y d), y de manera individual por pregunta para el concepto a), teniendo en este último caso todas las preguntas el mismo valor.</p>
+    <p class="parrafo">2.2.3 En los ejercicios de la fase de oposición, las calificaciones resultarán de la transformación de las puntuaciones directas que se deriven de los baremos establecidos por la Comisión Permanente de Selección, teniendo en cuenta lo siguiente:</p>
+    <p class="parrafo_2">Las puntuaciones directas mínimas que la Comisión Permanente de Selección fije para superar cada ejercicio equivaldrán a las calificaciones mínimas necesarias para superarlos.</p>
+    <p class="parrafo">Las puntuaciones directas máximas obtenibles equivaldrán a las calificaciones máximas de cada ejercicio.</p>
+    <p class="parrafo_2">2.2.4 La calificación final de la fase de oposición de las personas aspirantes vendrá determinada por la suma de las calificaciones obtenidas en los diferentes ejercicios de dicha fase.</p>
+    <p class="parrafo">En el supuesto de que dos o más personas aspirantes obtuvieran la misma calificación total, el orden se establecerá atendiendo a los siguien</p>
+    <p class="parrafo_2">Primero: la mayor calificación obtenida en el segundo ejercicio; segundo: la mayor calificación obtenida en el primer ejercicio; tercero: el mayor número de respuestas correctas obtenidas en el primer ejercicio; cuarto: el menor número de contestaciones erróneas realizadas en el primer ejercicio.</p>
+    <p class="parrafo">De persistir el empate, se aplicará el orden de actuación de las personas aspirantes indicado en los puntos 8.1 y 8.2 de las normas comunes.</p>
+    <p class="parrafo_2">3. Calificación final.</p>
+    <p class="parrafo_2">La calificación final de las personas aspirantes que superen el curso selectivo será la calificación final de la fase de oposición.</p>
+    <p class="parrafo_2">4. Programa.</p>
+    <p class="centro_cursiva">I. Organización del Estado y Administración electrónica</p>
+    <p class="parrafo_2">1. La Constitución Española de 1978. Derechos y deberes fund</p>
+    <p class="parrafo">2. Las Cortes Generales: atribuciones del Congreso de los Di</p>
+    <p class="parrafo">3. El Gobierno: composición, nombramiento y cese. Las funcio</p>
+    <p class="parrafo">4. La Ley 19/2013, de 9 de diciembre, de transparencia, acce</p>
+    <p class="parrafo">5. Políticas de igualdad y contra la violencia de género. Po</p>
+    <p class="parrafo">6. La sociedad de la información. La Agenda Digital para Esp</p>
+    <p class="parrafo">7. La protección de datos personales y su régimen jurídico: </p>
+    <p class="parrafo">8. Las leyes de Procedimiento Administrativo Común de las Ad</p>
+    <p class="parrafo">9. Instrumentos para el acceso electrónico a las Administrac</p>
+    <p class="parrafo">10. Instrumentos y órganos para la cooperación entre Adminis</p>
+    <p class="centro_cursiva">II. Tecnología básica</p>
+    <p class="parrafo_2">1. Tecnologías actuales de ordenadores: de los dispositivos </p>
+    <p class="parrafo">2. Conceptos y fundamentos de los sistemas operativos. Carac</p>
+    <p class="parrafo">3. Características técnicas de los lenguajes y paradigmas ac</p>
+    <p class="parrafo">4. Inteligencia de negocios: cuadros de mando integral, sist</p>
+    <p class="parrafo">5. La arquitectura ANSI/SPARC. Sistemas de gestión de bases </p>
+    <p class="parrafo">6. Arquitectura de sistemas cliente-servidor, multicapas y m</p>
+    <p class="parrafo">7. Modelo de desarrollo de aplicaciones basado en contenedor</p>
+    <p class="parrafo">8. El modelo TCP/IP y el modelo de referencia de interconexi</p>
+    <p class="parrafo">9. Lenguajes de marca o etiqueta. Características y funciona</p>
+    <p class="parrafo">10. Análisis y gestión de riesgos de los sistemas de informa</p>
+    <p class="parrafo">11. Auditoría Informática: objetivos, alcance y metodología.</p>
+    <p class="parrafo">12. Gestión de la atención a clientes y usuarios: centros de</p>
+    <p class="parrafo">13. Seguridad física y lógica de un sistema de información. </p>
+    <p class="parrafo">14. Software libre y software propietario. Características y</p>
+    <p class="parrafo">15. Técnicas de evaluación de alternativas y análisis de via</p>
+    <p class="parrafo">16. Sistemas de gestión documental y de contenidos. Sindicac</p>
+    <p class="parrafo">17. Fundamentos de Inteligencia Artificial, tecnologías asoc</p>
+    <p class="centro_cursiva">III. Desarrollo de sistemas</p>
+    <p class="parrafo_2">1. Concepto del ciclo de vida de los sistemas y fases. Model</p>
+    <p class="parrafo">2. Gestión y planificación del proceso de desarrollo. Técnic</p>
+    <p class="parrafo">3. Estrategias de determinación de requerimientos: entrevist</p>
+    <p class="parrafo">4. Modelado de datos y metodologías. Diseño de bases de dato</p>
+    <p class="parrafo">5. Tipos abstractos de datos y estructuras de datos. Organiz</p>
+    <p class="parrafo">6. Construcción del sistema. Entornos de construcción y gene</p>
+    <p class="parrafo">7. Pruebas. Planificación y documentación. Utilización de da</p>
+    <p class="parrafo">8. Instalación y cambio. Estrategias de sustitución. Recepci</p>
+    <p class="parrafo">9. Análisis y diseño orientado a objetos. Elementos. El proc</p>
+    <p class="parrafo">10. La arquitectura Java EE/Jakarta EE. Características de f</p>
+    <p class="parrafo">11. La plataforma.NET. Modelo de programación. Servicios. He</p>
+    <p class="parrafo">12. Aplicaciones web. Diseño web multiplataforma/multidispos</p>
+    <p class="parrafo">13. La calidad del software y su medida. Modelos, métricas, </p>
+    <p class="parrafo">14. Accesibilidad, diseño universal y usabilidad. Accesibili</p>
+    <p class="parrafo">15. Minería de datos. Aplicación a la resolución de problema</p>
+    <p class="centro_cursiva">IV. Sistemas y comunicaciones</p>
+    <p class="parrafo_2">1. Administración del sistema operativo y software de base.</p>
+    <p class="parrafo">2. Administración de sistemas de gestión de bases de datos.</p>
+    <p class="parrafo">3. Mantenimiento de equipos e instalaciones. Tipos de manten</p>
+    <p class="parrafo">4. Gestión de la configuración. Control de cambios y de vers</p>
+    <p class="parrafo">5. Almacenamiento de datos: arquitectura, tipos, componentes</p>
+    <p class="parrafo">6. Planificación física y dimensionamiento de un centro de p</p>
+    <p class="parrafo">7. Medios de transmisión guiados y no guiados (inalámbricos)</p>
+    <p class="parrafo">8. Redes locales. Tipología, protocolos y técnicas de transm</p>
+    <p class="parrafo">9. Administración de redes locales. Gestión de usuarios y di</p>
+    <p class="parrafo">10. Redes de área extensa. Tecnologías WDM y MPLS SD-WAN. Pr</p>
+    <p class="parrafo">11. Redes inalámbricas. Protocolos. Características funciona</p>
+    <p class="parrafo">12. La seguridad en redes. Seguridad perimetral. Control de </p>
+    <p class="parrafo">13. La red Internet: arquitectura de red. Principios de func</p>
+    <p class="parrafo">14. Redes de nueva generación y servicios convergentes (NGN/</p>
+    <p class="parrafo">15. Sistemas de comunicaciones móviles. Generaciones de tecn</p>
+    <p class="parrafo">16. Sistemas de videoconferencia. Protocolos. Dimensionamien</p>
+    <p class="anexo_num">ANEXO X</p>
+    <p class="anexo_tit">Normas específicas de la convocatoria de las pruebas selectivas para el acceso, por promoción interna, para personal funcionario y personal laboral fijo, al Cuerpo de Gestión de Sistemas e Informática de la Administración del Estado</p>
+    <p class="anexo_num">ANEXO XI</p>
+    <p class="anexo_tit">Instrucciones para cumplimentar los ejercicios de respuesta múltiple</p>
+    <p class="anexo_num">ANEXO XII</p>
+    <p class="anexo_tit">Instrucciones para presentar la solicitud</p>
+    </texto>
+</documento>
