@@ -34,8 +34,8 @@ NOMBRE_FUENTE = {"BOE": "BOE", "CIDO": "CIDO (Diputació de Barcelona)", "DOGC":
                  "BOPG": "BOP de Girona", "BOPT": "BOP de Tarragona", "BOPL": "BOP de Lleida",
                  "BOCM": "BOCM (Comunidad de Madrid)", "BOG": "Boletín Oficial de Gipuzkoa", "BOIB": "BOIB (Illes Balears)"}
 NOMBRE_PAPEL = {"extracto": "Convocatoria", "convocatoria": "Convocatoria", "bases": "Bases",
-                "correccion": "Corrección", "ampliacion": "Ampliación", "listas": "Listas",
-                "fechas_examen": "Fecha de examen", "nombramiento": "Nombramientos", "otro": "Otro anuncio",
+                "correccion": "Corrección", "ampliacion": "Ampliación", "listas": "Listas de admitidos",
+                "fechas_examen": "Fecha de examen", "nombramiento": "Aprobados", "otro": "Otro anuncio",
                 "oferta": "Oferta de empleo"}
 
 CSS = """
@@ -171,6 +171,9 @@ def resumen(f: dict, hoy: datetime.date) -> dict:
         "tg": catalogo.titulacion_orientativa(grupos[0]) if len(grupos) == 1 else (p0.get("titulacion") or {}).get("valor", ""),
         "tc": 1 if (p0.get("titulacion") or {}).get("confianza") == "verificado" else 0,
         "te": ((f.get("temas") or {}).get("valor") or {}).get("temas"),
+        "tx": (f.get("temas_aprox") or {}).get("valor"),
+        "ex": (f.get("fecha_examen") or {}).get("valor", ""),
+        "ep": (f.get("prevision_examen") or {}).get("mes", ""),
         "su": min(sueldos) if sueldos else None, "ta": f["tasa"]["valor"] if f["tasa"] else None,
         "tn": 1 if f.get("tasa_nota") else 0, "tf": (f["tasa"] or {}).get("fuente", "BOE"),
         "pu": f["publicado"], "x": f["estado"] == "cerrado",
@@ -204,16 +207,58 @@ def enlace_inscripcion(f: dict) -> str:
     return f'<a class="main" href="{e(url)}" rel="noopener">Inscribirse · {e(sitio)} <span>→</span></a>'
 
 
+def mes_largo(ym: str) -> str:
+    anio, mes = ym.split("-")[:2]
+    return f"{MESES[int(mes) - 1]} de {anio}"
+
+
+def kpi_examen(f: dict) -> str:
+    """Primer examen: fecha anunciada en el BOE o, si no la hay, previsión según convocatorias anteriores."""
+    fx, pr = f.get("fecha_examen"), f.get("prevision_examen")
+    if fx:
+        v, l = fecha_larga(fx["valor"]), f'Primer examen {sello(fx)}'
+    elif pr:
+        v, l = f"Hacia {mes_largo(pr['mes'])}", 'Primer examen <span class="c ori">Aproximado</span>'
+    else:
+        v, l = "Sin fecha aún", "Primer examen"
+    return f'<div class="kpi"><span class="v">{e(v)}</span><span class="l">{l}</span></div>'
+
+
+def caja_fecha_examen(f: dict) -> str:
+    fx, pr = f.get("fecha_examen"), f.get("prevision_examen")
+    if fx:
+        nota = f" ({e(fx['nota'])})" if fx.get("nota") else ""
+        return (f'<p><b>Primer examen: {fecha_larga(fx["valor"])}</b>{nota} <span class="c ver">BOE</span><br>'
+                f'<small>Anunciado el {fecha_larga(fx["publicado"])} en la '
+                f'<a href="{e(fx["url"])}" rel="noopener">{e(fx["documento"])}</a>.</small></p>')
+    if pr:
+        casos = "; ".join(
+            f'convocatoria de <a href="https://www.boe.es/diario_boe/txt.php?id={e(c["convocatoria"])}" rel="noopener">'
+            f'{c["publicado"][:4]}</a>: primer examen el {fecha_larga(c["examen"])}, {c["meses"]} '
+            f'{"mes" if c["meses"] == 1 else "meses"} después' for c in pr["segun"])
+        return (f'<p><b>Previsión del primer examen: hacia {mes_largo(pr["mes"])}</b> <span class="c ori">Aproximado</span><br>'
+                f'<small>Dato aproximado procedente de convocatorias anteriores del mismo cuerpo ({casos}). '
+                f'La fecha real se publicará más adelante en el BOE.</small></p>')
+    return ""
+
+
 def caja_examen(f: dict) -> str:
-    """Temario y examen: número de temas (contado en el programa) y frases literales del BOE."""
-    tm, ex = f.get("temas"), f.get("examen")
-    if not tm and not ex:
+    """Temario y examen: número de temas (contado en el programa), fecha del examen y frases literales del BOE."""
+    tm, ex, tx = f.get("temas"), f.get("examen"), f.get("temas_aprox")
+    fecha = caja_fecha_examen(f)
+    if not tm and not ex and not tx and not fecha:
         return ""
     partes = []
     if tm:
         v = tm["valor"]
         bloques = f" en {v['bloques']} bloques" if v.get("bloques", 1) > 1 else ""
         partes.append(f'<p><b>{v["temas"]} temas</b>{bloques} <span class="c ori">Contados en el programa</span></p>')
+    elif tx:
+        partes.append(f'<p><b>Unos {tx["valor"]} temas</b> <span class="c ori">Aproximado</span><br><small>Dato aproximado '
+                      f'procedente de la <a href="{e(tx["url"])}" rel="noopener">convocatoria de {tx["publicado"][:4]}</a> '
+                      f'del mismo cuerpo; esta convocatoria no trae el temario en el BOE.</small></p>')
+    if fecha:
+        partes.append(fecha)
     if ex:
         frases = "".join(f"<q>{e(re.sub(r'^\d+(?:\.\d+)*\.?\s+', '', x))}</q>" for x in ex["valor"])
         partes.append(f'<p><b>Cómo es el examen</b> <span class="c ver">{e(ex.get("fuente") or "BOE")}</span></p>'
@@ -267,7 +312,7 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
     for nombre, d in [("Plazas de turno libre", p.get("libre")) for p in f["puestos"]] + \
             [("Grupo", p.get("grupo")) for p in f["puestos"]] + [("Titulación", p.get("titulacion")) for p in f["puestos"]] + \
             [("Plazo de inscripción", f["plazo"]), ("Fecha límite", fl), ("Tasa", f["tasa"]),
-             ("Dónde inscribirse", f.get("inscripcion"))]:
+             ("Dónde inscribirse", f.get("inscripcion")), ("Fecha del primer examen", f.get("fecha_examen"))]:
         if d and d.get("cita") and d["cita"] not in vistos and d.get("confianza") == "verificado":
             vistos.add(d["cita"])
             fuente = NOMBRE_FUENTE.get(d.get("fuente", ""), d.get("fuente", ""))
@@ -303,6 +348,7 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
 <div class="kpi"><span class="v">{cierre}</span><span class="l">{cierre_l} {sello(fl, calculada=True)}</span></div>
 <div class="kpi"><span class="v">{tasa}</span><span class="l">Tasa de examen {sello(f['tasa']) if not nota else '<span class="c ori">Las bases no la mencionan</span>'}</span></div>
 <div class="kpi"><span class="v">{sueldo}</span><span class="l">Sueldo base anual {sello({'confianza': 'orientativo'} if r['su'] else None)}</span></div>
+{kpi_examen(f)}
 </div>{'<small>' + e(plazo_txt) + '</small>' if plazo_txt else ''}</section>
 <div class="cols">
 <section class="box" style="grid-column:1/-1"><h3>Puestos</h3>{tabla}</section>
@@ -337,6 +383,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}})[c]);
 const eur=v=>v==null?"":Math.round(v).toLocaleString("es-ES")+" €";
 const fecha=s=>s?new Date(s+"T12:00").toLocaleDateString("es-ES",{{day:"numeric",month:"short"}}):"";
+const fechaA=s=>new Date(s+"T12:00").toLocaleDateString("es-ES",{{day:"numeric",month:"short",year:"numeric"}});
+const mes=s=>new Date(s+"-15T12:00").toLocaleDateString("es-ES",{{month:"long",year:"numeric"}});
 const norm=s=>String(s||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
 for(const t of [...new Set(D.map(x=>x.tg).filter(Boolean))].sort()) $("tit").add(new Option(t,t));
 for(const p of [...new Set(D.map(x=>x.p).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"))) $("prov").add(new Option(p,p));
@@ -353,7 +401,8 @@ function tarjeta(x){{const [cv,cl,ch]=cierre(x);
  ${{datos(x)}}</a>`;}}
 function datos(x){{const d=[],f=[];
  if(x.t)d.push(['Titulación',esc(x.t)+(x.tc?' <span class="c ver">BOE</span>':' <span class="c ori">Orientativo</span>')]);else f.push('titulación');
- if(x.te)d.push(['Temario',x.te+' temas']);
+ if(x.te)d.push(['Temario',x.te+' temas']);else if(x.tx)d.push(['Temario','unos '+x.tx+' temas <span class="c ori">Aprox.</span>']);
+ if(x.ex)d.push(['Examen',fechaA(x.ex)+' <span class="c ver">BOE</span>']);else if(x.ep)d.push(['Examen','hacia '+mes(x.ep)+' <span class="c ori">Aprox.</span>']);
  if(x.su)d.push(['Sueldo base',eur(x.su)+'/año <span class="c ori">Orientativo</span>']);else f.push('sueldo');
  if(x.ta!=null)d.push(['Tasa',x.ta.toLocaleString("es-ES",{{minimumFractionDigits:2}})+' € <span class="c ver">'+(x.tf||'BOE')+'</span>']);else if(x.tn)d.push(['Tasa','No figura en las bases']);else f.push('tasa');
  return (d.length?'<dl>'+d.map(([a,b])=>`<dt>${{a}}</dt><dd>${{b}}</dd>`).join('')+'</dl>':'')+

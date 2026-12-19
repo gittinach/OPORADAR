@@ -11,7 +11,7 @@ import json
 import os
 import re
 
-from . import catalogo, registro
+from . import catalogo, historico, registro
 from .extractores.boe import sync_boe
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -69,6 +69,50 @@ def estado(fecha_limite: dict | None, hoy: datetime.date) -> str:
     return "abierto" if fin >= hoy else "cerrado"
 
 
+def _boe_url(ref: str) -> str:
+    return f"https://www.boe.es/diario_boe/txt.php?id={ref}"
+
+
+def del_historico(hist, f: dict) -> dict:
+    """Fecha de examen real (anunciada en el BOE después de la convocatoria) y, si falta un dato,
+    su aproximación según las convocatorias anteriores del mismo cuerpo, marcada como tal."""
+    out: dict = {"fecha_examen": None, "prevision_examen": None, "temas_aprox": None}
+    if hist is None:
+        return out
+    convs = [d["referencia"] for d in f["documentos"]
+             if d["fuente"] == "BOE" and d["papel"] in ("extracto", "convocatoria")]
+    denominacion = f["puestos"][0]["denominacion"] if len(f["puestos"]) == 1 else ""
+    for ref in convs:
+        ex = historico.examenes_de(hist, ref, denominacion)
+        if ex:
+            x = ex[0]  # el anuncio más reciente manda (una corrección puede cambiar la fecha)
+            out["fecha_examen"] = {"valor": x.fecha, "confianza": "verificado", "cita": x.cita, "fuente": "BOE",
+                                   "documento": x.referencia, "url": _boe_url(x.referencia), "publicado": x.publicado,
+                                   **({"nota": x.notas} if x.notas else {})}
+            break
+    if not denominacion and not f["puestos"]:
+        denominacion = nombre_desde_titulo(f["titulo"])
+        if denominacion == "Proceso selectivo":
+            return out
+    if not denominacion:
+        return out
+    clave = historico.clave(denominacion, f["organismo"], f["ambito"], f["titulo"] if len(f["puestos"]) <= 1 else "")
+    previas = historico.anteriores(hist, clave, f["publicado"] or "9999")
+    if not previas:
+        return out
+    if not out["fecha_examen"]:
+        pr = historico.prevision_examen(f["publicado"], previas)
+        if pr:
+            out["prevision_examen"] = {**pr, "confianza": "orientativo"}
+    if not f.get("temas"):
+        con_temas = next((a for a in previas if a.temas), None)
+        if con_temas:
+            out["temas_aprox"] = {"valor": con_temas.temas, "confianza": "orientativo",
+                                  "convocatoria": con_temas.referencia, "publicado": con_temas.publicado,
+                                  "url": _boe_url(con_temas.referencia)}
+    return out
+
+
 def ficha(conn, p, hoy: datetime.date) -> dict:
     pid = p["id"]
     puestos = []
@@ -121,9 +165,13 @@ def ficha(conn, p, hoy: datetime.date) -> dict:
     }
 
 
-def exportar(conn, salida: str = SALIDA, hoy: datetime.date | None = None) -> int:
+def exportar(conn, salida: str = SALIDA, hoy: datetime.date | None = None, hist=None) -> int:
     hoy = hoy or datetime.date.today()
     fichas = [ficha(conn, p, hoy) for p in conn.execute("SELECT * FROM proceso ORDER BY id DESC").fetchall()]
+    if hist is not None:
+        historico.olvidar_indice(hist)
+    for f in fichas:
+        f.update(del_historico(hist, f))
     os.makedirs(os.path.dirname(salida), exist_ok=True)
     datos = {
         "version": VERSION_ESQUEMA,
