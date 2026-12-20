@@ -49,6 +49,16 @@ CREATE TABLE IF NOT EXISTS descartado (
 );
 """
 
+# Disposiciones leídas antes de que el BOE publicara su análisis: se vuelven a leer en las siguientes
+# ejecuciones hasta que lo trae (o pasan DIAS_PROVISIONAL días).
+PROVISIONAL_SQL = """
+CREATE TABLE IF NOT EXISTS provisional (
+    referencia  TEXT PRIMARY KEY,
+    fecha_pub   TEXT NOT NULL
+);
+"""
+DIAS_PROVISIONAL = 10
+
 GRUPO_RX = re.compile(r"\b(?:sub)?grupo\s+(?:profesional\s+)?(A1|A2|B|C1|C2|AP|E)\b", re.I)
 JUSTICIA_RX = re.compile(r"administraci[oó]n\s+de\s+justicia|poder\s+judicial|carrera\s+(?:judicial|fiscal)|"
                          r"letrad[oa]s?\s+de\s+la\s+administraci[oó]n\s+de\s+justicia|gesti[oó]n\s+procesal|"
@@ -60,6 +70,7 @@ def abrir(ruta: str = REGISTRO):
         os.makedirs(os.path.dirname(ruta), exist_ok=True)
     conn = registro.abrir(ruta)
     conn.executescript(DESCARTADO_SQL)
+    conn.executescript(PROVISIONAL_SQL)
     return conn
 
 
@@ -81,10 +92,25 @@ def ambito(doc: dict) -> str:
     return "Estatal"
 
 
+FECHA_EN_ENTIDAD_RX = re.compile(r"^\d{1,2}\s+de\s+[a-záéíóú]+(?:\s+de\s+\d{4})?,\s+(?:de\s+la|de\s+los|de\s+las|del|de)\s+", re.I)
+ORGANO_GENERICO_RX = re.compile(r"^(?:Subsecretar[ií]a|Secretar[ií]a\s+(?:de\s+Estado|General)|Direcci[oó]n\s+General|Presidencia|"
+                                r"Jefatura|Delegaci[oó]n|Direcci[oó]n)\b", re.I)
+
+
 def organismo_y_lugar(doc: dict) -> tuple[str, str, str]:
     """(organismo, provincia, ccaa) a partir del título y de las notas sobre las bases."""
     ent = sync_boe.parse_entidad(doc["titulo"])
+    # «Resolución 400/38493/2026, de 4 de diciembre, de la Subsecretaría, ...»: la fecha no es el organismo.
+    ent["entidad"] = FECHA_EN_ENTIDAD_RX.sub("", ent["entidad"])
     organismo = ent["entidad"] or doc["departamento"]
+    # «Subsecretaría» a secas no dice de qué ministerio: se antepone el departamento del BOE.
+    dep = doc["departamento"].strip()
+    if ORGANO_GENERICO_RX.match(organismo) and dep and dep.lower() not in organismo.lower() \
+            and not re.search(r"administraci[oó]n\s+local|comunidad|universidades", dep, re.I):
+        if dep.isupper():
+            dep = " ".join(w if w in ("de", "del", "la", "las", "los", "y", "e", "para", "el") and i else w.capitalize()
+                           for i, w in enumerate(dep.lower().split()))
+        organismo = f"{dep}. {organismo}"
     if ent["parentesis"] and ent["entidad"]:
         organismo = f"{ent['entidad']} ({ent['parentesis']})"
     bases = sync_boe.parse_bases(doc["notas"], doc["parrafos"])
@@ -300,9 +326,40 @@ def _enlazar_a(conn, pid: int, res: boe.Resultado, doc: dict, url: str) -> int:
     return pid
 
 
-def procesar(conn, raw_xml: str, url: str = "", hist=None) -> tuple[str, str]:
+def recuperar_original(conn, doc: dict, res: boe.Resultado, descargar: Callable[[str], str]) -> bool:
+    """Un anuncio que reabre el plazo de una convocatoria que no está en el registro (se publicó antes
+    del periodo que se lee): se descarga la convocatoria original y se crea su ficha, para que el plazo
+    nuevo tenga a qué engancharse. Solo si el anuncio trae un plazo: una corrección sin plazo nuevo de
+    una convocatoria ya cerrada no abre nada."""
+    prueba = dataclasses.replace(res, revision=list(res.revision))
+    boe.extraer_plazo(doc, prueba)
+    if prueba.plazo is None or prueba.plazo.confianza == "sin_dato":
+        return False
+    for a in doc["anteriores"]:
+        ref = a["referencia"]
+        if not re.fullmatch(r"BOE-A-\d{4}-\d+", ref or "") or ya_visto(conn, ref):
+            continue
+        try:
+            raw = descargar(sync_boe.detail_url(ref))
+            res0, doc0 = boe.extraer(raw), boe.leer(raw)
+        except Exception as exc:  # noqa: BLE001 - sin el original el anuncio se descarta como antes
+            print(f"[{ref}] original de {res.referencia}: {exc}")
+            continue
+        if not res0.abierta:
+            conn.execute("INSERT OR REPLACE INTO descartado (referencia, fecha_pub, titulo, motivo) VALUES (?,?,?,?)",
+                         (ref, res0.fecha_pub.isoformat(), doc0["titulo"], res0.motivo))
+            continue
+        guardar_nuevo(conn, res0, doc0, f"https://www.boe.es/diario_boe/txt.php?id={ref}")
+        return True
+    return False
+
+
+def procesar(conn, raw_xml: str, url: str = "", hist=None,
+             descargar: Callable[[str], str] | None = None, hoy: datetime.date | None = None) -> tuple[str, str]:
     """Procesa una disposición. Devuelve (resultado, referencia): nuevo, posterior o descartado.
-    Si se da el histórico, la disposición se anota también allí (convocatorias y fechas de examen)."""
+    Si se da el histórico, la disposición se anota también allí (convocatorias y fechas de examen).
+    Con `descargar`, si un anuncio reabre el plazo de una convocatoria que no está en el registro,
+    se trae la convocatoria original."""
     res = boe.extraer(raw_xml)
     doc = boe.leer(raw_xml)
     if hist is not None:
@@ -310,15 +367,75 @@ def procesar(conn, raw_xml: str, url: str = "", hist=None) -> tuple[str, str]:
             historico.anotar(hist, raw_xml, doc, res)
         except Exception as exc:  # noqa: BLE001 - el histórico es un complemento
             print(f"[{res.referencia}] histórico: {exc!r}")
+    if doc.get("sin_analisis") and ((hoy or datetime.date.today()) - res.fecha_pub).days <= DIAS_PROVISIONAL:
+        conn.execute("INSERT OR IGNORE INTO provisional (referencia, fecha_pub) VALUES (?,?)",
+                     (res.referencia, res.fecha_pub.isoformat()))
     if res.abierta:
         guardar_nuevo(conn, res, doc, url)
         return "nuevo", res.referencia
-    if doc["anteriores"] and enlazar_posterior(conn, res, doc, url):
-        return "posterior", res.referencia
+    if doc["anteriores"]:
+        if enlazar_posterior(conn, res, doc, url):
+            return "posterior", res.referencia
+        if descargar is not None and recuperar_original(conn, doc, res, descargar) \
+                and enlazar_posterior(conn, res, doc, url):
+            return "posterior", res.referencia
     motivo = res.motivo if not doc["anteriores"] else f"{res.motivo}; la ficha original no está en el registro"
     conn.execute("INSERT OR REPLACE INTO descartado (referencia, fecha_pub, titulo, motivo) VALUES (?,?,?,?)",
                  (res.referencia, res.fecha_pub.isoformat(), doc["titulo"], motivo))
     return "descartado", res.referencia
+
+
+def olvidar(conn, referencia: str) -> list[str]:
+    """Quita del registro todo lo que salió de una disposición (sus fichas, los datos que dio a otras
+    fichas y su descarte) para poder leerla de nuevo. Devuelve las direcciones de las fichas quitadas."""
+    slugs: list[str] = []
+    for d in [r["id"] for r in conn.execute("SELECT id FROM documento WHERE fuente='BOE' AND referencia=?", (referencia,))]:
+        for p in conn.execute("SELECT p.id, p.slug FROM proceso p JOIN anuncio a ON a.proceso_id=p.id "
+                              "WHERE a.documento_id=? AND a.papel IN ('extracto','convocatoria') ORDER BY p.id", (d,)).fetchall():
+            slugs.append(p["slug"])
+            conn.execute("DELETE FROM proceso WHERE id=?", (p["id"],))
+        for tabla in ("campo", "revision", "anuncio"):
+            conn.execute(f"DELETE FROM {tabla} WHERE documento_id=?", (d,))
+        conn.execute("DELETE FROM documento WHERE id=?", (d,))
+    conn.execute("DELETE FROM descartado WHERE referencia=?", (referencia,))
+    return slugs
+
+
+def revisar_provisionales(conn, descargar: Callable[[str], str] = sync_boe.fetch_url, hist=None,
+                          hoy: datetime.date | None = None) -> int:
+    """Vuelve a leer las disposiciones que se guardaron sin el análisis del BOE. Si ya lo traen, se
+    rehace su ficha (conservando su dirección) con las plazas del resumen y enganchada a la
+    convocatoria que corrige, si es el caso. Devuelve cuántas se han rehecho."""
+    hoy = hoy or datetime.date.today()
+    rehechas = 0
+    for r in conn.execute("SELECT referencia, fecha_pub FROM provisional ORDER BY fecha_pub, referencia").fetchall():
+        ref = r["referencia"]
+        caduca = (hoy - datetime.date.fromisoformat(r["fecha_pub"])).days > DIAS_PROVISIONAL
+        try:
+            raw = descargar(sync_boe.detail_url(ref))
+            pendiente = boe.leer(raw)["sin_analisis"]
+        except Exception as exc:  # noqa: BLE001 - se reintenta en la siguiente ejecución
+            print(f"[{ref}] relectura: {exc}")
+            if caduca:
+                conn.execute("DELETE FROM provisional WHERE referencia=?", (ref,))
+            continue
+        if pendiente:
+            if caduca:
+                conn.execute("DELETE FROM provisional WHERE referencia=?", (ref,))
+            continue
+        antiguas = olvidar(conn, ref)
+        conn.execute("DELETE FROM provisional WHERE referencia=?", (ref,))
+        procesar(conn, raw, f"https://www.boe.es/diario_boe/txt.php?id={ref}", hist, descargar, hoy)
+        nuevas = [p for p in conn.execute(
+            "SELECT p.id, p.slug FROM proceso p JOIN anuncio a ON a.proceso_id=p.id JOIN documento d ON d.id=a.documento_id "
+            "WHERE d.fuente='BOE' AND d.referencia=? AND a.papel IN ('extracto','convocatoria') ORDER BY p.id", (ref,)).fetchall()]
+        if len(nuevas) == len(antiguas):  # misma ficha con mejores datos: conserva su dirección
+            for p, s in zip(nuevas, antiguas):
+                if p["slug"] != s and not conn.execute("SELECT 1 FROM proceso WHERE slug=?", (s,)).fetchone():
+                    conn.execute("UPDATE proceso SET slug=? WHERE id=?", (s, p["id"]))
+        rehechas += 1
+    conn.commit()
+    return rehechas
 
 
 def recolectar(conn, desde: datetime.date, hasta: datetime.date,
@@ -326,6 +443,7 @@ def recolectar(conn, desde: datetime.date, hasta: datetime.date,
                descargar: Callable[[str], str] = sync_boe.fetch_url, hist=None) -> dict:
     """Recorre los sumarios en orden de fecha (las correcciones llegan después que su convocatoria)."""
     cuenta = {"nuevo": 0, "posterior": 0, "descartado": 0, "ya": 0, "fallo": 0, "dias_fallidos": 0}
+    cuenta["releidas"] = revisar_provisionales(conn, descargar, hist, hasta)
     dia = desde
     while dia <= hasta:
         items, ok = sumario(dia)
@@ -338,7 +456,7 @@ def recolectar(conn, desde: datetime.date, hasta: datetime.date,
             url = sync_boe.detail_url(it["id"], it.get("url_xml", ""))
             try:
                 raw = descargar(url)
-                r, _ = procesar(conn, raw, f"https://www.boe.es/diario_boe/txt.php?id={it['id']}", hist)
+                r, _ = procesar(conn, raw, f"https://www.boe.es/diario_boe/txt.php?id={it['id']}", hist, descargar, hasta)
                 cuenta[r] += 1
             except Exception as exc:  # noqa: BLE001 - un documento roto no para la recogida
                 print(f"[{it['id']}] {exc}")

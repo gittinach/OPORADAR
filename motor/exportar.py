@@ -45,13 +45,23 @@ def _nota_tasa(conn, pid: int) -> dict | None:
 
 NOMBRE_TITULO_RX = (
     re.compile(r"\ben\s+(?:la|el)\s+((?:Escala|Cuerpo)\s+[^,.]+)", re.I),
+    # «pruebas selectivas de acceso, por el sistema general de acceso libre, a la Escala Técnica Superior de X»
+    re.compile(r"\ba\s+(?:la|las)\s+(Escalas?\s+[^.]{3,120}?)(?:\.|,\s+(?:por|mediante|convocad|en\s+el\s+marco|de\s+la\s+Universi)|$)", re.I),
     re.compile(r"personal\s+laboral\s+fijo,?\s+(?:en\s+(?:la|el)\s+)?([^,.]{4,80})\.?$", re.I),
     re.compile(r"\b(?:ingreso|acceso)\s+(?:y\s+acceso\s+)?a\s+la\s+(funci[oó]n\s+p[uú]blica\s+docente)", re.I),
+    re.compile(r"\ben\s+los\s+(Cuerpos\s+de\s+[^.]{4,120}?)(?:\.|,\s+(?:y|as[ií])\b|$)", re.I),
+    # «...de plazas de personal laboral del Grupo IVA.» / «como personal laboral fijo en los grupos profesionales M1, E2 y E1, sujetos al...»
+    re.compile(r"\b(personal\s+laboral(?:\s+fijo)?(?:\s+(?:del?|de\s+la|en\s+los?)\s+[^.]{2,70}?)?)(?:,\s+sujet|,\s+Grupo|\.?$)", re.I),
 )
+VARIAS_CATEGORIAS_RX = re.compile(r"^Las\s+categor[ií]as\s+de\s+", re.I)
 
 
 def nombre_desde_titulo(titulo: str) -> str:
     n = sync_boe.puesto_desde_titulo(titulo)
+    if n and VARIAS_CATEGORIAS_RX.match(n):
+        # «plazas de las categorías de Calefactor/a, de Carpintero/a, de Electricista...»: son varias.
+        estatutario = "Personal estatutario: " if re.search(r"personal\s+estatutario", titulo, re.I) else ""
+        return f"{estatutario}{VARIAS_CATEGORIAS_RX.sub('', n)} y otras categorías"
     if n:
         return n
     for rx in NOMBRE_TITULO_RX:
@@ -62,11 +72,21 @@ def nombre_desde_titulo(titulo: str) -> str:
     return "Proceso selectivo"
 
 
-def estado(fecha_limite: dict | None, hoy: datetime.date) -> str:
+# Una convocatoria sin fecha límite conocida (el plazo cuenta desde otro boletín) no puede quedarse
+# «abierta» para siempre: pasado este tiempo desde su último anuncio en el BOE se da por cerrada.
+DIAS_SIN_FECHA = 45
+
+
+def estado(fecha_limite: dict | None, hoy: datetime.date, ultimo_anuncio: str = "") -> str:
     if not fecha_limite:
+        if ultimo_anuncio and (hoy - datetime.date.fromisoformat(ultimo_anuncio)).days > DIAS_SIN_FECHA:
+            return "cerrado"
         return "abierto_sin_fecha"
     fin = datetime.date.fromisoformat(fecha_limite["valor"])
     return "abierto" if fin >= hoy else "cerrado"
+
+
+PAPELES_PLAZO = ("extracto", "convocatoria", "correccion", "ampliacion")
 
 
 def _boe_url(ref: str) -> str:
@@ -185,7 +205,7 @@ def ficha(conn, p, hoy: datetime.date) -> dict:
         "examen": _dato(conn, pid, "examen"),
         "inscripcion": _dato(conn, pid, "inscripcion"),
         "bases": next((d["url"] for d in docs if d["papel"] == "bases" and d["url"]), ""),
-        "estado": estado(fecha_limite, hoy),
+        "estado": estado(fecha_limite, hoy, max((d["fecha_pub"] for d in boe if d["papel"] in PAPELES_PLAZO), default="")),
         "documentos": docs,
         "avisos": pendientes,
     }
@@ -193,9 +213,63 @@ def ficha(conn, p, hoy: datetime.date) -> dict:
     return out
 
 
-def exportar(conn, salida: str = SALIDA, hoy: datetime.date | None = None, hist=None) -> int:
+DIRECCIONES = os.path.join(RAIZ, "datos", "direcciones.json")
+
+
+def _clave_direccion(f: dict, compartida: bool) -> str:
+    """Identidad de una ficha que no depende de las reglas: la disposición del BOE que la convoca y,
+    si esa disposición da varias fichas (una por cuerpo), su nombre."""
+    ref = next((d["referencia"] for d in f["documentos"] if d.get("fuente", "BOE") == "BOE"), "")
+    if not ref:
+        return ""
+    return f"{ref}|{re.sub(r'[^a-z0-9]+', ' ', f['nombre'].lower()).strip()}" if compartida else ref
+
+
+def fijar_direcciones(conn, fichas: list[dict], ruta: str) -> int:
+    """Cuando cambian las reglas el registro se rehace y las fichas pueden recibir otra dirección
+    (otro nombre, otro orden). Aquí se recuerda la primera dirección que tuvo cada ficha y se le
+    devuelve, para que un enlace guardado o compartido siga funcionando. Devuelve cuántas se han repuesto."""
+    try:
+        with open(ruta, encoding="utf-8") as fh:
+            mapa = json.load(fh)
+    except (OSError, ValueError):
+        mapa = {}
+    refs: dict[str, int] = {}
+    for f in fichas:
+        r = _clave_direccion(f, False)
+        refs[r] = refs.get(r, 0) + 1
+    en_uso = {f["slug"] for f in fichas}
+    repuestas = 0
+    for f in fichas:
+        r = _clave_direccion(f, False)
+        clave = _clave_direccion(f, refs.get(r, 0) > 1)
+        if not clave:
+            continue
+        antigua = mapa.get(clave)
+        if antigua and antigua != f["slug"] and antigua not in en_uso:
+            conn.execute("UPDATE proceso SET slug=? WHERE slug=?", (antigua, f["slug"]))
+            en_uso.discard(f["slug"])
+            en_uso.add(antigua)
+            f["slug"] = antigua
+            repuestas += 1
+        elif not antigua:
+            mapa[clave] = f["slug"]
+    conn.commit()
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    with open(ruta + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(mapa, fh, ensure_ascii=False, indent=0, sort_keys=True)
+    os.replace(ruta + ".tmp", ruta)
+    return repuestas
+
+
+def exportar(conn, salida: str = SALIDA, hoy: datetime.date | None = None, hist=None,
+             direcciones: str | None = None) -> int:
     hoy = hoy or datetime.date.today()
     fichas = [ficha(conn, p, hoy) for p in conn.execute("SELECT * FROM proceso ORDER BY id DESC").fetchall()]
+    if direcciones is None and os.path.abspath(salida) == os.path.abspath(SALIDA):
+        direcciones = DIRECCIONES
+    if direcciones:
+        fijar_direcciones(conn, fichas, direcciones)
     if hist is not None:
         historico.olvidar_indice(hist)
     for f in fichas:
