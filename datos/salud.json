@@ -10,13 +10,6 @@
   },
   {
    "estado": "ok",
-   "detalle": "31 convocatorias abiertas; la más reciente del 2026-12-09",
-   "fuente": "PAG",
-   "dias_fallando": 0,
-   "fecha": "2026-12-20"
-  },
-  {
-   "estado": "ok",
    "detalle": "2026-12-19: 30 anuncios",
    "fuente": "BOCM",
    "dias_fallando": 0,
@@ -30,10 +23,10 @@
    "fecha": "2026-12-20"
   },
   {
-   "estado": "ok",
-   "detalle": "2026-12-18: 34 anuncios",
+   "estado": "fallo",
+   "detalle": "2026-12-11: URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)'))",
    "fuente": "BOP Sevilla",
-   "dias_fallando": 0,
+   "dias_fallando": 1,
    "fecha": "2026-12-20"
   },
   {

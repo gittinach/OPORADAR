@@ -340,14 +340,26 @@ def _raices(texto: str) -> set[str]:
     return {w[:6] for w in re.findall(r"[a-z]{5,}", t) if w not in GENERICAS}
 
 
+ORGANO_GENERICAS = GENERICAS | {"consejeria", "conselleria", "departamento", "direccion", "servicio", "gobierno",
+                                 "junta", "generalitat", "publica", "funcion", "recursos", "humanos", "personal"}
+
+
+def _raices_organo(texto: str) -> set[str]:
+    t = sin_tildes(normalizar(texto or ""))
+    return {w[:6] for w in re.findall(r"[a-z]{5,}", t) if w not in ORGANO_GENERICAS}
+
+
 def ficha_del_boe(conn, r: dict) -> int | None:
     """Ficha autonómica que ya creó el recolector del BOE para la misma convocatoria (las de docentes
     se anuncian también en el BOE aunque el PAG no lo diga): misma comunidad, publicada en los 60 días
-    anteriores o posteriores y con todas las palabras del cuerpo del PAG en su título o sus puestos."""
+    anteriores o posteriores, con todas las palabras del cuerpo del PAG en su título o sus puestos y con
+    alguna palabra propia del órgano convocante en común («Educación»): «Oficial» de una fundación no
+    es una convocatoria de las Escuelas Oficiales de Idiomas."""
     ccaa, _, _ = lugar(r)
     raices = _raices(r["titulo"] or r["cuerpo"])
+    organo = _raices_organo(f"{r['organo']} {r['unidad']}")
     fecha = r["disposiciones"][0]["fecha"] or r["publicado"]
-    if not raices or not fecha:
+    if not raices or not organo or not fecha:
         return None
     for p in conn.execute(
             "SELECT DISTINCT p.id FROM proceso p JOIN anuncio a ON a.proceso_id=p.id JOIN documento d ON d.id=a.documento_id "
@@ -356,7 +368,8 @@ def ficha_del_boe(conn, r: dict) -> int | None:
         textos = " ".join(x["t"] for x in conn.execute(
             "SELECT d.titulo t FROM anuncio a JOIN documento d ON d.id=a.documento_id WHERE a.proceso_id=? "
             "UNION ALL SELECT denominacion FROM puesto WHERE proceso_id=?", (p["id"], p["id"])))
-        if raices <= _raices(textos):
+        org = conn.execute("SELECT organismo FROM proceso WHERE id=?", (p["id"],)).fetchone()["organismo"]
+        if raices <= _raices(textos) and organo & _raices_organo(f"{org} {textos}"):
             return p["id"]
     return None
 
