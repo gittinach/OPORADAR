@@ -213,9 +213,63 @@ def ficha(conn, p, hoy: datetime.date) -> dict:
     return out
 
 
-def exportar(conn, salida: str = SALIDA, hoy: datetime.date | None = None, hist=None) -> int:
+DIRECCIONES = os.path.join(RAIZ, "datos", "direcciones.json")
+
+
+def _clave_direccion(f: dict, compartida: bool) -> str:
+    """Identidad de una ficha que no depende de las reglas: la disposición del BOE que la convoca y,
+    si esa disposición da varias fichas (una por cuerpo), su nombre."""
+    ref = next((d["referencia"] for d in f["documentos"] if d.get("fuente", "BOE") == "BOE"), "")
+    if not ref:
+        return ""
+    return f"{ref}|{re.sub(r'[^a-z0-9]+', ' ', f['nombre'].lower()).strip()}" if compartida else ref
+
+
+def fijar_direcciones(conn, fichas: list[dict], ruta: str) -> int:
+    """Cuando cambian las reglas el registro se rehace y las fichas pueden recibir otra dirección
+    (otro nombre, otro orden). Aquí se recuerda la primera dirección que tuvo cada ficha y se le
+    devuelve, para que un enlace guardado o compartido siga funcionando. Devuelve cuántas se han repuesto."""
+    try:
+        with open(ruta, encoding="utf-8") as fh:
+            mapa = json.load(fh)
+    except (OSError, ValueError):
+        mapa = {}
+    refs: dict[str, int] = {}
+    for f in fichas:
+        r = _clave_direccion(f, False)
+        refs[r] = refs.get(r, 0) + 1
+    en_uso = {f["slug"] for f in fichas}
+    repuestas = 0
+    for f in fichas:
+        r = _clave_direccion(f, False)
+        clave = _clave_direccion(f, refs.get(r, 0) > 1)
+        if not clave:
+            continue
+        antigua = mapa.get(clave)
+        if antigua and antigua != f["slug"] and antigua not in en_uso:
+            conn.execute("UPDATE proceso SET slug=? WHERE slug=?", (antigua, f["slug"]))
+            en_uso.discard(f["slug"])
+            en_uso.add(antigua)
+            f["slug"] = antigua
+            repuestas += 1
+        elif not antigua:
+            mapa[clave] = f["slug"]
+    conn.commit()
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    with open(ruta + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(mapa, fh, ensure_ascii=False, indent=0, sort_keys=True)
+    os.replace(ruta + ".tmp", ruta)
+    return repuestas
+
+
+def exportar(conn, salida: str = SALIDA, hoy: datetime.date | None = None, hist=None,
+             direcciones: str | None = None) -> int:
     hoy = hoy or datetime.date.today()
     fichas = [ficha(conn, p, hoy) for p in conn.execute("SELECT * FROM proceso ORDER BY id DESC").fetchall()]
+    if direcciones is None and os.path.abspath(salida) == os.path.abspath(SALIDA):
+        direcciones = DIRECCIONES
+    if direcciones:
+        fijar_direcciones(conn, fichas, direcciones)
     if hist is not None:
         historico.olvidar_indice(hist)
     for f in fichas:

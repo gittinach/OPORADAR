@@ -160,5 +160,27 @@ class TestEstadoSinFecha(unittest.TestCase):
         self.assertEqual(exportar.estado({"valor": "2026-12-28"}, hoy, "2026-09-01"), "abierto")
 
 
+class TestDirecciones(unittest.TestCase):
+    def test_la_ficha_conserva_su_direccion_aunque_se_rehaga_el_registro(self):
+        import json
+        import tempfile
+        raw = xml("BOE-A-2026-23040")
+        with tempfile.TemporaryDirectory() as tmp:
+            mapa, salida = os.path.join(tmp, "direcciones.json"), os.path.join(tmp, "fichas.json")
+            conn = diario.abrir(":memory:")
+            recoger(conn, {"BOE-A-2026-23040": raw}, {"BOE-A-2026-23040": raw})
+            exportar.exportar(conn, salida, datetime.date(2026, 11, 1), direcciones=mapa)
+            with open(salida, encoding="utf-8") as fh:
+                primera = json.load(fh)["fichas"][0]["slug"]
+            # Registro nuevo en el que la misma convocatoria recibe otra dirección (otras reglas, otro orden).
+            conn = diario.abrir(":memory:")
+            recoger(conn, {"BOE-A-2026-23040": raw}, {"BOE-A-2026-23040": raw})
+            conn.execute("UPDATE proceso SET slug='otra-direccion-2026'")
+            exportar.exportar(conn, salida, datetime.date(2026, 11, 2), direcciones=mapa)
+            with open(salida, encoding="utf-8") as fh:
+                self.assertEqual(json.load(fh)["fichas"][0]["slug"], primera)
+            self.assertEqual(conn.execute("SELECT slug FROM proceso").fetchone()[0], primera)
+
+
 if __name__ == "__main__":
     unittest.main()
