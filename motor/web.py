@@ -33,7 +33,14 @@ MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto
          "octubre", "noviembre", "diciembre"]
 NOMBRE_FUENTE = {"BOE": "BOE", "CIDO": "CIDO (Diputació de Barcelona)", "DOGC": "DOGC", "BOPB": "BOP de Barcelona",
                  "BOPG": "BOP de Girona", "BOPT": "BOP de Tarragona", "BOPL": "BOP de Lleida",
-                 "BOCM": "BOCM (Comunidad de Madrid)", "BOG": "Boletín Oficial de Gipuzkoa", "BOIB": "BOIB (Illes Balears)"}
+                 "BOCM": "BOCM (Comunidad de Madrid)", "BOG": "Boletín Oficial de Gipuzkoa", "BOIB": "BOIB (Illes Balears)",
+                 "PAG": "Punto de Acceso General (buscador de empleo público)", "BOJA": "BOJA (Junta de Andalucía)",
+                 "BOA": "BOA (Aragón)", "BOPA": "BOPA (Principado de Asturias)", "BOC": "BOC (Canarias)",
+                 "BOC Cantabria": "BOC (Cantabria)", "BOCYL": "BOCYL (Castilla y León)", "DOCM": "DOCM (Castilla-La Mancha)",
+                 "DOGV": "DOGV (Comunitat Valenciana)", "DOE": "DOE (Extremadura)", "DOG": "DOG (Galicia)",
+                 "BORM": "BORM (Región de Murcia)", "BON": "BON (Navarra)", "BOPV": "BOPV (País Vasco)",
+                 "BOR": "BOR (La Rioja)", "BOCCE": "BOCCE (Ceuta)", "BOME": "BOME (Melilla)"}
+FICHA_FUENTE = {"CIDO": "Ficha del CIDO", "PAG": "Ficha del buscador de empleo público"}
 NOMBRE_PAPEL = {"extracto": "Convocatoria", "convocatoria": "Convocatoria", "bases": "Bases",
                 "correccion": "Corrección", "ampliacion": "Ampliación", "listas": "Listas de admitidos",
                 "fechas_examen": "Fecha de examen", "nombramiento": "Aprobados", "otro": "Otro anuncio",
@@ -248,7 +255,9 @@ def cabecera(titulo: str, descripcion: str, raiz: str, canonical: str = "") -> s
 <span class="note" id="note">Actualizado cada día · cada dato con su fuente</span></div></header>"""
 
 
-PIE = ('<p class="foot">Los datos salen del Boletín Oficial del Estado y, en Cataluña, también del CIDO de la Diputació de '
+PIE = ('<p class="foot">Los datos salen del Boletín Oficial del Estado; las oposiciones de las comunidades autónomas, del '
+       'buscador de empleo público del Punto de Acceso General (Ministerio para la Transformación Digital y de la Función '
+       'Pública, sello «PAG»), que las recoge de cada boletín autonómico; en Cataluña, también del CIDO de la Diputació de '
        'Barcelona (datos abiertos, CC BY 4.0) y de las bases publicadas en los boletines catalanes, el BOCM (Madrid), el BOIB (Illes Balears) y los boletines provinciales de Sevilla, Granada, A Coruña, Toledo, Gipuzkoa, Cáceres, Huelva, Ciudad Real, Alicante, Valencia, Castellón, Las Palmas y Santa Cruz de Tenerife. Se actualizan cada día. '
        'Un sello azul oscuro («BOE», «CIDO», «BOPB»...) indica que el dato aparece literalmente en esa fuente; «Orientativo», que sale de tablas generales por grupo (titulación mínima y '
        'salario mínimo de entrada 2026 con las tablas de Hacienda, sin complemento específico); «Aprox.», que se '
@@ -410,7 +419,7 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
                        "nacionales; un festivo local o autonómico puede moverla un día.</small></div>")
 
     docs = "".join(
-        f"<li><span><b>{'Ficha del CIDO' if d.get('fuente') == 'CIDO' else NOMBRE_PAPEL.get(d['papel'], d['papel'])}</b> · {fecha_larga(d['fecha_pub'])}"
+        f"<li><span><b>{FICHA_FUENTE.get(d.get('fuente', ''), '') or NOMBRE_PAPEL.get(d['papel'], d['papel'])}</b> · {fecha_larga(d['fecha_pub'])}"
         f"<small><a href=\"{e(d['url'] or 'https://www.boe.es/diario_boe/txt.php?id=' + d['referencia'])}\" rel=\"noopener\">"
         f"{e(d['referencia'] if d.get('fuente', 'BOE') == 'BOE' else NOMBRE_FUENTE.get(d['fuente'], d['fuente']))}</a></small></span></li>"
         for d in f["documentos"])
@@ -418,6 +427,12 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
     ultimo = boes[0] if boes else None
     enlace_boe = ultimo["url"] if ultimo and ultimo["url"] else (
         f"https://www.boe.es/diario_boe/txt.php?id={ultimo['referencia']}" if ultimo else "https://www.boe.es")
+    texto_enlace = "Ver en el BOE"
+    if not boes:
+        # Convocatoria autonómica: la disposición en el boletín de la comunidad.
+        conv = next((d for d in f["documentos"] if d["papel"] in ("convocatoria", "extracto") and d.get("url")), None)
+        if conv:
+            enlace_boe, texto_enlace = conv["url"], f"Ver en el {conv['fuente']}"
     aviso = ('<p class="aviso">Esta convocatoria tiene correcciones o ampliaciones publicadas después. Revisa los '
              'anuncios de la derecha.</p>') if f["avisos"] else ""
     tags = f'<span class="tag amb">{e(f["ambito"])}</span>' + (f'<span class="tag">{e(lugar)}</span>' if lugar else "") + \
@@ -439,7 +454,7 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
 {caja_examen(f)}
 <section class="box"><h3>De dónde sale cada dato</h3><div class="proof">{''.join(pruebas) or '<p>Sin citas.</p>'}</div></section>
 <section class="box"><h3>Anuncios publicados</h3><ol class="tl">{docs}</ol>
-<div class="links">{enlace_inscripcion(f)}<a class="{'main' if not f.get('inscripcion') else ''}" href="{e(enlace_boe)}" rel="noopener">Ver en el BOE <span>→</span></a>{'<a href="' + e(f['bases']) + '" rel="noopener">Ver las bases <span>→</span></a>' if f.get('bases') else ''}</div></section>
+<div class="links">{enlace_inscripcion(f)}<a class="{'main' if not f.get('inscripcion') else ''}" href="{e(enlace_boe)}" rel="noopener">{e(texto_enlace)} <span>→</span></a>{'<a href="' + e(f['bases']) + '" rel="noopener">Ver las bases <span>→</span></a>' if f.get('bases') else ''}</div></section>
 </div>{PIE}</main>{JS_FICHA}</body></html>"""
 
 

@@ -221,6 +221,9 @@ def _clave_direccion(f: dict, compartida: bool) -> str:
     si esa disposición da varias fichas (una por cuerpo), su nombre."""
     ref = next((d["referencia"] for d in f["documentos"] if d.get("fuente", "BOE") == "BOE"), "")
     if not ref:
+        # Convocatorias autonómicas: el registro del buscador de empleo público (PAG) que la creó.
+        ref = next((f"PAG-{d['referencia']}" for d in f["documentos"] if d.get("fuente") == "PAG"), "")
+    if not ref:
         return ""
     return f"{ref}|{re.sub(r'[^a-z0-9]+', ' ', f['nombre'].lower()).strip()}" if compartida else ref
 
