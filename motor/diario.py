@@ -355,7 +355,7 @@ def recuperar_original(conn, doc: dict, res: boe.Resultado, descargar: Callable[
 
 
 def procesar(conn, raw_xml: str, url: str = "", hist=None,
-             descargar: Callable[[str], str] | None = None) -> tuple[str, str]:
+             descargar: Callable[[str], str] | None = None, hoy: datetime.date | None = None) -> tuple[str, str]:
     """Procesa una disposición. Devuelve (resultado, referencia): nuevo, posterior o descartado.
     Si se da el histórico, la disposición se anota también allí (convocatorias y fechas de examen).
     Con `descargar`, si un anuncio reabre el plazo de una convocatoria que no está en el registro,
@@ -367,7 +367,7 @@ def procesar(conn, raw_xml: str, url: str = "", hist=None,
             historico.anotar(hist, raw_xml, doc, res)
         except Exception as exc:  # noqa: BLE001 - el histórico es un complemento
             print(f"[{res.referencia}] histórico: {exc!r}")
-    if doc.get("sin_analisis"):
+    if doc.get("sin_analisis") and ((hoy or datetime.date.today()) - res.fecha_pub).days <= DIAS_PROVISIONAL:
         conn.execute("INSERT OR IGNORE INTO provisional (referencia, fecha_pub) VALUES (?,?)",
                      (res.referencia, res.fecha_pub.isoformat()))
     if res.abierta:
@@ -425,7 +425,7 @@ def revisar_provisionales(conn, descargar: Callable[[str], str] = sync_boe.fetch
             continue
         antiguas = olvidar(conn, ref)
         conn.execute("DELETE FROM provisional WHERE referencia=?", (ref,))
-        procesar(conn, raw, f"https://www.boe.es/diario_boe/txt.php?id={ref}", hist, descargar)
+        procesar(conn, raw, f"https://www.boe.es/diario_boe/txt.php?id={ref}", hist, descargar, hoy)
         nuevas = [p for p in conn.execute(
             "SELECT p.id, p.slug FROM proceso p JOIN anuncio a ON a.proceso_id=p.id JOIN documento d ON d.id=a.documento_id "
             "WHERE d.fuente='BOE' AND d.referencia=? AND a.papel IN ('extracto','convocatoria') ORDER BY p.id", (ref,)).fetchall()]
@@ -456,7 +456,7 @@ def recolectar(conn, desde: datetime.date, hasta: datetime.date,
             url = sync_boe.detail_url(it["id"], it.get("url_xml", ""))
             try:
                 raw = descargar(url)
-                r, _ = procesar(conn, raw, f"https://www.boe.es/diario_boe/txt.php?id={it['id']}", hist, descargar)
+                r, _ = procesar(conn, raw, f"https://www.boe.es/diario_boe/txt.php?id={it['id']}", hist, descargar, hasta)
                 cuenta[r] += 1
             except Exception as exc:  # noqa: BLE001 - un documento roto no para la recogida
                 print(f"[{it['id']}] {exc}")
