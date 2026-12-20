@@ -194,3 +194,24 @@ class TestWebFase2(unittest.TestCase):
         pagina = web.pagina_ficha(f, HOY)
         self.assertIn("¿Cómo obtenemos estos datos?", pagina)
         self.assertEqual(pagina.count('class="cs s-'), 6)
+
+
+class TestJusticiaAntiguas(unittest.TestCase):
+    """Convocatorias de 2024 que se colaban por la oferta de destinos a los aprobados (dic 2026)."""
+
+    def test_organismo_no_es_la_fecha(self):
+        doc = {"titulo": "Orden PJC/64/2024, de 25 de enero, por la que se convocan procesos selectivos para ingreso, "
+                         "por el sistema general de acceso libre, mediante oposición, a los Cuerpos de Gestión Procesal y "
+                         "Administrativa, Tramitación Procesal y Administrativa y Auxilio Judicial de la Administración de Justicia.",
+               "departamento": "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes", "notas": [], "parrafos": [],
+               "origen": "Estatal"}
+        organismo, _, _ = diario.organismo_y_lugar(doc)
+        self.assertNotIn("25 de enero", organismo)
+        self.assertIn("Justicia", organismo)
+
+    def test_oferta_de_destinos_no_abre_plazo(self):
+        destinos = {"titulo": "Orden de 6 de noviembre de 2026, del Departamento de Justicia y Derechos Humanos, por la que se "
+                              "publica la relación de plazas correspondientes al ámbito de la Comunidad Autónoma del País Vasco, "
+                              "que se ofrecen a las personas aprobadas en el proceso selectivo"}
+        self.assertFalse(diario.abre_inscripcion(destinos))
+        self.assertTrue(diario.abre_inscripcion({"titulo": "Anuncio de rectificación de las bases. Se abre un nuevo plazo"}))
