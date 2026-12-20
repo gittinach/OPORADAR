@@ -18,7 +18,7 @@ import os
 import sys
 from typing import Callable
 
-from .fuentes import bases, bocm, boib, bop, bop_navegador, cido
+from .fuentes import bases, bocm, boib, bop, bop_navegador, cido, pag
 
 SALIDA = "datos/salud.json"
 DIAS_ATRAS = 10
@@ -57,9 +57,10 @@ def comprobar_cido(get: Callable[[str], bytes] = cido.descargar) -> dict:
     return {"estado": "ok" if ok else "fallo", "detalle": f"{len(datos)} plazas" if ok else "respuesta sin plazas"}
 
 
-def vigilar(hoy: datetime.date, anterior: dict | None = None, get: Callable[[str], bytes] = cido.descargar) -> dict:
+def vigilar(hoy: datetime.date, anterior: dict | None = None, get: Callable[[str], bytes] = cido.descargar,
+            get_pag: Callable[[], bytes] = pag.descargar) -> dict:
     antes = {f["fuente"]: f for f in (anterior or {}).get("fuentes", [])}
-    fuentes = [dict(comprobar_cido(get), fuente="CIDO")]
+    fuentes = [dict(comprobar_cido(get), fuente="CIDO"), dict(pag.comprobar(get_pag), fuente=pag.NOMBRE)]
     for b in (bocm, boib) + bop.TODOS + bop_navegador.TODOS:
         fuentes.append(dict(comprobar(b, hoy, get), fuente=b.NOMBRE))
     for f in fuentes:

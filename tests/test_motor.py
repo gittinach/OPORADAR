@@ -833,17 +833,17 @@ class TestVigilante(unittest.TestCase):
         from motor import vigilante
         from motor.fuentes import bop
 
-        def roto(url, *a):
+        def roto(url=None, *a):
             raise OSError("web caída")
         from motor.fuentes import bop_navegador
         with mock.patch.object(bop, "TODOS", ()), mock.patch.object(bop_navegador, "TODOS", ()):
-            d1 = vigilante.vigilar(datetime.date(2026, 12, 18), None, roto)
+            d1 = vigilante.vigilar(datetime.date(2026, 12, 18), None, roto, roto)
             self.assertTrue(all(f["dias_fallando"] == 1 for f in d1["fuentes"]))
             self.assertEqual(vigilante.caidas(d1), [])
-            otra_vez = vigilante.vigilar(datetime.date(2026, 12, 18), d1, roto)      # la ejecución de la tarde no cuenta doble
+            otra_vez = vigilante.vigilar(datetime.date(2026, 12, 18), d1, roto, roto)      # la ejecución de la tarde no cuenta doble
             self.assertEqual(vigilante.caidas(otra_vez), [])
-            d2 = vigilante.vigilar(datetime.date(2026, 12, 19), otra_vez, roto)
-            self.assertEqual({f["fuente"] for f in vigilante.caidas(d2)}, {"CIDO", "BOCM", "BOIB"})
+            d2 = vigilante.vigilar(datetime.date(2026, 12, 19), otra_vez, roto, roto)
+            self.assertEqual({f["fuente"] for f in vigilante.caidas(d2)}, {"CIDO", "PAG", "BOCM", "BOIB"})
 
 
 if __name__ == "__main__":

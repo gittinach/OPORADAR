@@ -476,6 +476,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--historico", default=historico.HISTORICO)
     ap.add_argument("--sin-cido", action="store_true", help="no completar las fichas de Cataluña con el CIDO")
     ap.add_argument("--sin-boletines", action="store_true", help="no leer las bases en los boletines autonómicos y provinciales")
+    ap.add_argument("--sin-pag", action="store_true",
+                    help="no traer las convocatorias autonómicas del buscador de empleo público (PAG)")
     a = ap.parse_args(argv)
     hasta = a.hasta or datetime.date.today()
     desde = a.desde or hasta - datetime.timedelta(days=a.dias - 1)
@@ -484,6 +486,12 @@ def main(argv: list[str] | None = None) -> int:
     cuenta = recolectar(conn, desde, hasta, hist=hist)
     hist.commit()
     print(f"{desde} → {hasta}: {cuenta}")
+    if not a.sin_pag:
+        from .fuentes import pag
+        try:
+            print("PAG (convocatorias autonómicas):", pag.recolectar(conn))
+        except Exception as e:  # noqa: BLE001 - complemento: si falla, se publica lo del BOE
+            print(f"PAG no disponible: {e!r}")
     if not a.sin_cido:
         from .fuentes import cido
         try:
