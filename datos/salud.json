@@ -2,15 +2,15 @@
  "fecha": "2026-12-20",
  "fuentes": [
   {
-   "estado": "fallo",
-   "detalle": "URLError(TimeoutError('timed out'))",
+   "estado": "ok",
+   "detalle": "5 plazas",
    "fuente": "CIDO",
-   "dias_fallando": 1,
+   "dias_fallando": 0,
    "fecha": "2026-12-20"
   },
   {
    "estado": "ok",
-   "detalle": "2026-12-19: 30 anuncios",
+   "detalle": "2026-12-18: 79 anuncios",
    "fuente": "BOCM",
    "dias_fallando": 0,
    "fecha": "2026-12-20"
@@ -23,10 +23,10 @@
    "fecha": "2026-12-20"
   },
   {
-   "estado": "ok",
-   "detalle": "2026-12-18: 34 anuncios",
+   "estado": "fallo",
+   "detalle": "2026-12-11: URLError(TimeoutError('timed out'))",
    "fuente": "BOP Sevilla",
-   "dias_fallando": 0,
+   "dias_fallando": 1,
    "fecha": "2026-12-20"
   },
   {
