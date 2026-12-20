@@ -1,8 +1,8 @@
 # Motor de OPORADAR (fase 0)
 
 Base del nuevo sistema descrito en la propuesta «OPORADAR: propuesta desde cero». Convive con
-`sync_boe.py` y la web actual sin cambiarlas. La web nueva se genera en `web/` y, con GitHub Pages,
-queda en `/web/` junto a la actual hasta que se decida sustituirla.
+`sync_boe.py` y la web actual sin cambiarlas. La web se genera en `web/`; desde el
+20 de diciembre de 2026 la portada del sitio (`index.html`) lleva a ella y la web antigua queda en `antigua.html`.
 
 ## Qué hay
 
