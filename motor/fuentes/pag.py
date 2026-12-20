@@ -15,6 +15,9 @@ de sus campos: cada dato de la ficha cita su frase y la web lo sella como «PAG�
 boletín autonómico se guarda también como documento (título y enlace), sin texto: las bases y la
 tasa se leerán de ahí más adelante.
 
+Si el recolector del BOE ya creó la ficha de la misma convocatoria (las de docentes se anuncian también
+en el BOE), el registro del PAG no crea otra: le añade el fin de plazo y, si falta, el número de plazas.
+
 Se descartan: bolsas de empleo, contrataciones temporales e interinidades, registros sin plazas y
 convocatorias que también se publican en el BOE (de esas ya se encarga el recolector del BOE).
 """
@@ -317,14 +320,72 @@ def _datos(conn, pid: int, puesto_id: int, r: dict, doc_id: int) -> None:
     _campo(conn, pid, Campo.vacio("tasa", "el PAG no da la tasa; ver bases", VERSION), None, texto)
 
 
+def _de_boe(conn, pid: int) -> bool:
+    return bool(conn.execute("SELECT 1 FROM anuncio a JOIN documento d ON d.id=a.documento_id "
+                             "WHERE a.proceso_id=? AND d.fuente='BOE' LIMIT 1", (pid,)).fetchone())
+
+
 def proceso_de(conn, id_pag: str) -> int | None:
     fila = conn.execute("SELECT a.proceso_id FROM anuncio a JOIN documento d ON d.id=a.documento_id "
                         "WHERE d.fuente='PAG' AND d.referencia=? ORDER BY d.id DESC LIMIT 1", (id_pag,)).fetchone()
     return fila["proceso_id"] if fila else None
 
 
+GENERICAS = {"cuerpo", "cuerpos", "escala", "escalas", "grupo", "personal", "plazas", "comunidad", "autonoma",
+             "administracion", "especial", "general", "subgrupo", "categoria"}
+
+
+def _raices(texto: str) -> set[str]:
+    t = sin_tildes(normalizar(texto or ""))
+    return {w[:6] for w in re.findall(r"[a-z]{5,}", t) if w not in GENERICAS}
+
+
+def ficha_del_boe(conn, r: dict) -> int | None:
+    """Ficha autonómica que ya creó el recolector del BOE para la misma convocatoria (las de docentes
+    se anuncian también en el BOE aunque el PAG no lo diga): misma comunidad, publicada en los 60 días
+    anteriores o posteriores y con todas las palabras del cuerpo del PAG en su título o sus puestos."""
+    ccaa, _, _ = lugar(r)
+    raices = _raices(r["titulo"] or r["cuerpo"])
+    fecha = r["disposiciones"][0]["fecha"] or r["publicado"]
+    if not raices or not fecha:
+        return None
+    for p in conn.execute(
+            "SELECT DISTINCT p.id FROM proceso p JOIN anuncio a ON a.proceso_id=p.id JOIN documento d ON d.id=a.documento_id "
+            "WHERE p.ambito='Autonómico' AND p.ccaa=? AND d.fuente='BOE' AND a.papel IN ('extracto','convocatoria') "
+            "AND abs(julianday(d.fecha_pub) - julianday(?)) <= 60 ORDER BY p.id", (ccaa, fecha.isoformat())):
+        textos = " ".join(x["t"] for x in conn.execute(
+            "SELECT d.titulo t FROM anuncio a JOIN documento d ON d.id=a.documento_id WHERE a.proceso_id=? "
+            "UNION ALL SELECT denominacion FROM puesto WHERE proceso_id=?", (p["id"], p["id"])))
+        if raices <= _raices(textos):
+            return p["id"]
+    return None
+
+
+def completar_boe(conn, pid: int, r: dict) -> None:
+    """Añade a una ficha del BOE lo que le falta y el PAG sabe: el fin de plazo (el BOE de las
+    autonómicas suele remitir al boletín de la comunidad) y las plazas si la ficha tiene un solo puesto."""
+    pag_id, disp_ids = _documentos(conn, r)
+    for d in disp_ids:
+        conn.execute("INSERT OR IGNORE INTO anuncio (proceso_id, documento_id, papel) VALUES (?,?,?)", (pid, d, "bases"))
+    conn.execute("INSERT OR IGNORE INTO anuncio (proceso_id, documento_id, papel) VALUES (?,?,?)", (pid, pag_id, "otro"))
+    texto, fr = texto_documento(r), frases(r)
+    fl = registro.campo_vigente(conn, pid, "fecha_limite")
+    fin = fin_de_plazo(r)
+    if fin and (fl is None or fl["confianza"] == "sin_dato" or fl["extractor"] == VERSION):
+        _campo(conn, pid, Campo("fecha_limite", fin.isoformat(), "verificado", fr["plazo"], VERSION), pag_id, texto)
+    puestos = conn.execute("SELECT id FROM puesto WHERE proceso_id=?", (pid,)).fetchall()
+    pl = registro.campo_vigente(conn, pid, "plazas_libre")
+    if r["libres"] and len(puestos) <= 1 and (pl is None or pl["confianza"] == "sin_dato" or pl["extractor"] == VERSION):
+        c = Campo("plazas_libre", r["libres"], "verificado", fr["libres"], VERSION)
+        _campo(conn, pid, c, pag_id, texto)
+        if puestos:
+            _campo(conn, pid, c, pag_id, texto, puestos[0]["id"])
+            conn.execute("UPDATE puesto SET libre=? WHERE id=?", (r["libres"], puestos[0]["id"]))
+
+
 def guardar(conn, r: dict) -> tuple[str, int]:
-    """Crea la ficha de un registro, o la actualiza si el registro ha cambiado. ('nuevo'|'actualizado'|'igual', id)."""
+    """Crea la ficha de un registro, o la actualiza si el registro ha cambiado. Si el BOE ya trajo la misma
+    convocatoria, completa esa ficha en vez de crear otra. ('nuevo'|'completado'|'actualizado'|'igual', id)."""
     pid = proceso_de(conn, r["id"])
     texto = texto_documento(r)
     if pid is not None:
@@ -332,6 +393,10 @@ def guardar(conn, r: dict) -> tuple[str, int]:
                               (r["id"],)).fetchone()
         if ultimo and ultimo["texto"] == texto:
             return "igual", pid
+    boe = ficha_del_boe(conn, r) if pid is None else (pid if _de_boe(conn, pid) else None)
+    if boe is not None:
+        completar_boe(conn, boe, r)
+        return ("completado" if pid is None else "actualizado"), boe
     pag_id, disp_ids = _documentos(conn, r)
     if pid is None:
         ccaa, _, provincia = lugar(r)
@@ -359,7 +424,7 @@ def guardar(conn, r: dict) -> tuple[str, int]:
 
 def recolectar(conn, get: Callable[[], bytes] = descargar) -> dict:
     """Descarga las convocatorias autonómicas abiertas y crea o actualiza sus fichas."""
-    cuenta: dict = {"registros": 0, "nuevo": 0, "actualizado": 0, "igual": 0, "descartes": {}}
+    cuenta: dict = {"registros": 0, "nuevo": 0, "completado": 0, "actualizado": 0, "igual": 0, "descartes": {}}
     for r in leer(get()):
         cuenta["registros"] += 1
         motivo = motivo_descarte(r)

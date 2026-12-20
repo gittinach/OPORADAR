@@ -121,6 +121,36 @@ class FichasTest(unittest.TestCase):
         self.assertNotIn("Ver en el BOE", html)
 
 
+class FichaDelBoeTest(unittest.TestCase):
+    def test_completa_la_ficha_del_boe_en_vez_de_duplicar(self):
+        from motor.citas import Campo
+        conn = diario.abrir(":memory:")
+        doc = registro.guardar_documento(conn, "BOE", "BOE-A-2026-99001", "2026-11-29",
+                                         "Orden por la que se convocan pruebas selectivas.",
+                                         titulo="Orden de 12 de noviembre de 2026, por la que se convocan pruebas selectivas "
+                                                "para el ingreso en el Cuerpo de Técnicos Superiores de Administración General.")
+        pid = registro.crear_proceso(conn, "Comunidad de Madrid", "Autonómico", "Técnicos Superiores", 2026,
+                                     ccaa="Comunidad de Madrid")
+        conn.execute("INSERT INTO anuncio (proceso_id, documento_id, papel) VALUES (?,?,'extracto')", (pid, doc))
+        conn.execute("INSERT INTO puesto (proceso_id, denominacion) VALUES (?, 'Cuerpo de Técnicos Superiores de Administración General')", (pid,))
+        registro.guardar_campo(conn, pid, Campo.vacio("fecha_limite", "remite al BOCM"), None)
+        c = pag.recolectar(conn, xml)
+        self.assertEqual((c["nuevo"], c["completado"]), (2, 1))
+        self.assertEqual(registro.campo_vigente(conn, pid, "fecha_limite")["valor"], "2026-12-31")
+        self.assertEqual(registro.campo_vigente(conn, pid, "plazas_libre")["valor"], 56)
+        self.assertEqual(conn.execute("SELECT COUNT(*) n FROM proceso").fetchone()["n"], 3)
+        # La segunda lectura no crea la ficha que antes se evitó.
+        again = pag.recolectar(conn, xml)
+        self.assertEqual((again["nuevo"], again["igual"]), (0, 3))
+        with tempfile.TemporaryDirectory() as tmp:
+            salida = os.path.join(tmp, "fichas.json")
+            exportar.exportar(conn, salida, datetime.date(2026, 12, 20), direcciones=os.path.join(tmp, "d.json"))
+            with open(salida, encoding="utf-8") as fh:
+                f = next(x for x in json.load(fh)["fichas"] if x["slug"].startswith("tecnicos-superiores-comunidad"))
+        self.assertTrue(f["bases"].endswith("BOCM-20261130-2.PDF"))
+        self.assertEqual(f["estado"], "abierto")
+
+
 class VigilanteTest(unittest.TestCase):
     def test_comprobar(self):
         self.assertEqual(pag.comprobar(xml)["estado"], "ok")
