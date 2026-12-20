@@ -233,13 +233,18 @@ def _nombre_puesto(titulo: str) -> str:
     return t[:1].upper() + t[1:] if t else "Proceso selectivo"
 
 
-def _regimen(seleccion: str) -> str:
+def _regimen(seleccion: str, codigo_grupo: str = "", via: str = "") -> str:
     s = _clave(seleccion)
     if "FUNCIONARIO" in s:
         return "Funcionario"
     if "LABORAL" in s:
         return "Laboral"
     if "ESTATUTARIO" in s:
+        return "Estatutario"
+    # Sin dato de personal: los grupos GP1-GP5 son de convenio (laborales); la vía «estatutaria», sanidad.
+    if (codigo_grupo or "").upper().startswith("GP"):
+        return "Laboral"
+    if "ESTATUTARI" in _clave(via):
         return "Estatutario"
     return ""
 
@@ -297,7 +302,7 @@ def _datos(conn, pid: int, puesto_id: int, r: dict, doc_id: int) -> None:
         cuerpo = catalogo.cuerpo_de(r["titulo"])
         if cuerpo and cuerpo.grupo:
             grupo = cuerpo.grupo
-        elif _regimen(r["seleccion"]) == "Funcionario":
+        elif _regimen(r["seleccion"], r["codigo_grupo"], r["via"]) == "Funcionario":
             grupo = GRUPO_POR_NIVEL.get(r["nivel"], "")
     if grupo:
         conn.execute("UPDATE puesto SET grupo=? WHERE id=?", (grupo, puesto_id))
@@ -416,10 +421,11 @@ def guardar(conn, r: dict) -> tuple[str, int]:
         nombre = _nombre_puesto(r["titulo"] or r["cuerpo"])
         anio = (r["disposiciones"][0]["fecha"] or r["publicado"] or datetime.date.today()).year
         pid = registro.crear_proceso(conn, organismo_de(r), "Autonómico", nombre, anio,
-                                     provincia=provincia, ccaa=ccaa, regimen=_regimen(r["seleccion"]))
+                                     provincia=provincia, ccaa=ccaa, regimen=_regimen(r["seleccion"], r["codigo_grupo"], r["via"]))
         cuerpo = catalogo.cuerpo_de(nombre)
-        conn.execute("INSERT INTO puesto (proceso_id, denominacion, cuerpo, libre, discapacidad) VALUES (?,?,?,?,?)",
-                     (pid, nombre, cuerpo.clave if cuerpo else "", r["libres"] or None, r["disc_general"] or None))
+        conn.execute("INSERT INTO puesto (proceso_id, denominacion, cuerpo, libre, discapacidad, regimen) VALUES (?,?,?,?,?,?)",
+                     (pid, nombre, cuerpo.clave if cuerpo else "", r["libres"] or None, r["disc_general"] or None,
+                      _regimen(r["seleccion"], r["codigo_grupo"], r["via"])))
         estado = "nuevo"
     else:
         conn.execute("UPDATE puesto SET libre=?, discapacidad=? WHERE proceso_id=?",

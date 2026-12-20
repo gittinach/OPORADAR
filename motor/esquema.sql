@@ -47,6 +47,9 @@ CREATE TABLE IF NOT EXISTS puesto (
     grupo         TEXT NOT NULL DEFAULT '',   -- A1, A2, B, C1, C2, AP o grupo de convenio
     libre         INTEGER,                    -- NULL = no consta
     discapacidad  INTEGER,
+    -- Tipo de personal del puesto: un mismo anuncio local puede mezclar funcionarios y laborales.
+    regimen       TEXT NOT NULL DEFAULT '' CHECK (regimen IN
+                    ('','Funcionario','Laboral','Estatutario')),
     UNIQUE (proceso_id, denominacion)
 );
 
@@ -66,7 +69,7 @@ CREATE TABLE IF NOT EXISTS campo (
     proceso_id    INTEGER NOT NULL REFERENCES proceso(id) ON DELETE CASCADE,
     puesto_id     INTEGER REFERENCES puesto(id) ON DELETE CASCADE,  -- NULL = del proceso entero
     nombre        TEXT NOT NULL CHECK (nombre IN
-                    ('plazas_libre','plazas_discapacidad','tasa','fecha_limite','plazo',
+                    ('plazas_libre','plazas_discapacidad','plazas_total','tasa','fecha_limite','plazo',
                      'titulacion','sueldo','grupo','temas','examen','inscripcion')),
     valor         TEXT,                       -- JSON; NULL = sin dato
     confianza     TEXT NOT NULL CHECK (confianza IN
@@ -74,6 +77,7 @@ CREATE TABLE IF NOT EXISTS campo (
     cita          TEXT NOT NULL DEFAULT '',   -- fragmento literal del documento
     documento_id  INTEGER REFERENCES documento(id),
     extractor     TEXT NOT NULL,              -- 'regla:boe_plazas@1', 'ia:qwen2.5-3b@1', 'humano'
+    notas         TEXT NOT NULL DEFAULT '',   -- JSON: cómo se calculó o por qué falta
     registrado    TEXT NOT NULL DEFAULT (datetime('now')),
     -- Un dato verificado siempre apunta a su documento y lleva cita.
     CHECK (confianza <> 'verificado' OR (documento_id IS NOT NULL AND cita <> ''))

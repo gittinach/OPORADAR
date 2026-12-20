@@ -58,11 +58,12 @@ def guardar_campo(conn, proceso_id: int, campo: Campo, documento_id: int | None,
                   puesto_id: int | None = None) -> int:
     """Añade una versión del campo. Un dato verificado sin documento o sin cita lo rechaza la base."""
     valor = None if campo.valor is None else json.dumps(campo.valor, ensure_ascii=False)
+    notas = json.dumps(campo.notas, ensure_ascii=False) if campo.notas else ""
     cur = conn.execute(
-        "INSERT INTO campo (proceso_id, puesto_id, nombre, valor, confianza, cita, documento_id, extractor) "
-        "VALUES (?,?,?,?,?,?,?,?)",
+        "INSERT INTO campo (proceso_id, puesto_id, nombre, valor, confianza, cita, documento_id, extractor, notas) "
+        "VALUES (?,?,?,?,?,?,?,?,?)",
         (proceso_id, puesto_id, campo.nombre, valor, campo.confianza, campo.cita, documento_id,
-         campo.extractor or "desconocido"))
+         campo.extractor or "desconocido", notas))
     return cur.lastrowid
 
 
@@ -74,6 +75,7 @@ def campo_vigente(conn, proceso_id: int, nombre: str, puesto_id: int | None = No
         return None
     d = dict(fila)
     d["valor"] = None if d["valor"] is None else json.loads(d["valor"])
+    d["notas"] = json.loads(d["notas"]) if d.get("notas") else []
     return d
 
 
@@ -85,12 +87,13 @@ def guardar_extraccion(conn, res, organismo: str, ambito: str, nombre: str) -> i
                  (pid, doc_id, "extracto"))
     for p in res.puestos:
         cur = conn.execute(
-            "INSERT INTO puesto (proceso_id, denominacion, libre, discapacidad) VALUES (?,?,?,?)",
+            "INSERT INTO puesto (proceso_id, denominacion, libre, discapacidad, regimen) VALUES (?,?,?,?,?)",
             (pid, p.denominacion, p.libre.valor if p.libre.confianza != "sin_dato" else None,
-             p.discapacidad.valor if p.discapacidad.confianza != "sin_dato" else None))
+             p.discapacidad.valor if p.discapacidad.confianza != "sin_dato" else None, p.regimen or ""))
         guardar_campo(conn, pid, p.libre, doc_id, cur.lastrowid)
         guardar_campo(conn, pid, p.discapacidad, doc_id, cur.lastrowid)
-    for c in (res.plazas_libre, res.plazo, res.fecha_limite):
+    for c in (res.plazas_libre, getattr(res, "plazas_discapacidad", None), getattr(res, "plazas_total", None),
+              res.plazo, res.fecha_limite):
         if c is not None:
             guardar_campo(conn, pid, c, doc_id)
     for motivo in res.revision:

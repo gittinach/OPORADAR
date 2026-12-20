@@ -62,7 +62,8 @@ DIAS_PROVISIONAL = 10
 GRUPO_RX = re.compile(r"\b(?:sub)?grupo\s+(?:profesional\s+)?(A1|A2|B|C1|C2|AP|E)\b", re.I)
 JUSTICIA_RX = re.compile(r"administraci[oó]n\s+de\s+justicia|poder\s+judicial|carrera\s+(?:judicial|fiscal)|"
                          r"letrad[oa]s?\s+de\s+la\s+administraci[oó]n\s+de\s+justicia|gesti[oó]n\s+procesal|"
-                         r"tramitaci[oó]n\s+procesal|auxilio\s+judicial", re.I)
+                         r"tramitaci[oó]n\s+procesal|auxilio\s+judicial|m[eé]dic[oa]s?\s+forenses?|"
+                         r"instituto\s+nacional\s+de\s+toxicolog[ií]a", re.I)
 
 
 def abrir(ruta: str = REGISTRO):
@@ -185,7 +186,7 @@ def puesto_unico(res: boe.Resultado, doc: dict) -> boe.Puesto | None:
         return None
     libre = res.plazas_libre if res.plazas_libre is not None else Campo.vacio("plazas_libre", "sin dato", boe.VERSION)
     disc = res.plazas_discapacidad or Campo.vacio("plazas_discapacidad", "no aparece en el resumen", boe.VERSION)
-    return boe.Puesto(denom, "", libre, disc)
+    return boe.Puesto(denom, boe.regimen_de_texto(doc["titulo"]), libre, disc)
 
 
 def guardar_nuevo(conn, res: boe.Resultado, doc: dict, url: str) -> int:
@@ -205,11 +206,22 @@ def guardar_nuevo(conn, res: boe.Resultado, doc: dict, url: str) -> int:
     return _guardar_proceso(conn, res, doc, url, organismo, provincia, ccaa, nombre_de(res, doc))
 
 
+def regimen_del_proceso(res: boe.Resultado, doc: dict) -> str:
+    """Tipo de personal de la ficha: el de sus puestos si todos coinciden; si no hay puestos, el del
+    título. Vacío si el anuncio mezcla funcionarios y laborales (cada puesto lleva el suyo)."""
+    regs = {p.regimen for p in res.puestos}
+    if len(regs) == 1:
+        return regs.pop()
+    if not res.puestos:
+        return boe.regimen_de_texto(doc["titulo"])
+    return ""
+
+
 def _guardar_proceso(conn, res: boe.Resultado, doc: dict, url: str, organismo: str, provincia: str,
                      ccaa: str, nombre: str) -> int:
     pid = registro.guardar_extraccion(conn, res, organismo, ambito(doc), nombre)
     conn.execute("UPDATE proceso SET provincia=?, ccaa=?, regimen=? WHERE id=?",
-                 (provincia, ccaa, "Laboral" if any(p.regimen == "laboral" for p in res.puestos) else "", pid))
+                 (provincia, ccaa, regimen_del_proceso(res, doc), pid))
     conn.execute("UPDATE documento SET titulo=?, url=? WHERE fuente='BOE' AND referencia=?",
                  (doc["titulo"], url, res.referencia))
     doc_id = conn.execute("SELECT id FROM documento WHERE fuente='BOE' AND referencia=?",

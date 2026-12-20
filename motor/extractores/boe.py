@@ -24,7 +24,7 @@ import sync_boe  # noqa: E402
 
 # Al cambiar la versión, el workflow rehace el registro (45 días) y vuelve a leer las bases de los boletines.
 # @4: temas y ejercicios del examen en las bases de ayuntamientos y CCAA (extractores/temario.py).
-VERSION = "regla:boe@5"
+VERSION = "regla:boe@6"
 
 NUM = rf"(?:\d{{1,3}}(?:\.\d{{3}})+|\d+|(?:(?:{PALABRAS_NUMERO}|mil)\s*(?:y\s+)?)+)"
 
@@ -50,7 +50,7 @@ PLAZO_FECHAS_RX = re.compile(
     re.I,
 )
 # Plazo de solicitudes redactado de otras formas (Estado y universidades): se busca frase a frase.
-SOLICITUD_RX = re.compile(r"presentaci[oó]n\s+de\s+(?:las\s+)?(?:solicitudes|instancias)|solicitudes\s+se\s+"
+SOLICITUD_RX = re.compile(r"presentaci[oó]n\s+de\s+(?:las?\s+)?(?:solicitud(?:es)?|instancias?)|solicitudes\s+se\s+"
                           r"presentar|plazo\s+de\s+solicitud", re.I)
 OTRO_TRAMITE_RX = re.compile(r"subsan|alegaci|reclamaci|m[eé]ritos|aprobad|admitid|excluid|recurso|"
                              r"toma\s+de\s+posesi|nombrad|lista|relaci[oó]n\s+de", re.I)
@@ -120,6 +120,8 @@ class Resultado:
     puestos: list[Puesto] = field(default_factory=list)
     plazas_libre: Campo | None = None
     plazas_discapacidad: Campo | None = None
+    # Total del resumen del BOE cuando no separa turnos (incluye la reserva de discapacidad).
+    plazas_total: Campo | None = None
     plazo: Campo | None = None
     fecha_limite: Campo | None = None
     revision: list[str] = field(default_factory=list)
@@ -170,10 +172,27 @@ def leer(raw_xml: str) -> dict:
     return doc
 
 
-def puestos_de_parrafos(parrafos: list[str]) -> tuple[dict[str, dict], set[str]]:
-    """Agrupa por denominación las plazas de acceso libre y de discapacidad. Devuelve también
-    los turnos vistos, para detectar convocatorias solo de promoción interna."""
-    por_denom: dict[str, dict] = {}
+REGIMEN_PARRAFO_RX = re.compile(r"personal\s+(laboral|estatutario)", re.I)
+
+
+def regimen_de_texto(texto: str) -> str:
+    """Tipo de personal que dice un título o un párrafo: «personal laboral fijo» → Laboral,
+    «personal estatutario» → Estatutario, «Cuerpo», «Escala» o «funcionario» → Funcionario. '' si no se sabe."""
+    if re.search(r"personal\s+estatutari|plazas?\s+estatutari", texto, re.I):
+        return "Estatutario"
+    if re.search(r"personal\s+laboral|laboral\s+fij|contrataci[oó]n\s+laboral", texto, re.I):
+        return "Laboral"
+    if re.search(r"\b(?:cuerpos?|escalas?|funcionari[oa]s?\s+de\s+carrera|subescala)\b", texto, re.I):
+        return "Funcionario"
+    return ""
+
+
+def puestos_de_parrafos(parrafos: list[str]) -> tuple[dict[tuple[str, str], dict], set[str]]:
+    """Agrupa por denominación y tipo de personal las plazas de acceso libre y de discapacidad, con
+    todos los párrafos de cada turno (un ayuntamiento puede convocar la misma plaza en dos párrafos:
+    10 de personal laboral y 1 de funcionario). Devuelve también los turnos vistos, para detectar
+    convocatorias solo de promoción interna."""
+    por_denom: dict[tuple[str, str], dict] = {}
     turnos: set[str] = set()
     for p in parrafos:
         m = PARRAFO_RX.match(p)
@@ -185,11 +204,29 @@ def puestos_de_parrafos(parrafos: list[str]) -> tuple[dict[str, dict], set[str]]
         if not n or t not in ("libre", "discapacidad"):
             continue
         denom = m.group("denom").strip(" ,")
-        d = por_denom.setdefault(denom, {"regimen": "Laboral" if m.group("laboral") else "Funcionario",
-                                         "libre": 0, "discapacidad": 0, "citas": {}})
-        d[t] += n
-        d["citas"].setdefault(t, p)
+        regimen = "Laboral" if m.group("laboral") else "Funcionario"
+        # La misma plaza escrita con o sin tildes o mayúsculas («informador/a turistico/a»).
+        clave = (normalizar(denom), regimen)
+        d = por_denom.setdefault(clave, {"denominacion": denom, "regimen": regimen,
+                                         "libre": [], "discapacidad": []})
+        d[t].append((n, p))
     return por_denom, turnos
+
+
+def _campo_turno(nombre: str, partes: list[tuple[int, str]], texto: str) -> Campo:
+    """Plazas de un turno: verificado si salen de un párrafo; calculado si suman varios."""
+    if not partes:
+        motivo = "solo hay plazas reservadas a personas con discapacidad" if nombre == "plazas_libre" \
+            else "sin reserva en el texto"
+        return Campo(nombre, 0, "calculado", "", VERSION, [motivo])
+    if len(partes) == 1:
+        return validar(Campo(nombre, partes[0][0], "verificado", partes[0][1], VERSION), texto)
+    for n, p in partes:
+        if validar(Campo(nombre, n, "verificado", p, VERSION), texto).confianza == "sin_dato":
+            return Campo.vacio(nombre, "algún párrafo no se lee en el documento", VERSION)
+    total = sum(n for n, _ in partes)
+    return Campo(nombre, total, "calculado", partes[0][1], VERSION,
+                 [f"suma de {len(partes)} párrafos del anuncio: " + " + ".join(str(n) for n, _ in partes)])
 
 
 def libre_en_notas(notas: list[str]) -> int | None:
@@ -238,29 +275,83 @@ def plazas_de_notas(doc: dict) -> Campo | None:
                  ["según el resumen del BOE; puede incluir la reserva para personas con discapacidad"])
 
 
+PROMOCION_NOTA_RX = re.compile(r"^(?:Promoci[oó]n\s+interna|Movilidad|Turno\s+de\s+promoci[oó]n|Concurso\s+de\s+traslados)",
+                               re.I)
+
+
+def _segmentos_notas(doc: dict) -> list[str]:
+    notas = [re.sub(r"(\bsubgrupo\s+[A-C][12]?)\.", r"\1", n, flags=re.I)
+             for n in doc["notas"] if not NOTA_BASES_RX.match(n)]
+    out = []
+    for nota in notas:
+        for trozo in re.split(r"(?=Turno\s|Promoci[oó]n\s+interna|Acceso\s+libre|Movilidad)", nota, flags=re.I):
+            if trozo.strip(" ."):
+                out.append(trozo.strip())
+    return out
+
+
+def solo_promocion_en_notas(doc: dict) -> bool:
+    """El resumen del BOE solo habla de promoción interna o movilidad («Promoción interna:
+    Administrativo/a 16 plazas»)."""
+    segs = [s for s in _segmentos_notas(doc) if not re.fullmatch(r"Convocatorias?\.?", s, re.I)]
+    return bool(segs) and all(PROMOCION_NOTA_RX.match(s) for s in segs)
+
+
+def total_de_notas(doc: dict) -> Campo | None:
+    """Total de plazas del resumen del BOE cuando no dice cuántas son de turno libre («Convocatoria.
+    204 plazas», «Cuerpo de Gestión Procesal 725 plazas. Cuerpo de Tramitación 1.155 plazas»). Se
+    suman todas menos las de promoción interna o movilidad. Incluye la reserva de discapacidad."""
+    total, visto = 0, False
+    for seg in _segmentos_notas(doc):
+        if PROMOCION_NOTA_RX.match(seg):
+            continue
+        for m in NOTA_PLAZAS_RX.finditer(seg):
+            n = numero_desde_texto(m.group(1).strip())
+            if n:
+                total, visto = total + n, True
+    if not visto:
+        return None
+    originales = " ".join(x for x in doc["notas"] if not NOTA_BASES_RX.match(x))
+    return Campo("plazas_total", total, "calculado", originales, VERSION,
+                 ["total del resumen oficial del BOE: incluye la reserva para personas con discapacidad "
+                  "y el BOE no dice cuántas son de turno libre"])
+
+
 def extraer_plazas(doc: dict, res: Resultado) -> None:
     por_denom, turnos = puestos_de_parrafos(doc["parrafos"])
     if por_denom:
-        for denom, d in por_denom.items():
-            libre = Campo("plazas_libre", d["libre"], "verificado", d["citas"]["libre"], VERSION) \
-                if d["libre"] else Campo("plazas_libre", 0, "calculado", "", VERSION, ["solo hay plazas de reserva"])
-            disc = Campo("plazas_discapacidad", d["discapacidad"], "verificado", d["citas"]["discapacidad"], VERSION) \
-                if d["discapacidad"] else Campo("plazas_discapacidad", 0, "calculado", "", VERSION, ["sin reserva en el texto"])
-            res.puestos.append(Puesto(denom, d["regimen"], validar(libre, res.texto), validar(disc, res.texto)))
-        suma_libre = sum(p.libre.valor or 0 for p in res.puestos)
-        suma_disc = sum(p.discapacidad.valor or 0 for p in res.puestos)
-        en_notas = libre_en_notas(doc["notas"])
-        # Las notas del BOE a veces cuentan la reserva de discapacidad como turno libre.
-        if en_notas is not None and en_notas not in (suma_libre, suma_libre + suma_disc):
-            res.revision.append(f"plazas: los párrafos dan {suma_libre} libres y las notas {en_notas}")
-            res.plazas_libre = Campo.vacio("plazas_libre", "conflicto entre párrafos y notas", VERSION)
-            return
+        regimenes_por_nombre: dict[str, set[str]] = {}
+        for (clave, regimen) in por_denom:
+            regimenes_por_nombre.setdefault(clave, set()).add(regimen)
+        for (clave, regimen), d in por_denom.items():
+            denom = d["denominacion"]
+            if len(regimenes_por_nombre[clave]) > 1 and regimen == "Laboral":
+                denom += " (personal laboral)"
+            res.puestos.append(Puesto(denom, regimen, _campo_turno("plazas_libre", d["libre"], res.texto),
+                                      _campo_turno("plazas_discapacidad", d["discapacidad"], res.texto)))
         if any(p.libre.confianza == "sin_dato" for p in res.puestos):
             res.plazas_libre = Campo.vacio("plazas_libre", "algún puesto sin dato", VERSION)
             return
-        res.plazas_libre = Campo("plazas_libre", suma_libre, "calculado", "", VERSION, ["suma de los puestos"])
+        suma_libre = sum(p.libre.valor or 0 for p in res.puestos)
+        suma_disc = sum(p.discapacidad.valor or 0 for p in res.puestos if p.discapacidad.confianza != "sin_dato")
+        notas = ["suma de los puestos"]
+        if suma_libre == 0:
+            notas = ["solo hay plazas reservadas a personas con discapacidad"]
+        en_notas = libre_en_notas(doc["notas"])
+        # Las notas del BOE a veces cuentan la reserva de discapacidad como turno libre. Si no
+        # cuadran se da lo que dicen los párrafos (el texto de la convocatoria) y se avisa.
+        if en_notas is not None and en_notas not in (suma_libre, suma_libre + suma_disc):
+            res.revision.append(f"plazas: los párrafos dan {suma_libre} libres y las notas {en_notas}")
+            notas.append(f"el resumen del BOE dice {en_notas}; se da lo que dice el texto de la convocatoria")
+        res.plazas_libre = Campo("plazas_libre", suma_libre, "calculado", "", VERSION, notas)
+        if suma_disc:
+            res.plazas_discapacidad = Campo("plazas_discapacidad", suma_disc, "calculado", "", VERSION,
+                                            ["suma de los puestos"])
         return
     if turnos and turnos <= {"promocion_interna", "movilidad", "otro"}:
+        res.abierta, res.motivo = False, "solo promoción interna o movilidad"
+        return
+    if solo_promocion_en_notas(doc):
         res.abierta, res.motivo = False, "solo promoción interna o movilidad"
         return
     tabla = estado.plazas_de_tablas(doc.get("tablas", []), doc["parrafos"])
@@ -278,7 +369,13 @@ def extraer_plazas(doc: dict, res: Resultado) -> None:
     if campo is not None:
         res.plazas_libre = validar(campo, res.texto)
         return
-    res.plazas_libre = Campo.vacio("plazas_libre", "sin plantilla reconocible", VERSION)
+    res.plazas_total = total_de_notas(doc)
+    if res.plazas_total is not None:
+        res.plazas_libre = Campo.vacio("plazas_libre", "el BOE da el total sin separar turnos", VERSION)
+        return
+    varias = re.search(r"varias\s+plazas", " ".join(doc["notas"]), re.I)
+    res.plazas_libre = Campo.vacio("plazas_libre", "el BOE dice «varias plazas» y las cifras están en las bases"
+                                   if varias else "sin plantilla reconocible", VERSION)
     res.revision.append("plazas: texto sin plantilla, necesita lectura de las bases")
 
 
@@ -379,13 +476,14 @@ def extraer(raw_xml: str) -> Resultado:
 def extraer_cuerpos(doc: dict, res: Resultado) -> bool:
     """Convocatorias del Estado con varios cuerpos, uno por anexo («Normas específicas ... ingreso
     libre en el Cuerpo X»): un puesto por cuerpo, con sus propios datos. False si no es el caso."""
-    cs = estado.cuerpos(doc, res.texto)
+    cs = estado.cuerpos(doc, res.texto) or estado.cuerpos_de_lista(doc, res.texto)
     if not cs:
         return False
     for c in cs:
         extra = {k: v for k, v in (("grupo", c.grupo), ("tasa", c.tasa), ("titulacion", c.titulacion),
                                    ("temas", c.temas), ("examen", c.examen)) if v is not None}
-        res.puestos.append(Puesto(c.denominacion, "", c.libre, c.discapacidad, extra))
+        res.puestos.append(Puesto(c.denominacion, regimen_de_texto(c.denominacion) or "Funcionario",
+                                  c.libre, c.discapacidad, extra))
     res.por_cuerpo = True
     if any(p.libre.confianza == "sin_dato" for p in res.puestos):
         res.plazas_libre = Campo.vacio("plazas_libre", "algún cuerpo sin dato", VERSION)
