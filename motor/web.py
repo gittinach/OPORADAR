@@ -150,7 +150,7 @@ ol.tl small{display:block;color:var(--mute)}
 .foot{font-size:13px;color:var(--mute);margin-top:22px;max-width:80ch}
 .aviso{background:var(--hots);border-left:4px solid var(--hot);border-radius:8px;padding:10px 14px;font-size:14px}
 .nota{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5}
-.barra{position:sticky;top:0;z-index:15;background:rgba(243,246,250,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px max(4vw,16px)}
+.barra{position:sticky;top:0;z-index:15;background:rgba(243,246,250,.97);border-bottom:1px solid var(--line);padding:10px max(4vw,16px)}
 .barra-in{max-width:1240px;margin:auto;display:grid;gap:10px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tabs button{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:var(--prid)}
@@ -196,7 +196,7 @@ details.como dl{margin-top:10px;grid-template-columns:minmax(120px,auto) minmax(
 .fbar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.dd{position:static;flex:none}
 .ddb{min-height:44px}
 .pop,.pop.der{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:80vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom))}
-body.hoja:before{content:"";position:fixed;inset:0;background:rgba(16,32,56,.35);z-index:25}
+body.hoja:before{content:"";position:fixed;inset:0;background:rgba(16,32,56,.35);z-index:25}body.hoja .barra{z-index:40}
 .pf .ok{flex:1}
 }
 @media (max-width:900px){
