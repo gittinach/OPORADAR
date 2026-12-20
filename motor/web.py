@@ -118,7 +118,8 @@ dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;f
 dt{color:var(--mute)}dd{margin:0;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
 .falta{margin:10px 0 0;font-size:13px;color:var(--mute)}
 .c{font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:6px;white-space:nowrap;letter-spacing:.01em}
-.c.ver{background:var(--prid);color:#fff}.c.ori{border:1px dashed #8a96a8;color:var(--mute);font-weight:500}.c.bas{border:1px solid var(--hot);color:var(--hot)}
+.c.ver,.c.of{background:#1d7a46;color:#fff}.c.ca{background:#0b5cad;color:#fff}
+.c.ori,.c.ap{background:#fff3d6;color:#7a4d00;border:1px solid #f0c977}.c.bas,.c.sd{background:#eef1f5;color:#566275;border:1px solid #d3dae4}
 .closed{opacity:.6;border-top-color:#a7b0bd}
 .sin{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:var(--hots);border:1px solid #f5d3bd;font-size:14px}.sin[hidden]{display:none}
 .viejo{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--hots);border-left:4px solid var(--hot);font-size:14px}.viejo[hidden]{display:none}
@@ -149,6 +150,55 @@ ol.tl small{display:block;color:var(--mute)}
 .foot{font-size:13px;color:var(--mute);margin-top:22px;max-width:80ch}
 .aviso{background:var(--hots);border-left:4px solid var(--hot);border-radius:8px;padding:10px 14px;font-size:14px}
 .nota{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5}
+.barra{position:sticky;top:0;z-index:15;background:rgba(243,246,250,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px max(4vw,16px)}
+.barra-in{max-width:1240px;margin:auto;display:grid;gap:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:var(--prid)}
+.tabs button b{font-size:12.5px;background:var(--bg);color:var(--mute);border-radius:999px;padding:0 8px;font-variant-numeric:tabular-nums}
+.tabs button[aria-selected=true]{background:var(--pri);border-color:var(--pri);color:#fff}.tabs button[aria-selected=true] b{background:rgba(255,255,255,.2);color:#fff}
+.fbar{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.dd{position:relative}
+.ddb{min-height:48px;padding:4px 34px 4px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;display:grid;line-height:1.2;position:relative;box-shadow:var(--sh)}
+.ddb:after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-70%) rotate(45deg)}
+.ddb .t{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.ddb .val{font-size:15px;font-weight:600;color:var(--ink)}.ddb .val:empty{display:none}
+.ddb.on{border-color:var(--pri);background:var(--pris)}.ddb.on .val{color:var(--prid)}
+.ddb.mas{box-shadow:none;background:none;border-style:dashed}
+.pop{position:absolute;top:calc(100% + 6px);left:0;z-index:30;width:min(360px,92vw);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(16,32,56,.18);padding:12px 16px;display:grid;gap:4px}
+.pop[hidden]{display:none}.pop.der{left:auto;right:0}
+.pop .ph{display:grid;margin-bottom:6px}.pop .ph small{color:var(--mute);font-size:13px}
+.pop select{width:100%;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:15px;margin-bottom:8px}
+.pf{display:flex;gap:8px;justify-content:flex-end;margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
+.pf .ok{height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--pri);color:#fff;font-weight:700;cursor:pointer}
+.card h3{margin-top:8px}
+.tag.rg{background:#fff;color:var(--prid);border-color:#b9d0ee;font-weight:600}.tag.idi{background:#fff3d6;color:#7a4d00;border-color:#f0c977}
+.cas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cs{border-radius:10px;padding:8px 10px 10px;background:var(--bg);display:grid;align-content:start;gap:1px;position:relative;min-height:92px}
+.cs .ck{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);padding-right:4px}
+.cs .cv{font-size:18px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cs .cl{font-size:12.5px;color:var(--mute);line-height:1.3}
+.cs .c{justify-self:start;margin-top:4px}
+.cs:first-child{background:var(--as)}.cs:first-child .cv{color:var(--a);font-size:22px}
+.cs.s-sd .cv{color:var(--mute);font-weight:600;font-size:16px}
+.cs.urge{background:var(--hots)}.cs.urge .cv,.cs.urge .cl{color:var(--hot)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr))}
+.casillas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.casillas .cs{min-height:112px;padding:12px 14px}.casillas .cv{font-size:22px}.casillas .cs:first-child .cv{font-size:28px}
+details.como{margin-top:4px;font-size:14px}details.como summary{cursor:pointer;color:var(--pri);font-weight:600}
+details.como dl{margin-top:10px;grid-template-columns:minmax(120px,auto) minmax(0,1fr)}
+.acciones{display:flex;gap:10px;flex-wrap:wrap}
+.acciones a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:10px;border:1px solid var(--pri);background:var(--card);color:var(--pri);font-weight:700;text-decoration:none}
+.acciones a.main{background:var(--pri);color:#fff}
+@media (max-width:700px){
+.cas,.casillas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tabs{flex-wrap:nowrap;overflow-x:auto}.tabs button{min-height:38px;padding:0 12px;flex:none;font-size:15px}
+.legend{gap:4px 10px;font-size:12px}.hero p{display:none}.hero{padding:18px 16px 16px}
+.fbar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.dd{position:static;flex:none}
+.ddb{min-height:44px}
+.pop,.pop.der{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:80vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom))}
+body.hoja:before{content:"";position:fixed;inset:0;background:rgba(16,32,56,.35);z-index:25}
+.pf .ok{flex:1}
+}
 @media (max-width:900px){
 .layout{grid-template-columns:minmax(0,1fr)}
 .abrir{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--pri);background:var(--card);color:var(--pri);font-weight:600;cursor:pointer}
@@ -210,23 +260,167 @@ def etiqueta_idioma(d: dict | None) -> str:
     return f'<span class="tag" title="{titulo}">{e(lengua)}: {e(TIPO_IDIOMA.get(v["tipo"], v["tipo"]))}</span>'
 
 
-def kpi_plazas(f: dict, r: dict, reserva: str) -> str:
-    """Plazas de turno libre; si el BOE solo da el total, el total con la etiqueta «Total»; si no hay
-    cifra, el motivo y dónde mirarla."""
-    pl = f.get("plazas_libre")
-    if r["l"] is not None:
-        notas = [n for n in (pl or {}).get("nota", []) if n != "suma de los puestos"]
-        nota = "<br><small>" + e(" · ".join(notas)) + "</small>" if notas else ""
-        return (f'<div class="kpi hot"><span class="v">{miles(r["l"])}</span><span class="l">Plazas de turno libre '
-                f'{sello(pl)}{reserva}{nota}</span></div>')
-    tot = f.get("plazas_total")
+# ---------------------------------------------------------------------------------------------
+# Las seis casillas fijas de cada ficha (lista y página): siempre en el mismo orden y siempre
+# rellenas, con el dato, con un dato aproximado marcado como tal o con el motivo de que falte.
+# Sello: of = literal del boletín (verde) · ca = calculado o total (azul) · ap = aproximado (ámbar)
+# · sd = sin dato (gris). «x» es la explicación que se despliega en la ficha.
+# ---------------------------------------------------------------------------------------------
+
+CASILLAS = ["Plazas", "Fin de inscripción", "Grupo y titulación", "Salario", "Tasa", "Temario y examen"]
+
+
+def _cas(v: str, l: str, s: str, st: str, x: str = "") -> dict:
+    return {"v": v, "l": l, "s": s, "st": st, "x": x}
+
+
+def _fuente(d: dict | None) -> str:
+    return (d or {}).get("fuente") or "BOE"
+
+
+def es_laboral(f: dict) -> bool:
+    regs = f.get("regimenes") or ([f["regimen"]] if f.get("regimen") else [])
+    return bool(regs) and all(r == "Laboral" for r in regs)
+
+
+def tipos_personal(f: dict) -> list[str]:
+    """Pestañas en las que sale la ficha: «opo» (funcionarios y estatutarios) y «lab» (personal laboral).
+    Un anuncio mixto sale en las dos. Sin dato se toma como oposición, salvo que el título diga laboral."""
+    regs = set(f.get("regimenes") or ([f["regimen"]] if f.get("regimen") else []))
+    if not regs and re.search(r"personal\s+laboral|laboral\s+fij", f.get("titulo", ""), re.I):
+        regs = {"Laboral"}
+    out = []
+    if not regs or regs & {"Funcionario", "Estatutario"}:
+        out.append("opo")
+    if "Laboral" in regs:
+        out.append("lab")
+    return out
+
+
+def casilla_plazas(f: dict) -> dict:
+    pl, tot = f.get("plazas_libre"), f.get("plazas_total")
+    disc = sum(p["discapacidad"]["valor"] for p in f["puestos"] if p.get("discapacidad") and p["discapacidad"]["valor"])
+    if pl and pl["valor"] is not None:
+        notas = [n for n in pl.get("nota", []) if n != "suma de los puestos"]
+        if pl["valor"] == 0 and disc:
+            return _cas(miles(disc), "reservadas a personas con discapacidad", "of", _fuente(pl),
+                        "Todas las plazas de esta convocatoria son del turno reservado a personas con discapacidad.")
+        linea = "de turno libre" + (f" + {miles(disc)} de reserva" if disc else "")
+        if notas:
+            return _cas(miles(pl["valor"]), linea, "ca", "Calculado", "; ".join(notas)[:1].upper() + "; ".join(notas)[1:] + ".")
+        x = "Cifra del boletín" + (" (suma de los puestos de la convocatoria)" if pl["confianza"] == "calculado" else "") + \
+            (f"; además hay {miles(disc)} plazas reservadas a personas con discapacidad." if disc else ".")
+        return _cas(miles(pl["valor"]), linea, "of", _fuente(pl), x)
     if tot:
-        return (f'<div class="kpi hot"><span class="v">{miles(tot["valor"])}</span><span class="l">Plazas en total '
-                f'<span class="c ori">Total</span><br><small>Cifra del resumen oficial del BOE: incluye la reserva para personas '
-                f'con discapacidad; las bases dicen cuántas son de turno libre.</small></span></div>')
+        return _cas(miles(tot["valor"]), "en total, incluye la reserva", "ca", "Total",
+                    "Total del resumen oficial del BOE, que no separa el turno libre de la reserva para personas con "
+                    "discapacidad. Las bases dicen cuántas son de cada turno.")
     motivo = f.get("plazas_motivo") or "el anuncio no da la cifra"
-    return (f'<div class="kpi hot"><span class="v">Ver bases</span><span class="l">Plazas de turno libre {sello(None)}'
-            f'<br><small>{e(motivo[:1].upper() + motivo[1:])}. Las cifras están en las bases (enlace abajo).</small></span></div>')
+    if "varias plazas" in motivo:
+        return _cas("Varias", "plazas por especialidad; ver bases", "sd", "Sin dato",
+                    "El BOE dice «varias plazas» y reparte las cifras en un anexo de las bases. Consulta las bases.")
+    return _cas("Ver bases", "el anuncio no da la cifra", "sd", "Sin dato",
+                f"{motivo[:1].upper() + motivo[1:]}. Las cifras están en las bases (enlace en esta ficha).")
+
+
+def casilla_fin(f: dict, hoy: datetime.date) -> dict:
+    fl = f.get("fecha_limite")
+    if fl:
+        d = (datetime.date.fromisoformat(fl["valor"]) - hoy).days
+        linea = "plazo cerrado" if d < 0 else "cierra hoy" if d == 0 else ("queda 1 día" if d == 1 else f"quedan {d} días")
+        if fl["confianza"] == "calculado":
+            plazo = f" ({texto_plazo(f['plazo']['valor'])})" if f.get("plazo") and isinstance(f["plazo"].get("valor"), dict) \
+                and (f["plazo"]["valor"].get("dias") or f["plazo"]["valor"].get("meses")) else ""
+            return _cas(fecha_larga(fl["valor"]), linea, "ca", "Calculado",
+                        f"Contado desde la fecha de publicación{plazo} con los festivos nacionales; un festivo local o "
+                        "autonómico puede moverla un día.")
+        return _cas(fecha_larga(fl["valor"]), linea, "of", _fuente(fl), "Fecha que da el propio boletín.")
+    v = (f.get("plazo") or {}).get("valor")
+    if isinstance(v, dict) and (v.get("dias") or v.get("meses")):
+        return _cas(texto_plazo(v, corto=True).split(" desde")[0], "desde que se publique en el otro boletín", "sd", "Sin fecha",
+                    "El plazo empieza a contar cuando se publica el extracto en otro boletín (provincial o autonómico) "
+                    "o en la sede del organismo. Consulta las bases.")
+    if f.get("estado") == "cerrado":
+        return _cas("Cerrado", "sin fecha publicada", "sd", "Sin dato",
+                    "El boletín no da la fecha y el último anuncio tiene más de 45 días.")
+    return _cas("Ver bases", "fecha en las bases", "sd", "Sin dato", "El anuncio no dice el plazo. Consulta las bases.")
+
+
+def casilla_grupo(f: dict) -> dict:
+    grupos = sorted({p["grupo"]["valor"] for p in f["puestos"] if p.get("grupo")})
+    p0 = next((p for p in f["puestos"] if p.get("titulacion")), {})
+    tit = p0.get("titulacion")
+    if grupos:
+        v = " · ".join(grupos)
+        if tit and tit["confianza"] == "verificado":
+            return _cas(v, tit["valor"], "of", _fuente(tit), "Titulación copiada literalmente del boletín.")
+        linea = catalogo.titulacion_orientativa(grupos[0]) if len(grupos) == 1 else "varios grupos; ver la tabla de puestos"
+        return _cas(v, linea or "titulación en las bases", "ap", "Aprox.",
+                    "Titulación mínima que exige la ley para el grupo (Estatuto Básico del Empleado Público, art. 76); "
+                    "las bases pueden pedir una concreta.")
+    if es_laboral(f):
+        return _cas("Laboral", "categoría de convenio; titulación en las bases", "sd", "Sin dato",
+                    "El personal laboral se clasifica por categorías del convenio, no por los grupos de funcionario. "
+                    "La titulación exigida está en las bases.")
+    return _cas("Ver bases", "el anuncio no dice el grupo", "sd", "Sin dato", "El anuncio no indica el grupo. Consulta las bases.")
+
+
+def casilla_salario(f: dict) -> dict:
+    salarios = [p["salario"] for p in f["puestos"] if p.get("salario")]
+    sueldos = [p["sueldo_base"]["valor"] for p in f["puestos"] if p.get("sueldo_base")]
+    if salarios:
+        s = min(salarios, key=lambda x: x["valor"])
+        return _cas("desde " + euros(s["valor"]), "bruto al año", "ap", "Aprox.",
+                    f"Sueldo base con dos pagas extra ({euros(s['sueldo'])}) más el complemento de destino del nivel "
+                    f"{s['nivel']}, el más bajo del grupo {s['grupo']}, en 14 pagas ({euros(s['destino'])}). Tablas de "
+                    "Hacienda de 2026; no incluye complemento específico ni trienios, así que el salario real es mayor.")
+    if es_laboral(f):
+        return _cas("Según convenio", "lo fija el convenio del organismo", "sd", "Sin dato",
+                    "El personal laboral cobra según el convenio colectivo de cada organismo; el salario está en las bases o en el convenio.")
+    if sueldos:
+        return _cas(euros(min(sueldos)), "sueldo base al año", "ap", "Aprox.",
+                    "Solo el sueldo base del grupo (tablas de Hacienda de 2026), sin complementos.")
+    return _cas("Ver bases", "el anuncio no indica el grupo", "sd", "Sin dato",
+                "Sin grupo conocido no se puede estimar el salario. Consulta las bases.")
+
+
+def casilla_tasa(f: dict) -> dict:
+    t = f.get("tasa")
+    if t:
+        return _cas(euros(t["valor"], True), "derechos de examen", "of", _fuente(t), "Importe general que fija la convocatoria; "
+                    "suele haber reducciones (familia numerosa, desempleo, discapacidad).")
+    if f.get("tasa_nota"):
+        return _cas("No figura", "las bases no fijan tasa", "of", f["tasa_nota"]["fuente"], "Las bases publicadas no mencionan tasa ni derechos de examen.")
+    if f["ambito"] == "Local":
+        return _cas("Ver bases", "la fija la ordenanza municipal", "sd", "Sin dato",
+                    "En los ayuntamientos la tasa la fija la ordenanza fiscal y suele estar en las bases del boletín provincial.")
+    return _cas("Ver bases", "el anuncio no la indica", "sd", "Sin dato", "El anuncio no dice la tasa o da varios importes. Consulta las bases.")
+
+
+def casilla_temario(f: dict) -> dict:
+    tm, tx, tmin = f.get("temas"), f.get("temas_aprox"), f.get("temas_minimo")
+    fx, pr = f.get("fecha_examen"), f.get("prevision_examen")
+    examen = f"examen el {fecha_larga(fx['valor'])}" if fx else (f"examen hacia {mes_largo(pr['mes'])} (aprox.)" if pr else "")
+    tipos = " · ".join(temario.tipos((f.get("examen") or {}).get("valor") or []))
+    linea = examen or (tipos.lower() if tipos else "fecha de examen aún sin fijar")
+    if tm:
+        return _cas(f"{tm['valor']['temas']} temas", linea, "of", _fuente(tm), "Temas contados en el programa publicado en el boletín.")
+    if tx:
+        return _cas(f"unos {tx['valor']} temas", linea, "ap", "Aprox.",
+                    f"Número de temas de la convocatoria de {tx['publicado'][:4]} del mismo cuerpo; esta no trae el temario en el BOE.")
+    if tmin:
+        return _cas(f"al menos {tmin['valor']}", "temas; " + linea, "ap", "Mínimo legal",
+                    f"Mínimo que fija el {tmin['norma']} para funcionarios locales del grupo {tmin['grupo']}.")
+    if fx:
+        return _cas(fecha_larga(fx["valor"]), "primer examen", "of", "BOE", "Fecha anunciada en el BOE.")
+    if pr:
+        return _cas(f"hacia {mes_largo(pr['mes'])}", "primer examen", "ap", "Aprox.",
+                    "Según el tiempo que pasó entre convocatoria y examen en convocatorias anteriores del mismo cuerpo.")
+    return _cas("Ver bases", "temario en las bases", "sd", "Sin dato", "El anuncio no trae el temario. Consulta las bases.")
+
+
+def casillas(f: dict, hoy: datetime.date) -> list[dict]:
+    return [casilla_plazas(f), casilla_fin(f, hoy), casilla_grupo(f), casilla_salario(f), casilla_tasa(f), casilla_temario(f)]
 
 
 def texto_plazo(v: dict, corto: bool = False) -> str:
@@ -253,7 +447,15 @@ def resumen(f: dict, hoy: datetime.date) -> dict:
         v = (f.get("plazo") or {}).get("valor")
         if isinstance(v, dict) and (v.get("dias") or v.get("meses")):
             pz = texto_plazo(v, corto=True)
+    cs = casillas(f, hoy)
+    idi = f.get("idioma") or {}
     return {
+        # Casillas 1 y 3-6 ya redactadas (la 2, fin de inscripción, se cuenta en el navegador).
+        "c": [[c["v"], c["l"], c["s"], c["st"]] for i, c in enumerate(cs) if i != 1],
+        "tp": tipos_personal(f),
+        "rg": "Mixto" if len(f.get("regimenes") or []) > 1 else (f.get("regimen") or ""),
+        "id": ((idi.get("valor") or {}).get("lengua", "") + ":" + (idi.get("valor") or {}).get("tipo", "")) if idi else "",
+        "fc": 1 if (f.get("fecha_limite") or {}).get("confianza") == "calculado" else 0,
         "pz": pz,
         "s": f["slug"], "n": nombre, "o": f["organismo"], "a": f["ambito"], "p": f["provincia"], "r": f["ccaa"],
         "l": f["plazas_libre"]["valor"] if f["plazas_libre"] else None,
@@ -293,9 +495,10 @@ PIE = ('<p class="foot">Los datos salen del Boletín Oficial del Estado; las opo
        'buscador de empleo público del Punto de Acceso General (Ministerio para la Transformación Digital y de la Función '
        'Pública, sello «PAG»), que las recoge de cada boletín autonómico; en Cataluña, también del CIDO de la Diputació de '
        'Barcelona (datos abiertos, CC BY 4.0) y de las bases publicadas en los boletines catalanes, el BOCM (Madrid), el BOIB (Illes Balears) y los boletines provinciales de Sevilla, Granada, A Coruña, Toledo, Gipuzkoa, Cáceres, Huelva, Ciudad Real, Alicante, Valencia, Castellón, Las Palmas y Santa Cruz de Tenerife. Se actualizan cada día. '
-       'Un sello azul oscuro («BOE», «CIDO», «BOPB»...) indica que el dato aparece literalmente en esa fuente; «Orientativo», que sale de tablas generales por grupo (titulación mínima y '
-       'salario mínimo de entrada 2026 con las tablas de Hacienda, sin complemento específico); «Aprox.», que se '
-       'estima con convocatorias anteriores; «Consultar bases», que el BOE no lo publica. Comprueba '
+       'Sellos: verde («BOE», «CIDO», «BOPB»...), el dato aparece literalmente en esa fuente; azul («Calculado», «Total»), '
+       'se calcula a partir del boletín (fecha límite con los festivos nacionales, total que incluye la reserva); ámbar '
+       '(«Aprox.», «Mínimo legal»), se estima con tablas oficiales (titulación mínima del grupo, salario de entrada 2026 de Hacienda '
+       'sin complemento específico) o con convocatorias anteriores; gris («Sin dato»), el boletín no lo dice y la casilla explica dónde mirarlo. Comprueba '
        'siempre las bases oficiales antes de inscribirte.</p>')
 
 
@@ -325,18 +528,6 @@ def enlace_inscripcion(f: dict) -> str:
 def mes_largo(ym: str) -> str:
     anio, mes = ym.split("-")[:2]
     return f"{MESES[int(mes) - 1]} de {anio}"
-
-
-def kpi_examen(f: dict) -> str:
-    """Primer examen: fecha anunciada en el BOE o, si no la hay, previsión según convocatorias anteriores."""
-    fx, pr = f.get("fecha_examen"), f.get("prevision_examen")
-    if fx:
-        v, l = fecha_larga(fx["valor"]), f'Primer examen {sello(fx)}'
-    elif pr:
-        v, l = f"Hacia {mes_largo(pr['mes'])}", 'Primer examen <span class="c ori">Aproximado</span>'
-    else:
-        v, l = "Sin fecha aún", "Primer examen"
-    return f'<div class="kpi"><span class="v">{e(v)}</span><span class="l">{l}</span></div>'
 
 
 def caja_fecha_examen(f: dict) -> str:
@@ -390,6 +581,33 @@ def caja_examen(f: dict) -> str:
                       + (f'<br><small>Pruebas: {e(resumen_tipos)}</small>' if resumen_tipos else "") + '</p>'
                       f'<div class="proof">{frases}</div>')
     return '<section class="box"><h3>Temario y examen</h3>' + "".join(partes) + "</section>"
+
+
+def bloque_casillas(f: dict, hoy: datetime.date) -> str:
+    """Las seis casillas en grande y, plegado, cómo se obtiene cada dato de esta ficha."""
+    cs = casillas(f, hoy)
+    fl = f.get("fecha_limite")
+    celdas = []
+    for i, (nombre, c) in enumerate(zip(CASILLAS, cs)):
+        cl = f'<span class="cl" id="queda" data-f="{e(fl["valor"])}">{e(c["l"])}</span>' if i == 1 and fl else f'<span class="cl">{e(c["l"])}</span>'
+        urge = " urge" if i == 1 and fl and 0 <= (datetime.date.fromisoformat(fl["valor"]) - hoy).days <= 6 else ""
+        celdas.append(f'<div class="cs s-{c["s"]}{urge}"><span class="ck">{nombre}</span><span class="cv">{e(c["v"])}</span>{cl}'
+                      f'<span class="c {c["s"]}">{e(c["st"])}</span></div>')
+    como = "".join(f'<dt>{nombre} <span class="c {c["s"]}">{e(c["st"])}</span></dt><dd>{e(c["x"])}</dd>'
+                   for nombre, c in zip(CASILLAS, cs) if c["x"])
+    return (f'<div class="casillas">{"".join(celdas)}</div>'
+            f'<details class="como"><summary>¿Cómo obtenemos estos datos?</summary><dl>{como}</dl></details>')
+
+
+def botones(f: dict, enlace_boe: str, texto_enlace: str) -> str:
+    """Dos botones fijos: inscribirse (formulario oficial si lo tenemos; si no, el anuncio) y ver las bases."""
+    d = f.get("inscripcion")
+    if d and str(d.get("valor", "")).startswith(("https://", "http://")):
+        insc = f'<a class="main" href="{e(d["valor"])}" rel="noopener">Inscribirse →</a>'
+    else:
+        insc = f'<a class="main" href="{e(enlace_boe)}" rel="noopener">{e(texto_enlace)} →</a>'
+    bases = f'<a href="{e(f["bases"])}" rel="noopener">Ver las bases →</a>' if f.get("bases") else ""
+    return insc + bases
 
 
 def pagina_ficha(f: dict, hoy: datetime.date) -> str:
@@ -477,19 +695,14 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
     aviso = ('<p class="aviso">Esta convocatoria tiene correcciones o ampliaciones publicadas después. Revisa los '
              'anuncios de la derecha.</p>') if f["avisos"] else ""
     tags = f'<span class="tag amb">{e(f["ambito"])}</span>' + (f'<span class="tag">{e(lugar)}</span>' if lugar else "") + \
-        (f'<span class="tag">{e(f["regimen"])}</span>' if f["regimen"] else "") + \
+        (f'<span class="tag rg">{e("Laboral fijo" if r["rg"] == "Laboral" else r["rg"])}</span>' if r["rg"] else "") + \
         ('<span class="tag">Plazo cerrado</span>' if r["x"] else "") + etiqueta_idioma(f.get("idioma"))
 
     return cabecera(f"{titulo} · {f['organismo']} | OPORADAR", desc, "../") + f"""
 <main><a class="back" href="../index.html">← Todas las convocatorias</a>
 <section class="dhead {clase_ambito(f['ambito'])}"><div class="meta">{tags}</div><h2>{e(titulo)}</h2><div class="org">{e(f['organismo'])}</div>{aviso}
-<div class="kpis">
-{kpi_plazas(f, r, reserva)}
-<div class="kpi"><span class="v">{cierre}</span><span class="l"><span id="queda" data-f="{e(fl['valor']) if fl else ''}">{cierre_l}</span> {sello(fl, calculada=True)}</span></div>
-<div class="kpi"><span class="v">{tasa}</span><span class="l">Tasa de examen {sello(f['tasa']) if not nota else '<span class="c ori">Las bases no la mencionan</span>'}</span></div>
-<div class="kpi"><span class="v">{sueldo}</span><span class="l">{sueldo_l} {sello({'confianza': 'orientativo'} if r['su'] else None)}</span></div>
-{kpi_examen(f)}
-</div>{'<small>' + e(plazo_txt) + '</small>' if plazo_txt else ''}</section>
+{bloque_casillas(f, hoy)}
+<div class="acciones">{botones(f, enlace_boe, texto_enlace)}</div></section>
 <div class="cols">
 <section class="box" style="grid-column:1/-1"><h3>Puestos</h3>{tabla}</section>
 {caja_examen(f)}
@@ -502,7 +715,8 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
 # Los días que quedan se cuentan con la fecha de quien mira la ficha, no con la del día en que se generó.
 JS_FICHA = """<script>(function(){var q=document.getElementById("queda"),f=q&&q.dataset.f;if(!f)return;
 var h=new Date();h.setHours(12,0,0,0);var d=Math.round((new Date(f+"T12:00")-h)/864e5);
-q.textContent=d<0?"Plazo cerrado":d===0?"Cierra hoy":"Fecha límite · "+(d===1?"queda 1 día":"quedan "+d+" días");})();</script>"""
+q.textContent=d<0?"plazo cerrado":d===0?"cierra hoy":d===1?"queda 1 día":"quedan "+d+" días";
+q.parentNode.classList.toggle("urge",d>=0&&d<=6);})();</script>"""
 
 
 GRUPOS = ["A1", "A2", "B", "C1", "C2", "AP"]
@@ -516,172 +730,178 @@ def clase_ambito(a: str) -> str:
 
 def pagina_lista(resumenes: list[dict], hoy: datetime.date) -> str:
     datos = json.dumps(resumenes, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    grupos = json.dumps({g: catalogo.titulacion_orientativa(g) for g in GRUPOS}, ensure_ascii=False)
     return cabecera("OPORADAR · Oposiciones y empleo público abiertos hoy",
-                    "Oposiciones y plazas de empleo público del BOE en fichas claras: plazas de turno libre, fecha "
-                    "límite, tasa, titulación y sueldo, con la fuente de cada dato.", "") + f"""
+                    "Oposiciones y plazas de empleo público del BOE en fichas claras: plazas, fecha límite, grupo y "
+                    "titulación, salario, tasa y temario, con la fuente de cada dato.", "") + f"""
 <section class="hero"><div><h1>Oposiciones y empleo público abiertos hoy</h1>
-<p>Cada ficha muestra las plazas de turno libre, la fecha límite, la tasa, la titulación y el sueldo, con la frase del boletín de la que sale cada dato.</p>
+<p>Cada ficha tiene las mismas seis casillas: plazas, fin de inscripción, grupo y titulación, salario, tasa y temario. Un sello dice de dónde sale cada dato.</p>
 <form class="search" role="search" onsubmit="return false"><input id="q" type="search" placeholder="Busca un puesto, organismo, municipio o provincia" aria-label="Buscar" autocomplete="off">
-<button type="submit">Buscar</button></form>
-<div class="quick" id="quick"><span>Atajos:</span></div></div></section>
-<main><div class="layout">
-<aside class="filtros" id="filtros" aria-label="Filtros">
-<div class="fhead"><h2>Filtrar</h2><button type="button" class="link" id="limpiar">Borrar filtros</button></div>
-<div class="fbody">
-<fieldset class="fg"><legend>Plazo de inscripción</legend><div class="seg" id="f-plazo"></div></fieldset>
+<button type="submit">Buscar</button></form></div></section>
+<div class="barra" id="barra"><div class="barra-in">
+<div class="tabs" role="tablist" aria-label="Tipo de personal" id="tabs">
+<button type="button" role="tab" data-t="todas">Todas <b></b></button><button type="button" role="tab" data-t="opo">Oposiciones <b></b></button><button type="button" role="tab" data-t="lab">Personal laboral <b></b></button></div>
+<div class="fbar">
+<div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="p-tit"><span class="t">Grupo y titulación</span><span class="val" id="v-tit"></span></button>
+<div class="pop" id="p-tit" hidden><div class="ph"><b>¿Qué titulación tienes?</b><small>Se muestran también los grupos inferiores, porque puedes presentarte a ellos.</small></div><div id="f-tit"></div>
+<div class="pf"><button type="button" class="ok">Ver resultados</button></div></div></div>
+<div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="p-lug"><span class="t">Lugar</span><span class="val" id="v-lug"></span></button>
+<div class="pop" id="p-lug" hidden><div class="ph"><b>¿Dónde?</b></div><select id="f-ccaa" aria-label="Comunidad autónoma"></select><select id="f-prov" aria-label="Provincia"></select>
+<label class="opt"><input type="checkbox" id="f-est"> Incluir las estatales (plazas en toda España)<span class="k" id="k-est"></span></label>
+<div class="pf"><button type="button" class="ok">Ver resultados</button></div></div></div>
+<div class="dd"><button type="button" class="ddb" aria-expanded="false" aria-controls="p-plazo"><span class="t">Plazo de inscripción</span><span class="val" id="v-plazo"></span></button>
+<div class="pop" id="p-plazo" hidden><div id="f-plazo"></div><div class="pf"><button type="button" class="ok">Ver resultados</button></div></div></div>
+<div class="dd"><button type="button" class="ddb mas" aria-expanded="false" aria-controls="p-mas"><span class="t">Más filtros</span><span class="val" id="v-mas"></span></button>
+<div class="pop der" id="p-mas" hidden>
 <fieldset class="fg"><legend>Administración</legend><div id="f-amb"></div></fieldset>
-<div class="fg"><span class="t">Lugar</span><select id="f-ccaa" aria-label="Comunidad autónoma"></select><select id="f-prov" aria-label="Provincia"></select></div>
-<fieldset class="fg"><legend>Grupo y titulación</legend><div id="f-grp"></div></fieldset>
-<fieldset class="fg"><legend>Plazas de turno libre</legend><div class="seg" id="f-plz"></div></fieldset>
+<fieldset class="fg"><legend>Plazas</legend><div class="seg" id="f-plz"></div></fieldset>
 <div class="fg"><span class="t">Salario y tasa</span><select id="f-sal" aria-label="Salario mínimo"></select><select id="f-tasa" aria-label="Tasa máxima"></select></div>
-<fieldset class="fg"><legend>Temario</legend><div class="seg" id="f-tem"></div></fieldset>
-<fieldset class="fg"><legend>Publicada</legend><div class="seg" id="f-pub"></div></fieldset>
-<fieldset class="fg"><legend>Examen</legend><label class="opt"><input type="checkbox" id="f-exa"> Con fecha o previsión de examen<span class="k" id="k-exa"></span></label></fieldset>
-</div>
-<div class="ffoot"><button type="button" class="link" id="limpiar2">Borrar</button><button type="button" id="cerrar">Ver resultados</button></div>
-</aside>
-<div><div class="bar"><button type="button" class="abrir" id="abrir" aria-controls="filtros" aria-expanded="false">Filtros <b id="nact" hidden></b></button>
-<span class="n" id="count" aria-live="polite"></span>
+<fieldset class="fg"><legend>Idioma</legend><label class="opt"><input type="checkbox" id="f-idi"> Sin requisito de lengua cooficial<span class="k" id="k-idi"></span></label></fieldset>
+<div class="pf"><button type="button" class="link" id="limpiar">Borrar filtros</button><button type="button" class="ok">Ver resultados</button></div></div></div>
+</div></div></div>
+<main>
+<div class="bar"><span class="n" id="count" aria-live="polite"></span>
 <select id="sort" aria-label="Ordenar"><option value="cierre">Cierran antes</option><option value="plazas">Más plazas</option><option value="recientes">Más recientes</option><option value="salario">Mejor pagadas</option><option value="tasa">Tasa más baja</option></select></div>
 <div class="activos" id="activos"></div>
 <p class="viejo" id="viejo" hidden></p>
 <p class="sin" id="sin" hidden></p>
-<div class="legend"><span><span class="c ver">BOE</span> sale literal del boletín</span><span><span class="c ori">Orientativo</span> según el grupo</span><span><span class="c bas">Consultar bases</span> el boletín no lo dice</span></div>
-<div class="grid" id="grid"></div></div></div>{PIE}</main>
+<div class="legend"><span><span class="c of">BOE</span> literal del boletín</span><span><span class="c ca">Calculado</span> o <span class="c ca">Total</span> a partir del boletín</span><span><span class="c ap">Aprox.</span> tablas oficiales o convocatorias anteriores</span><span><span class="c sd">Sin dato</span> el boletín no lo dice: la casilla explica dónde mirarlo</span></div>
+<div class="grid" id="grid"></div>{PIE}</main>
 <script>
 const D={datos};
 const GEN="{hoy.isoformat()}";
-const GT={grupos};
 const AMB={json.dumps(AMBITOS, ensure_ascii=False)};
 """ + JS_LISTA + "</script></body></html>"
 
 
-# El buscador y los filtros de la lista. Sin dependencias; el estado va en la dirección (?q=...&amb=...)
-# para poder compartir o guardar una búsqueda.
+# El buscador, las pestañas y los filtros de la lista. Sin dependencias; el estado va en la dirección
+# (?q=...&tp=lab&tit=C1...) para poder compartir o guardar una búsqueda.
 JS_LISTA = r"""
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-const eur=v=>v==null?"":Math.round(v).toLocaleString("es-ES")+" €";
-const fecha=s=>s?new Date(s+"T12:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"}):"";
-const fechaA=s=>new Date(s+"T12:00").toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"});
-const mes=s=>new Date(s+"-15T12:00").toLocaleDateString("es-ES",{month:"long",year:"numeric"});
+const fecha=s=>s?new Date(s+"T12:00").toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"}):"";
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const cls=a=>"a-"+norm(a).replace(/[^a-z]/g,"");
 const COLOR={"Estatal":"#0b5cad","Autonómico":"#0e7c86","Local":"#2e8540","Justicia":"#6b3fb6","Universidades":"#b45f06"};
 const HOY=new Date();HOY.setHours(12,0,0,0);
-const hace=n=>{const d=new Date(HOY);d.setDate(d.getDate()-n);return d.toISOString().slice(0,10);};
 // Los días que quedan se cuentan con la fecha de quien mira la página, no con la del día en que se generó.
-for(const x of D){x.temas=x.te||x.tx||x.tm||null;x.txt=norm([x.n,x.o,x.p,x.r,x.a,x.t,(x.g||[]).join(" "),x.k].join(" "));
+for(const x of D){x.txt=norm([x.n,x.o,x.p,x.r,x.a,x.t,(x.g||[]).join(" "),x.k].join(" "));
  if(x.f){x.d=Math.round((new Date(x.f+"T12:00")-HOY)/864e5);x.x=x.d<0;}}
 const VIEJO=Math.round((HOY-new Date(GEN+"T12:00"))/864e5);
 $("note").textContent="Datos del "+new Date(GEN+"T12:00").toLocaleDateString("es-ES",{day:"numeric",month:"long"})+" · cada dato con su fuente";
 if(VIEJO>2){$("note").classList.add("mal");$("viejo").hidden=false;$("viejo").textContent="Aviso: esta página lleva "+VIEJO+" días sin actualizarse. Puede faltar alguna convocatoria reciente; los plazos sí están calculados con la fecha de hoy.";}
 
-// Cada filtro: valor por defecto, cómo se comprueba y cómo se describe en las etiquetas de filtros activos.
-const SEG={
- plazo:[["abiertas","Abiertas"],["7","Cierran en 7 días"],["todas","Todas"]],
- plz:[["0","Cualquiera"],["5","5 o más"],["20","20 o más"],["100","100 o más"]],
- tem:[["0","Cualquiera"],["40","Hasta 40 temas"],["60","Hasta 60"],["90","Hasta 90"]],
- pub:[["0","Cuando sea"],["7","Última semana"],["30","Último mes"]],
-};
+// Titulación que tiene el usuario → grupos a los que puede presentarse (el suyo y los inferiores).
+const TIT=[["","Cualquier titulación",[]],["A1","Grado universitario o máster","A1 A2 B C1 C2 AP"],["B","Técnico superior de FP","B C1 C2 AP"],
+ ["C1","Bachillerato o Técnico de FP (grado medio)","C1 C2 AP"],["C2","ESO o equivalente","C2 AP"],["AP","Sin titulación","AP"]].map(([v,t,g])=>[v,t,v?g.split(" "):[]]);
+const PLAZO=[["abiertas","Abierto ahora"],["7","Cierra en 7 días"],["cerradas","Cerrado (en curso)"],["todas","Todas"]];
+const PLZ=[["0","Cualquiera"],["5","5 o más"],["20","20 o más"],["100","100 o más"]];
 const SAL=[["0","Cualquier salario"],["18000","Desde 18.000 €/año"],["22000","Desde 22.000 €/año"],["26000","Desde 26.000 €/año"],["32000","Desde 32.000 €/año"]];
 const TASA=[["","Cualquier tasa"],["0","Sin tasa"],["15","Hasta 15 €"],["30","Hasta 30 €"],["50","Hasta 50 €"]];
-const DEF={q:"",plazo:"abiertas",amb:[],ccaa:"",prov:"",grp:[],plz:"0",sal:"0",tasa:"",tem:"0",pub:"0",exa:false,inc:false,sort:"cierre"};
+const DEF={q:"",tp:"todas",tit:"",ccaa:"",prov:"",est:true,plazo:"abiertas",amb:[],plz:"0",sal:"0",tasa:"",idi:false,inc:false,sort:"cierre"};
 let F=JSON.parse(JSON.stringify(DEF));
+const plazas=x=>x.l??x.lt;
+const nacional=x=>!x.r;
 
 const PRUEBA={
  q:(x,v)=>{const w=norm(v).split(/\s+/).filter(Boolean);return w.every(p=>x.txt.includes(p));},
- plazo:(x,v)=>v==="todas"||(!x.x&&(v!=="7"||(x.d!=null&&x.d<=7))),
- amb:(x,v)=>!v.length||v.includes(x.a),
- ccaa:(x,v)=>!v||x.r===v,
- prov:(x,v)=>!v||x.p===v,
+ tp:(x,v)=>v==="todas"||(x.tp||[]).includes(v),
  // Con F.inc también pasan las convocatorias cuyo boletín no da ese dato (no se sabe si cumplen).
- grp:(x,v)=>!v.length||((x.g||[]).length?x.g.some(g=>v.includes(g)):F.inc),
- plz:(x,v)=>v==="0"||((x.l??x.lt)!=null?(x.l??x.lt)>=+v:F.inc),
+ tit:(x,v)=>{if(!v)return true;const g=TIT.find(t=>t[0]===v)[2];return (x.g||[]).length?x.g.some(y=>g.includes(y)):F.inc;},
+ ccaa:(x,v)=>!v||x.r===v||(F.est&&nacional(x)),
+ prov:(x,v)=>!v||x.p===v||(F.est&&nacional(x)),
+ est:()=>true,
+ plazo:(x,v)=>v==="todas"||(v==="cerradas"?!!x.x:(!x.x&&(v!=="7"||(x.d!=null&&x.d<=7)))),
+ amb:(x,v)=>!v.length||v.includes(x.a),
+ plz:(x,v)=>v==="0"||(plazas(x)!=null?plazas(x)>=+v:F.inc),
  sal:(x,v)=>v==="0"||(x.su!=null?x.su>=+v:F.inc),
  tasa:(x,v)=>v===""||(x.ta!=null?x.ta<=+v:(x.tn===1||F.inc)),
- tem:(x,v)=>v==="0"||(x.temas!=null?x.temas<=+v:F.inc),
- pub:(x,v)=>v==="0"||x.pu>=hace(+v),
- exa:(x,v)=>!v||!!(x.ex||x.ep),
+ idi:(x,v)=>!v||!/:requisito$/.test(x.id||""),
 };
 const pasa=(x,salvo)=>Object.keys(PRUEBA).every(k=>k===salvo||PRUEBA[k](x,F[k]));
 const cuenta=(k,v)=>{const g=F[k];F[k]=v;const n=D.filter(x=>pasa(x)).length;F[k]=g;return n;};
 
-// Construcción de los controles (una sola vez).
-function seg(id,k){$(id).innerHTML=SEG[k].map(([v,t])=>`<label><input type="radio" name="${k}" value="${v}"><span>${t}</span></label>`).join("");
- $(id).addEventListener("change",ev=>{F[k]=ev.target.value;cambia();});}
-seg("f-plazo","plazo");seg("f-plz","plz");seg("f-tem","tem");seg("f-pub","pub");
+// Controles.
+const radios=(id,k,ops)=>{$(id).innerHTML=ops.map(([v,t])=>`<label class="opt"><input type="radio" name="${k}" value="${v}"><span>${t}</span><span class="k"></span></label>`).join("");
+ $(id).addEventListener("change",ev=>{F[k]=ev.target.value;cambia();});};
+radios("f-tit","tit",TIT);radios("f-plazo","plazo",PLAZO);
+$("f-plz").innerHTML=PLZ.map(([v,t])=>`<label><input type="radio" name="plz" value="${v}"><span>${t}</span></label>`).join("");
+$("f-plz").addEventListener("change",ev=>{F.plz=ev.target.value;cambia();});
 const ambs=AMB.filter(a=>D.some(x=>x.a===a));
 $("f-amb").innerHTML=ambs.map(a=>`<label class="opt"><input type="checkbox" value="${esc(a)}"><span class="dot" style="background:${COLOR[a]||"#888"}"></span>${esc(a)}<span class="k"></span></label>`).join("");
 $("f-amb").addEventListener("change",()=>{F.amb=[...$("f-amb").querySelectorAll("input:checked")].map(i=>i.value);cambia();});
-const grps=Object.keys(GT).filter(g=>D.some(x=>(x.g||[]).includes(g)));
-const NG=g=>g==="AP"?"Agrup. profesionales":"Grupo "+g;
-$("f-grp").innerHTML=grps.map(g=>`<label class="opt"><input type="checkbox" value="${g}"><span>${NG(g)}<small>${esc(GT[g])}</small></span><span class="k"></span></label>`).join("");
-$("f-grp").addEventListener("change",()=>{F.grp=[...$("f-grp").querySelectorAll("input:checked")].map(i=>i.value);cambia();});
 const sel=(id,k,ops)=>{$(id).innerHTML=ops.map(([v,t])=>`<option value="${v}">${t}</option>`).join("");$(id).addEventListener("change",()=>{F[k]=$(id).value;if(k==="ccaa")F.prov="";cambia();});};
 sel("f-sal","sal",SAL);sel("f-tasa","tasa",TASA);
 const CCAA=[...new Set(D.map(x=>x.r).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
-sel("f-ccaa","ccaa",[["","Todas las comunidades"],...CCAA.map(c=>[esc(c),esc(c)])]);
+sel("f-ccaa","ccaa",[["","Toda España"],...CCAA.map(c=>[esc(c),esc(c)])]);
 $("f-prov").addEventListener("change",()=>{F.prov=$("f-prov").value;cambia();});
-$("f-exa").addEventListener("change",()=>{F.exa=$("f-exa").checked;cambia();});
+$("f-est").addEventListener("change",()=>{F.est=$("f-est").checked;cambia();});
+$("f-idi").addEventListener("change",()=>{F.idi=$("f-idi").checked;cambia();});
 $("sort").addEventListener("change",()=>{F.sort=$("sort").value;cambia();});
+$("tabs").addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){F.tp=b.dataset.t;cambia();}});
 let tq;$("q").addEventListener("input",()=>{clearTimeout(tq);tq=setTimeout(()=>{F.q=$("q").value;cambia();},120);});
-const limpiar=()=>{const s=F.sort;F=JSON.parse(JSON.stringify(DEF));F.sort=s;cambia();};
-$("limpiar").onclick=limpiar;$("limpiar2").onclick=limpiar;
-const panel=a=>{$("filtros").classList.toggle("open",a);$("abrir").setAttribute("aria-expanded",a);document.body.style.overflow=a?"hidden":"";};
-$("abrir").onclick=()=>panel(true);$("cerrar").onclick=()=>panel(false);
-document.addEventListener("keydown",ev=>{if(ev.key==="Escape")panel(false);});
+const limpiar=()=>{const s=F.sort,t=F.tp;F=JSON.parse(JSON.stringify(DEF));F.sort=s;F.tp=t;cambia();};
+$("limpiar").onclick=limpiar;
 
-// Atajos: búsquedas frecuentes con un clic.
-const ATAJOS=[["Cierran esta semana",{plazo:"7"}],["Sin carrera (C1, C2, AP)",{grp:["C1","C2","AP"]}],["Estatales",{amb:["Estatal"]}],["Más de 20 plazas",{plz:"20"}],["Publicadas esta semana",{pub:"7"}]];
-$("quick").insertAdjacentHTML("beforeend",ATAJOS.map(([t],i)=>`<button type="button" class="chip" data-i="${i}">${t}</button>`).join(""));
-$("quick").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;const [,c]=ATAJOS[b.dataset.i];
- const on=b.getAttribute("aria-pressed")==="true";for(const k in c)F[k]=on?JSON.parse(JSON.stringify(DEF[k])):JSON.parse(JSON.stringify(c[k]));cambia();});
+// Desplegables de la barra: uno abierto a la vez; en el móvil se abren como hoja desde abajo.
+const dds=[...document.querySelectorAll(".ddb")];
+function cierra(salvo){for(const b of dds)if(b!==salvo){b.setAttribute("aria-expanded","false");$(b.getAttribute("aria-controls")).hidden=true;}
+ document.body.classList.toggle("hoja",!!salvo&&matchMedia("(max-width:700px)").matches);}
+for(const b of dds)b.addEventListener("click",()=>{const p=$(b.getAttribute("aria-controls")),abre=p.hidden;cierra(abre?b:null);
+ p.hidden=!abre;b.setAttribute("aria-expanded",abre);});
+document.addEventListener("click",ev=>{if(ev.target.closest(".ok")||!ev.target.closest(".dd"))cierra(null);});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")cierra(null);});
 
 // Dirección <-> estado.
-const LISTAS=["amb","grp"],BOOL=["exa","inc"];
+const LISTAS=["amb"],BOOL=["est","idi","inc"];
 function leeURL(){const u=new URLSearchParams(location.search);for(const k in DEF){if(!u.has(k))continue;const v=u.get(k);
  F[k]=LISTAS.includes(k)?v.split(",").filter(Boolean):BOOL.includes(k)?v==="1":v;}}
 function escribeURL(){const u=new URLSearchParams();for(const k in DEF){const v=F[k],d=DEF[k];
- if(JSON.stringify(v)===JSON.stringify(d))continue;u.set(k,LISTAS.includes(k)?v.join(","):BOOL.includes(k)?"1":v);}
+ if(JSON.stringify(v)===JSON.stringify(d))continue;u.set(k,LISTAS.includes(k)?v.join(","):BOOL.includes(k)?(v?"1":"0"):v);}
  const s=u.toString();history.replaceState(null,"",s?"?"+s:location.pathname);}
 
-function etiquetas(){const t=[],lab=(k,ops)=>ops.find(o=>o[0]===F[k])?.[1];
+const lab=(ops,v)=>(ops.find(o=>o[0]===v)||[])[1];
+function etiquetas(){const t=[];
  if(F.q)t.push(["q","«"+F.q+"»"]);
- if(F.plazo!==DEF.plazo)t.push(["plazo",lab("plazo",SEG.plazo)]);
+ if(F.tit)t.push(["tit",lab(TIT,F.tit)]);
+ if(F.prov)t.push(["prov",F.prov]);else if(F.ccaa)t.push(["ccaa",F.ccaa]);
+ if((F.ccaa||F.prov)&&!F.est)t.push(["est","Sin estatales"]);
+ if(F.plazo!==DEF.plazo)t.push(["plazo",lab(PLAZO,F.plazo)]);
  for(const a of F.amb)t.push(["amb:"+a,a]);
- if(F.ccaa)t.push(["ccaa",F.ccaa]);if(F.prov)t.push(["prov",F.prov]);
- for(const g of F.grp)t.push(["grp:"+g,NG(g)]);
- for(const [k,ops] of [["plz",SEG.plz],["tem",SEG.tem],["pub",SEG.pub],["sal",SAL],["tasa",TASA]])if(F[k]!==DEF[k])t.push([k,(k==="plz"?"Plazas: ":k==="pub"?"Publicada: ":"")+lab(k,ops)]);
- if(F.exa)t.push(["exa","Con examen"]);return t;}
+ if(F.plz!=="0")t.push(["plz","Plazas: "+lab(PLZ,F.plz)]);
+ if(F.sal!=="0")t.push(["sal",lab(SAL,F.sal)]);if(F.tasa!=="")t.push(["tasa",lab(TASA,F.tasa)]);
+ if(F.idi)t.push(["idi","Sin requisito de idioma"]);return t;}
 $("activos").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const k=b.dataset.k;
  if(k==="*")return limpiar();const [c,v]=k.split(":");
- F[c]=v!=null?F[c].filter(x=>x!==v):JSON.parse(JSON.stringify(DEF[c]));if(c==="ccaa")F.prov="";cambia();});
+ F[c]=v!=null?F[c].filter(x=>x!==v):JSON.parse(JSON.stringify(DEF[c]));if(c==="ccaa"||c==="prov"){F.prov="";if(c==="ccaa")F.ccaa="";}cambia();});
 
 function pintaControles(){
  $("q").value!==F.q&&($("q").value=F.q);
- for(const k in SEG)for(const i of document.getElementsByName(k)){i.checked=i.value===F[k];}
+ for(const b of $("tabs").querySelectorAll("button")){const on=b.dataset.t===F.tp;b.setAttribute("aria-selected",on);b.querySelector("b").textContent=cuenta("tp",b.dataset.t).toLocaleString("es-ES");}
+ for(const [k,ops] of [["tit",TIT],["plazo",PLAZO]])for(const i of document.getElementsByName(k)){i.checked=i.value===F[k];
+  const n=cuenta(k,i.value);i.parentNode.querySelector(".k").textContent=n;i.parentNode.classList.toggle("cero",!n&&!i.checked);}
+ for(const i of document.getElementsByName("plz"))i.checked=i.value===F.plz;
  for(const i of $("f-amb").querySelectorAll("input")){i.checked=F.amb.includes(i.value);
   const n=cuenta("amb",[i.value]);i.parentNode.querySelector(".k").textContent=n;i.parentNode.classList.toggle("cero",!n&&!i.checked);}
- for(const i of $("f-grp").querySelectorAll("input")){i.checked=F.grp.includes(i.value);
-  const n=cuenta("grp",[i.value]);i.parentNode.querySelector(".k").textContent=n;i.parentNode.classList.toggle("cero",!n&&!i.checked);}
- const conCcaa=D.filter(x=>pasa(x,"ccaa")&&PRUEBA.prov(x,""));
- for(const o of $("f-ccaa").options)if(o.value){const n=conCcaa.filter(x=>x.r===o.value).length;o.textContent=o.value+" ("+n+")";}
- $("f-ccaa").value=F.ccaa;
- const base=D.filter(x=>pasa(x,"prov"));
+ const g={ccaa:F.ccaa,prov:F.prov,est:F.est};F.est=false;F.prov="";
+ for(const o of $("f-ccaa").options)if(o.value){F.ccaa=o.value;o.textContent=o.value+" ("+D.filter(x=>pasa(x)).length+")";}
+ F.ccaa=g.ccaa;$("f-ccaa").value=F.ccaa;
  const P=[...new Set(D.filter(x=>!F.ccaa||x.r===F.ccaa).map(x=>x.p).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
- $("f-prov").innerHTML=`<option value="">${F.ccaa?"Todas las provincias":"Todas las provincias"}</option>`+P.map(p=>`<option value="${esc(p)}">${esc(p)} (${base.filter(x=>x.p===p).length})</option>`).join("");
- $("f-prov").value=F.prov;
- $("f-sal").value=F.sal;$("f-tasa").value=F.tasa;$("f-exa").checked=F.exa;$("k-exa").textContent=cuenta("exa",true);$("sort").value=F.sort;
+ $("f-prov").innerHTML=`<option value="">Todas las provincias</option>`+P.map(p=>{F.prov=p;return `<option value="${esc(p)}">${esc(p)} (${D.filter(x=>pasa(x)).length})</option>`;}).join("");
+ Object.assign(F,g);$("f-prov").value=F.prov;$("f-prov").disabled=!P.length;
+ $("f-est").checked=F.est;$("k-est").textContent=D.filter(x=>nacional(x)&&pasa(x,"ccaa")).length;
+ $("f-sal").value=F.sal;$("f-tasa").value=F.tasa;$("f-idi").checked=F.idi;$("k-idi").textContent=cuenta("idi",true);$("sort").value=F.sort;
+ $("v-tit").textContent=F.tit?TIT.find(t=>t[0]===F.tit)[2].join(" · "):"Todos";
+ $("v-lug").textContent=F.prov||F.ccaa||"Toda España";
+ $("v-plazo").textContent=lab(PLAZO,F.plazo);
+ const nm=F.amb.length+(F.plz!=="0")+(F.sal!=="0")+(F.tasa!=="")+F.idi;$("v-mas").textContent=nm?nm+" activos":"";
+ for(const b of dds){const id=b.getAttribute("aria-controls");b.classList.toggle("on",
+  id==="p-tit"?!!F.tit:id==="p-lug"?!!(F.ccaa||F.prov):id==="p-plazo"?F.plazo!==DEF.plazo:!!nm);}
  const et=etiquetas();
  $("activos").innerHTML=et.map(([k,t])=>`<button type="button" data-k="${esc(k)}" aria-label="Quitar filtro ${esc(t)}">${esc(t)}</button>`).join("")+(et.length>1?'<button type="button" class="todo" data-k="*">Borrar todo</button>':"");
- const n=et.filter(([k])=>k!=="q").length;$("nact").hidden=!n;$("nact").textContent=n;
- for(const b of $("quick").querySelectorAll(".chip")){const [,c]=ATAJOS[b.dataset.i];b.setAttribute("aria-pressed",Object.keys(c).every(k=>JSON.stringify(F[k])===JSON.stringify(c[k])));}
 }
 
 // Filtros que dejan fuera las convocatorias sin ese dato: se dice cuántas son y se pueden incluir.
-const CON_DATO=[["grp",x=>(x.g||[]).length,"el grupo"],["plz",x=>x.l!=null||x.lt!=null,"las plazas"],["sal",x=>x.su!=null,"el salario"],["tasa",x=>x.ta!=null||x.tn===1,"la tasa"],["tem",x=>x.temas!=null,"el número de temas"]];
+const CON_DATO=[["tit",x=>(x.g||[]).length,"el grupo"],["plz",x=>plazas(x)!=null,"las plazas"],["sal",x=>x.su!=null,"el salario"],["tasa",x=>x.ta!=null||x.tn===1,"la tasa"]];
 function avisoSinDato(){const act=CON_DATO.filter(([k])=>JSON.stringify(F[k])!==JSON.stringify(DEF[k]));
  if(!act.length){$("sin").hidden=true;return;}
  const g=F.inc;F.inc=true;const con=D.filter(x=>pasa(x));F.inc=g;
@@ -694,30 +914,28 @@ function avisoSinDato(){const act=CON_DATO.filter(([k])=>JSON.stringify(F[k])!==
   ` <button type="button" class="link" id="inc">${F.inc?"Ocultarlas":"Mostrarlas también"}</button>`;}
 $("sin").addEventListener("click",ev=>{if(ev.target.id==="inc"){F.inc=!F.inc;cambia();}});
 
-function cierre(x){if(!x.f)return x.x?['—','Sin fecha publicada; plazo probablemente cerrado','']:x.pz?['Plazo',esc(x.pz),'']:['—','Fecha límite en las bases',''];
- if(x.d<0)return[fecha(x.f),'Plazo cerrado',''];if(x.d===0)return['Hoy','Cierra hoy','hot'];
- return[x.d+(x.d===1?' día':' días'),(x.d===1?'Queda':'Quedan')+' · hasta el '+fecha(x.f),x.d<=5?'hot':''];}
-function tarjeta(x){const [cv,cl,ch]=cierre(x);
- return `<a class="card ${cls(x.a)}${x.x?' closed':''}" href="o/${x.s}.html"><div><div class="meta"><span class="tag amb">${esc(x.a)}</span>${x.p?`<span class="tag">${esc(x.p)}</span>`:''}${(x.g||[]).length?`<span class="tag">${x.g.join(" · ")}</span>`:''}</div>
- <h3 style="margin-top:8px">${esc(x.n)}</h3><div class="org">${esc(x.o)}</div></div>
- <div class="big"><div class="pl"><div class="v">${x.l!=null?x.l.toLocaleString("es-ES"):x.lt!=null?x.lt.toLocaleString("es-ES"):'—'}</div><div class="l">${x.l==null&&x.lt!=null?'plazas en total':x.l==null?'plazas: ver bases':'plazas libres'}</div></div><div class="${ch}"><div class="v">${cv}</div><div class="l">${cl}</div></div></div>
- ${datos(x)}</a>`;}
-function datos(x){const d=[],f=[];
- if(x.t)d.push(['Titulación',esc(x.t)+(x.tc?' <span class="c ver">BOE</span>':' <span class="c ori">Orientativo</span>')]);else f.push('titulación');
- if(x.te)d.push(['Temario',x.te+' temas']);else if(x.tx)d.push(['Temario','unos '+x.tx+' temas <span class="c ori">Aprox.</span>']);else if(x.tm)d.push(['Temario','al menos '+x.tm+' temas <span class="c ori">Mínimo legal</span>']);
- if(x.ej)d.push(['Pruebas',esc(x.ej)]);
- if(x.ex)d.push(['Examen',fechaA(x.ex)+' <span class="c ver">BOE</span>']);else if(x.ep)d.push(['Examen','hacia '+mes(x.ep)+' <span class="c ori">Aprox.</span>']);
- if(x.su)d.push([x.sb?'Sueldo base':'Salario',(x.sb?'':'desde ')+eur(x.su)+'/año <span class="c ori">Aprox.</span>']);else f.push('sueldo');
- if(x.ta!=null)d.push(['Tasa',x.ta.toLocaleString("es-ES",{minimumFractionDigits:2})+' € <span class="c ver">'+esc(x.tf||'BOE')+'</span>']);else if(x.tn)d.push(['Tasa','No figura en las bases']);else f.push('tasa');
- return (d.length?'<dl>'+d.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>':'')+
-  (f.length?`<p class="falta"><span class="c bas">Consultar bases</span> ${f.join(', ')}</p>`:'');}
-const ORDEN={plazas:(a,b)=>(b.l??-1)-(a.l??-1),recientes:(a,b)=>b.pu.localeCompare(a.pu),
+// Casilla 2, fin de inscripción: se cuenta con la fecha de hoy.
+function fin(x){
+ if(x.f){const d=x.d,l=d<0?"plazo cerrado":d===0?"cierra hoy":d===1?"queda 1 día":"quedan "+d+" días";
+  return [fecha(x.f),l,x.fc?"ca":"of",x.fc?"Calculado":"BOE",d>=0&&d<=6?" urge":""];}
+ if(x.x)return ["Cerrado","sin fecha publicada","sd","Sin dato",""];
+ if(x.pz)return [x.pz.split(" desde")[0],"desde que se publique en el otro boletín","sd","Sin fecha",""];
+ return ["Ver bases","fecha en las bases","sd","Sin dato",""];}
+const NOMBRES=["Plazas","Fin de inscripción","Grupo y titulación","Salario","Tasa","Temario y examen"];
+function casilla(i,[v,l,s,st,extra]){return `<div class="cs s-${s}${extra||""}"><span class="ck">${NOMBRES[i]}</span><span class="cv">${esc(v)}</span><span class="cl">${esc(l)}</span><span class="c ${s}">${esc(st)}</span></div>`;}
+const IDI={"requisito":"requisito","mérito":"mérito"};
+function tarjeta(x){const c=[x.c[0],fin(x),...x.c.slice(1)];
+ const [len,tipo]=(x.id||":").split(":");
+ return `<a class="card ${cls(x.a)}${x.x?' closed':''}" href="o/${x.s}.html"><div><div class="meta"><span class="tag amb">${esc(x.a)}</span>${x.rg?`<span class="tag rg">${esc(x.rg==="Laboral"?"Laboral fijo":x.rg)}</span>`:''}${x.p?`<span class="tag">${esc(x.p)}</span>`:''}${IDI[tipo]?`<span class="tag idi">${esc(len)}: ${IDI[tipo]}</span>`:''}</div>
+ <h3>${esc(x.n)}</h3><div class="org">${esc(x.o)}</div></div>
+ <div class="cas">${c.map((z,i)=>casilla(i,z)).join("")}</div></a>`;}
+const ORDEN={plazas:(a,b)=>(plazas(b)??-1)-(plazas(a)??-1),recientes:(a,b)=>b.pu.localeCompare(a.pu),
  salario:(a,b)=>(b.su??-1)-(a.su??-1),tasa:(a,b)=>(a.ta??9e9)-(b.ta??9e9),
  cierre:(a,b)=>(a.x-b.x)||((a.d??999)-(b.d??999))};
 let max=60;
 function pinta(){const L=D.filter(x=>pasa(x)).sort(ORDEN[F.sort]||ORDEN.cierre);
- $("count").textContent=L.length.toLocaleString("es-ES")+(L.length===1?" convocatoria":" convocatorias");
- $("cerrar").textContent="Ver "+L.length.toLocaleString("es-ES")+(L.length===1?" convocatoria":" convocatorias");
+ const t=L.length.toLocaleString("es-ES")+(L.length===1?" convocatoria":" convocatorias");
+ $("count").textContent=t;for(const b of document.querySelectorAll(".ok"))b.textContent="Ver "+t;
  $("grid").innerHTML=L.slice(0,max).map(tarjeta).join("")||'<div class="empty">No hay convocatorias con estos filtros. Prueba a quitar alguno.</div>';
  if(L.length>max)$("grid").insertAdjacentHTML("beforeend",`<button type="button" class="chip" id="mas" style="grid-column:1/-1;justify-self:center;height:44px">Ver ${Math.min(60,L.length-max)} más de ${L.length-max}</button>`);}
 $("grid").addEventListener("click",ev=>{if(ev.target.id==="mas"){max+=60;pinta();}});

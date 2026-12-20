@@ -156,3 +156,41 @@ class TestIdioma(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestWebFase2(unittest.TestCase):
+    """Pestañas Oposiciones / Personal laboral, barra con tres filtros y seis casillas fijas."""
+
+    def test_pestanas_por_tipo_de_personal(self):
+        f = fichas("BOE-A-2026-24343")[0]  # Getafe: mixta
+        self.assertEqual(web.tipos_personal(f), ["opo", "lab"])
+        self.assertEqual(web.tipos_personal({"regimenes": ["Laboral"], "regimen": "Laboral", "titulo": ""}), ["lab"])
+        self.assertEqual(web.tipos_personal({"regimenes": ["Estatutario"], "regimen": "Estatutario", "titulo": ""}), ["opo"])
+        self.assertEqual(web.tipos_personal({"regimenes": [], "regimen": "", "titulo": "plazas de personal laboral fijo"}), ["lab"])
+
+    def test_seis_casillas_siempre_rellenas(self):
+        for ref in ("BOE-A-2026-24343", "BOE-A-2026-25209", "BOE-A-2026-26512", "BOE-A-2025-27053"):
+            for f in fichas(ref):
+                cs = web.casillas(f, HOY)
+                self.assertEqual(len(cs), 6)
+                for c in cs:
+                    self.assertTrue(c["v"] and c["l"] and c["st"], (ref, c))
+                    self.assertIn(c["s"], ("of", "ca", "ap", "sd"))
+                    self.assertTrue(c["x"], (ref, c))  # siempre se explica de dónde sale o por qué falta
+
+    def test_laboral_sin_salario_de_funcionario(self):
+        f = fichas("BOE-A-2026-24544")[0]  # La Safor: laboral y funcionario
+        laboral = dict(f, regimenes=["Laboral"], regimen="Laboral",
+                       puestos=[dict(p, salario=None, sueldo_base=None) for p in f["puestos"]])
+        self.assertEqual(web.casilla_salario(laboral)["v"], "Según convenio")
+
+    def test_pagina_lista_y_ficha(self):
+        f = fichas("BOE-A-2025-27053")[0]
+        r = web.resumen(f, HOY)
+        self.assertEqual(len(r["c"]), 5)
+        lista = web.pagina_lista([r], HOY)
+        for texto in ('data-t="opo"', 'data-t="lab"', "Grupo y titulación", "Lugar", "Plazo de inscripción", "Más filtros"):
+            self.assertIn(texto, lista)
+        pagina = web.pagina_ficha(f, HOY)
+        self.assertIn("¿Cómo obtenemos estos datos?", pagina)
+        self.assertEqual(pagina.count('class="cs s-'), 6)
