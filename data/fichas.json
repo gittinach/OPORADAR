@@ -4,116 +4,6 @@
  "fuente_sueldo": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
  "fichas": [
   {
-   "slug": "convocatoria-agrupacion-secretarial-de-los-ayuntamientos-de-benabarre-2026",
-   "nombre": "Proceso selectivo",
-   "organismo": "Agrupación Secretarial de los Ayuntamientos de Benabarre y Tolva (Huesca)",
-   "ambito": "Local",
-   "provincia": "Huesca",
-   "ccaa": "Aragón",
-   "regimen": "",
-   "titulo": "Resolución de 15 de diciembre de 2026, de la Agrupación Secretarial de los Ayuntamientos de Benabarre y Tolva (Huesca), referente a la convocatoria para proveer una plaza.",
-   "publicado": "2026-12-19",
-   "puestos": [],
-   "plazas_libre": null,
-   "plazo": {
-    "valor": {
-     "dias": 20,
-     "tipo": "hábiles",
-     "desde": "BOE"
-    },
-    "confianza": "verificado",
-    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
-    "documento": "BOE-A-2026-26622",
-    "fuente": "BOE",
-    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26622"
-   },
-   "fecha_limite": {
-    "valor": "2027-01-20",
-    "confianza": "calculado",
-    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
-    "documento": "BOE-A-2026-26622",
-    "fuente": "BOE",
-    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26622"
-   },
-   "tasa": null,
-   "tasa_nota": null,
-   "temas": null,
-   "examen": null,
-   "inscripcion": null,
-   "bases": "",
-   "estado": "abierto",
-   "documentos": [
-    {
-     "referencia": "BOE-A-2026-26622",
-     "fuente": "BOE",
-     "fecha_pub": "2026-12-19",
-     "titulo": "Resolución de 15 de diciembre de 2026, de la Agrupación Secretarial de los Ayuntamientos de Benabarre y Tolva (Huesca), referente a la convocatoria para proveer una plaza.",
-     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26622",
-     "papel": "extracto"
-    }
-   ],
-   "avisos": 1,
-   "temas_minimo": null,
-   "fecha_examen": null,
-   "prevision_examen": null,
-   "temas_aprox": null
-  },
-  {
-   "slug": "convocatoria-ayuntamiento-de-la-solana-ciudad-real-2026",
-   "nombre": "Proceso selectivo",
-   "organismo": "Ayuntamiento de La Solana (Ciudad Real)",
-   "ambito": "Local",
-   "provincia": "Ciudad Real",
-   "ccaa": "Castilla-La Mancha",
-   "regimen": "",
-   "titulo": "Resolución de 14 de diciembre de 2026, del Ayuntamiento de La Solana (Ciudad Real), referente a la convocatoria para proveer una plaza.",
-   "publicado": "2026-12-19",
-   "puestos": [],
-   "plazas_libre": null,
-   "plazo": {
-    "valor": {
-     "dias": 20,
-     "tipo": "hábiles",
-     "desde": "BOE"
-    },
-    "confianza": "verificado",
-    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
-    "documento": "BOE-A-2026-26621",
-    "fuente": "BOE",
-    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26621"
-   },
-   "fecha_limite": {
-    "valor": "2027-01-20",
-    "confianza": "calculado",
-    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
-    "documento": "BOE-A-2026-26621",
-    "fuente": "BOE",
-    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26621"
-   },
-   "tasa": null,
-   "tasa_nota": null,
-   "temas": null,
-   "examen": null,
-   "inscripcion": null,
-   "bases": "",
-   "estado": "abierto",
-   "documentos": [
-    {
-     "referencia": "BOE-A-2026-26621",
-     "fuente": "BOE",
-     "fecha_pub": "2026-12-19",
-     "titulo": "Resolución de 14 de diciembre de 2026, del Ayuntamiento de La Solana (Ciudad Real), referente a la convocatoria para proveer una plaza.",
-     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26621",
-     "papel": "extracto"
-    }
-   ],
-   "avisos": 1,
-   "temas_minimo": null,
-   "fecha_examen": null,
-   "prevision_examen": null,
-   "temas_aprox": null
-  },
-  {
    "slug": "personal-tecnico-superior-de-administracion-especial-de-arquitecto-o-a-2026",
    "nombre": "personal tecnico superior de administracion especial de arquitecto o arquitecta",
    "organismo": "Ayuntamiento de Sant Vicenç dels Horts (Barcelona)",
@@ -916,17 +806,9 @@
    "temas": null,
    "examen": null,
    "inscripcion": null,
-   "bases": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-dos-plazas-de-Peon-de-Limpieza-de-Edificios-vacantes-en-la-plantilla-de-personal-laboral-OEP-2023-y-2025/",
+   "bases": "",
    "estado": "abierto",
    "documentos": [
-    {
-     "referencia": "BOP-SE-2026-239012",
-     "fuente": "BOP Sevilla",
-     "fecha_pub": "2026-12-14",
-     "titulo": "Bases de la convocatoria para la provisión, en turno libre, de dos plazas de Peón de Limpieza de Edificios, vacantes en la plantilla de personal laboral (OEP 2023 y 2025)",
-     "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-dos-plazas-de-Peon-de-Limpieza-de-Edificios-vacantes-en-la-plantilla-de-personal-laboral-OEP-2023-y-2025/",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-26615",
      "fuente": "BOE",
@@ -4065,9 +3947,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "convocatoria-direccion-general-de-personal-docente-de-la-conselleria-d-2026",
+   "slug": "convocatoria-comunitat-valenciana-direccion-general-de-personal-docent-2026",
    "nombre": "Proceso selectivo",
-   "organismo": "Dirección General de Personal Docente, de la Conselleria de Educación, Cultura y Universidades",
+   "organismo": "Comunitat Valenciana. Dirección General de Personal Docente, de la Conselleria de Educación, Cultura y Universidades",
    "ambito": "Autonómico",
    "provincia": "",
    "ccaa": "Comunitat Valenciana",
@@ -4102,9 +3984,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "cuerpo-especial-de-instituciones-penitenciarias-subsecretaria-2026",
+   "slug": "cuerpo-especial-de-instituciones-penitenciarias-ministerio-del-interio-2026",
    "nombre": "Cuerpo Especial de Instituciones Penitenciarias",
-   "organismo": "Subsecretaría",
+   "organismo": "Ministerio del Interior. Subsecretaría",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -5262,39 +5144,12 @@
    },
    "tasa": null,
    "tasa_nota": null,
-   "temas": {
-    "valor": {
-     "temas": 30,
-     "bloques": 1
-    },
-    "confianza": "calculado",
-    "documento": "BOP-SE-2026-225016",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Auxiliar-Administrativo-Intervencion-vacante-en-la-plantilla-de-personal-funcionario-OEP-2026/"
-   },
-   "examen": {
-    "valor": [
-     "PRIMER EJERCICIO: CUESTIONARIO TIPO TEST.",
-     "SEGUNDO EJERCICIO: SUPUESTO PRÁCTICO. Consistirá en la resolución por escrito de uno o varios supuestos prácticos propuestos por el Tribunal, relacionados con las materias incluidas en el temario del Anexo I y con las funciones propias de la plaza convocada."
-    ],
-    "confianza": "verificado",
-    "cita": "PRIMER EJERCICIO: CUESTIONARIO TIPO TEST.",
-    "documento": "BOP-SE-2026-225016",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Auxiliar-Administrativo-Intervencion-vacante-en-la-plantilla-de-personal-funcionario-OEP-2026/"
-   },
+   "temas": null,
+   "examen": null,
    "inscripcion": null,
-   "bases": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Auxiliar-Administrativo-Intervencion-vacante-en-la-plantilla-de-personal-funcionario-OEP-2026/",
+   "bases": "",
    "estado": "abierto",
    "documentos": [
-    {
-     "referencia": "BOP-SE-2026-225016",
-     "fuente": "BOP Sevilla",
-     "fecha_pub": "2026-11-20",
-     "titulo": "Bases de la convocatoria para la provisión, en turno libre, de una plaza de Auxiliar Administrativo (Intervención), vacante en la plantilla de personal funcionario (OEP 2026)",
-     "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Auxiliar-Administrativo-Intervencion-vacante-en-la-plantilla-de-personal-funcionario-OEP-2026/",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-26448",
      "fuente": "BOE",
@@ -5305,7 +5160,13 @@
     }
    ],
    "avisos": 0,
-   "temas_minimo": null,
+   "temas_minimo": {
+    "valor": 20,
+    "grupo": "C2",
+    "confianza": "orientativo",
+    "norma": "Real Decreto 896/1991, art. 8.3",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-15126"
+   },
    "fecha_examen": null,
    "prevision_examen": null,
    "temas_aprox": null
@@ -6674,9 +6535,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "convocatoria-4-de-diciembre-de-la-subsecretaria-2026",
+   "slug": "convocatoria-ministerio-de-defensa-subsecretaria-2026",
    "nombre": "Proceso selectivo",
-   "organismo": "4 de diciembre, de la Subsecretaría",
+   "organismo": "Ministerio de Defensa. Subsecretaría",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -7191,31 +7052,23 @@
       "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26397"
      },
      "grupo": {
-      "valor": "C2",
-      "confianza": "verificado",
-      "cita": "Grup de titulació: C2 - ESO, graduat escolar, FP 1r grau, cicles formatius grau mitjà",
-      "documento": "18051726",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/18051726"
+      "valor": "AP",
+      "confianza": "orientativo"
      },
      "titulacion": {
-      "valor": "Graduat escolar o graduat en educació secundària obligatòria o equivalent",
-      "confianza": "verificado",
-      "cita": "Titulació requerida: Graduat escolar o graduat en educació secundària obligatòria o equivalent",
-      "documento": "18051726",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/18051726"
+      "valor": "Sin titulación específica",
+      "confianza": "orientativo"
      },
      "sueldo_base": {
-      "valor": 10480.46,
+      "valor": 9604.98,
       "confianza": "orientativo"
      },
      "salario": {
-      "valor": 14052.84,
-      "sueldo": 10480.46,
-      "destino": 3572.38,
-      "nivel": 9,
-      "grupo": "C2",
+      "valor": 12783.96,
+      "sueldo": 9604.98,
+      "destino": 3178.98,
+      "nivel": 7,
+      "grupo": "AP",
       "confianza": "orientativo",
       "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
       "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
@@ -7264,14 +7117,6 @@
      "titulo": "Resolución de 9 de diciembre de 2026, del Consell Comarcal del Baix Ebre (Tarragona), referente a la convocatoria para proveer varias plazas.",
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26397",
      "papel": "extracto"
-    },
-    {
-     "referencia": "18051726",
-     "fuente": "CIDO",
-     "fecha_pub": "2026-12-20",
-     "titulo": "2 places d'Operari de tractament de residus",
-     "url": "https://cido.diba.cat/oposicions/18051726",
-     "papel": "otro"
     }
    ],
    "avisos": 0,
@@ -8647,47 +8492,14 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26298"
    },
-   "tasa": {
-    "valor": 30.0,
-    "confianza": "verificado",
-    "cita": "derechos de examen, que se fijan en 30 €",
-    "documento": "BOPCR-2026-3844",
-    "fuente": "BOP Ciudad Real",
-    "url": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7917661"
-   },
+   "tasa": null,
    "tasa_nota": null,
-   "temas": {
-    "valor": {
-     "temas": 21,
-     "bloques": 2
-    },
-    "confianza": "calculado",
-    "documento": "BOPCR-2026-3844",
-    "fuente": "BOP Ciudad Real",
-    "url": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7917661"
-   },
-   "examen": {
-    "valor": [
-     "El primer ejercicio consistirá en con - testar en un plazo máximo de setenta minutos un cuestionario de 50 preguntas, más 5 de reserva para posibles anulaciones, todas ellas con cuatro respuestas alternativas de las que sólo una será correcta y relacionadas con el contenido del programa que figura en el Anexo I de estas bases."
-    ],
-    "confianza": "verificado",
-    "cita": "El primer ejercicio consistirá en con - testar en un plazo máximo de setenta minutos un cuestionario de 50 preguntas, más 5 de reserva para posibles anulaciones, todas ellas con cuatro respuestas alternativas de las que sólo una será correcta y relacionadas con el contenido del programa que figura en el Anexo I de estas bases.",
-    "documento": "BOPCR-2026-3844",
-    "fuente": "BOP Ciudad Real",
-    "url": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7917661"
-   },
+   "temas": null,
+   "examen": null,
    "inscripcion": null,
-   "bases": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7917661",
+   "bases": "",
    "estado": "abierto",
    "documentos": [
-    {
-     "referencia": "BOPCR-2026-3844",
-     "fuente": "BOP Ciudad Real",
-     "fecha_pub": "2026-11-30",
-     "titulo": "Bases del proceso selectivo para cubrir en propiedad cuatro plazas de Oficiales Jardineros como personal laboral fijo, mediante sistema de concurso-oposición por turno libre.",
-     "url": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7917661",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-26298",
      "fuente": "BOE",
@@ -8787,29 +8599,11 @@
    "tasa": null,
    "tasa_nota": null,
    "temas": null,
-   "examen": {
-    "valor": [
-     "Primer ejercicio: Tipo Test (máximo 10 puntos) El primer ejercicio tendrá una duración de una hora y diez minutos, y se calificará de 0 a 10 puntos, siendo necesario para superarlo obtener una calificación mínima de 5 puntos, y tendrá carácter obligatorio y eliminatorio.",
-     "Segundo ejercicio: De carácter práctico (máximo 10 puntos) El segundo ejercicio tendrá una duración máxima de dos horas y se calificará de 0 a 10 puntos, siendo necesario para superarlo obtener una calificación mínima de 5 puntos, y tendrá carácter obligatorio y eliminatorio."
-    ],
-    "confianza": "verificado",
-    "cita": "Primer ejercicio: Tipo Test (máximo 10 puntos) El primer ejercicio tendrá una duración de una hora y diez minutos, y se calificará de 0 a 10 puntos, siendo necesario para superarlo obtener una calificación mínima de 5 puntos, y tendrá carácter obligatorio y eliminatorio.",
-    "documento": "BOP-SE-2026-218013",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Auxiliar-Administrativo-vacante-en-la-plantilla-de-personal-funcionario-OEP-2025/"
-   },
+   "examen": null,
    "inscripcion": null,
-   "bases": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Auxiliar-Administrativo-vacante-en-la-plantilla-de-personal-funcionario-OEP-2025/",
+   "bases": "",
    "estado": "abierto",
    "documentos": [
-    {
-     "referencia": "BOP-SE-2026-218013",
-     "fuente": "BOP Sevilla",
-     "fecha_pub": "2026-11-11",
-     "titulo": "Bases de la convocatoria para la provisión, en turno libre, de una plaza de Auxiliar Administrativo, vacante en la plantilla de personal funcionario (OEP 2025)",
-     "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Auxiliar-Administrativo-vacante-en-la-plantilla-de-personal-funcionario-OEP-2025/",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-26296",
      "fuente": "BOE",
@@ -9448,9 +9242,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "convocatoria-subsecretaria-2026-2",
+   "slug": "convocatoria-ministerio-de-transportes-y-movilidad-sostenible-subsecre-2026-2",
    "nombre": "Cuerpo de Ingenieros Técnicos de Obras Públicas",
-   "organismo": "Subsecretaría",
+   "organismo": "Ministerio de Transportes y Movilidad Sostenible. Subsecretaría",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -9567,9 +9361,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "convocatoria-delegacion-especial-del-estado-en-el-consorcio-zona-franc-2026",
+   "slug": "convocatoria-ministerio-de-hacienda-delegacion-especial-del-estado-en-2026",
    "nombre": "Proceso selectivo",
-   "organismo": "Delegación Especial del Estado en el Consorcio Zona Franca de Cádiz",
+   "organismo": "Ministerio de Hacienda. Delegación Especial del Estado en el Consorcio Zona Franca de Cádiz",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -12420,9 +12214,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "cuerpo-superior-de-tecnicos-de-instituciones-penitenciarias-subsecreta-2026",
+   "slug": "cuerpo-superior-de-tecnicos-de-instituciones-penitenciarias-ministerio-2026",
    "nombre": "Cuerpo Superior de Técnicos de Instituciones Penitenciarias",
-   "organismo": "Subsecretaría",
+   "organismo": "Ministerio del Interior. Subsecretaría",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -13404,9 +13198,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "cuerpo-especial-facultativo-de-marina-civil-subsecretaria-2026",
+   "slug": "cuerpo-especial-facultativo-de-marina-civil-ministerio-de-transportes-2026",
    "nombre": "Cuerpo Especial Facultativo de Marina Civil",
-   "organismo": "Subsecretaría",
+   "organismo": "Ministerio de Transportes y Movilidad Sostenible. Subsecretaría",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -14075,48 +13869,14 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25960"
    },
-   "tasa": {
-    "valor": 10.0,
-    "confianza": "verificado",
-    "cita": "tasa de inscripción cuya cuantía será la siguiente, en función del Grupo Económico para el\npersonal laboral, Agrupaciones Profesionales: 10 €",
-    "documento": "BOP-SE-2026-220016",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-dos-plazas-de-Peon-de-Mantenimiento-vacantes-en-la-plantilla-de-personal-laboral-OEP-2025-2026/"
-   },
+   "tasa": null,
    "tasa_nota": null,
-   "temas": {
-    "valor": {
-     "temas": 17,
-     "bloques": 2
-    },
-    "confianza": "calculado",
-    "documento": "BOP-SE-2026-220016",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-dos-plazas-de-Peon-de-Mantenimiento-vacantes-en-la-plantilla-de-personal-laboral-OEP-2025-2026/"
-   },
-   "examen": {
-    "valor": [
-     "- Primer ejercicio (máximo 10 puntos): (A) .- Cuestionario tipo test de 40 preguntas + 5 de reserva. .- Duración: 60 minutos.",
-     "- Segundo ejercicio (máximo 10 puntos): (B) Prueba práctica y manual, relacionada con las funciones del puesto…"
-    ],
-    "confianza": "verificado",
-    "cita": "- Primer ejercicio (máximo 10 puntos): (A) .- Cuestionario tipo test de 40 preguntas + 5 de reserva. .- Duración: 60 minutos.",
-    "documento": "BOP-SE-2026-220016",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-dos-plazas-de-Peon-de-Mantenimiento-vacantes-en-la-plantilla-de-personal-laboral-OEP-2025-2026/"
-   },
+   "temas": null,
+   "examen": null,
    "inscripcion": null,
-   "bases": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-dos-plazas-de-Peon-de-Mantenimiento-vacantes-en-la-plantilla-de-personal-laboral-OEP-2025-2026/",
+   "bases": "",
    "estado": "abierto",
    "documentos": [
-    {
-     "referencia": "BOP-SE-2026-220016",
-     "fuente": "BOP Sevilla",
-     "fecha_pub": "2026-11-13",
-     "titulo": "Bases de la convocatoria para la provisión, en turno libre, de dos plazas de Peón de Mantenimiento, vacantes en la plantilla de personal laboral (OEP 2025-2026)",
-     "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-dos-plazas-de-Peon-de-Mantenimiento-vacantes-en-la-plantilla-de-personal-laboral-OEP-2025-2026/",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-25960",
      "fuente": "BOE",
@@ -20211,39 +19971,12 @@
    },
    "tasa": null,
    "tasa_nota": null,
-   "temas": {
-    "valor": {
-     "temas": 12,
-     "bloques": 1
-    },
-    "confianza": "calculado",
-    "documento": "BOP-SE-2026-215019",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-tres-plazas-de-Peon-de-Limpieza-Viaria-vacante-en-la-plantilla-de-personal-laboral-OEP-2025-2026/"
-   },
-   "examen": {
-    "valor": [
-     "- PRIMER EJERCICIO (30 PUNTOS) Consistirá en contestar correctamente 30 preguntas tipo test, con cuatro respuestas alternativas en las que solo una será válida del programa que figura como Anexo I a estas bases.",
-     "- SEGUNDO EJERCICIO (30 PUNTOS) Consistirá en una prueba práctica."
-    ],
-    "confianza": "verificado",
-    "cita": "- PRIMER EJERCICIO (30 PUNTOS) Consistirá en contestar correctamente 30 preguntas tipo test, con cuatro respuestas alternativas en las que solo una será válida del programa que figura como Anexo I a estas bases.",
-    "documento": "BOP-SE-2026-215019",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-tres-plazas-de-Peon-de-Limpieza-Viaria-vacante-en-la-plantilla-de-personal-laboral-OEP-2025-2026/"
-   },
+   "temas": null,
+   "examen": null,
    "inscripcion": null,
-   "bases": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-tres-plazas-de-Peon-de-Limpieza-Viaria-vacante-en-la-plantilla-de-personal-laboral-OEP-2025-2026/",
+   "bases": "",
    "estado": "abierto",
    "documentos": [
-    {
-     "referencia": "BOP-SE-2026-215019",
-     "fuente": "BOP Sevilla",
-     "fecha_pub": "2026-11-06",
-     "titulo": "Bases de la convocatoria para la provisión, en turno libre, de tres plazas de Peón de Limpieza Viaria, vacante en la plantilla de personal laboral (OEP 2025/2026)",
-     "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-tres-plazas-de-Peon-de-Limpieza-Viaria-vacante-en-la-plantilla-de-personal-laboral-OEP-2025-2026/",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-25772",
      "fuente": "BOE",
@@ -21231,28 +20964,11 @@
    "tasa": null,
    "tasa_nota": null,
    "temas": null,
-   "examen": {
-    "valor": [
-     "1.- Primer ejercicio (test): Consistirá en realizar una prueba tipo test con 60 preguntas, con tres respuestas alternativas, de las cuales sólo una será la correcta, relacionadas con las materias contenidas en el Anexo I de esta convocatoria…"
-    ],
-    "confianza": "verificado",
-    "cita": "1.- Primer ejercicio (test): Consistirá en realizar una prueba tipo test con 60 preguntas, con tres respuestas alternativas, de las cuales sólo una será la correcta, relacionadas con las materias contenidas en el Anexo I de esta convocatoria…",
-    "documento": "BOP-SE-2026-216017",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-especificas-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Encargado-de-Obra-vacante-en-la-plantilla-de-personal-laboral-OEP-2023/"
-   },
+   "examen": null,
    "inscripcion": null,
-   "bases": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-especificas-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Encargado-de-Obra-vacante-en-la-plantilla-de-personal-laboral-OEP-2023/",
+   "bases": "",
    "estado": "abierto",
    "documentos": [
-    {
-     "referencia": "BOP-SE-2026-216017",
-     "fuente": "BOP Sevilla",
-     "fecha_pub": "2026-11-09",
-     "titulo": "Bases específicas de la convocatoria para la provisión, en turno libre, de una plaza de Encargado de Obra, vacante en la plantilla de personal laboral (OEP 2023)",
-     "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-especificas-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Encargado-de-Obra-vacante-en-la-plantilla-de-personal-laboral-OEP-2023/",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-25689",
      "fuente": "BOE",
@@ -22026,29 +21742,14 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25681"
    },
-   "tasa": {
-    "valor": 50.0,
-    "confianza": "verificado",
-    "cita": "tasa a ingresar asciende a 50,00 euros",
-    "documento": "BOP-SE-2026-229023",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-por-promocion-interna-de-una-plaza-de-Tecnico-de-Gestion-Cultural-y-Museistica-vacante-en-la-plantilla-de-personal-laboral-OEP-2025/"
-   },
+   "tasa": null,
    "tasa_nota": null,
    "temas": null,
    "examen": null,
    "inscripcion": null,
-   "bases": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-por-promocion-interna-de-una-plaza-de-Tecnico-de-Gestion-Cultural-y-Museistica-vacante-en-la-plantilla-de-personal-laboral-OEP-2025/",
+   "bases": "",
    "estado": "abierto",
    "documentos": [
-    {
-     "referencia": "BOP-SE-2026-229023",
-     "fuente": "BOP Sevilla",
-     "fecha_pub": "2026-11-26",
-     "titulo": "Bases de la convocatoria para la provisión, por promoción interna, de una plaza de Técnico de Gestión Cultural y Museística, vacante en la plantilla de personal laboral (OEP 2025)",
-     "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-por-promocion-interna-de-una-plaza-de-Tecnico-de-Gestion-Cultural-y-Museistica-vacante-en-la-plantilla-de-personal-laboral-OEP-2025/",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-25681",
      "fuente": "BOE",
@@ -22457,49 +22158,14 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25677"
    },
-   "tasa": {
-    "valor": 24.67,
-    "confianza": "verificado",
-    "cita": "DERECHOS DE EXAMEN Tarifa I: 24,67 euros",
-    "documento": "BOP-SE-2026-206004",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-generales-y-especificas-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Asesor-Juridico-del-Centro-Municipal-de-Informacion-a-la-Mujer-vacante-en-la-plantilla-de-personal/"
-   },
+   "tasa": null,
    "tasa_nota": null,
-   "temas": {
-    "valor": {
-     "temas": 90,
-     "bloques": 1
-    },
-    "confianza": "calculado",
-    "documento": "BOP-SE-2026-206004",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-generales-y-especificas-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Asesor-Juridico-del-Centro-Municipal-de-Informacion-a-la-Mujer-vacante-en-la-plantilla-de-personal/"
-   },
-   "examen": {
-    "valor": [
-     "Primer ejercicio.- Cuestionario tipo test.",
-     "Segundo ejercicio.- Prueba de desarrollo Plaza del Duque nº 1 – 41500 – Alcalá de Guadaíra. – C.I.F. P4100400C - Nº registro EE.LL. 01410042",
-     "Tercer ejercicio.- Caso práctico.- Consistirá en la resolución de dos supuestos prácticos, elaborados por el Tribunal Calificador, a desarrollar por escrito o contestar preguntas cortas o tipo test y relacionado con las funciones a desempeñar y de acuerdo con los temas incluidos en el programa específico de esta Convocatoria."
-    ],
-    "confianza": "verificado",
-    "cita": "Primer ejercicio.- Cuestionario tipo test.",
-    "documento": "BOP-SE-2026-206004",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-generales-y-especificas-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Asesor-Juridico-del-Centro-Municipal-de-Informacion-a-la-Mujer-vacante-en-la-plantilla-de-personal/"
-   },
+   "temas": null,
+   "examen": null,
    "inscripcion": null,
-   "bases": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-generales-y-especificas-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Asesor-Juridico-del-Centro-Municipal-de-Informacion-a-la-Mujer-vacante-en-la-plantilla-de-personal/",
+   "bases": "",
    "estado": "abierto",
    "documentos": [
-    {
-     "referencia": "BOP-SE-2026-206004",
-     "fuente": "BOP Sevilla",
-     "fecha_pub": "2026-10-23",
-     "titulo": "Bases generales y específicas de la convocatoria para la provisión, en turno libre, de una plaza de Asesor Jurídico del Centro Municipal de Información a la Mujer, vacante en la plantilla de personal laboral (OEP 2024)",
-     "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-generales-y-especificas-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Asesor-Juridico-del-Centro-Municipal-de-Informacion-a-la-Mujer-vacante-en-la-plantilla-de-personal/",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-25677",
      "fuente": "BOE",
@@ -22699,19 +22365,11 @@
      },
      "grupo": {
       "valor": "A2",
-      "confianza": "verificado",
-      "cita": "Grup de titulació: A2 - Grau universitari (correspondència amb diplomatures)",
-      "documento": "19075371",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/19075371"
+      "confianza": "orientativo"
      },
      "titulacion": {
-      "valor": "Grau en Periodisme, Comunicació Audiovisual, Publicitat i Relacions Públiques",
-      "confianza": "verificado",
-      "cita": "Titulació requerida: Grau en Periodisme, Comunicació Audiovisual, Publicitat i Relacions Públiques",
-      "documento": "19075371",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/19075371"
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
      },
      "sueldo_base": {
       "valor": 16143.9,
@@ -22756,47 +22414,14 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25675"
    },
-   "tasa": {
-    "valor": 18.0,
-    "confianza": "verificado",
-    "cita": "taxa de 18€",
-    "documento": "BOPB-0-4022756",
-    "fuente": "BOPB",
-    "url": "http://bop.diba.cat/anunci/4022756"
-   },
+   "tasa": null,
    "tasa_nota": null,
-   "temas": {
-    "valor": {
-     "temas": 60,
-     "bloques": 1
-    },
-    "confianza": "calculado",
-    "documento": "BOPB-0-4022756",
-    "fuente": "BOPB",
-    "url": "http://bop.diba.cat/anunci/4022756"
-   },
-   "examen": {
-    "valor": [
-     "2. Segon exercici: S’hi avaluarà l’expressió oral Data 1-12-2026 amb la lectura en veu alta d’un text i/o una conversa sobre temes generals."
-    ],
-    "confianza": "verificado",
-    "cita": "2. Segon exercici: S’hi avaluarà l’expressió oral Data 1-12-2026 amb la lectura en veu alta d’un text i/o una conversa sobre temes generals.",
-    "documento": "BOPB-0-4022756",
-    "fuente": "BOPB",
-    "url": "http://bop.diba.cat/anunci/4022756"
-   },
+   "temas": null,
+   "examen": null,
    "inscripcion": null,
-   "bases": "http://bop.diba.cat/anunci/4022756",
+   "bases": "",
    "estado": "abierto",
    "documentos": [
-    {
-     "referencia": "BOPB-0-4022756",
-     "fuente": "BOPB",
-     "fecha_pub": "2026-12-01",
-     "titulo": "Bases reguladores i convocatòria per a la cobertura de dues places vacants, una de tècnic/a mitjà/ana de comunicació i una de tècnic/a mitjà/ana periodista, de la plantilla del personal funcionari",
-     "url": "http://bop.diba.cat/anunci/4022756",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-25675",
      "fuente": "BOE",
@@ -22804,14 +22429,6 @@
      "titulo": "Resolución de 1 de diciembre de 2026, del Ayuntamiento de Sant Sadurní d'Anoia (Barcelona), referente a la convocatoria para proveer varias plazas.",
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25675",
      "papel": "extracto"
-    },
-    {
-     "referencia": "19075371",
-     "fuente": "CIDO",
-     "fecha_pub": "2026-12-20",
-     "titulo": "1 plaça de Periodista",
-     "url": "https://cido.diba.cat/oposicions/19075371",
-     "papel": "otro"
     }
    ],
    "avisos": 0,
@@ -23126,27 +22743,23 @@
       "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25672"
      },
      "grupo": {
-      "valor": "C1",
-      "confianza": "verificado",
-      "cita": "Grup de titulació: C1 - Batxillerat, FP 2n grau, cicles formatius grau superior",
-      "documento": "21173202",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/21173202"
+      "valor": "C2",
+      "confianza": "orientativo"
      },
      "titulacion": {
-      "valor": "Bachiller o Técnico de FP",
+      "valor": "Graduado en ESO",
       "confianza": "orientativo"
      },
      "sueldo_base": {
-      "valor": 12364.4,
+      "valor": 10480.46,
       "confianza": "orientativo"
      },
      "salario": {
-      "valor": 16525.76,
-      "sueldo": 12364.4,
-      "destino": 4161.36,
-      "nivel": 11,
-      "grupo": "C1",
+      "valor": 14052.84,
+      "sueldo": 10480.46,
+      "destino": 3572.38,
+      "nivel": 9,
+      "grupo": "C2",
       "confianza": "orientativo",
       "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
       "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
@@ -23195,20 +22808,12 @@
      "titulo": "Resolución de 30 de noviembre de 2026, de la Diputación Provincial de Lleida, referente a la convocatoria para proveer varias plazas.",
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25672",
      "papel": "extracto"
-    },
-    {
-     "referencia": "21173202",
-     "fuente": "CIDO",
-     "fecha_pub": "2026-12-20",
-     "titulo": "2 places d'Oficial 1a polivalent",
-     "url": "https://cido.diba.cat/oposicions/21173202",
-     "papel": "otro"
     }
    ],
    "avisos": 0,
    "temas_minimo": {
-    "valor": 40,
-    "grupo": "C1",
+    "valor": 20,
+    "grupo": "C2",
     "confianza": "orientativo",
     "norma": "Real Decreto 896/1991, art. 8.3",
     "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-15126"
@@ -23468,31 +23073,23 @@
       "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25610"
      },
      "grupo": {
-      "valor": "A1",
-      "confianza": "verificado",
-      "cita": "Grup de titulació: A1 - Grau universitari (correspondència amb llicenciatures)",
-      "documento": "22113470",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/22113470"
+      "valor": "AP",
+      "confianza": "orientativo"
      },
      "titulacion": {
-      "valor": "Grau en Ciències de l'Activitat Física i de l'Esport (CAFE), llicenciatura en Ciències de l'Activitat Física i de l'Esport (INEF) o equivalent",
-      "confianza": "verificado",
-      "cita": "Titulació requerida: Grau en Ciències de l'Activitat Física i de l'Esport (CAFE), llicenciatura en Ciències de l'Activitat Física i de l'Esport (INEF) o equivalent",
-      "documento": "22113470",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/22113470"
+      "valor": "Sin titulación específica",
+      "confianza": "orientativo"
      },
      "sueldo_base": {
-      "valor": 18358.98,
+      "valor": 9604.98,
       "confianza": "orientativo"
      },
      "salario": {
-      "valor": 26059.12,
-      "sueldo": 18358.98,
-      "destino": 7700.14,
-      "nivel": 20,
-      "grupo": "A1",
+      "valor": 12783.96,
+      "sueldo": 9604.98,
+      "destino": 3178.98,
+      "nivel": 7,
+      "grupo": "AP",
       "confianza": "orientativo",
       "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
       "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
@@ -23518,39 +23115,15 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25610"
    },
-   "fecha_limite": {
-    "valor": "2026-12-14",
-    "confianza": "verificado",
-    "cita": "Fin del plazo de solicitudes: 14 de diciembre de 2026",
-    "documento": "22113470",
-    "fuente": "CIDO",
-    "url": "https://cido.diba.cat/oposicions/22113470"
-   },
+   "fecha_limite": null,
    "tasa": null,
    "tasa_nota": null,
-   "temas": {
-    "valor": {
-     "temas": 90,
-     "bloques": 1
-    },
-    "confianza": "calculado",
-    "documento": "BOPG-220-202622009763-pdf",
-    "fuente": "BOPG",
-    "url": "https://ssl4.ddgi.cat/bopV1/pdf/2026/220/202622009763.pdf"
-   },
+   "temas": null,
    "examen": null,
    "inscripcion": null,
-   "bases": "https://ssl4.ddgi.cat/bopV1/pdf/2026/220/202622009763.pdf",
-   "estado": "cerrado",
+   "bases": "",
+   "estado": "abierto_sin_fecha",
    "documentos": [
-    {
-     "referencia": "BOPG-220-202622009763-pdf",
-     "fuente": "BOPG",
-     "fecha_pub": "2026-11-16",
-     "titulo": "Aprovació de la convocatòria i les bases reguladores del procés de selecció per a la cobertura definitiva d'una plaça de tècnic/a d'esports (grup A1), a adscriure al lloc de treball de tècnic/a superior d'Esports - Cap de l'Àrea d'Esports, en règim de funcionari/ària de carrera, per mitjà de concurs oposició de torn lliure  de l'Ajuntament de Palafrugell",
-     "url": "https://ssl4.ddgi.cat/bopV1/pdf/2026/220/202622009763.pdf",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-25610",
      "fuente": "BOE",
@@ -23558,18 +23131,16 @@
      "titulo": "Resolución de 30 de noviembre de 2026, del Ayuntamiento de Palafrugell (Girona), referente a la convocatoria para proveer una plaza.",
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25610",
      "papel": "extracto"
-    },
-    {
-     "referencia": "22113470",
-     "fuente": "CIDO",
-     "fecha_pub": "2026-12-20",
-     "titulo": "1 plaça de Tècnic superior d'Esports - Cap de l'Àrea d'Esports",
-     "url": "https://cido.diba.cat/oposicions/22113470",
-     "papel": "otro"
     }
    ],
    "avisos": 0,
-   "temas_minimo": null,
+   "temas_minimo": {
+    "valor": 10,
+    "grupo": "AP",
+    "confianza": "orientativo",
+    "norma": "Real Decreto 896/1991, art. 8.3",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-15126"
+   },
    "fecha_examen": null,
    "prevision_examen": null,
    "temas_aprox": null
@@ -24353,19 +23924,11 @@
      },
      "grupo": {
       "valor": "A2",
-      "confianza": "verificado",
-      "cita": "Grup de titulació: A2 - Grau universitari (correspondència amb diplomatures)",
-      "documento": "18010859",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/18010859"
+      "confianza": "orientativo"
      },
      "titulacion": {
-      "valor": "Grau en mestre d'educació infantil o titulació equivalent",
-      "confianza": "verificado",
-      "cita": "Titulació requerida: Grau en mestre d'educació infantil o titulació equivalent",
-      "documento": "18010859",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/18010859"
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
      },
      "sueldo_base": {
       "valor": 16143.9,
@@ -24402,39 +23965,15 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25604"
    },
-   "fecha_limite": {
-    "valor": "2026-11-30",
-    "confianza": "verificado",
-    "cita": "Fin del plazo de solicitudes: 30 de noviembre de 2026",
-    "documento": "18010859",
-    "fuente": "CIDO",
-    "url": "https://cido.diba.cat/oposicions/18010859"
-   },
+   "fecha_limite": null,
    "tasa": null,
    "tasa_nota": null,
-   "temas": {
-    "valor": {
-     "temas": 60,
-     "bloques": 1
-    },
-    "confianza": "calculado",
-    "documento": "BOPG-215-202621509443-pdf",
-    "fuente": "BOPG",
-    "url": "https://ssl4.ddgi.cat/bopV1/pdf/2026/215/202621509443.pdf"
-   },
+   "temas": null,
    "examen": null,
    "inscripcion": null,
-   "bases": "https://ssl4.ddgi.cat/bopV1/pdf/2026/215/202621509443.pdf",
-   "estado": "cerrado",
+   "bases": "",
+   "estado": "abierto_sin_fecha",
    "documentos": [
-    {
-     "referencia": "BOPG-215-202621509443-pdf",
-     "fuente": "BOPG",
-     "fecha_pub": "2026-11-09",
-     "titulo": "Convocatòria i bases del procés selectiu d'una plaça de mestre/a en educació infantil, en règim de funcionari/ària de carrera, a adscriure al lloc de treball de cap de departament director/a d'escola bressol-mestre/a d'educació infantil, per concurs oposició de torn lliure",
-     "url": "https://ssl4.ddgi.cat/bopV1/pdf/2026/215/202621509443.pdf",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-25604",
      "fuente": "BOE",
@@ -24442,18 +23981,16 @@
      "titulo": "Resolución de 30 de noviembre de 2026, del Ayuntamiento de Palafrugell (Girona), referente a la convocatoria para proveer una plaza.",
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25604",
      "papel": "extracto"
-    },
-    {
-     "referencia": "18010859",
-     "fuente": "CIDO",
-     "fecha_pub": "2026-12-20",
-     "titulo": "1 plaça de Cap de departament, director d'escola bressol - mestre d'educació infantil",
-     "url": "https://cido.diba.cat/oposicions/18010859",
-     "papel": "otro"
     }
    ],
    "avisos": 0,
-   "temas_minimo": null,
+   "temas_minimo": {
+    "valor": 60,
+    "grupo": "A2",
+    "confianza": "orientativo",
+    "norma": "Real Decreto 896/1991, art. 8.3",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-15126"
+   },
    "fecha_examen": null,
    "prevision_examen": null,
    "temas_aprox": null
@@ -27311,7 +26848,7 @@
   {
    "slug": "escala-de-titulados-de-escuelas-tecnicas-de-grado-medio-de-organismos-2026",
    "nombre": "Escala de Titulados de Escuelas Técnicas de Grado Medio de Organismos del Ministerio de Transportes",
-   "organismo": "Subsecretaría",
+   "organismo": "Ministerio de Transportes y Movilidad Sostenible. Subsecretaría",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -30025,48 +29562,14 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25318"
    },
-   "tasa": {
-    "valor": 25.0,
-    "confianza": "verificado",
-    "cita": "tasa aplicable al grupo B asciende a 25 euros",
-    "documento": "BOPCR-2026-3826",
-    "fuente": "BOP Ciudad Real",
-    "url": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7912426"
-   },
+   "tasa": null,
    "tasa_nota": null,
-   "temas": {
-    "valor": {
-     "temas": 60,
-     "bloques": 1
-    },
-    "confianza": "calculado",
-    "documento": "BOPCR-2026-3826",
-    "fuente": "BOP Ciudad Real",
-    "url": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7912426"
-   },
-   "examen": {
-    "valor": [
-     "Primer ejercicio. Cuestionario tipo test. 1.",
-     "Segundo ejercicio.- Supuesto práctico. 1."
-    ],
-    "confianza": "verificado",
-    "cita": "Primer ejercicio. Cuestionario tipo test. 1.",
-    "documento": "BOPCR-2026-3826",
-    "fuente": "BOP Ciudad Real",
-    "url": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7912426"
-   },
+   "temas": null,
+   "examen": null,
    "inscripcion": null,
-   "bases": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7912426",
+   "bases": "",
    "estado": "abierto",
    "documentos": [
-    {
-     "referencia": "BOPCR-2026-3826",
-     "fuente": "BOP Ciudad Real",
-     "fecha_pub": "2026-11-26",
-     "titulo": "Bases de la convocatoria del proceso selectivo para la provisión de una plaza de Coordinador/a Técnico/a de la Universidad Popular, Digitalización y Soporte Informático.",
-     "url": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7912426",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-25318",
      "fuente": "BOE",
@@ -31235,9 +30738,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "cuerpo-de-astronomos-subsecretaria-2026",
+   "slug": "cuerpo-de-astronomos-ministerio-de-transportes-y-movilidad-sostenible-2026",
    "nombre": "Cuerpo de Astrónomos",
-   "organismo": "Subsecretaría",
+   "organismo": "Ministerio de Transportes y Movilidad Sostenible. Subsecretaría",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -32544,9 +32047,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "las-categorias-de-tecnico-a-superior-19-de-noviembre-de-la-subsecretar-2026",
+   "slug": "las-categorias-de-tecnico-a-superior-ministerio-de-defensa-subsecretar-2026",
    "nombre": "Las categorías de Técnico/a Superior",
-   "organismo": "19 de noviembre, de la Subsecretaría",
+   "organismo": "Ministerio de Defensa. Subsecretaría",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -32606,9 +32109,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "las-categorias-de-calefactor-a-19-de-noviembre-de-la-subsecretaria-2026",
+   "slug": "las-categorias-de-calefactor-a-ministerio-de-defensa-subsecretaria-2026",
    "nombre": "Las categorías de Calefactor/a",
-   "organismo": "19 de noviembre, de la Subsecretaría",
+   "organismo": "Ministerio de Defensa. Subsecretaría",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -32668,9 +32171,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "las-categorias-de-tecnico-a-titulado-medio-en-informatica-19-de-noviem-2026",
+   "slug": "las-categorias-de-tecnico-a-titulado-medio-en-informatica-ministerio-d-2026",
    "nombre": "Las categorías de Técnico/a Titulado Medio en Informática",
-   "organismo": "19 de noviembre, de la Subsecretaría",
+   "organismo": "Ministerio de Defensa. Subsecretaría",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -32730,9 +32233,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "las-categorias-de-titulado-a-especialista-en-ciencias-de-la-salud-19-d-2026",
+   "slug": "las-categorias-de-titulado-a-especialista-en-ciencias-de-la-salud-mini-2026",
    "nombre": "Las categorías de Titulado/a Especialista en Ciencias de la Salud",
-   "organismo": "19 de noviembre, de la Subsecretaría",
+   "organismo": "Ministerio de Defensa. Subsecretaría",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -33445,40 +32948,14 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25148"
    },
-   "tasa": {
-    "valor": 35.18,
-    "confianza": "verificado",
-    "cita": "tasa de inscripción cuya cuantía asciende a treinta y cinco con dieciocho\neuros (35,18 €",
-    "documento": "BOP-SE-2025-218026",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-y-convocatoria-para-la-provision-en-turno-libre-de-dos-plazas-de-Tecnico-de-Administracion-General-vacantes-en-la-plantilla-de-personal-funcionario-OEP-2024-y-2025/"
-   },
+   "tasa": null,
    "tasa_nota": null,
    "temas": null,
-   "examen": {
-    "valor": [
-     "Primer ejercicio: Consistirá en responder un cuestionario tipo test compuesto por 100 preguntas.",
-     "Segundo ejercicio: Consistirá en desarrollar por escrito dos temas extraídos de la siguiente forma: se extraerán dos temas del Bloque II (Anexo II), descartándose uno de ellos, y se extraerán dos temas del Bloque III (Anexo II), descartándose uno de ellos.",
-     "Tercer ejercicio: Consistirá en resolver por escrito, uno o varios supuestos prácticos, que determinará el Tribunal al inicio del ejercicio, relacionados con las materias que componen la totalidad del programa que figura en el Anexo II de estas bases."
-    ],
-    "confianza": "verificado",
-    "cita": "Primer ejercicio: Consistirá en responder un cuestionario tipo test compuesto por 100 preguntas.",
-    "documento": "BOP-SE-2025-218026",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-y-convocatoria-para-la-provision-en-turno-libre-de-dos-plazas-de-Tecnico-de-Administracion-General-vacantes-en-la-plantilla-de-personal-funcionario-OEP-2024-y-2025/"
-   },
+   "examen": null,
    "inscripcion": null,
-   "bases": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-y-convocatoria-para-la-provision-en-turno-libre-de-dos-plazas-de-Tecnico-de-Administracion-General-vacantes-en-la-plantilla-de-personal-funcionario-OEP-2024-y-2025/",
+   "bases": "",
    "estado": "abierto",
    "documentos": [
-    {
-     "referencia": "BOP-SE-2025-218026",
-     "fuente": "BOP Sevilla",
-     "fecha_pub": "2025-11-12",
-     "titulo": "Bases y convocatoria para la provisión, en turno libre, de dos plazas de Técnico de Administración General, vacantes en la plantilla de personal funcionario (OEP 2024 y 2025)",
-     "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-y-convocatoria-para-la-provision-en-turno-libre-de-dos-plazas-de-Tecnico-de-Administracion-General-vacantes-en-la-plantilla-de-personal-funcionario-OEP-2024-y-2025/",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-25148",
      "fuente": "BOE",
@@ -35684,47 +35161,14 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25048"
    },
-   "tasa": {
-    "valor": 21.69,
-    "confianza": "verificado",
-    "cita": "derechos de participación en el proceso de selección, que conforme a las Ordenanzas\nMunicipales (BOP nº 229 de 30 de octubre de 2023), para el grupo C2 asciende a la cantidad\nde 21,69€",
-    "documento": "BOP-SE-2026-203012",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-dos-plazas-de-Auxiliar-Administrativo-vacantes-en-la-plantilla-de-personal-funcionario-OEP-2023/"
-   },
+   "tasa": null,
    "tasa_nota": null,
-   "temas": {
-    "valor": {
-     "temas": 25,
-     "bloques": 1
-    },
-    "confianza": "calculado",
-    "documento": "BOP-SE-2026-203012",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-dos-plazas-de-Auxiliar-Administrativo-vacantes-en-la-plantilla-de-personal-funcionario-OEP-2023/"
-   },
-   "examen": {
-    "valor": [
-     "A) Primer ejercicio tipo test (máximo 10 puntos) Consistirá en contestar por escrito un cuestionario de 60 preguntas con 4 respuestas alternativas, siendo sólo una de ellas la correcta."
-    ],
-    "confianza": "verificado",
-    "cita": "A) Primer ejercicio tipo test (máximo 10 puntos) Consistirá en contestar por escrito un cuestionario de 60 preguntas con 4 respuestas alternativas, siendo sólo una de ellas la correcta.",
-    "documento": "BOP-SE-2026-203012",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-dos-plazas-de-Auxiliar-Administrativo-vacantes-en-la-plantilla-de-personal-funcionario-OEP-2023/"
-   },
+   "temas": null,
+   "examen": null,
    "inscripcion": null,
-   "bases": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-dos-plazas-de-Auxiliar-Administrativo-vacantes-en-la-plantilla-de-personal-funcionario-OEP-2023/",
+   "bases": "",
    "estado": "abierto",
    "documentos": [
-    {
-     "referencia": "BOP-SE-2026-203012",
-     "fuente": "BOP Sevilla",
-     "fecha_pub": "2026-10-20",
-     "titulo": "Bases de la convocatoria para la provisión, en turno libre, de dos plazas de Auxiliar Administrativo, vacantes en la plantilla de personal funcionario (OEP 2023)",
-     "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-dos-plazas-de-Auxiliar-Administrativo-vacantes-en-la-plantilla-de-personal-funcionario-OEP-2023/",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-25048",
      "fuente": "BOE",
@@ -35735,7 +35179,13 @@
     }
    ],
    "avisos": 0,
-   "temas_minimo": null,
+   "temas_minimo": {
+    "valor": 20,
+    "grupo": "C2",
+    "confianza": "orientativo",
+    "norma": "Real Decreto 896/1991, art. 8.3",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-15126"
+   },
    "fecha_examen": null,
    "prevision_examen": null,
    "temas_aprox": null
@@ -36095,48 +35545,14 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25045"
    },
-   "tasa": {
-    "valor": 10.0,
-    "confianza": "verificado",
-    "cita": "tasa a satisfacer para este proceso selectivo es de 10 euros",
-    "documento": "BOPCR-2026-3642",
-    "fuente": "BOP Ciudad Real",
-    "url": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7874477"
-   },
+   "tasa": null,
    "tasa_nota": null,
-   "temas": {
-    "valor": {
-     "temas": 20,
-     "bloques": 2
-    },
-    "confianza": "calculado",
-    "documento": "BOPCR-2026-3642",
-    "fuente": "BOP Ciudad Real",
-    "url": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7874477"
-   },
-   "examen": {
-    "valor": [
-     "Primer ejercicio. Tiene carácter práctico y eliminatorio, igual para todos los aspirantes y consis - El",
-     "Segundo ejercicio. Será de carácter teórico y eliminatorio e igual para todos los aspirantes y consistirá en contestar por escrito a un cuestionario tipo test compuesto de 40 preguntas con tres res - puestas alternativas contenidas en el temario anexo a esta convocatoria, siendo solamente una de ellas la correcta."
-    ],
-    "confianza": "verificado",
-    "cita": "Primer ejercicio. Tiene carácter práctico y eliminatorio, igual para todos los aspirantes y consis - El",
-    "documento": "BOPCR-2026-3642",
-    "fuente": "BOP Ciudad Real",
-    "url": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7874477"
-   },
+   "temas": null,
+   "examen": null,
    "inscripcion": null,
-   "bases": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7874477",
+   "bases": "",
    "estado": "abierto",
    "documentos": [
-    {
-     "referencia": "BOPCR-2026-3642",
-     "fuente": "BOP Ciudad Real",
-     "fecha_pub": "2026-11-10",
-     "titulo": "Bases para la cobertura en propiedad de una plaza de Ayudante de Instalaciones Deportivas, mediante concurso-oposición, en turno libre.",
-     "url": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7874477",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-25045",
      "fuente": "BOE",
@@ -36443,6 +35859,239 @@
      "titulo": "Resolución de 23 de noviembre de 2026, de la Universidad de Valladolid, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en la Escala Básica Auxiliar de Bibliotecas y Museos.",
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24977",
      "papel": "extracto"
+    }
+   ],
+   "avisos": 1,
+   "temas_minimo": null,
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "oficial-primero-pintor-y-4-mas-ayuntamiento-de-son-servera-illes-balea-2026",
+   "nombre": "Oficial primero pintor · Oficial primero jardinero · Oficial primero polivalente y 2 más",
+   "organismo": "Ayuntamiento de Son Servera (Illes Balears)",
+   "ambito": "Local",
+   "provincia": "Illes Balears",
+   "ccaa": "Illes Balears",
+   "regimen": "",
+   "titulo": "Resolución de 14 de septiembre de 2026, del Ayuntamiento de Son Servera (Illes Balears), referente a la convocatoria para proveer varias plazas.",
+   "publicado": "2026-09-21",
+   "puestos": [
+    {
+     "denominacion": "Oficial primero pintor",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Oficial primero pintor de la plantilla de personal laboral fijo, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-19576",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19576"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-19576",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19576"
+     },
+     "grupo": null,
+     "titulacion": null,
+     "sueldo_base": null,
+     "salario": null
+    },
+    {
+     "denominacion": "Oficial primero jardinero",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Oficial primero jardinero de la plantilla de personal laboral fijo, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-19576",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19576"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-19576",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19576"
+     },
+     "grupo": null,
+     "titulacion": null,
+     "sueldo_base": null,
+     "salario": null
+    },
+    {
+     "denominacion": "Oficial primero polivalente",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Oficial primero polivalente de la plantilla de personal laboral fijo, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-19576",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19576"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-19576",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19576"
+     },
+     "grupo": null,
+     "titulacion": null,
+     "sueldo_base": null,
+     "salario": null
+    },
+    {
+     "denominacion": "Oficial segundo",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Oficial segundo de la plantilla de personal laboral fijo, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-19576",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19576"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-19576",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19576"
+     },
+     "grupo": null,
+     "titulacion": null,
+     "sueldo_base": null,
+     "salario": null
+    },
+    {
+     "denominacion": "Peón Punto verde",
+     "cuerpo": "Peón u Operario/a",
+     "area": "Oficios",
+     "libre": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-19576",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19576"
+     },
+     "discapacidad": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Peón Punto verde de la plantilla de personal laboral fijo, por el sistema de concurso-oposición, en turno reservado a personas con discapacidad.",
+      "documento": "BOE-A-2026-19576",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19576"
+     },
+     "grupo": {
+      "valor": "AP",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Sin titulación específica",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 9604.98,
+      "confianza": "orientativo"
+     },
+     "salario": {
+      "valor": 12783.96,
+      "sueldo": 9604.98,
+      "destino": 3178.98,
+      "nivel": 7,
+      "grupo": "AP",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": {
+    "valor": 4,
+    "confianza": "calculado",
+    "documento": "BOE-A-2026-19576",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19576"
+   },
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-24973",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24973"
+   },
+   "fecha_limite": {
+    "valor": "2026-12-29",
+    "confianza": "calculado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-24973",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24973"
+   },
+   "tasa": {
+    "valor": 6.0,
+    "confianza": "verificado",
+    "cita": "tasa de 6 euros",
+    "documento": "BOIB-12324-719549",
+    "fuente": "BOIB",
+    "url": "https://www.caib.es/eboibfront/es/2026/12324/719549/aprobacion-de-la-convocatoria-y-de-las-bases-que-t"
+   },
+   "tasa_nota": null,
+   "temas": null,
+   "examen": {
+    "valor": [
+     "Primer ejercicio (obligatorio y eliminatorio) Consistirá en la resolución de un cuestionario de 40 preguntes tipo test con respuestas alternativas sobre la totalidad de los temas relacionados en el programa de estas bases, y en un tiempo máximo de 75 minutos.",
+     "Segundo ejercicio (obligatorio y eliminatorio) Consistirá en la resolución de uno o varios ejercicios prácticos por escrito de conocimientos y habilidades del oficio, relativo a las tareas propias de las funciones asignadas a la plaza."
+    ],
+    "confianza": "verificado",
+    "cita": "Primer ejercicio (obligatorio y eliminatorio) Consistirá en la resolución de un cuestionario de 40 preguntes tipo test con respuestas alternativas sobre la totalidad de los temas relacionados en el programa de estas bases, y en un tiempo máximo de 75 minutos.",
+    "documento": "BOIB-12324-719549",
+    "fuente": "BOIB",
+    "url": "https://www.caib.es/eboibfront/es/2026/12324/719549/aprobacion-de-la-convocatoria-y-de-las-bases-que-t"
+   },
+   "inscripcion": null,
+   "bases": "https://www.caib.es/eboibfront/es/2026/12324/719549/aprobacion-de-la-convocatoria-y-de-las-bases-que-t",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOIB-12324-719549",
+     "fuente": "BOIB",
+     "fecha_pub": "2026-09-05",
+     "titulo": "Aprobación de la convocatoria y de las bases que tienen que regir el proceso selectivo para el acceso como personal laboral fijo a la brigada municipal del Ayuntamiento de Son Servera",
+     "url": "https://www.caib.es/eboibfront/es/2026/12324/719549/aprobacion-de-la-convocatoria-y-de-las-bases-que-t",
+     "papel": "bases"
+    },
+    {
+     "referencia": "BOE-A-2026-19576",
+     "fuente": "BOE",
+     "fecha_pub": "2026-09-21",
+     "titulo": "Resolución de 14 de septiembre de 2026, del Ayuntamiento de Son Servera (Illes Balears), referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19576",
+     "papel": "extracto"
+    },
+    {
+     "referencia": "BOE-A-2026-24973",
+     "fuente": "BOE",
+     "fecha_pub": "2026-11-27",
+     "titulo": "Resolución de 23 de noviembre de 2026, del Ayuntamiento de Son Servera (Illes Balears), referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24973",
+     "papel": "ampliacion"
     }
    ],
    "avisos": 1,
@@ -38015,18 +37664,18 @@
      "desde": "BOE"
     },
     "confianza": "verificado",
-    "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
-    "documento": "BOE-A-2026-24956",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-26622",
     "fuente": "BOE",
-    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24956"
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26622"
    },
    "fecha_limite": {
-    "valor": "2026-12-29",
+    "valor": "2027-01-20",
     "confianza": "calculado",
-    "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
-    "documento": "BOE-A-2026-24956",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-26622",
     "fuente": "BOE",
-    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24956"
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26622"
    },
    "tasa": null,
    "tasa_nota": null,
@@ -38043,9 +37692,17 @@
      "titulo": "Resolución de 20 de noviembre de 2026, de la Agrupación Secretarial de los Ayuntamientos de Benabarre y Tolva (Aragón), referente a la convocatoria para proveer una plaza.",
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24956",
      "papel": "extracto"
+    },
+    {
+     "referencia": "BOE-A-2026-26622",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-19",
+     "titulo": "Resolución de 15 de diciembre de 2026, de la Agrupación Secretarial de los Ayuntamientos de Benabarre y Tolva (Huesca), referente a la convocatoria para proveer una plaza.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26622",
+     "papel": "ampliacion"
     }
    ],
-   "avisos": 0,
+   "avisos": 1,
    "temas_minimo": {
     "valor": 40,
     "grupo": "C1",
@@ -39330,19 +38987,11 @@
      },
      "grupo": {
       "valor": "C1",
-      "confianza": "verificado",
-      "cita": "Grup de titulació: C1 - Batxillerat, FP 2n grau, cicles formatius grau superior",
-      "documento": "22525243",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/22525243"
+      "confianza": "orientativo"
      },
      "titulacion": {
-      "valor": "Títol de batxillerat o tècnic o d'un altre d'equivalent o superior",
-      "confianza": "verificado",
-      "cita": "Titulació requerida: Títol de batxillerat o tècnic o d'un altre d'equivalent o superior",
-      "documento": "22525243",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/22525243"
+      "valor": "Bachiller o Técnico de FP",
+      "confianza": "orientativo"
      },
      "sueldo_base": {
       "valor": 12364.4,
@@ -39402,14 +39051,6 @@
      "titulo": "Resolución de 20 de noviembre de 2026, del Ayuntamiento de Roses (Girona), referente a la convocatoria para proveer varias plazas.",
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24868",
      "papel": "extracto"
-    },
-    {
-     "referencia": "22525243",
-     "fuente": "CIDO",
-     "fecha_pub": "2026-12-20",
-     "titulo": "4 places d'Agent de la Policia Local",
-     "url": "https://cido.diba.cat/oposicions/22525243",
-     "papel": "otro"
     }
    ],
    "avisos": 0,
@@ -40373,7 +40014,7 @@
   {
    "slug": "cuerpo-de-gestion-de-sistemas-e-informatica-de-la-administracion-del-e-2026",
    "nombre": "Cuerpo de Gestión de Sistemas e Informática de la Administración del Estado",
-   "organismo": "Secretaría de Estado de Función Pública",
+   "organismo": "Ministerio para la Transformación Digital y de la Función Pública. Secretaría de Estado de Función Pública",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -40550,9 +40191,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "cuerpo-de-gestion-de-la-administracion-civil-del-estado-secretaria-de-2026",
+   "slug": "cuerpo-de-gestion-de-la-administracion-civil-del-estado-ministerio-par-2026",
    "nombre": "Cuerpo de Gestión de la Administración Civil del Estado",
-   "organismo": "Secretaría de Estado de Función Pública",
+   "organismo": "Ministerio para la Transformación Digital y de la Función Pública. Secretaría de Estado de Función Pública",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -40731,7 +40372,7 @@
   {
    "slug": "cuerpo-de-tecnicos-auxiliares-de-informatica-de-la-administracion-del-2026",
    "nombre": "Cuerpo de Técnicos Auxiliares de Informática de la Administración del Estado",
-   "organismo": "Secretaría de Estado de Función Pública",
+   "organismo": "Ministerio para la Transformación Digital y de la Función Pública. Secretaría de Estado de Función Pública",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -40907,9 +40548,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "cuerpo-general-administrativo-de-la-administracion-del-estado-secretar-2026",
+   "slug": "cuerpo-general-administrativo-de-la-administracion-del-estado-minister-2026",
    "nombre": "Cuerpo General Administrativo de la Administración del Estado",
-   "organismo": "Secretaría de Estado de Función Pública",
+   "organismo": "Ministerio para la Transformación Digital y de la Función Pública. Secretaría de Estado de Función Pública",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -41085,9 +40726,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "cuerpo-general-auxiliar-de-la-administracion-del-estado-secretaria-de-2026",
+   "slug": "cuerpo-general-auxiliar-de-la-administracion-del-estado-ministerio-par-2026",
    "nombre": "Cuerpo General Auxiliar de la Administración del Estado",
-   "organismo": "Secretaría de Estado de Función Pública",
+   "organismo": "Ministerio para la Transformación Digital y de la Función Pública. Secretaría de Estado de Función Pública",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -41259,6 +40900,154 @@
     ],
     "confianza": "orientativo"
    },
+   "temas_aprox": null
+  },
+  {
+   "slug": "oficial-mecanico-a-conductor-a-y-1-mas-ayuntamiento-de-melilla-2026",
+   "nombre": "Oficial Mecánico/a Conductor/a · Psicólogo/a",
+   "organismo": "Ayuntamiento de Melilla",
+   "ambito": "Local",
+   "provincia": "Melilla",
+   "ccaa": "Melilla",
+   "regimen": "",
+   "titulo": "Resolución de 29 de julio de 2026, del Ayuntamiento de Melilla, referente a la convocatoria para proveer varias plazas.",
+   "publicado": "2026-08-07",
+   "puestos": [
+    {
+     "denominacion": "Oficial Mecánico/a Conductor/a",
+     "cuerpo": "Oficial/a de Oficios",
+     "area": "Oficios",
+     "libre": {
+      "valor": 3,
+      "confianza": "verificado",
+      "cita": "Tres plazas de Oficial Mecánico/a Conductor/a, pertenecientes a la escala de Administración Especial, subescala Servicios especiales, por el sistema de oposición, en turno libre.",
+      "documento": "BOE-A-2026-17210",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-17210"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-17210",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-17210"
+     },
+     "grupo": {
+      "valor": "C2",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Graduado en ESO",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 10480.46,
+      "confianza": "orientativo"
+     },
+     "salario": {
+      "valor": 14052.84,
+      "sueldo": 10480.46,
+      "destino": 3572.38,
+      "nivel": 9,
+      "grupo": "C2",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    },
+    {
+     "denominacion": "Psicólogo/a",
+     "cuerpo": "Psicólogo/a",
+     "area": "Sanidad",
+     "libre": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Psicólogo/a, perteneciente a la escala de Administración Especial, subescala Técnica, por el sistema de oposición, en turno libre.",
+      "documento": "BOE-A-2026-17210",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-17210"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-17210",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-17210"
+     },
+     "grupo": {
+      "valor": "A1",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 18358.98,
+      "confianza": "orientativo"
+     },
+     "salario": {
+      "valor": 26059.12,
+      "sueldo": 18358.98,
+      "destino": 7700.14,
+      "nivel": 20,
+      "grupo": "A1",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": null,
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-24765",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24765"
+   },
+   "fecha_limite": {
+    "valor": "2026-12-24",
+    "confianza": "calculado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-24765",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24765"
+   },
+   "tasa": null,
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": null,
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-17210",
+     "fuente": "BOE",
+     "fecha_pub": "2026-08-07",
+     "titulo": "Resolución de 29 de julio de 2026, del Ayuntamiento de Melilla, referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-17210",
+     "papel": "extracto"
+    },
+    {
+     "referencia": "BOE-A-2026-24765",
+     "fuente": "BOE",
+     "fecha_pub": "2026-11-25",
+     "titulo": "Resolución de 19 de noviembre de 2026, del Ayuntamiento de Melilla, referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24765",
+     "papel": "ampliacion"
+    }
+   ],
+   "avisos": 2,
+   "temas_minimo": null,
+   "fecha_examen": null,
+   "prevision_examen": null,
    "temas_aprox": null
   },
   {
@@ -42445,19 +42234,11 @@
      },
      "grupo": {
       "valor": "A2",
-      "confianza": "verificado",
-      "cita": "Grup de titulació: A2 - Grau universitari (correspondència amb diplomatures)",
-      "documento": "16690006",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/16690006"
+      "confianza": "orientativo"
      },
      "titulacion": {
-      "valor": "Grau universitari, llicenciatura o diplomatura",
-      "confianza": "verificado",
-      "cita": "Titulació requerida: Grau universitari, llicenciatura o diplomatura",
-      "documento": "16690006",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/16690006"
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
      },
      "sueldo_base": {
       "valor": 16143.9,
@@ -42517,14 +42298,6 @@
      "titulo": "Resolución de 19 de noviembre de 2026, del Ayuntamiento de Santa Coloma de Gramenet (Barcelona), referente a la convocatoria para proveer una plaza.",
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24754",
      "papel": "extracto"
-    },
-    {
-     "referencia": "16690006",
-     "fuente": "CIDO",
-     "fecha_pub": "2026-12-20",
-     "titulo": "1 plaça de Tècnic mitjà - tècnic de contractació",
-     "url": "https://cido.diba.cat/oposicions/16690006",
-     "papel": "otro"
     }
    ],
    "avisos": 0,
@@ -42535,6 +42308,160 @@
     "norma": "Real Decreto 896/1991, art. 8.3",
     "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-15126"
    },
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "tecnico-a-de-administracion-general-y-1-mas-ayuntamiento-de-xixona-jij-2026",
+   "nombre": "Técnico/a de Administración General · Conserje Mantenedor",
+   "organismo": "Ayuntamiento de Xixona/Jijona (Alicante/Alacant)",
+   "ambito": "Local",
+   "provincia": "Alicante",
+   "ccaa": "Comunitat Valenciana",
+   "regimen": "",
+   "titulo": "Resolución de 15 de abril de 2026, del Ayuntamiento de Xixona/Jijona (Alicante/Alacant), referente a la convocatoria para proveer varias plazas.",
+   "publicado": "2026-04-24",
+   "puestos": [
+    {
+     "denominacion": "Técnico/a de Administración General",
+     "cuerpo": "Técnico/a de Administración General",
+     "area": "Administración general",
+     "libre": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Técnico/a de Administración General, perteneciente a la escala de Administración General, subescala Técnica, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-8986",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8986"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-8986",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8986"
+     },
+     "grupo": {
+      "valor": "A1",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 18358.98,
+      "confianza": "orientativo"
+     },
+     "salario": {
+      "valor": 26059.12,
+      "sueldo": 18358.98,
+      "destino": 7700.14,
+      "nivel": 20,
+      "grupo": "A1",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    },
+    {
+     "denominacion": "Conserje Mantenedor",
+     "cuerpo": "Subalterno/a, Ordenanza o Conserje",
+     "area": "Administración general",
+     "libre": {
+      "valor": 2,
+      "confianza": "verificado",
+      "cita": "Dos plazas de Conserje Mantenedor, pertenecientes a la escala de Administración Especial, subescala Servicios especiales, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-8986",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8986"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-8986",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8986"
+     },
+     "grupo": {
+      "valor": "AP",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Sin titulación específica",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 9604.98,
+      "confianza": "orientativo"
+     },
+     "salario": {
+      "valor": 12783.96,
+      "sueldo": 9604.98,
+      "destino": 3178.98,
+      "nivel": 7,
+      "grupo": "AP",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": {
+    "valor": 3,
+    "confianza": "calculado",
+    "documento": "BOE-A-2026-8986",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8986"
+   },
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-24751",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24751"
+   },
+   "fecha_limite": {
+    "valor": "2026-12-24",
+    "confianza": "calculado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-24751",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24751"
+   },
+   "tasa": null,
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": null,
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-8986",
+     "fuente": "BOE",
+     "fecha_pub": "2026-04-24",
+     "titulo": "Resolución de 15 de abril de 2026, del Ayuntamiento de Xixona/Jijona (Alicante/Alacant), referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8986",
+     "papel": "extracto"
+    },
+    {
+     "referencia": "BOE-A-2026-24751",
+     "fuente": "BOE",
+     "fecha_pub": "2026-11-25",
+     "titulo": "Resolución de 18 de noviembre de 2026, del Ayuntamiento de Xixona/Jijona (Alicante/Alacant), referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24751",
+     "papel": "ampliacion"
+    }
+   ],
+   "avisos": 1,
+   "temas_minimo": null,
    "fecha_examen": null,
    "prevision_examen": null,
    "temas_aprox": null
@@ -43184,9 +43111,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "cuerpo-de-ingenieros-tecnicos-de-arsenales-de-la-armada-17-de-noviembr-2026",
+   "slug": "cuerpo-de-ingenieros-tecnicos-de-arsenales-de-la-armada-ministerio-de-2026",
    "nombre": "Cuerpo de Ingenieros Técnicos de Arsenales de la Armada",
-   "organismo": "17 de noviembre, de la Subsecretaría",
+   "organismo": "Ministerio de Defensa. Subsecretaría",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -43386,6 +43313,130 @@
     }
    ],
    "avisos": 1,
+   "temas_minimo": null,
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "escala-administrativa-universidad-de-granada-2026",
+   "nombre": "Escala Administrativa",
+   "organismo": "Universidad de Granada",
+   "ambito": "Universidades",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "",
+   "titulo": "Resolución de 30 de junio de 2026, de la Universidad de Granada, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en la Escala Administrativa.",
+   "publicado": "2026-07-04",
+   "puestos": [
+    {
+     "denominacion": "Escala Administrativa",
+     "cuerpo": "Administrativo/a",
+     "area": "Administración general",
+     "libre": null,
+     "discapacidad": null,
+     "grupo": {
+      "valor": "C1",
+      "confianza": "verificado",
+      "cita": "Subgrupo C1",
+      "documento": "BOE-A-2026-14538",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14538"
+     },
+     "titulacion": {
+      "valor": "Bachiller o Técnico",
+      "confianza": "verificado",
+      "cita": "Estar en posesión del Título de Bachiller o Técnico",
+      "documento": "BOE-A-2026-14538",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14538"
+     },
+     "sueldo_base": {
+      "valor": 12364.4,
+      "confianza": "orientativo"
+     },
+     "salario": {
+      "valor": 16525.76,
+      "sueldo": 12364.4,
+      "destino": 4161.36,
+      "nivel": 11,
+      "grupo": "C1",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": null,
+   "plazo": {
+    "valor": {
+     "dias": 15,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "Abrir un nuevo plazo de presentación de solicitudes de admisión de quince días hábiles, contados a partir del día siguiente al de la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-24675",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24675"
+   },
+   "fecha_limite": {
+    "valor": "2026-12-16",
+    "confianza": "calculado",
+    "cita": "Abrir un nuevo plazo de presentación de solicitudes de admisión de quince días hábiles, contados a partir del día siguiente al de la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-24675",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24675"
+   },
+   "tasa": {
+    "valor": 19.0,
+    "confianza": "verificado",
+    "cita": "derechos de participación serán de 19,00 euros",
+    "documento": "BOE-A-2026-14538",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14538"
+   },
+   "tasa_nota": null,
+   "temas": {
+    "valor": {
+     "temas": 35,
+     "bloques": 4
+    },
+    "confianza": "calculado",
+    "documento": "BOE-A-2026-14538",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14538"
+   },
+   "examen": null,
+   "inscripcion": {
+    "valor": "https://sede.ugr.es/portal/procedimientos/Procesos-selectivos-de-PTGAS-Solicitud-de-admision/",
+    "confianza": "verificado",
+    "cita": "Solicitud de admisión» (https://sede.ugr.es/portal/procedimientos/Procesos-selectivos-de-PTGAS-Solicitud-de-admision/), disponible en la sede electrónica de la Universidad de Granada (https://sede.ugr.es).",
+    "documento": "BOE-A-2026-14538",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14538"
+   },
+   "bases": "",
+   "estado": "cerrado",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-14538",
+     "fuente": "BOE",
+     "fecha_pub": "2026-07-04",
+     "titulo": "Resolución de 30 de junio de 2026, de la Universidad de Granada, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en la Escala Administrativa.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14538",
+     "papel": "extracto"
+    },
+    {
+     "referencia": "BOE-A-2026-24675",
+     "fuente": "BOE",
+     "fecha_pub": "2026-11-24",
+     "titulo": "Resolución de 17 de noviembre de 2026, de la Universidad de Granada, por la que, en estimación de recursos, se modifica la de 30 de junio de 2026, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en la Escala Administrativa.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24675",
+     "papel": "correccion"
+    }
+   ],
+   "avisos": 2,
    "temas_minimo": null,
    "fecha_examen": null,
    "prevision_examen": null,
@@ -43817,48 +43868,14 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24668"
    },
-   "tasa": {
-    "valor": 9.82,
-    "confianza": "verificado",
-    "cita": "DERECHOS DE EXAMEN Tarifa I: 9,82 euros",
-    "documento": "BOP-SE-2026-206005",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-generales-y-especificas-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Oficial-1-de-Mantenimiento-vacante-en-la-plantilla-de-personal-laboral-OEP-2024/"
-   },
+   "tasa": null,
    "tasa_nota": null,
-   "temas": {
-    "valor": {
-     "temas": 24,
-     "bloques": 2
-    },
-    "confianza": "calculado",
-    "documento": "BOP-SE-2026-206005",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-generales-y-especificas-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Oficial-1-de-Mantenimiento-vacante-en-la-plantilla-de-personal-laboral-OEP-2024/"
-   },
-   "examen": {
-    "valor": [
-     "Primer ejercicio.- Cuestionario tipo test.",
-     "Segundo ejercicio.- Prueba práctica."
-    ],
-    "confianza": "verificado",
-    "cita": "Primer ejercicio.- Cuestionario tipo test.",
-    "documento": "BOP-SE-2026-206005",
-    "fuente": "BOP Sevilla",
-    "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-generales-y-especificas-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Oficial-1-de-Mantenimiento-vacante-en-la-plantilla-de-personal-laboral-OEP-2024/"
-   },
+   "temas": null,
+   "examen": null,
    "inscripcion": null,
-   "bases": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-generales-y-especificas-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Oficial-1-de-Mantenimiento-vacante-en-la-plantilla-de-personal-laboral-OEP-2024/",
+   "bases": "",
    "estado": "abierto",
    "documentos": [
-    {
-     "referencia": "BOP-SE-2026-206005",
-     "fuente": "BOP Sevilla",
-     "fecha_pub": "2026-10-23",
-     "titulo": "Bases generales y específicas de la convocatoria para la provisión, en turno libre, de una plaza de Oficial 1.ª de Mantenimiento, vacante en la plantilla de personal laboral (OEP 2024)",
-     "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-generales-y-especificas-de-la-convocatoria-para-la-provision-en-turno-libre-de-una-plaza-de-Oficial-1-de-Mantenimiento-vacante-en-la-plantilla-de-personal-laboral-OEP-2024/",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-24668",
      "fuente": "BOE",
@@ -46944,19 +46961,11 @@
      },
      "grupo": {
       "valor": "C1",
-      "confianza": "verificado",
-      "cita": "Grup de titulació: C1 - Batxillerat, FP 2n grau, cicles formatius grau superior",
-      "documento": "22450110",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/22450110"
+      "confianza": "orientativo"
      },
      "titulacion": {
-      "valor": "Batxillerat, de tècnic/a o un altre d'equivalent o superior",
-      "confianza": "verificado",
-      "cita": "Titulació requerida: Batxillerat, de tècnic/a o un altre d'equivalent o superior",
-      "documento": "22450110",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/22450110"
+      "valor": "Bachiller o Técnico de FP",
+      "confianza": "orientativo"
      },
      "sueldo_base": {
       "valor": 12364.4,
@@ -47001,29 +47010,14 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24549"
    },
-   "tasa": {
-    "valor": 22.0,
-    "confianza": "verificado",
-    "cita": "taxa d'examen de 22,00 euros",
-    "documento": "BOPG-214-202621409374-pdf",
-    "fuente": "BOPG",
-    "url": "https://ssl4.ddgi.cat/bopV1/pdf/2026/214/202621409374.pdf"
-   },
+   "tasa": null,
    "tasa_nota": null,
    "temas": null,
    "examen": null,
    "inscripcion": null,
-   "bases": "https://ssl4.ddgi.cat/bopV1/pdf/2026/214/202621409374.pdf",
+   "bases": "",
    "estado": "abierto",
    "documentos": [
-    {
-     "referencia": "BOPG-214-202621409374-pdf",
-     "fuente": "BOPG",
-     "fecha_pub": "2026-11-06",
-     "titulo": "Aprovació de les bases específiques i la convocatòria del procés selectiu per cobrir 4 places d'agent de la Policia Local, en règim de personal funcionari de carrera de l'Ajuntament de Puigcerdà, amb previsió de fins a 1 plaça addicional",
-     "url": "https://ssl4.ddgi.cat/bopV1/pdf/2026/214/202621409374.pdf",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-24549",
      "fuente": "BOE",
@@ -47031,14 +47025,6 @@
      "titulo": "Resolución de 17 de noviembre de 2026, del Ayuntamiento de Puigcerdà (Girona), referente a la convocatoria para proveer varias plazas.",
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24549",
      "papel": "extracto"
-    },
-    {
-     "referencia": "22450110",
-     "fuente": "CIDO",
-     "fecha_pub": "2026-12-20",
-     "titulo": "4 places d'Agent de la Policia local",
-     "url": "https://cido.diba.cat/oposicions/22450110",
-     "papel": "otro"
     }
    ],
    "avisos": 0,
@@ -47939,9 +47925,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "escala-auxiliar-de-archivos-subsecretaria-2026",
+   "slug": "escala-auxiliar-de-archivos-ministerio-de-cultura-subsecretaria-2026",
    "nombre": "Escala Auxiliar de Archivos",
-   "organismo": "Subsecretaría",
+   "organismo": "Ministerio de Cultura. Subsecretaría",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -49215,9 +49201,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "cuerpo-de-oficiales-de-arsenales-de-la-armada-13-de-noviembre-de-la-su-2026",
+   "slug": "cuerpo-de-oficiales-de-arsenales-de-la-armada-ministerio-de-defensa-su-2026",
    "nombre": "Cuerpo de Oficiales de Arsenales de la Armada",
-   "organismo": "13 de noviembre, de la Subsecretaría",
+   "organismo": "Ministerio de Defensa. Subsecretaría",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -49534,17 +49520,9 @@
    "temas": null,
    "examen": null,
    "inscripcion": null,
-   "bases": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-y-convocatoria-para-la-provision-en-turno-libre-de-cinco-plazas-de-Auxiliar-de-Ayuda-a-Domicilio-a-jornada-parcial-vacantes-en-la-plantilla-de-personal-laboral-OEP-2024/",
+   "bases": "",
    "estado": "abierto",
    "documentos": [
-    {
-     "referencia": "BOP-SE-2026-067007",
-     "fuente": "BOP Sevilla",
-     "fecha_pub": "2026-04-09",
-     "titulo": "Bases y convocatoria para la provisión, en turno libre, de cinco plazas de Auxiliar de Ayuda a Domicilio a jornada parcial, vacantes en la plantilla de personal laboral (OEP 2024)",
-     "url": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-y-convocatoria-para-la-provision-en-turno-libre-de-cinco-plazas-de-Auxiliar-de-Ayuda-a-Domicilio-a-jornada-parcial-vacantes-en-la-plantilla-de-personal-laboral-OEP-2024/",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-24357",
      "fuente": "BOE",
@@ -50342,6 +50320,124 @@
    ],
    "avisos": 0,
    "temas_minimo": null,
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "agente-de-la-policia-local-ayuntamiento-de-orellana-la-vieja-badajoz-2026",
+   "nombre": "Agente de la Policía Local",
+   "organismo": "Ayuntamiento de Orellana la Vieja (Badajoz)",
+   "ambito": "Local",
+   "provincia": "Badajoz",
+   "ccaa": "Extremadura",
+   "regimen": "",
+   "titulo": "Resolución de 8 de abril de 2026, del Ayuntamiento de Orellana la Vieja (Badajoz), referente a la convocatoria para proveer una plaza.",
+   "publicado": "2026-04-18",
+   "puestos": [
+    {
+     "denominacion": "Agente de la Policía Local",
+     "cuerpo": "Agente de Policía Local",
+     "area": "Seguridad",
+     "libre": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Agente de la Policía Local, perteneciente a la escala de Administración Especial, subescala Servicios especiales y clase Policía Local y sus auxiliares, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-8518",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8518"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-8518",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8518"
+     },
+     "grupo": {
+      "valor": "C1",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Bachiller o Técnico de FP",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 12364.4,
+      "confianza": "orientativo"
+     },
+     "salario": {
+      "valor": 16525.76,
+      "sueldo": 12364.4,
+      "destino": 4161.36,
+      "nivel": 11,
+      "grupo": "C1",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": {
+    "valor": 1,
+    "confianza": "calculado",
+    "documento": "BOE-A-2026-8518",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8518"
+   },
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-24350",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24350"
+   },
+   "fecha_limite": {
+    "valor": "2026-12-21",
+    "confianza": "calculado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-24350",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24350"
+   },
+   "tasa": null,
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": null,
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-8518",
+     "fuente": "BOE",
+     "fecha_pub": "2026-04-18",
+     "titulo": "Resolución de 8 de abril de 2026, del Ayuntamiento de Orellana la Vieja (Badajoz), referente a la convocatoria para proveer una plaza.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8518",
+     "papel": "extracto"
+    },
+    {
+     "referencia": "BOE-A-2026-24350",
+     "fuente": "BOE",
+     "fecha_pub": "2026-11-20",
+     "titulo": "Resolución de 13 de noviembre de 2026, del Ayuntamiento de Orellana la Vieja (Badajoz), referente a la convocatoria para proveer una plaza.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24350",
+     "papel": "ampliacion"
+    }
+   ],
+   "avisos": 1,
+   "temas_minimo": {
+    "valor": 40,
+    "grupo": "C1",
+    "confianza": "orientativo",
+    "norma": "Real Decreto 896/1991, art. 8.3",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-15126"
+   },
    "fecha_examen": null,
    "prevision_examen": null,
    "temas_aprox": null
@@ -51252,9 +51348,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "escala-superior-de-especialistas-en-transporte-subsecretaria-2026",
+   "slug": "escala-superior-de-especialistas-en-transporte-ministerio-de-transport-2026",
    "nombre": "Escala Superior de Especialistas en Transporte",
-   "organismo": "Subsecretaría",
+   "organismo": "Ministerio de Transportes y Movilidad Sostenible. Subsecretaría",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -52952,6 +53048,184 @@
    "temas_aprox": null
   },
   {
+   "slug": "encargado-a-de-informacion-y-registro-y-2-mas-ayuntamiento-de-cervo-lu-2026",
+   "nombre": "Encargado/a de información y registro · Técnico/a Superior en Transformación Digital e Inteligencia Artificial · Técnico/a de Administración General",
+   "organismo": "Ayuntamiento de Cervo (Lugo)",
+   "ambito": "Local",
+   "provincia": "Lugo",
+   "ccaa": "Galicia",
+   "regimen": "",
+   "titulo": "Resolución de 26 de agosto de 2026, del Ayuntamiento de Cervo (Lugo), referente a la convocatoria para proveer varias plazas.",
+   "publicado": "2026-09-15",
+   "puestos": [
+    {
+     "denominacion": "Encargado/a de información y registro",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Encargado/a de información y registro de la plantilla de personal laboral fijo, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-19225",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19225"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-19225",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19225"
+     },
+     "grupo": null,
+     "titulacion": null,
+     "sueldo_base": null,
+     "salario": null
+    },
+    {
+     "denominacion": "Técnico/a Superior en Transformación Digital e Inteligencia Artificial",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Técnico/a Superior en Transformación Digital e Inteligencia Artificial, perteneciente a la escala de Administración Especial, subescala Técnica y clase Superior, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-19225",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19225"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-19225",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19225"
+     },
+     "grupo": {
+      "valor": "A1",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 18358.98,
+      "confianza": "orientativo"
+     },
+     "salario": {
+      "valor": 26059.12,
+      "sueldo": 18358.98,
+      "destino": 7700.14,
+      "nivel": 20,
+      "grupo": "A1",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    },
+    {
+     "denominacion": "Técnico/a de Administración General",
+     "cuerpo": "Técnico/a de Administración General",
+     "area": "Administración general",
+     "libre": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Técnico/a de Administración General, perteneciente a la escala de Administración General, subescala Gestión, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-19225",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19225"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-19225",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19225"
+     },
+     "grupo": {
+      "valor": "A1",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 18358.98,
+      "confianza": "orientativo"
+     },
+     "salario": {
+      "valor": 26059.12,
+      "sueldo": 18358.98,
+      "destino": 7700.14,
+      "nivel": 20,
+      "grupo": "A1",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": {
+    "valor": 3,
+    "confianza": "calculado",
+    "documento": "BOE-A-2026-19225",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19225"
+   },
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-24222",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24222"
+   },
+   "fecha_limite": {
+    "valor": "2026-12-18",
+    "confianza": "calculado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-24222",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24222"
+   },
+   "tasa": null,
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": null,
+   "bases": "",
+   "estado": "cerrado",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-19225",
+     "fuente": "BOE",
+     "fecha_pub": "2026-09-15",
+     "titulo": "Resolución de 26 de agosto de 2026, del Ayuntamiento de Cervo (Lugo), referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19225",
+     "papel": "extracto"
+    },
+    {
+     "referencia": "BOE-A-2026-24222",
+     "fuente": "BOE",
+     "fecha_pub": "2026-11-19",
+     "titulo": "Resolución de 10 de noviembre de 2026, del Ayuntamiento de Cervo (Lugo), referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24222",
+     "papel": "ampliacion"
+    }
+   ],
+   "avisos": 1,
+   "temas_minimo": null,
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
    "slug": "guarda-montero-a-ayuntamiento-de-ejea-de-los-caballeros-zaragoza-2026",
    "nombre": "Guarda Montero/a",
    "organismo": "Ayuntamiento de Ejea de los Caballeros (Zaragoza)",
@@ -53143,9 +53417,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "cuerpo-de-ingenieros-tecnicos-en-especialidades-agricolas-subsecretari-2026",
+   "slug": "cuerpo-de-ingenieros-tecnicos-en-especialidades-agricolas-ministerio-d-2026",
    "nombre": "Cuerpo de Ingenieros Técnicos en Especialidades Agrícolas",
-   "organismo": "Subsecretaría",
+   "organismo": "Ministerio de Agricultura, Pesca y Alimentación. Subsecretaría",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -56190,9 +56464,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "convocatoria-subsecretaria-2026",
+   "slug": "convocatoria-ministerio-de-transportes-y-movilidad-sostenible-subsecre-2026",
    "nombre": "Cuerpo de Ingenieros Técnicos en Topografía",
-   "organismo": "Subsecretaría",
+   "organismo": "Ministerio de Transportes y Movilidad Sostenible. Subsecretaría",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -56428,6 +56702,124 @@
    ],
    "avisos": 1,
    "temas_minimo": null,
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "policia-local-ayuntamiento-de-la-puebla-del-rio-sevilla-2026",
+   "nombre": "Policía Local",
+   "organismo": "Ayuntamiento de La Puebla del Río (Sevilla)",
+   "ambito": "Local",
+   "provincia": "Sevilla",
+   "ccaa": "Andalucía",
+   "regimen": "",
+   "titulo": "Resolución de 17 de septiembre de 2026, del Ayuntamiento de La Puebla del Río (Sevilla), referente a la convocatoria para proveer varias plazas.",
+   "publicado": "2026-09-24",
+   "puestos": [
+    {
+     "denominacion": "Policía Local",
+     "cuerpo": "Agente de Policía Local",
+     "area": "Seguridad",
+     "libre": {
+      "valor": 4,
+      "confianza": "verificado",
+      "cita": "Cuatro plazas de Policía Local, pertenecientes a la escala de Administración Especial, subescala Servicios especiales y clase Policía Local y sus auxiliares, por el sistema de oposición, en turno libre.",
+      "documento": "BOE-A-2026-19809",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19809"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-19809",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19809"
+     },
+     "grupo": {
+      "valor": "C1",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Bachiller o Técnico de FP",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 12364.4,
+      "confianza": "orientativo"
+     },
+     "salario": {
+      "valor": 16525.76,
+      "sueldo": 12364.4,
+      "destino": 4161.36,
+      "nivel": 11,
+      "grupo": "C1",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": {
+    "valor": 4,
+    "confianza": "calculado",
+    "documento": "BOE-A-2026-19809",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19809"
+   },
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-24086",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24086"
+   },
+   "fecha_limite": {
+    "valor": "2026-12-16",
+    "confianza": "calculado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-24086",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24086"
+   },
+   "tasa": null,
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": null,
+   "bases": "",
+   "estado": "cerrado",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-19809",
+     "fuente": "BOE",
+     "fecha_pub": "2026-09-24",
+     "titulo": "Resolución de 17 de septiembre de 2026, del Ayuntamiento de La Puebla del Río (Sevilla), referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19809",
+     "papel": "extracto"
+    },
+    {
+     "referencia": "BOE-A-2026-24086",
+     "fuente": "BOE",
+     "fecha_pub": "2026-11-17",
+     "titulo": "Resolución de 11 de noviembre de 2026, del Ayuntamiento de La Puebla del Río (Sevilla), referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24086",
+     "papel": "ampliacion"
+    }
+   ],
+   "avisos": 1,
+   "temas_minimo": {
+    "valor": 40,
+    "grupo": "C1",
+    "confianza": "orientativo",
+    "norma": "Real Decreto 896/1991, art. 8.3",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-15126"
+   },
    "fecha_examen": null,
    "prevision_examen": null,
    "temas_aprox": null
@@ -56830,19 +57222,11 @@
      },
      "grupo": {
       "valor": "A2",
-      "confianza": "verificado",
-      "cita": "Grup de titulació: A2 - Grau universitari (correspondència amb diplomatures)",
-      "documento": "21511018",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/21511018"
+      "confianza": "orientativo"
      },
      "titulacion": {
-      "valor": "Diploma universitari o títol de Grau universitari o equivalent (preferentment en l'àmbit de les Ciències de la Salut i/o de les Ciències Socials)",
-      "confianza": "verificado",
-      "cita": "Titulació requerida: Diploma universitari o títol de Grau universitari o equivalent (preferentment en l'àmbit de les Ciències de la Salut i/o de les Ciències Socials)",
-      "documento": "21511018",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/21511018"
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
      },
      "sueldo_base": {
       "valor": 16143.9,
@@ -56879,21 +57263,14 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24080"
    },
-   "fecha_limite": {
-    "valor": "2026-11-30",
-    "confianza": "verificado",
-    "cita": "Fin del plazo de solicitudes: 30 de noviembre de 2026",
-    "documento": "21511018",
-    "fuente": "CIDO",
-    "url": "https://cido.diba.cat/oposicions/21511018"
-   },
+   "fecha_limite": null,
    "tasa": null,
    "tasa_nota": null,
    "temas": null,
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "cerrado",
+   "estado": "abierto_sin_fecha",
    "documentos": [
     {
      "referencia": "BOE-A-2026-24080",
@@ -56902,14 +57279,6 @@
      "titulo": "Resolución de 11 de noviembre de 2026, del Ayuntamiento de Vilanova del Camí (Barcelona), referente a la convocatoria para proveer una plaza.",
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24080",
      "papel": "extracto"
-    },
-    {
-     "referencia": "21511018",
-     "fuente": "CIDO",
-     "fecha_pub": "2026-12-20",
-     "titulo": "1 plaça de Tècnic de salut",
-     "url": "https://cido.diba.cat/oposicions/21511018",
-     "papel": "otro"
     }
    ],
    "avisos": 0,
@@ -57995,36 +58364,10 @@
       "fuente": "BOE",
       "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24069"
      },
-     "grupo": {
-      "valor": "A1",
-      "confianza": "verificado",
-      "cita": "Grup de titulació: A1 - Grau universitari (correspondència amb llicenciatures)",
-      "documento": "22327369",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/22327369"
-     },
-     "titulacion": {
-      "valor": "Grau universitari o llicenciatura en l'especialitat de Ciències de l'Activitat Física i de l'Esport o altres titulació similar",
-      "confianza": "verificado",
-      "cita": "Titulació requerida: Grau universitari o llicenciatura en l'especialitat de Ciències de l'Activitat Física i de l'Esport o altres titulació similar",
-      "documento": "22327369",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/22327369"
-     },
-     "sueldo_base": {
-      "valor": 18358.98,
-      "confianza": "orientativo"
-     },
-     "salario": {
-      "valor": 26059.12,
-      "sueldo": 18358.98,
-      "destino": 7700.14,
-      "nivel": 20,
-      "grupo": "A1",
-      "confianza": "orientativo",
-      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
-      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
-     }
+     "grupo": null,
+     "titulacion": null,
+     "sueldo_base": null,
+     "salario": null
     }
    ],
    "plazas_libre": {
@@ -58046,21 +58389,14 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24069"
    },
-   "fecha_limite": {
-    "valor": "2026-12-09",
-    "confianza": "verificado",
-    "cita": "Fin del plazo de solicitudes: 9 de diciembre de 2026",
-    "documento": "22327369",
-    "fuente": "CIDO",
-    "url": "https://cido.diba.cat/oposicions/22327369"
-   },
+   "fecha_limite": null,
    "tasa": null,
    "tasa_nota": null,
    "temas": null,
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "cerrado",
+   "estado": "abierto_sin_fecha",
    "documentos": [
     {
      "referencia": "BOE-A-2026-24069",
@@ -58069,24 +58405,10 @@
      "titulo": "Resolución de 11 de noviembre de 2026, del Ayuntamiento de Abrera (Barcelona), referente a la convocatoria para proveer una plaza.",
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24069",
      "papel": "extracto"
-    },
-    {
-     "referencia": "22327369",
-     "fuente": "CIDO",
-     "fecha_pub": "2026-12-20",
-     "titulo": "1 plaça de Tècnic d'esports - Cap del servei d'esports",
-     "url": "https://cido.diba.cat/oposicions/22327369",
-     "papel": "otro"
     }
    ],
    "avisos": 0,
-   "temas_minimo": {
-    "valor": 90,
-    "grupo": "A1",
-    "confianza": "orientativo",
-    "norma": "Real Decreto 896/1991, art. 8.3",
-    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-15126"
-   },
+   "temas_minimo": null,
    "fecha_examen": null,
    "prevision_examen": null,
    "temas_aprox": null
@@ -58690,9 +59012,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "cuerpo-de-ingenieros-geografos-subsecretaria-2026",
+   "slug": "cuerpo-de-ingenieros-geografos-ministerio-de-transportes-y-movilidad-s-2026",
    "nombre": "Cuerpo de Ingenieros Geógrafos",
-   "organismo": "Subsecretaría",
+   "organismo": "Ministerio de Transportes y Movilidad Sostenible. Subsecretaría",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -58838,9 +59160,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "ingeniero-a-tecnico-a-industrial-delegacion-especial-del-estado-en-el-2026",
+   "slug": "ingeniero-a-tecnico-a-industrial-ministerio-de-hacienda-delegacion-esp-2026",
    "nombre": "Ingeniero/a Técnico/a Industrial",
-   "organismo": "Delegación Especial del Estado en el Consorcio Zona Franca de Cádiz",
+   "organismo": "Ministerio de Hacienda. Delegación Especial del Estado en el Consorcio Zona Franca de Cádiz",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -59505,6 +59827,124 @@
    "temas_aprox": null
   },
   {
+   "slug": "aparejador-a-arquitecto-a-tecnico-a-ayuntamiento-de-urretxu-gipuzkoa-2026",
+   "nombre": "Aparejador/a (arquitecto/a técnico/a)",
+   "organismo": "Ayuntamiento de Urretxu (Gipuzkoa)",
+   "ambito": "Local",
+   "provincia": "Gipuzkoa",
+   "ccaa": "País Vasco",
+   "regimen": "",
+   "titulo": "Resolución de 8 de septiembre de 2026, del Ayuntamiento de Urretxu (Gipuzkoa), referente a la convocatoria para proveer una plaza.",
+   "publicado": "2026-09-15",
+   "puestos": [
+    {
+     "denominacion": "Aparejador/a (arquitecto/a técnico/a)",
+     "cuerpo": "Arquitecto/a Técnico/a",
+     "area": "Técnico",
+     "libre": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Aparejador/a (arquitecto/a técnico/a), perteneciente a la escala de Administración General/Especial, subescala Técnica y clase Media, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-19237",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19237"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-19237",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19237"
+     },
+     "grupo": {
+      "valor": "A2",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 16143.9,
+      "confianza": "orientativo"
+     },
+     "salario": {
+      "valor": 22272.12,
+      "sueldo": 16143.9,
+      "destino": 6128.22,
+      "nivel": 16,
+      "grupo": "A2",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": {
+    "valor": 1,
+    "confianza": "calculado",
+    "documento": "BOE-A-2026-19237",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19237"
+   },
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-23946",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23946"
+   },
+   "fecha_limite": {
+    "valor": "2026-12-15",
+    "confianza": "calculado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-23946",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23946"
+   },
+   "tasa": null,
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": null,
+   "bases": "",
+   "estado": "cerrado",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-19237",
+     "fuente": "BOE",
+     "fecha_pub": "2026-09-15",
+     "titulo": "Resolución de 8 de septiembre de 2026, del Ayuntamiento de Urretxu (Gipuzkoa), referente a la convocatoria para proveer una plaza.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-19237",
+     "papel": "extracto"
+    },
+    {
+     "referencia": "BOE-A-2026-23946",
+     "fuente": "BOE",
+     "fecha_pub": "2026-11-16",
+     "titulo": "Resolución de 10 de noviembre de 2026, del Ayuntamiento de Urretxu (Gipuzkoa), referente a la convocatoria para proveer una plaza.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23946",
+     "papel": "ampliacion"
+    }
+   ],
+   "avisos": 1,
+   "temas_minimo": {
+    "valor": 60,
+    "grupo": "A2",
+    "confianza": "orientativo",
+    "norma": "Real Decreto 896/1991, art. 8.3",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-15126"
+   },
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
    "slug": "conserje-del-polideportivo-y-1-mas-ayuntamiento-de-hernani-gipuzkoa-2026",
    "nombre": "Conserje del Polideportivo · Coordinador-a del centro cultural Kulturarteko Plaza Feminista",
    "organismo": "Ayuntamiento de Hernani (Gipuzkoa)",
@@ -60014,6 +60454,226 @@
     }
    ],
    "avisos": 0,
+   "temas_minimo": null,
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "tecnico-a-de-administracion-general-y-3-mas-ayuntamiento-de-la-oliva-l-2026",
+   "nombre": "Técnico/a de Administración General · Arquitecto/a Técnico · Arquitecto/a y 1 más",
+   "organismo": "Ayuntamiento de La Oliva (Las Palmas)",
+   "ambito": "Local",
+   "provincia": "Las Palmas",
+   "ccaa": "Canarias",
+   "regimen": "",
+   "titulo": "Resolución de 29 de junio de 2026, del Ayuntamiento de La Oliva (Las Palmas), referente a la convocatoria para proveer varias plazas.",
+   "publicado": "2026-07-03",
+   "puestos": [
+    {
+     "denominacion": "Técnico/a de Administración General",
+     "cuerpo": "Técnico/a de Administración General",
+     "area": "Administración general",
+     "libre": {
+      "valor": 6,
+      "confianza": "verificado",
+      "cita": "Seis plazas de Técnico/a de Administración General, pertenecientes a la escala de Administración General, subescala Técnica, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-14464",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14464"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-14464",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14464"
+     },
+     "grupo": {
+      "valor": "A1",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 18358.98,
+      "confianza": "orientativo"
+     },
+     "salario": {
+      "valor": 26059.12,
+      "sueldo": 18358.98,
+      "destino": 7700.14,
+      "nivel": 20,
+      "grupo": "A1",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    },
+    {
+     "denominacion": "Arquitecto/a Técnico",
+     "cuerpo": "Arquitecto/a Técnico/a",
+     "area": "Técnico",
+     "libre": {
+      "valor": 2,
+      "confianza": "verificado",
+      "cita": "Dos plazas de Arquitecto/a Técnico, pertenecientes a la escala de Administración Especial, subescala Técnica, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-14464",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14464"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-14464",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14464"
+     },
+     "grupo": {
+      "valor": "A2",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 16143.9,
+      "confianza": "orientativo"
+     },
+     "salario": {
+      "valor": 22272.12,
+      "sueldo": 16143.9,
+      "destino": 6128.22,
+      "nivel": 16,
+      "grupo": "A2",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    },
+    {
+     "denominacion": "Arquitecto/a",
+     "cuerpo": "Arquitecto/a",
+     "area": "Técnico",
+     "libre": {
+      "valor": 3,
+      "confianza": "verificado",
+      "cita": "Tres plazas de Arquitecto/a, pertenecientes a la escala de Administración Especial, subescala Técnica, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-14464",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14464"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-14464",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14464"
+     },
+     "grupo": {
+      "valor": "A1",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 18358.98,
+      "confianza": "orientativo"
+     },
+     "salario": {
+      "valor": 26059.12,
+      "sueldo": 18358.98,
+      "destino": 7700.14,
+      "nivel": 20,
+      "grupo": "A1",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    },
+    {
+     "denominacion": "Técnico/a de Administración Especial",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Técnico/a de Administración Especial, perteneciente a la escala de Administración Especial, subescala Técnica, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-14464",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14464"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-14464",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14464"
+     },
+     "grupo": null,
+     "titulacion": null,
+     "sueldo_base": null,
+     "salario": null
+    }
+   ],
+   "plazas_libre": {
+    "valor": 12,
+    "confianza": "calculado",
+    "documento": "BOE-A-2026-14464",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14464"
+   },
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-23940",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23940"
+   },
+   "fecha_limite": {
+    "valor": "2026-12-15",
+    "confianza": "calculado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-23940",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23940"
+   },
+   "tasa": null,
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": null,
+   "bases": "",
+   "estado": "cerrado",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-14464",
+     "fuente": "BOE",
+     "fecha_pub": "2026-07-03",
+     "titulo": "Resolución de 29 de junio de 2026, del Ayuntamiento de La Oliva (Las Palmas), referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-14464",
+     "papel": "extracto"
+    },
+    {
+     "referencia": "BOE-A-2026-23940",
+     "fuente": "BOE",
+     "fecha_pub": "2026-11-16",
+     "titulo": "Resolución de 9 de noviembre de 2026, del Ayuntamiento de La Oliva (Las Palmas), referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23940",
+     "papel": "ampliacion"
+    }
+   ],
+   "avisos": 1,
    "temas_minimo": null,
    "fecha_examen": null,
    "prevision_examen": null,
@@ -62746,18 +63406,18 @@
      "desde": "BOE"
     },
     "confianza": "verificado",
-    "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
-    "documento": "BOE-A-2026-23801",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-26621",
     "fuente": "BOE",
-    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23801"
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26621"
    },
    "fecha_limite": {
-    "valor": "2026-12-14",
+    "valor": "2027-01-20",
     "confianza": "calculado",
-    "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
-    "documento": "BOE-A-2026-23801",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-26621",
     "fuente": "BOE",
-    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23801"
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26621"
    },
    "tasa": null,
    "tasa_nota": null,
@@ -62765,7 +63425,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "cerrado",
+   "estado": "abierto",
    "documentos": [
     {
      "referencia": "BOE-A-2026-23801",
@@ -62774,9 +63434,17 @@
      "titulo": "Resolución de 6 de noviembre de 2026, del Ayuntamiento de La Solana (Ciudad Real), referente a la convocatoria para proveer una plaza.",
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23801",
      "papel": "extracto"
+    },
+    {
+     "referencia": "BOE-A-2026-26621",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-19",
+     "titulo": "Resolución de 14 de diciembre de 2026, del Ayuntamiento de La Solana (Ciudad Real), referente a la convocatoria para proveer una plaza.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26621",
+     "papel": "ampliacion"
     }
    ],
-   "avisos": 0,
+   "avisos": 1,
    "temas_minimo": {
     "valor": 90,
     "grupo": "A1",
@@ -63170,6 +63838,124 @@
    ],
    "avisos": 1,
    "temas_minimo": null,
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "policia-local-ayuntamiento-de-candelaria-santa-cruz-de-tenerife-2026",
+   "nombre": "Policía Local",
+   "organismo": "Ayuntamiento de Candelaria (Santa Cruz de Tenerife)",
+   "ambito": "Local",
+   "provincia": "Santa Cruz de Tenerife",
+   "ccaa": "Canarias",
+   "regimen": "",
+   "titulo": "Resolución de 9 de octubre de 2026, del Ayuntamiento de Candelaria (Santa Cruz de Tenerife), referente a la convocatoria para proveer varias plazas.",
+   "publicado": "2026-10-20",
+   "puestos": [
+    {
+     "denominacion": "Policía Local",
+     "cuerpo": "Agente de Policía Local",
+     "area": "Seguridad",
+     "libre": {
+      "valor": 3,
+      "confianza": "verificado",
+      "cita": "Tres plazas de Policía Local, pertenecientes a la escala de Administración Especial, subescala Servicios Especiales y clase Policía Local y sus Auxiliares, por el sistema de oposición, en turno libre.",
+      "documento": "BOE-A-2026-21828",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21828"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-21828",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21828"
+     },
+     "grupo": {
+      "valor": "C1",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Bachiller o Técnico de FP",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 12364.4,
+      "confianza": "orientativo"
+     },
+     "salario": {
+      "valor": 16525.76,
+      "sueldo": 12364.4,
+      "destino": 4161.36,
+      "nivel": 11,
+      "grupo": "C1",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": {
+    "valor": 3,
+    "confianza": "calculado",
+    "documento": "BOE-A-2026-21828",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21828"
+   },
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-23721",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23721"
+   },
+   "fecha_limite": {
+    "valor": "2026-12-11",
+    "confianza": "calculado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta rectificación, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-23721",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23721"
+   },
+   "tasa": null,
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": null,
+   "bases": "",
+   "estado": "cerrado",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-21828",
+     "fuente": "BOE",
+     "fecha_pub": "2026-10-20",
+     "titulo": "Resolución de 9 de octubre de 2026, del Ayuntamiento de Candelaria (Santa Cruz de Tenerife), referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21828",
+     "papel": "extracto"
+    },
+    {
+     "referencia": "BOE-A-2026-23721",
+     "fuente": "BOE",
+     "fecha_pub": "2026-11-12",
+     "titulo": "Resolución de 6 de noviembre de 2026, del Ayuntamiento de Candelaria (Santa Cruz de Tenerife), referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23721",
+     "papel": "ampliacion"
+    }
+   ],
+   "avisos": 1,
+   "temas_minimo": {
+    "valor": 40,
+    "grupo": "C1",
+    "confianza": "orientativo",
+    "norma": "Real Decreto 896/1991, art. 8.3",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-15126"
+   },
    "fecha_examen": null,
    "prevision_examen": null,
    "temas_aprox": null
@@ -65544,9 +66330,9 @@
    "temas_aprox": null
   },
   {
-   "slug": "titulado-superior-presidencia-de-la-autoridad-independiente-de-respons-2026",
+   "slug": "titulado-superior-ministerio-de-hacienda-presidencia-de-la-autoridad-i-2026",
    "nombre": "Titulado Superior",
-   "organismo": "Presidencia de la Autoridad Independiente de Responsabilidad Fiscal, AAI",
+   "organismo": "Ministerio de Hacienda. Presidencia de la Autoridad Independiente de Responsabilidad Fiscal, AAI",
    "ambito": "Estatal",
    "provincia": "",
    "ccaa": "",
@@ -65652,27 +66438,7 @@
    "avisos": 1,
    "temas_minimo": null,
    "fecha_examen": null,
-   "prevision_examen": {
-    "mes": "2027-02",
-    "meses": 3,
-    "segun": [
-     {
-      "convocatoria": "BOE-A-2024-25710",
-      "publicado": "2024-12-10",
-      "examen": "2025-03-06",
-      "anuncio": "BOE-A-2025-1592",
-      "meses": 3
-     },
-     {
-      "convocatoria": "BOE-A-2024-2213",
-      "publicado": "2024-02-06",
-      "examen": "2024-04-29",
-      "anuncio": "BOE-A-2024-4689",
-      "meses": 3
-     }
-    ],
-    "confianza": "orientativo"
-   },
+   "prevision_examen": null,
    "temas_aprox": null
   },
   {
@@ -66916,6 +67682,219 @@
    "temas_minimo": {
     "valor": 40,
     "grupo": "C1",
+    "confianza": "orientativo",
+    "norma": "Real Decreto 896/1991, art. 8.3",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-15126"
+   },
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "auxiliar-de-ayuda-a-domicilio-a-tiempo-parcial-ayuntamiento-de-villarr-2026",
+   "nombre": "Auxiliar de Ayuda a Domicilio a tiempo parcial",
+   "organismo": "Ayuntamiento de Villarrubia de Santiago (Toledo)",
+   "ambito": "Local",
+   "provincia": "Toledo",
+   "ccaa": "Castilla-La Mancha",
+   "regimen": "",
+   "titulo": "Resolución de 9 de octubre de 2026, del Ayuntamiento de Villarrubia de Santiago (Toledo), referente a la convocatoria para proveer una plaza.",
+   "publicado": "2026-10-15",
+   "puestos": [
+    {
+     "denominacion": "Auxiliar de Ayuda a Domicilio a tiempo parcial",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Auxiliar de Ayuda a Domicilio a tiempo parcial de la plantilla de personal laboral fijo, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-21502",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21502"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-21502",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21502"
+     },
+     "grupo": null,
+     "titulacion": null,
+     "sueldo_base": null,
+     "salario": null
+    }
+   ],
+   "plazas_libre": {
+    "valor": 1,
+    "confianza": "calculado",
+    "documento": "BOE-A-2026-21502",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21502"
+   },
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "naturales",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "plazo de presentación de solicitudes será de veinte días naturales a contar desde el siguiente al de la publicación de esta resolución en el \"Boletín Oficial del Estado\"», debe decir: «El plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el \"Boletín Oficial del Estado\"»",
+    "documento": "BOE-A-2026-23637",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23637"
+   },
+   "fecha_limite": {
+    "valor": "2026-12-01",
+    "confianza": "calculado",
+    "cita": "plazo de presentación de solicitudes será de veinte días naturales a contar desde el siguiente al de la publicación de esta resolución en el \"Boletín Oficial del Estado\"», debe decir: «El plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el \"Boletín Oficial del Estado\"»",
+    "documento": "BOE-A-2026-23637",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23637"
+   },
+   "tasa": null,
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": null,
+   "bases": "",
+   "estado": "cerrado",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-21502",
+     "fuente": "BOE",
+     "fecha_pub": "2026-10-15",
+     "titulo": "Resolución de 9 de octubre de 2026, del Ayuntamiento de Villarrubia de Santiago (Toledo), referente a la convocatoria para proveer una plaza.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21502",
+     "papel": "extracto"
+    },
+    {
+     "referencia": "BOE-A-2026-23637",
+     "fuente": "BOE",
+     "fecha_pub": "2026-11-11",
+     "titulo": "Resolución de 4 de noviembre de 2026, del Ayuntamiento de Villarrubia de Santiago (Toledo), de corrección de errores de la de 9 de octubre de 2026, referente a la convocatoria para proveer una plaza.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23637",
+     "papel": "correccion"
+    }
+   ],
+   "avisos": 1,
+   "temas_minimo": null,
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "tecnico-a-de-administracion-general-ayuntamiento-de-mostoles-madrid-2026",
+   "nombre": "Técnico/a de Administración General",
+   "organismo": "Ayuntamiento de Móstoles (Madrid)",
+   "ambito": "Local",
+   "provincia": "Madrid",
+   "ccaa": "Comunidad de Madrid",
+   "regimen": "",
+   "titulo": "Resolución de 28 de octubre de 2026, del Ayuntamiento de Móstoles (Madrid), referente a la convocatoria para proveer varias plazas.",
+   "publicado": "2026-11-03",
+   "puestos": [
+    {
+     "denominacion": "Técnico/a de Administración General",
+     "cuerpo": "Técnico/a de Administración General",
+     "area": "Administración general",
+     "libre": {
+      "valor": 10,
+      "confianza": "verificado",
+      "cita": "Diez plazas de Técnico/a de Administración General, pertenecientes a la escala de Administración General, subescala Técnica y clase Superior, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-23040",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23040"
+     },
+     "discapacidad": {
+      "valor": 2,
+      "confianza": "verificado",
+      "cita": "Dos plazas de Técnico/a de Administración General, pertenecientes a la escala de Administración General, subescala Técnica y clase Superior, por el sistema de concurso-oposición, en turno reservado a personas con discapacidad.",
+      "documento": "BOE-A-2026-23040",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23040"
+     },
+     "grupo": {
+      "valor": "A1",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 18358.98,
+      "confianza": "orientativo"
+     },
+     "salario": {
+      "valor": 26059.12,
+      "sueldo": 18358.98,
+      "destino": 7700.14,
+      "nivel": 20,
+      "grupo": "A1",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": {
+    "valor": 10,
+    "confianza": "calculado",
+    "documento": "BOE-A-2026-23040",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23040"
+   },
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "naturales",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "plazo de presentación de solicitudes será de veinte días naturales a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»», debe decir: «El plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»»",
+    "documento": "BOE-A-2026-23636",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23636"
+   },
+   "fecha_limite": {
+    "valor": "2026-12-01",
+    "confianza": "calculado",
+    "cita": "plazo de presentación de solicitudes será de veinte días naturales a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»», debe decir: «El plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»»",
+    "documento": "BOE-A-2026-23636",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23636"
+   },
+   "tasa": null,
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": null,
+   "bases": "",
+   "estado": "cerrado",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-23040",
+     "fuente": "BOE",
+     "fecha_pub": "2026-11-03",
+     "titulo": "Resolución de 28 de octubre de 2026, del Ayuntamiento de Móstoles (Madrid), referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23040",
+     "papel": "extracto"
+    },
+    {
+     "referencia": "BOE-A-2026-23636",
+     "fuente": "BOE",
+     "fecha_pub": "2026-11-11",
+     "titulo": "Resolución de 4 de noviembre de 2026, del Ayuntamiento de Móstoles (Madrid), de corrección de errores de la de 28 de octubre de 2026, referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23636",
+     "papel": "correccion"
+    }
+   ],
+   "avisos": 1,
+   "temas_minimo": {
+    "valor": 90,
+    "grupo": "A1",
     "confianza": "orientativo",
     "norma": "Real Decreto 896/1991, art. 8.3",
     "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-15126"
@@ -70369,36 +71348,10 @@
       "fuente": "BOE",
       "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23557"
      },
-     "grupo": {
-      "valor": "AP",
-      "confianza": "verificado",
-      "cita": "Grup de titulació: Agrupacions professionals",
-      "documento": "20799043",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/20799043"
-     },
-     "titulacion": {
-      "valor": "No s'exigeix estar en possessió de cap titulació del sistema educatiu",
-      "confianza": "verificado",
-      "cita": "Titulació requerida: No s'exigeix estar en possessió de cap titulació del sistema educatiu",
-      "documento": "20799043",
-      "fuente": "CIDO",
-      "url": "https://cido.diba.cat/oposicions/20799043"
-     },
-     "sueldo_base": {
-      "valor": 9604.98,
-      "confianza": "orientativo"
-     },
-     "salario": {
-      "valor": 12783.96,
-      "sueldo": 9604.98,
-      "destino": 3178.98,
-      "nivel": 7,
-      "grupo": "AP",
-      "confianza": "orientativo",
-      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
-      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
-     }
+     "grupo": null,
+     "titulacion": null,
+     "sueldo_base": null,
+     "salario": null
     }
    ],
    "plazas_libre": {
@@ -70420,37 +71373,15 @@
     "fuente": "BOE",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23557"
    },
-   "fecha_limite": {
-    "valor": "2026-11-30",
-    "confianza": "verificado",
-    "cita": "Fin del plazo de solicitudes: 30 de noviembre de 2026",
-    "documento": "20799043",
-    "fuente": "CIDO",
-    "url": "https://cido.diba.cat/oposicions/20799043"
-   },
-   "tasa": {
-    "valor": 10.0,
-    "confianza": "verificado",
-    "cita": "taxa per drets de participació en el procés selectiu, que es\nfixa en l’im port de 10,00 euros",
-    "documento": "BOPG-206-202620609129-pdf",
-    "fuente": "BOPG",
-    "url": "https://ssl4.ddgi.cat/bopV1/pdf/2026/206/202620609129.pdf"
-   },
+   "fecha_limite": null,
+   "tasa": null,
    "tasa_nota": null,
    "temas": null,
    "examen": null,
    "inscripcion": null,
-   "bases": "https://ssl4.ddgi.cat/bopV1/pdf/2026/206/202620609129.pdf",
-   "estado": "cerrado",
+   "bases": "",
+   "estado": "abierto_sin_fecha",
    "documentos": [
-    {
-     "referencia": "BOPG-206-202620609129-pdf",
-     "fuente": "BOPG",
-     "fecha_pub": "2026-10-26",
-     "titulo": "Aprovació de les bases i la convocatòria del concurs oposició per a la cobertura d'una plaça de coordinador/a de neteja",
-     "url": "https://ssl4.ddgi.cat/bopV1/pdf/2026/206/202620609129.pdf",
-     "papel": "bases"
-    },
     {
      "referencia": "BOE-A-2026-23557",
      "fuente": "BOE",
@@ -70458,14 +71389,6 @@
      "titulo": "Resolución de 3 de noviembre de 2026, del Ayuntamiento de Ribes de Freser (Girona), referente a la convocatoria para proveer una plaza.",
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23557",
      "papel": "extracto"
-    },
-    {
-     "referencia": "20799043",
-     "fuente": "CIDO",
-     "fecha_pub": "2026-12-20",
-     "titulo": "1 plaça de Coordinador de neteja",
-     "url": "https://cido.diba.cat/oposicions/20799043",
-     "papel": "otro"
     }
    ],
    "avisos": 0,
@@ -71308,6 +72231,118 @@
      "titulo": "Resolución de 26 de octubre de 2026, de la Universidad de Lleida, por la que se publica la convocatoria de proceso selectivo para ingreso, por el sistema general de acceso libre, en la Escala Técnica de Administración.",
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23476",
      "papel": "extracto"
+    }
+   ],
+   "avisos": 1,
+   "temas_minimo": null,
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "auxiliar-administrativo-a-ayuntamiento-de-palazuelos-de-eresma-segovia-2026",
+   "nombre": "Auxiliar Administrativo/a",
+   "organismo": "Ayuntamiento de Palazuelos de Eresma (Segovia)",
+   "ambito": "Local",
+   "provincia": "Segovia",
+   "ccaa": "Castilla y León",
+   "regimen": "",
+   "titulo": "Resolución de 23 de octubre de 2026, del Ayuntamiento de Palazuelos de Eresma (Segovia), referente a la convocatoria para proveer varias plazas.",
+   "publicado": "2026-10-28",
+   "puestos": [
+    {
+     "denominacion": "Auxiliar Administrativo/a",
+     "cuerpo": "Auxiliar Administrativo/a",
+     "area": "Administración general",
+     "libre": {
+      "valor": 3,
+      "confianza": "verificado",
+      "cita": "Tres plazas de Auxiliar Administrativo/a de la plantilla de personal laboral fijo, por el sistema de oposición, en turno libre.",
+      "documento": "BOE-A-2026-22573",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22573"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-22573",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22573"
+     },
+     "grupo": {
+      "valor": "C2",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Graduado en ESO",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 10480.46,
+      "confianza": "orientativo"
+     },
+     "salario": {
+      "valor": 14052.84,
+      "sueldo": 10480.46,
+      "destino": 3572.38,
+      "nivel": 9,
+      "grupo": "C2",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": {
+    "valor": 3,
+    "confianza": "calculado",
+    "documento": "BOE-A-2026-22573",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22573"
+   },
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta corrección, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-23469",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23469"
+   },
+   "fecha_limite": {
+    "valor": "2026-12-07",
+    "confianza": "calculado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta corrección, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-23469",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23469"
+   },
+   "tasa": null,
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": null,
+   "bases": "",
+   "estado": "cerrado",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-22573",
+     "fuente": "BOE",
+     "fecha_pub": "2026-10-28",
+     "titulo": "Resolución de 23 de octubre de 2026, del Ayuntamiento de Palazuelos de Eresma (Segovia), referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-22573",
+     "papel": "extracto"
+    },
+    {
+     "referencia": "BOE-A-2026-23469",
+     "fuente": "BOE",
+     "fecha_pub": "2026-11-09",
+     "titulo": "Resolución de 30 de octubre de 2026, del Ayuntamiento de Palazuelos de Eresma (Segovia), de corrección de errores de la de 23 de octubre de 2026, referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23469",
+     "papel": "correccion"
     }
    ],
    "avisos": 1,
@@ -75895,6 +76930,124 @@
    "temas_minimo": {
     "valor": 40,
     "grupo": "C1",
+    "confianza": "orientativo",
+    "norma": "Real Decreto 896/1991, art. 8.3",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-15126"
+   },
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "auxiliar-administrativo-a-ayuntamiento-de-villa-del-rio-cordoba-2026",
+   "nombre": "Auxiliar Administrativo/a",
+   "organismo": "Ayuntamiento de Villa del Río (Córdoba)",
+   "ambito": "Local",
+   "provincia": "Córdoba",
+   "ccaa": "Andalucía",
+   "regimen": "",
+   "titulo": "Resolución de 29 de octubre de 2026, del Ayuntamiento de Villa del Río (Córdoba), referente a la convocatoria para proveer una plaza.",
+   "publicado": "2026-11-03",
+   "puestos": [
+    {
+     "denominacion": "Auxiliar Administrativo/a",
+     "cuerpo": "Auxiliar Administrativo/a",
+     "area": "Administración general",
+     "libre": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Auxiliar Administrativo/a, perteneciente a la escala de Administración General, subescala Auxiliar, por el sistema de oposición, en turno libre.",
+      "documento": "BOE-A-2026-23044",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23044"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "documento": "BOE-A-2026-23044",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23044"
+     },
+     "grupo": {
+      "valor": "C2",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Graduado en ESO",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 10480.46,
+      "confianza": "orientativo"
+     },
+     "salario": {
+      "valor": 14052.84,
+      "sueldo": 10480.46,
+      "destino": 3572.38,
+      "nivel": 9,
+      "grupo": "C2",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": {
+    "valor": 1,
+    "confianza": "calculado",
+    "documento": "BOE-A-2026-23044",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23044"
+   },
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta corrección, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-23311",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23311"
+   },
+   "fecha_limite": {
+    "valor": "2026-12-04",
+    "confianza": "calculado",
+    "cita": "Se abre un nuevo plazo de presentación de instancias, exclusivamente para las plazas o puestos objeto de esta corrección, de veinte días hábiles a partir del siguiente a la publicación de la presente resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-23311",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23311"
+   },
+   "tasa": null,
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": null,
+   "bases": "",
+   "estado": "cerrado",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-23044",
+     "fuente": "BOE",
+     "fecha_pub": "2026-11-03",
+     "titulo": "Resolución de 29 de octubre de 2026, del Ayuntamiento de Villa del Río (Córdoba), referente a la convocatoria para proveer una plaza.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23044",
+     "papel": "extracto"
+    },
+    {
+     "referencia": "BOE-A-2026-23311",
+     "fuente": "BOE",
+     "fecha_pub": "2026-11-06",
+     "titulo": "Resolución de 3 de noviembre de 2026, del Ayuntamiento de Villa del Río (Córdoba), de corrección de errores de la de 29 de octubre de 2026, referente a la convocatoria para proveer una plaza.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23311",
+     "papel": "correccion"
+    }
+   ],
+   "avisos": 1,
+   "temas_minimo": {
+    "valor": 20,
+    "grupo": "C2",
     "confianza": "orientativo",
     "norma": "Real Decreto 896/1991, art. 8.3",
     "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-15126"
