@@ -24,7 +24,7 @@ import sync_boe  # noqa: E402
 
 # Al cambiar la versión, el workflow rehace el registro (45 días) y vuelve a leer las bases de los boletines.
 # @4: temas y ejercicios del examen en las bases de ayuntamientos y CCAA (extractores/temario.py).
-VERSION = "regla:boe@4"
+VERSION = "regla:boe@5"
 
 NUM = rf"(?:\d{{1,3}}(?:\.\d{{3}})+|\d+|(?:(?:{PALABRAS_NUMERO}|mil)\s*(?:y\s+)?)+)"
 
@@ -129,8 +129,40 @@ class Resultado:
     extras: dict = field(default_factory=dict)
 
 
+# Anuncio local que rectifica las bases de una convocatoria anterior y reabre el plazo:
+#  «En el "Boletín Oficial del Estado" número 262, de 22 de octubre de 2026 (BOE-A-2026-21987), se ha
+#  publicado la Resolución de..., referente a la convocatoria para proveer varias plazas [...] se ha
+#  publicado anuncio de rectificación de dichas bases. Se abre un nuevo plazo...»
+CITA_ANTERIOR_RX = re.compile(r"^En\s+el\s+«Bolet[ií]n\s+Oficial\s+del\s+Estado»[^()]{0,80}\((BOE-A-\d{4}-\d+)\),?\s+se\s+"
+                              r"(?:ha\s+publicado|public[oó])\s+la\s+Resoluci[oó]n", re.I)
+RECTIFICA_RX = re.compile(r"rectificaci[oó]n\s+de\s+(?:dichas|las)\s+bases|modificaci[oó]n\s+de\s+(?:dichas|las)\s+bases|"
+                          r"correcci[oó]n\s+de\s+errores", re.I)
+NUEVO_PLAZO_RX = re.compile(r"se\s+abre\s+(?:un\s+)?nuevo\s+plazo|nuevo\s+plazo\s+de\s+presentaci[oó]n", re.I)
+
+
+def anterior_citada(parrafos: list[str]) -> dict | None:
+    """La convocatoria anterior que el propio texto dice rectificar, cuando el análisis del BOE
+    todavía no la enlaza. Solo con la redacción fija de los anuncios locales."""
+    if not parrafos:
+        return None
+    m = CITA_ANTERIOR_RX.match(parrafos[0])
+    resto = " ".join(parrafos[1:6])
+    if not m or not (RECTIFICA_RX.search(resto) or NUEVO_PLAZO_RX.search(resto)):
+        return None
+    palabra = "AMPLÍA" if NUEVO_PLAZO_RX.search(resto) else "MODIFICA"
+    return {"referencia": m.group(1), "palabra": palabra, "texto": "según el texto del anuncio"}
+
+
 def leer(raw_xml: str) -> dict:
     doc = sync_boe.parse_detail_xml(raw_xml)
+    # El BOE añade el análisis (notas, alertas y referencias a disposiciones anteriores) unas horas
+    # después de publicar, y los sábados no antes del lunes. Sin él no se sabe si el anuncio corrige
+    # otro ni cuántas plazas resume: diario.py lo vuelve a leer más tarde.
+    doc["sin_analisis"] = not (doc["notas"] or doc["alertas"] or doc["anteriores"])
+    if not doc["anteriores"]:
+        previa = anterior_citada(doc["parrafos"])
+        if previa:
+            doc["anteriores"] = [previa]
     doc["tablas"] = estado.tablas(raw_xml)
     # Texto completo sobre el que se comprueban las citas: título, notas del análisis, cuerpo y
     # las filas de las tablas (una por línea).

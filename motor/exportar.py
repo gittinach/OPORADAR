@@ -62,11 +62,21 @@ def nombre_desde_titulo(titulo: str) -> str:
     return "Proceso selectivo"
 
 
-def estado(fecha_limite: dict | None, hoy: datetime.date) -> str:
+# Una convocatoria sin fecha límite conocida (el plazo cuenta desde otro boletín) no puede quedarse
+# «abierta» para siempre: pasado este tiempo desde su último anuncio en el BOE se da por cerrada.
+DIAS_SIN_FECHA = 45
+
+
+def estado(fecha_limite: dict | None, hoy: datetime.date, ultimo_anuncio: str = "") -> str:
     if not fecha_limite:
+        if ultimo_anuncio and (hoy - datetime.date.fromisoformat(ultimo_anuncio)).days > DIAS_SIN_FECHA:
+            return "cerrado"
         return "abierto_sin_fecha"
     fin = datetime.date.fromisoformat(fecha_limite["valor"])
     return "abierto" if fin >= hoy else "cerrado"
+
+
+PAPELES_PLAZO = ("extracto", "convocatoria", "correccion", "ampliacion")
 
 
 def _boe_url(ref: str) -> str:
@@ -185,7 +195,7 @@ def ficha(conn, p, hoy: datetime.date) -> dict:
         "examen": _dato(conn, pid, "examen"),
         "inscripcion": _dato(conn, pid, "inscripcion"),
         "bases": next((d["url"] for d in docs if d["papel"] == "bases" and d["url"]), ""),
-        "estado": estado(fecha_limite, hoy),
+        "estado": estado(fecha_limite, hoy, max((d["fecha_pub"] for d in boe if d["papel"] in PAPELES_PLAZO), default="")),
         "documentos": docs,
         "avisos": pendientes,
     }

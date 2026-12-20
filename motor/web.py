@@ -113,6 +113,9 @@ dt{color:var(--mute)}dd{margin:0;display:flex;gap:6px;align-items:baseline;flex-
 .c{font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:6px;white-space:nowrap;letter-spacing:.01em}
 .c.ver{background:var(--prid);color:#fff}.c.ori{border:1px dashed #8a96a8;color:var(--mute);font-weight:500}.c.bas{border:1px solid var(--hot);color:var(--hot)}
 .closed{opacity:.6;border-top-color:#a7b0bd}
+.sin{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:var(--hots);border:1px solid #f5d3bd;font-size:14px}.sin[hidden]{display:none}
+.viejo{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:var(--hots);border-left:4px solid var(--hot);font-size:14px}.viejo[hidden]{display:none}
+.note.mal:before{background:var(--hot)}
 .empty{padding:40px;text-align:center;color:var(--mute);background:var(--card);border-radius:14px;border:1px dashed var(--line)}
 .back{display:inline-block;margin-bottom:12px;color:var(--pri);text-decoration:none;font-weight:500}
 .dhead{--a:var(--pri);--as:var(--pris);background:var(--card);border-radius:16px;padding:22px;display:grid;gap:14px;border:1px solid var(--line);border-top:5px solid var(--a);box-shadow:var(--sh)}
@@ -228,6 +231,9 @@ def resumen(f: dict, hoy: datetime.date) -> dict:
         "su": min(salarios) if salarios else (min(sueldos) if sueldos else None), "sb": 0 if salarios else 1, "ta": f["tasa"]["valor"] if f["tasa"] else None,
         "tn": 1 if f.get("tasa_nota") else 0, "tf": (f["tasa"] or {}).get("fuente", "BOE"),
         "pu": f["publicado"], "x": f["estado"] == "cerrado",
+        # Para el buscador: todos los puestos (la tarjeta solo nombra tres), su cuerpo del catálogo y el título del BOE.
+        "k": " ".join(dict.fromkeys(x for p in f["puestos"] for x in (p["denominacion"], p.get("cuerpo") or "", p.get("area") or "") if x))
+             + " " + f["titulo"],
     }
 
 
@@ -239,7 +245,7 @@ def cabecera(titulo: str, descripcion: str, raiz: str, canonical: str = "") -> s
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{raiz}estilo.css"></head><body>
 <header><div class="top"><a class="logo" href="{raiz}index.html">{LOGO}<span>OPORADAR<small>Oposiciones y empleo público</small></span></a>
-<span class="note">Actualizado cada día · cada dato con su fuente</span></div></header>"""
+<span class="note" id="note">Actualizado cada día · cada dato con su fuente</span></div></header>"""
 
 
 PIE = ('<p class="foot">Los datos salen del Boletín Oficial del Estado y, en Cataluña, también del CIDO de la Diputació de '
@@ -423,7 +429,7 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
 <section class="dhead {clase_ambito(f['ambito'])}"><div class="meta">{tags}</div><h2>{e(titulo)}</h2><div class="org">{e(f['organismo'])}</div>{aviso}
 <div class="kpis">
 <div class="kpi hot"><span class="v">{miles(r['l'])}</span><span class="l">Plazas de turno libre {sello(f['plazas_libre'])}{reserva}</span></div>
-<div class="kpi"><span class="v">{cierre}</span><span class="l">{cierre_l} {sello(fl, calculada=True)}</span></div>
+<div class="kpi"><span class="v">{cierre}</span><span class="l"><span id="queda" data-f="{e(fl['valor']) if fl else ''}">{cierre_l}</span> {sello(fl, calculada=True)}</span></div>
 <div class="kpi"><span class="v">{tasa}</span><span class="l">Tasa de examen {sello(f['tasa']) if not nota else '<span class="c ori">Las bases no la mencionan</span>'}</span></div>
 <div class="kpi"><span class="v">{sueldo}</span><span class="l">{sueldo_l} {sello({'confianza': 'orientativo'} if r['su'] else None)}</span></div>
 {kpi_examen(f)}
@@ -434,7 +440,13 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
 <section class="box"><h3>De dónde sale cada dato</h3><div class="proof">{''.join(pruebas) or '<p>Sin citas.</p>'}</div></section>
 <section class="box"><h3>Anuncios publicados</h3><ol class="tl">{docs}</ol>
 <div class="links">{enlace_inscripcion(f)}<a class="{'main' if not f.get('inscripcion') else ''}" href="{e(enlace_boe)}" rel="noopener">Ver en el BOE <span>→</span></a>{'<a href="' + e(f['bases']) + '" rel="noopener">Ver las bases <span>→</span></a>' if f.get('bases') else ''}</div></section>
-</div>{PIE}</main></body></html>"""
+</div>{PIE}</main>{JS_FICHA}</body></html>"""
+
+
+# Los días que quedan se cuentan con la fecha de quien mira la ficha, no con la del día en que se generó.
+JS_FICHA = """<script>(function(){var q=document.getElementById("queda"),f=q&&q.dataset.f;if(!f)return;
+var h=new Date();h.setHours(12,0,0,0);var d=Math.round((new Date(f+"T12:00")-h)/864e5);
+q.textContent=d<0?"Plazo cerrado":d===0?"Cierra hoy":"Fecha límite · "+(d===1?"queda 1 día":"quedan "+d+" días");})();</script>"""
 
 
 GRUPOS = ["A1", "A2", "B", "C1", "C2", "AP"]
@@ -477,10 +489,13 @@ def pagina_lista(resumenes: list[dict], hoy: datetime.date) -> str:
 <span class="n" id="count" aria-live="polite"></span>
 <select id="sort" aria-label="Ordenar"><option value="cierre">Cierran antes</option><option value="plazas">Más plazas</option><option value="recientes">Más recientes</option><option value="salario">Mejor pagadas</option><option value="tasa">Tasa más baja</option></select></div>
 <div class="activos" id="activos"></div>
+<p class="viejo" id="viejo" hidden></p>
+<p class="sin" id="sin" hidden></p>
 <div class="legend"><span><span class="c ver">BOE</span> sale literal del boletín</span><span><span class="c ori">Orientativo</span> según el grupo</span><span><span class="c bas">Consultar bases</span> el boletín no lo dice</span></div>
 <div class="grid" id="grid"></div></div></div>{PIE}</main>
 <script>
 const D={datos};
+const GEN="{hoy.isoformat()}";
 const GT={grupos};
 const AMB={json.dumps(AMBITOS, ensure_ascii=False)};
 """ + JS_LISTA + "</script></body></html>"
@@ -500,7 +515,12 @@ const cls=a=>"a-"+norm(a).replace(/[^a-z]/g,"");
 const COLOR={"Estatal":"#0b5cad","Autonómico":"#0e7c86","Local":"#2e8540","Justicia":"#6b3fb6","Universidades":"#b45f06"};
 const HOY=new Date();HOY.setHours(12,0,0,0);
 const hace=n=>{const d=new Date(HOY);d.setDate(d.getDate()-n);return d.toISOString().slice(0,10);};
-for(const x of D){x.temas=x.te||x.tx||x.tm||null;x.txt=norm([x.n,x.o,x.p,x.r,x.a,x.t,(x.g||[]).join(" ")].join(" "));}
+// Los días que quedan se cuentan con la fecha de quien mira la página, no con la del día en que se generó.
+for(const x of D){x.temas=x.te||x.tx||x.tm||null;x.txt=norm([x.n,x.o,x.p,x.r,x.a,x.t,(x.g||[]).join(" "),x.k].join(" "));
+ if(x.f){x.d=Math.round((new Date(x.f+"T12:00")-HOY)/864e5);x.x=x.d<0;}}
+const VIEJO=Math.round((HOY-new Date(GEN+"T12:00"))/864e5);
+$("note").textContent="Datos del "+new Date(GEN+"T12:00").toLocaleDateString("es-ES",{day:"numeric",month:"long"})+" · cada dato con su fuente";
+if(VIEJO>2){$("note").classList.add("mal");$("viejo").hidden=false;$("viejo").textContent="Aviso: esta página lleva "+VIEJO+" días sin actualizarse. Puede faltar alguna convocatoria reciente; los plazos sí están calculados con la fecha de hoy.";}
 
 // Cada filtro: valor por defecto, cómo se comprueba y cómo se describe en las etiquetas de filtros activos.
 const SEG={
@@ -511,7 +531,7 @@ const SEG={
 };
 const SAL=[["0","Cualquier salario"],["18000","Desde 18.000 €/año"],["22000","Desde 22.000 €/año"],["26000","Desde 26.000 €/año"],["32000","Desde 32.000 €/año"]];
 const TASA=[["","Cualquier tasa"],["0","Sin tasa"],["15","Hasta 15 €"],["30","Hasta 30 €"],["50","Hasta 50 €"]];
-const DEF={q:"",plazo:"abiertas",amb:[],ccaa:"",prov:"",grp:[],plz:"0",sal:"0",tasa:"",tem:"0",pub:"0",exa:false,sort:"cierre"};
+const DEF={q:"",plazo:"abiertas",amb:[],ccaa:"",prov:"",grp:[],plz:"0",sal:"0",tasa:"",tem:"0",pub:"0",exa:false,inc:false,sort:"cierre"};
 let F=JSON.parse(JSON.stringify(DEF));
 
 const PRUEBA={
@@ -520,11 +540,12 @@ const PRUEBA={
  amb:(x,v)=>!v.length||v.includes(x.a),
  ccaa:(x,v)=>!v||x.r===v,
  prov:(x,v)=>!v||x.p===v,
- grp:(x,v)=>!v.length||(x.g||[]).some(g=>v.includes(g)),
- plz:(x,v)=>v==="0"||(x.l!=null&&x.l>=+v),
- sal:(x,v)=>v==="0"||(x.su!=null&&x.su>=+v),
- tasa:(x,v)=>v===""||(v==="0"?(x.tn===1||x.ta===0):(x.ta!=null&&x.ta<=+v)),
- tem:(x,v)=>v==="0"||(x.temas!=null&&x.temas<=+v),
+ // Con F.inc también pasan las convocatorias cuyo boletín no da ese dato (no se sabe si cumplen).
+ grp:(x,v)=>!v.length||((x.g||[]).length?x.g.some(g=>v.includes(g)):F.inc),
+ plz:(x,v)=>v==="0"||(x.l!=null?x.l>=+v:F.inc),
+ sal:(x,v)=>v==="0"||(x.su!=null?x.su>=+v:F.inc),
+ tasa:(x,v)=>v===""||(x.ta!=null?x.ta<=+v:(x.tn===1||F.inc)),
+ tem:(x,v)=>v==="0"||(x.temas!=null?x.temas<=+v:F.inc),
  pub:(x,v)=>v==="0"||x.pu>=hace(+v),
  exa:(x,v)=>!v||!!(x.ex||x.ep),
 };
@@ -563,11 +584,11 @@ $("quick").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!
  const on=b.getAttribute("aria-pressed")==="true";for(const k in c)F[k]=on?JSON.parse(JSON.stringify(DEF[k])):JSON.parse(JSON.stringify(c[k]));cambia();});
 
 // Dirección <-> estado.
-const LISTAS=["amb","grp"];
+const LISTAS=["amb","grp"],BOOL=["exa","inc"];
 function leeURL(){const u=new URLSearchParams(location.search);for(const k in DEF){if(!u.has(k))continue;const v=u.get(k);
- F[k]=LISTAS.includes(k)?v.split(",").filter(Boolean):k==="exa"?v==="1":v;}}
+ F[k]=LISTAS.includes(k)?v.split(",").filter(Boolean):BOOL.includes(k)?v==="1":v;}}
 function escribeURL(){const u=new URLSearchParams();for(const k in DEF){const v=F[k],d=DEF[k];
- if(JSON.stringify(v)===JSON.stringify(d))continue;u.set(k,LISTAS.includes(k)?v.join(","):k==="exa"?"1":v);}
+ if(JSON.stringify(v)===JSON.stringify(d))continue;u.set(k,LISTAS.includes(k)?v.join(","):BOOL.includes(k)?"1":v);}
  const s=u.toString();history.replaceState(null,"",s?"?"+s:location.pathname);}
 
 function etiquetas(){const t=[],lab=(k,ops)=>ops.find(o=>o[0]===F[k])?.[1];
@@ -603,7 +624,21 @@ function pintaControles(){
  for(const b of $("quick").querySelectorAll(".chip")){const [,c]=ATAJOS[b.dataset.i];b.setAttribute("aria-pressed",Object.keys(c).every(k=>JSON.stringify(F[k])===JSON.stringify(c[k])));}
 }
 
-function cierre(x){if(!x.f)return x.pz?['Plazo',esc(x.pz),'']:['—','Fecha límite en las bases',''];
+// Filtros que dejan fuera las convocatorias sin ese dato: se dice cuántas son y se pueden incluir.
+const CON_DATO=[["grp",x=>(x.g||[]).length,"el grupo"],["plz",x=>x.l!=null,"las plazas de turno libre"],["sal",x=>x.su!=null,"el salario"],["tasa",x=>x.ta!=null||x.tn===1,"la tasa"],["tem",x=>x.temas!=null,"el número de temas"]];
+function avisoSinDato(){const act=CON_DATO.filter(([k])=>JSON.stringify(F[k])!==JSON.stringify(DEF[k]));
+ if(!act.length){$("sin").hidden=true;return;}
+ const g=F.inc;F.inc=true;const con=D.filter(x=>pasa(x));F.inc=g;
+ const n=con.filter(x=>act.some(([,tiene])=>!tiene(x))).length;
+ if(!n){$("sin").hidden=true;return;}
+ const que=act.map(a=>a[2]).join(", ").replace(/, ([^,]*)$/," ni $1");
+ $("sin").hidden=false;
+ $("sin").innerHTML=(F.inc?`Se incluyen <b>${n}</b> ${n===1?"convocatoria cuyo boletín no indica":"convocatorias cuyo boletín no indica"} ${que}.`:
+  `Hay <b>${n}</b> ${n===1?"convocatoria más que cumple":"convocatorias más que cumplen"} lo demás, pero su boletín no indica ${que} y no se ${n===1?"muestra":"muestran"}.`)+
+  ` <button type="button" class="link" id="inc">${F.inc?"Ocultarlas":"Mostrarlas también"}</button>`;}
+$("sin").addEventListener("click",ev=>{if(ev.target.id==="inc"){F.inc=!F.inc;cambia();}});
+
+function cierre(x){if(!x.f)return x.x?['—','Sin fecha publicada; plazo probablemente cerrado','']:x.pz?['Plazo',esc(x.pz),'']:['—','Fecha límite en las bases',''];
  if(x.d<0)return[fecha(x.f),'Plazo cerrado',''];if(x.d===0)return['Hoy','Cierra hoy','hot'];
  return[x.d+(x.d===1?' día':' días'),(x.d===1?'Queda':'Quedan')+' · hasta el '+fecha(x.f),x.d<=5?'hot':''];}
 function tarjeta(x){const [cv,cl,ch]=cierre(x);
@@ -630,8 +665,8 @@ function pinta(){const L=D.filter(x=>pasa(x)).sort(ORDEN[F.sort]||ORDEN.cierre);
  $("grid").innerHTML=L.slice(0,max).map(tarjeta).join("")||'<div class="empty">No hay convocatorias con estos filtros. Prueba a quitar alguno.</div>';
  if(L.length>max)$("grid").insertAdjacentHTML("beforeend",`<button type="button" class="chip" id="mas" style="grid-column:1/-1;justify-self:center;height:44px">Ver ${Math.min(60,L.length-max)} más de ${L.length-max}</button>`);}
 $("grid").addEventListener("click",ev=>{if(ev.target.id==="mas"){max+=60;pinta();}});
-function cambia(){max=60;escribeURL();pintaControles();pinta();}
-leeURL();pintaControles();pinta();
+function cambia(){max=60;escribeURL();pintaControles();pinta();avisoSinDato();}
+leeURL();pintaControles();pinta();avisoSinDato();
 """
 
 

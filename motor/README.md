@@ -124,3 +124,24 @@ para el clasificador, y la próxima muestra nueva dirá si las reglas generaliza
 - `fuentes/bases.anotar_temario` lo guarda en la ficha al leer las bases; `recortar` conserva esas frases.
 - Si no hay temario, `exportar.temas_minimo` da el mínimo legal del RD 896/1991 (art. 8.3) para funcionarios
   de la Administración local según el grupo, marcado como «Mínimo legal».
+
+## Auditoría de diciembre de 2026: por qué faltaban convocatorias y bailaban las plazas
+
+- **El análisis del BOE llega después.** El XML de una disposición se publica a las 7:15 sin notas, alertas ni
+  referencias; el BOE las añade sobre las 8:30 (los sábados, no antes del lunes). Leída antes, una convocatoria
+  del Estado sale sin plazas (están en las notas) y una rectificación sale como ficha nueva y vacía. `diario.py`
+  apunta esas disposiciones en la tabla `provisional` y `revisar_provisionales` las vuelve a leer en cada
+  ejecución hasta que traen el análisis (10 días como mucho); la ficha se rehace conservando su dirección.
+  Mientras tanto, `boe.anterior_citada` deduce del propio texto qué convocatoria rectifica un anuncio local.
+- **Plazos reabiertos.** Un anuncio local que rectifica las bases y «abre un nuevo plazo» de una convocatoria
+  publicada antes del periodo que se lee se descartaba («la ficha original no está en el registro»): unas 20
+  convocatorias con plazo abierto cada 45 días. Ahora `diario.recuperar_original` descarga la convocatoria
+  original, crea su ficha y le engancha el plazo nuevo.
+- **Sin fecha límite no es abierta para siempre.** Si el plazo cuenta desde otro boletín y no se conoce la fecha,
+  la ficha se da por cerrada a los 45 días de su último anuncio en el BOE (`exportar.DIAS_SIN_FECHA`).
+- **La web no depende del día en que se generó.** Los días que quedan y el cierre se calculan en el navegador; si
+  los datos tienen más de dos días, la lista lo avisa. El buscador mira todos los puestos de la ficha, su cuerpo
+  del catálogo y el título del BOE. Los filtros de grupo, plazas, salario, tasa y temas dicen cuántas convocatorias
+  quedan fuera por no publicar ese dato y permiten incluirlas.
+- **Organismo.** «Subsecretaría» lleva delante su ministerio y la fecha de las resoluciones numeradas
+  («Resolución 400/38493/2026, de 4 de diciembre, de la Subsecretaría») ya no se toma por organismo.
