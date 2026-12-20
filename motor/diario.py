@@ -94,6 +94,20 @@ def ambito(doc: dict) -> str:
 
 
 FECHA_EN_ENTIDAD_RX = re.compile(r"^\d{1,2}\s+de\s+[a-záéíóú]+(?:\s+de\s+\d{4})?,\s+(?:de\s+la|de\s+los|de\s+las|del|de)\s+", re.I)
+SOLO_FECHA_RX = re.compile(r"\d{1,2}\s+de\s+[a-záéíóú]+(?:\s+de\s+\d{4})?", re.I)
+# Actos posteriores dirigidos a quienes ya aprobaron (oferta de destinos, petición de plazas): su
+# «plazo de solicitud» es para elegir destino, no para inscribirse.
+SOLO_APROBADOS_RX = re.compile(r"(?:se\s+ofrecen|ofert\w*)\s+(?:a\s+)?(?:las\s+personas|los\s+aspirantes)?[^.]{0,60}"
+                               r"(?:aprobad|superado)|personas\s+aprobadas|aspirantes\s+aprobados|"
+                               r"adjudicaci[oó]n\s+de\s+destinos|petici[oó]n\s+de\s+destinos|oferta\s+de\s+(?:plazas|destinos)", re.I)
+
+
+def abre_inscripcion(doc: dict) -> bool:
+    """El acto posterior puede abrir un plazo de inscripción (ampliación, corrección, reapertura).
+    No lo abre si se dirige a quienes ya han aprobado (oferta o adjudicación de destinos)."""
+    return not SOLO_APROBADOS_RX.search(doc["titulo"])
+
+
 ORGANO_GENERICO_RX = re.compile(r"^(?:Subsecretar[ií]a|Secretar[ií]a\s+(?:de\s+Estado|General)|Direcci[oó]n\s+General|Presidencia|"
                                 r"Jefatura|Delegaci[oó]n|Direcci[oó]n)\b", re.I)
 
@@ -103,6 +117,9 @@ def organismo_y_lugar(doc: dict) -> tuple[str, str, str]:
     ent = sync_boe.parse_entidad(doc["titulo"])
     # «Resolución 400/38493/2026, de 4 de diciembre, de la Subsecretaría, ...»: la fecha no es el organismo.
     ent["entidad"] = FECHA_EN_ENTIDAD_RX.sub("", ent["entidad"])
+    # «Orden PJC/64/2024, de 25 de enero, por la que se convocan...»: sin órgano tras la fecha.
+    if SOLO_FECHA_RX.fullmatch(ent["entidad"].strip(" ,.")):
+        ent["entidad"] = ""
     organismo = ent["entidad"] or doc["departamento"]
     # «Subsecretaría» a secas no dice de qué ministerio: se antepone el departamento del BOE.
     dep = doc["departamento"].strip()
@@ -326,7 +343,11 @@ def _enlazar_a(conn, pid: int, res: boe.Resultado, doc: dict, url: str) -> int:
     conn.execute("INSERT OR IGNORE INTO anuncio (proceso_id, documento_id, papel) VALUES (?,?,?)",
                  (pid, doc_id, papel))
     # Una ampliación o corrección puede abrir un plazo nuevo: si lo trae, pasa a ser el vigente.
-    boe.extraer_plazo(doc, res)
+    if not abre_inscripcion(doc):
+        papel = "nombramiento" if papel == "otro" else papel
+        res.plazo = None
+    else:
+        boe.extraer_plazo(doc, res)
     if res.plazo is not None and res.plazo.confianza != "sin_dato":
         registro.guardar_campo(conn, pid, res.plazo, doc_id)
         if res.fecha_limite is not None:
@@ -343,6 +364,8 @@ def recuperar_original(conn, doc: dict, res: boe.Resultado, descargar: Callable[
     del periodo que se lee): se descarga la convocatoria original y se crea su ficha, para que el plazo
     nuevo tenga a qué engancharse. Solo si el anuncio trae un plazo: una corrección sin plazo nuevo de
     una convocatoria ya cerrada no abre nada."""
+    if not abre_inscripcion(doc):
+        return False
     prueba = dataclasses.replace(res, revision=list(res.revision))
     boe.extraer_plazo(doc, prueba)
     if prueba.plazo is None or prueba.plazo.confianza == "sin_dato":

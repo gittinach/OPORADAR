@@ -156,3 +156,62 @@ class TestIdioma(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestWebFase2(unittest.TestCase):
+    """Pestañas Oposiciones / Personal laboral, barra con tres filtros y seis casillas fijas."""
+
+    def test_pestanas_por_tipo_de_personal(self):
+        f = fichas("BOE-A-2026-24343")[0]  # Getafe: mixta
+        self.assertEqual(web.tipos_personal(f), ["opo", "lab"])
+        self.assertEqual(web.tipos_personal({"regimenes": ["Laboral"], "regimen": "Laboral", "titulo": ""}), ["lab"])
+        self.assertEqual(web.tipos_personal({"regimenes": ["Estatutario"], "regimen": "Estatutario", "titulo": ""}), ["opo"])
+        self.assertEqual(web.tipos_personal({"regimenes": [], "regimen": "", "titulo": "plazas de personal laboral fijo"}), ["lab"])
+
+    def test_seis_casillas_siempre_rellenas(self):
+        for ref in ("BOE-A-2026-24343", "BOE-A-2026-25209", "BOE-A-2026-26512", "BOE-A-2025-27053"):
+            for f in fichas(ref):
+                cs = web.casillas(f, HOY)
+                self.assertEqual(len(cs), 6)
+                for c in cs:
+                    self.assertTrue(c["v"] and c["l"] and c["st"], (ref, c))
+                    self.assertIn(c["s"], ("of", "ca", "ap", "sd"))
+                    self.assertTrue(c["x"], (ref, c))  # siempre se explica de dónde sale o por qué falta
+
+    def test_laboral_sin_salario_de_funcionario(self):
+        f = fichas("BOE-A-2026-24544")[0]  # La Safor: laboral y funcionario
+        laboral = dict(f, regimenes=["Laboral"], regimen="Laboral",
+                       puestos=[dict(p, salario=None, sueldo_base=None) for p in f["puestos"]])
+        self.assertEqual(web.casilla_salario(laboral)["v"], "Según convenio")
+
+    def test_pagina_lista_y_ficha(self):
+        f = fichas("BOE-A-2025-27053")[0]
+        r = web.resumen(f, HOY)
+        self.assertEqual(len(r["c"]), 5)
+        lista = web.pagina_lista([r], HOY)
+        for texto in ('data-t="opo"', 'data-t="lab"', "Grupo y titulación", "Lugar", "Plazo de inscripción", "Más filtros"):
+            self.assertIn(texto, lista)
+        pagina = web.pagina_ficha(f, HOY)
+        self.assertIn("¿Cómo obtenemos estos datos?", pagina)
+        self.assertEqual(pagina.count('class="cs s-'), 6)
+
+
+class TestJusticiaAntiguas(unittest.TestCase):
+    """Convocatorias de 2024 que se colaban por la oferta de destinos a los aprobados (dic 2026)."""
+
+    def test_organismo_no_es_la_fecha(self):
+        doc = {"titulo": "Orden PJC/64/2024, de 25 de enero, por la que se convocan procesos selectivos para ingreso, "
+                         "por el sistema general de acceso libre, mediante oposición, a los Cuerpos de Gestión Procesal y "
+                         "Administrativa, Tramitación Procesal y Administrativa y Auxilio Judicial de la Administración de Justicia.",
+               "departamento": "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes", "notas": [], "parrafos": [],
+               "origen": "Estatal"}
+        organismo, _, _ = diario.organismo_y_lugar(doc)
+        self.assertNotIn("25 de enero", organismo)
+        self.assertIn("Justicia", organismo)
+
+    def test_oferta_de_destinos_no_abre_plazo(self):
+        destinos = {"titulo": "Orden de 6 de noviembre de 2026, del Departamento de Justicia y Derechos Humanos, por la que se "
+                              "publica la relación de plazas correspondientes al ámbito de la Comunidad Autónoma del País Vasco, "
+                              "que se ofrecen a las personas aprobadas en el proceso selectivo"}
+        self.assertFalse(diario.abre_inscripcion(destinos))
+        self.assertTrue(diario.abre_inscripcion({"titulo": "Anuncio de rectificación de las bases. Se abre un nuevo plazo"}))

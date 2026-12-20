@@ -24,7 +24,7 @@ import sync_boe  # noqa: E402
 
 # Al cambiar la versión, el workflow rehace el registro (45 días) y vuelve a leer las bases de los boletines.
 # @4: temas y ejercicios del examen en las bases de ayuntamientos y CCAA (extractores/temario.py).
-VERSION = "regla:boe@6"
+VERSION = "regla:boe@7"
 
 NUM = rf"(?:\d{{1,3}}(?:\.\d{{3}})+|\d+|(?:(?:{PALABRAS_NUMERO}|mil)\s*(?:y\s+)?)+)"
 
