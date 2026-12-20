@@ -24,6 +24,8 @@ def _dato(conn, pid: int, nombre: str, puesto_id: int | None = None) -> dict | N
     if c is None or c["confianza"] == "sin_dato":
         return None
     d = {"valor": c["valor"], "confianza": c["confianza"]}
+    if c.get("notas"):
+        d["nota"] = c["notas"]
     if c["cita"]:
         d["cita"] = c["cita"]
     if c["documento_id"]:
@@ -32,6 +34,14 @@ def _dato(conn, pid: int, nombre: str, puesto_id: int | None = None) -> dict | N
         if doc["url"]:
             d["url"] = doc["url"]
     return d
+
+
+def _motivo(conn, pid: int, nombre: str) -> str:
+    """Por qué falta un dato, tal como lo dejó la regla que intentó leerlo."""
+    c = registro.campo_vigente(conn, pid, nombre)
+    if c is None or c["confianza"] != "sin_dato":
+        return ""
+    return "; ".join(c["notas"])
 
 
 def _nota_tasa(conn, pid: int) -> dict | None:
@@ -154,6 +164,39 @@ def temas_minimo(conn, pid: int, f: dict) -> dict | None:
             "norma": "Real Decreto 896/1991, art. 8.3", "url": catalogo.FUENTE_TEMAS_MINIMOS}
 
 
+# Comunidades con lengua cooficial: sus administraciones suelen exigir o valorar conocerla.
+LENGUA_CCAA = {"Cataluña": "catalán", "Comunitat Valenciana": "valenciano", "Comunidad Valenciana": "valenciano",
+               "Illes Balears": "catalán", "Islas Baleares": "catalán", "Baleares": "catalán", "País Vasco": "euskera",
+               "Galicia": "gallego", "Navarra": "euskera (zona vascófona)",
+               "Comunidad Foral de Navarra": "euskera (zona vascófona)"}
+LENGUA_RX = re.compile(r"\b(valenciano|catal[aá]n|euskera|gallego|aran[eé]s)\b|perfil(?:es)?\s+ling[uü][ií]stic|"
+                       r"lenguas?\s+(?:oficiales?\s+propias?|cooficial(?:es)?)", re.I)
+LENGUA_REQUISITO_RX = re.compile(r"requisit|exig|perfil(?:es)?\s+ling[uü][ií]stic|deber[aá]n?\s+acreditar", re.I)
+LENGUA_MERITO_RX = re.compile(r"m[eé]rito|valora(?:ci[oó]n|r[aá])|puntua", re.I)
+
+
+def idioma(conn, pid: int, ccaa: str) -> dict | None:
+    """Conocimiento de la lengua cooficial. Verificado si el anuncio lo dice (requisito, perfil
+    lingüístico o mérito); orientativo si la ficha es de una comunidad con lengua cooficial y el
+    anuncio no lo menciona (las bases del boletín autonómico o provincial lo concretan)."""
+    for r in conn.execute("SELECT d.texto, d.referencia, d.fuente, d.url FROM anuncio a JOIN documento d ON d.id=a.documento_id "
+                          "WHERE a.proceso_id=? ORDER BY d.fecha_pub", (pid,)):
+        for frase in re.split(r"(?<=[.;:])\s+|\n", r["texto"]):
+            m = LENGUA_RX.search(frase)
+            if not m or len(frase) > 600 or re.search(r"Bolet[ií]n|Diari\s+Oficial|Butllet[ií]", frase, re.I):
+                continue
+            lengua = (m.group(1) or "").lower() or LENGUA_CCAA.get(ccaa, "lengua cooficial")
+            tipo = "requisito" if LENGUA_REQUISITO_RX.search(frase) else "mérito" if LENGUA_MERITO_RX.search(frase) else "mención"
+            if tipo == "mención":
+                continue
+            return {"valor": {"lengua": lengua, "tipo": tipo}, "confianza": "verificado", "cita": frase.strip(),
+                    "documento": r["referencia"], "fuente": r["fuente"], **({"url": r["url"]} if r["url"] else {})}
+    if ccaa in LENGUA_CCAA:
+        return {"valor": {"lengua": LENGUA_CCAA[ccaa], "tipo": "posible"}, "confianza": "orientativo",
+                "nota": [f"en {ccaa} las bases suelen exigir o valorar el {LENGUA_CCAA[ccaa]}; el anuncio no lo dice"]}
+    return None
+
+
 def ficha(conn, p, hoy: datetime.date) -> dict:
     pid = p["id"]
     puestos = []
@@ -168,12 +211,14 @@ def ficha(conn, p, hoy: datetime.date) -> dict:
             "grupo": _dato(conn, pid, "grupo", q["id"]),
             "titulacion": _dato(conn, pid, "titulacion", q["id"]),
             "sueldo_base": _dato(conn, pid, "sueldo", q["id"]),
+            "regimen": q["regimen"] or p["regimen"],
         })
         g = puestos[-1]["grupo"]
         # Solo funcionarios: el personal laboral cobra por convenio, no por estas tablas.
-        laboral = p["regimen"] == "Laboral"
+        laboral = puestos[-1]["regimen"] == "Laboral"
         puestos[-1]["salario"] = None if laboral or not g or not puestos[-1]["sueldo_base"] \
             else catalogo.salario_orientativo(g["valor"])
+    regs = sorted({q["regimen"] for q in puestos if q["regimen"]} | ({p["regimen"]} if p["regimen"] else set()))
     docs = [dict(d) for d in conn.execute(
         "SELECT d.referencia, d.fuente, d.fecha_pub, d.titulo, d.url, a.papel FROM anuncio a "
         "JOIN documento d ON d.id=a.documento_id WHERE a.proceso_id=? ORDER BY d.fecha_pub, d.id", (pid,))]
@@ -192,11 +237,17 @@ def ficha(conn, p, hoy: datetime.date) -> dict:
         "ambito": p["ambito"],
         "provincia": p["provincia"],
         "ccaa": p["ccaa"],
-        "regimen": p["regimen"],
+        "regimen": p["regimen"] or (regs[0] if len(regs) == 1 else ""),
+        # Tipos de personal de los puestos: un anuncio local puede mezclar funcionarios y laborales.
+        "regimenes": regs,
         "titulo": titulo,
         "publicado": boe[0]["fecha_pub"] if boe else "",
         "puestos": puestos,
         "plazas_libre": _dato(conn, pid, "plazas_libre"),
+        "plazas_discapacidad": _dato(conn, pid, "plazas_discapacidad"),
+        # Total del resumen del BOE cuando no separa turnos: se enseña con la etiqueta «Total».
+        "plazas_total": _dato(conn, pid, "plazas_total"),
+        "plazas_motivo": _motivo(conn, pid, "plazas_libre"),
         "plazo": _dato(conn, pid, "plazo"),
         "fecha_limite": fecha_limite,
         "tasa": _dato(conn, pid, "tasa"),
@@ -210,6 +261,7 @@ def ficha(conn, p, hoy: datetime.date) -> dict:
         "avisos": pendientes,
     }
     out["temas_minimo"] = temas_minimo(conn, pid, out)
+    out["idioma"] = idioma(conn, pid, p["ccaa"])
     return out
 
 

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento fecha_actualizacion="20261123082601">
+  <metadatos>
+    <identificador>BOE-A-2026-24538</identificador>
+    <origen_legislativo codigo="2">Autonómico</origen_legislativo>
+    <departamento codigo="8140">Comunidad Autónoma del País Vasco</departamento>
+    <rango codigo="1370">Resolución</rango>
+    <fecha_disposicion>20261105</fecha_disposicion>
+    <numero_oficial/>
+    <titulo>Resolución de 5 de noviembre de 2026, de la Dirección de Gestión de Personal, del Departamento de Educación, por la que se publica la convocatoria del procedimiento selectivo para el ingreso en el Cuerpo de Maestras y Maestros de la Comunidad Autónoma del País Vasco.</titulo>
+    <diario codigo="BOE">Boletín Oficial del Estado</diario>
+    <fecha_publicacion>20261123</fecha_publicacion>
+    <diario_numero>291</diario_numero>
+    <seccion>2</seccion>
+    <subseccion>B</subseccion>
+    <pagina_inicial>158850</pagina_inicial>
+    <pagina_final>158850</pagina_final>
+    <suplemento_pagina_inicial/>
+    <suplemento_pagina_final/>
+    <url_pdf>https://www.boe.es/boe/dias/2026/11/23/pdfs/BOE-A-2026-24538.pdf</url_pdf>
+    <url_epub/>
+    <url_pdf_catalan/>
+    <url_pdf_euskera/>
+    <url_pdf_gallego/>
+    <url_pdf_valenciano/>
+    <estatus_legislativo/>
+    <fecha_vigencia/>
+    <estatus_derogacion>N</estatus_derogacion>
+    <fecha_derogacion/>
+    <judicialmente_anulada>N</judicialmente_anulada>
+    <fecha_anulacion/>
+    <vigencia_agotada>N</vigencia_agotada>
+    <estado_consolidacion codigo="0"/>
+    <letra_imagen>A</letra_imagen>
+    <suplemento_letra_imagen/>
+  </metadatos>
+  <analisis>
+    <materias/>
+    <notas>
+      <nota codigo="0" orden="999">Convocatoria. 1.374 plazas</nota>
+    </notas>
+    <referencias>
+      <anteriores/>
+      <posteriores/>
+    </referencias>
+    <alertas>
+      <alerta codigo="140" orden="1">Oposiciones</alerta>
+    </alertas>
+  </analisis>
+  <texto>
+    <p class="parrafo">De acuerdo con lo previsto en el Real Decreto 276/2007, de 23 de febrero, por el que se aprueba el Reglamento de ingreso, accesos y adquisición de nuevas especialidades en los cuerpos docentes a que se refiere la Ley Orgánica 2/2006, de 3 de mayo, de Educación, y se regula el régimen transitorio de ingreso a que se refiere la disposición transitoria decimoséptima de la citada ley,</p>
+    <p class="parrafo">Esta Dirección de Gestión de Personal, ha resuelto anunciar:</p>
+    <p class="parrafo_2">Que en el «Boletín Oficial del País Vasco» de fecha 23 de noviembre de 2026 se publicará la Orden de 2 de noviembre de 2026 de la Consejera de Educación, por la que se convoca procedimiento selectivo para el ingreso en el Cuerpo de Maestras y Maestros de la Comunidad Autónoma del País Vasco.</p>
+    <p class="parrafo">Que se convocan 1.374 plazas con perfil lingüístico 2 de los puestos de trabajo docentes, que corresponden al subgrupo A2. La distribución de las plazas por especialidad y turno es la siguiente:</p>
+    <table class="tabla">
+      <colgroup>
+        <col width="65%"/>
+        <col width="10%"/>
+        <col width="10%"/>
+        <col width="15%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla" rowspan="2">Especialidad</th>
+          <th class="cabeza_tabla" colspan="2">PL2</th>
+          <th class="cabeza_tabla" rowspan="2">N.º Plazas</th>
+        </tr>
+        <tr>
+          <th class="cabeza_tabla">A*</th>
+          <th class="cabeza_tabla">B*</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_izq">Educación Infantil.</td>
+          <td class="cuerpo_tabla_coma">214</td>
+          <td class="cuerpo_tabla_coma">16</td>
+          <td class="cuerpo_tabla_coma">230</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Educación Primaria.</td>
+          <td class="cuerpo_tabla_coma">562</td>
+          <td class="cuerpo_tabla_coma">43</td>
+          <td class="cuerpo_tabla_coma">605</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Inglés.</td>
+          <td class="cuerpo_tabla_coma">147</td>
+          <td class="cuerpo_tabla_coma">11</td>
+          <td class="cuerpo_tabla_coma">158</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Educación Física.</td>
+          <td class="cuerpo_tabla_coma">54</td>
+          <td class="cuerpo_tabla_coma">4</td>
+          <td class="cuerpo_tabla_coma">58</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Música.</td>
+          <td class="cuerpo_tabla_coma">31</td>
+          <td class="cuerpo_tabla_coma">2</td>
+          <td class="cuerpo_tabla_coma">33</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Educación Especial. Pedagogía Terapéutica.</td>
+          <td class="cuerpo_tabla_coma">223</td>
+          <td class="cuerpo_tabla_coma">17</td>
+          <td class="cuerpo_tabla_coma">240</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">Educación Especial. Audición y Lenguaje.</td>
+          <td class="cuerpo_tabla_coma">46</td>
+          <td class="cuerpo_tabla_coma">4</td>
+          <td class="cuerpo_tabla_coma">50</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">N.º total de plazas.</td>
+          <td class="cuerpo_tabla_coma">1.277</td>
+          <td class="cuerpo_tabla_coma">97</td>
+          <td class="cuerpo_tabla_coma">1.374</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4">
+            <p class="cita">* A: turno libre.</p>
+            <p class="cita">* B: turno de reserva por discapacidad.</p>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+    <p class="parrafo_2">Que el plazo de presentación de solicitudes y de la documentación acreditativa de los méritos, así como del pago de la tasa será de veinte días hábiles contados a partir del día siguiente al de la publicación de la convocatoria en el «Boletín Oficial del País Vasco». En este mismo plazo, las personas aspirantes con discapacidad que soliciten adaptaciones en referencia al tiempo y a los medios materiales para la realización de las pruebas deberán aportar el Dictamen Técnico Facultativo emitido por el órgano técnico competente de calificación del grado de discapacidad.</p>
+    <p class="parrafo_2">Vitoria-Gasteiz, 5 de noviembre de 2026.–El Director de Gestión de Personal, Unai Nieto Marijuan.</p>
+  </texto>
+</documento>

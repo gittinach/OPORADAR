@@ -23,7 +23,7 @@ from dataclasses import dataclass, field
 from ..citas import Campo, cita_en_texto, validar
 from ..textos import PALABRAS_NUMERO, numero_desde_texto
 
-VERSION = "regla:estado@1"
+VERSION = "regla:estado@2"
 
 NUM = rf"(?:\d{{1,3}}(?:\.\d{{3}})+|\d+|(?:(?:{PALABRAS_NUMERO}|mil)\s*(?:y\s+)?)+)"
 ANEXO_RX = re.compile(r"^ANEXO(?:\s+([IVXL]+))?\.?$")
@@ -528,5 +528,116 @@ def cuerpos(doc: dict, texto: str, version: str = VERSION) -> list[Cuerpo]:
             titulacion=validar(tit, texto) if tit else None,
             temas=temas(programa_de_seccion(s), version),
             examen=examen(parrafos_examen(s.parrafos), texto, version),
+        ))
+    return out
+
+
+# ---------------------------------------------------------------------------------------------
+# Lista de cuerpos en la base 1 (modelo de la Administración de Justicia)
+# ---------------------------------------------------------------------------------------------
+# «1.1 Se convocan procesos selectivos para cubrir por turno libre y sistema selectivo de oposición:
+#   – Cuerpo de Gestión Procesal y Administrativa: 725 plazas. ...
+#  Del total de estas plazas se reservan para ser cubiertas por el cupo de reserva personas con
+#  discapacidad ...: – Cuerpo de Gestión Procesal y Administrativa: 73 plazas. ...»
+
+LISTA_LIBRE_RX = re.compile(r"\bse\s+convocan?\b.*\b(?:turno|acceso|ingreso)\s+libre\b.*:\s*$", re.I)
+LISTA_RESERVA_RX = re.compile(r"\bse\s+reserva[n]?\b.*\bdiscapacidad\b.*:\s*$", re.I)
+ITEM_CUERPO_RX = re.compile(rf"^[–\-•]\s*(?P<cuerpo>(?:Cuerpos?|Escalas?)\s+[^:]{{3,150}}?)\s*:\s*(?P<num>{NUM})\s+plazas?\.?$", re.I)
+ITEM_TASA_RX = re.compile(r"^[–\-•]\s*(?P<cuerpo>[^:]{3,150}?)\s*:\s*(?P<imp>\d{1,3}(?:\.\d{3})*,\d{2})\s*euros", re.I)
+TITULACION_CUERPO_RX = re.compile(r"^[a-z]\)\s+Para\s+(?:el|la)\s+(?P<cuerpo>(?:Cuerpo|Escala)\s+[^:]{3,150}?)\s*:", re.I)
+
+
+def _clave_cuerpo(nombre: str) -> str:
+    t = re.sub(r"^(?:Cuerpos?|Escalas?)\s+(?:de\s+(?:la\s+|los\s+|las\s+)?|del\s+)?", "", nombre.strip(), flags=re.I)
+    return re.sub(r"\s+", " ", t).strip(" .").lower()
+
+
+def _lista_tras(parrafos: list[str], i: int) -> list[tuple[str, int, str]]:
+    out = []
+    for p in parrafos[i + 1:]:
+        m = ITEM_CUERPO_RX.match(p.strip())
+        if not m:
+            break
+        n = numero_desde_texto(m.group("num").strip())
+        if n is None:
+            break
+        out.append((m.group("cuerpo").strip(), n, p.strip()))
+    return out
+
+
+def _cupo_de_tablas(tbls: list[Tabla], total: int) -> tuple[int, int, str] | None:
+    """(cupo general, reserva, cita) del cuadro «Cupo general | Cupo personas con discapacidad | Total»
+    cuyo total coincide."""
+    for t in tbls:
+        if not t.filas:
+            continue
+        cab = [c.lower() for c in t.filas[0]]
+        if len(cab) < 3 or not any("cupo general" in c or "acceso general" in c for c in cab) or "total" not in cab[-1]:
+            continue
+        i_gen = next(i for i, c in enumerate(cab) if "general" in c)
+        i_dis = next((i for i, c in enumerate(cab) if "discapacidad" in c), None)
+        if i_dis is None:
+            continue
+        for k, fila in enumerate(t.filas[1:], start=1):
+            if len(fila) != len(cab) or not fila[0].lower().startswith("total"):
+                continue
+            try:
+                gen, dis, tot = (int(fila[j].replace(".", "")) for j in (i_gen, i_dis, len(cab) - 1))
+            except ValueError:
+                continue
+            if tot == total and gen + dis == tot:
+                return gen, dis, " ".join(linea(f) for f in t.filas[:k + 1])
+    return None
+
+
+def cuerpos_de_lista(doc: dict, texto: str, version: str = VERSION) -> list[Cuerpo]:
+    """Cuerpos de turno libre enumerados en la base 1, con su reserva de discapacidad, su tasa y su
+    titulación. Lista vacía si el documento no sigue ese formato."""
+    parrafos = doc["parrafos"]
+    libres: list[tuple[str, int, str]] = []
+    reservas: dict[str, tuple[int, str]] = {}
+    for i, p in enumerate(parrafos[:80]):
+        if not libres and LISTA_LIBRE_RX.search(p) and not re.search(r"promoci[oó]n\s+interna", p, re.I):
+            libres = _lista_tras(parrafos, i)
+        elif libres and LISTA_RESERVA_RX.search(p):
+            reservas = {_clave_cuerpo(c): (n, cita) for c, n, cita in _lista_tras(parrafos, i)}
+            break
+    if not libres:
+        return []
+    tasas_cuerpo: dict[str, Campo] = {}
+    titul: dict[str, Campo] = {}
+    for p in parrafos:
+        m = ITEM_TASA_RX.match(p.strip())
+        if m:
+            importe = float(m.group("imp").replace(".", "").replace(",", "."))
+            tasas_cuerpo.setdefault(_clave_cuerpo(m.group("cuerpo")),
+                                    validar(Campo("tasa", importe, "verificado", p[:m.end()].strip(), version), texto))
+        m = TITULACION_CUERPO_RX.match(p.strip())
+        if m:
+            t = TITULACION_RX.search(p)
+            if t and not TITULO_NO_RX.match(t.group("titulo")):
+                titul.setdefault(_clave_cuerpo(m.group("cuerpo")), validar(Campo(
+                    "titulacion", _limpiar_titulo(t.group("nombre")), "verificado", p[t.start():t.end()].strip(), version), texto))
+    out = []
+    for nombre, total, cita_total in libres:
+        clave = _clave_cuerpo(nombre)
+        disc_n, cita_disc = reservas.get(clave, (0, ""))
+        if disc_n > total:
+            continue
+        cupo = _cupo_de_tablas(doc.get("tablas", []), total)
+        if cupo and cupo[1] == disc_n:
+            libre = validar(Campo("plazas_libre", cupo[0], "verificado", cupo[2], version), texto)
+        else:
+            libre = Campo("plazas_libre", total - disc_n, "calculado", cita_total, version,
+                          [f"{total} plazas de turno libre menos {disc_n} reservadas a personas con discapacidad"])
+        disc = validar(Campo("plazas_discapacidad", disc_n, "verificado", cita_disc, version), texto) if disc_n else \
+            Campo("plazas_discapacidad", 0, "calculado", "", version, ["sin reserva en el texto"])
+        tasa = next((v for k, v in tasas_cuerpo.items() if k == clave or clave.endswith(k) or k.endswith(clave)), None)
+        out.append(Cuerpo(
+            denominacion=nombre, anexo="", libre=libre, discapacidad=disc, grupo=None,
+            tasa=tasa if tasa is not None and tasa.confianza != "sin_dato" else None,
+            titulacion=titul.get(clave) if titul.get(clave) and titul[clave].confianza != "sin_dato" else None,
+            temas=Campo.vacio("temas", "temario común a varios cuerpos; ver anexo de programas", version),
+            examen=Campo.vacio("examen", "ver los anexos de ejercicios de cada cuerpo", version),
         ))
     return out

@@ -197,6 +197,38 @@ def sello(d: dict | None, calculada: bool = False) -> str:
     return f'<span class="c ver">{e(d.get("fuente") or "BOE")}</span>'
 
 
+TIPO_IDIOMA = {"requisito": "requisito", "mérito": "cuenta como mérito", "posible": "consultar bases"}
+
+
+def etiqueta_idioma(d: dict | None) -> str:
+    """«Valenciano: requisito» si el anuncio lo dice; «Catalán: consultar bases» si solo se sabe por la comunidad."""
+    if not d:
+        return ""
+    v = d["valor"]
+    lengua = v["lengua"][:1].upper() + v["lengua"][1:]
+    titulo = e(" ".join(d.get("nota", [])) or d.get("cita", ""))
+    return f'<span class="tag" title="{titulo}">{e(lengua)}: {e(TIPO_IDIOMA.get(v["tipo"], v["tipo"]))}</span>'
+
+
+def kpi_plazas(f: dict, r: dict, reserva: str) -> str:
+    """Plazas de turno libre; si el BOE solo da el total, el total con la etiqueta «Total»; si no hay
+    cifra, el motivo y dónde mirarla."""
+    pl = f.get("plazas_libre")
+    if r["l"] is not None:
+        notas = [n for n in (pl or {}).get("nota", []) if n != "suma de los puestos"]
+        nota = "<br><small>" + e(" · ".join(notas)) + "</small>" if notas else ""
+        return (f'<div class="kpi hot"><span class="v">{miles(r["l"])}</span><span class="l">Plazas de turno libre '
+                f'{sello(pl)}{reserva}{nota}</span></div>')
+    tot = f.get("plazas_total")
+    if tot:
+        return (f'<div class="kpi hot"><span class="v">{miles(tot["valor"])}</span><span class="l">Plazas en total '
+                f'<span class="c ori">Total</span><br><small>Cifra del resumen oficial del BOE: incluye la reserva para personas '
+                f'con discapacidad; las bases dicen cuántas son de turno libre.</small></span></div>')
+    motivo = f.get("plazas_motivo") or "el anuncio no da la cifra"
+    return (f'<div class="kpi hot"><span class="v">Ver bases</span><span class="l">Plazas de turno libre {sello(None)}'
+            f'<br><small>{e(motivo[:1].upper() + motivo[1:])}. Las cifras están en las bases (enlace abajo).</small></span></div>')
+
+
 def texto_plazo(v: dict, corto: bool = False) -> str:
     if v.get("meses"):
         n = f"{v['meses']} {'mes' if v['meses'] == 1 else 'meses'}"
@@ -225,6 +257,8 @@ def resumen(f: dict, hoy: datetime.date) -> dict:
         "pz": pz,
         "s": f["slug"], "n": nombre, "o": f["organismo"], "a": f["ambito"], "p": f["provincia"], "r": f["ccaa"],
         "l": f["plazas_libre"]["valor"] if f["plazas_libre"] else None,
+        # Total del resumen del BOE cuando no separa turnos (incluye la reserva de discapacidad).
+        "lt": (f.get("plazas_total") or {}).get("valor"),
         "f": fl, "d": dias, "g": grupos, "t": (p0.get("titulacion") or {}).get("valor", ""),
         # Para el filtro: la titulación mínima del grupo (la literal del BOE es demasiado variada).
         "tg": catalogo.titulacion_orientativa(grupos[0]) if len(grupos) == 1 else (p0.get("titulacion") or {}).get("valor", ""),
@@ -390,7 +424,8 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
     for p in f["puestos"]:
         g = p.get("grupo")
         filas.append(
-            f"<tr><td>{e(p['denominacion'])}{'<br><small>' + e(p['cuerpo']) + '</small>' if p['cuerpo'] and p['cuerpo'] != p['denominacion'] else ''}</td>"
+            f"<tr><td>{e(p['denominacion'])}{'<br><small>' + e(p['cuerpo']) + '</small>' if p['cuerpo'] and p['cuerpo'] != p['denominacion'] else ''}"
+            f"{'<br><small>' + e(p['regimen']) + '</small>' if len(f.get('regimenes') or []) > 1 and p.get('regimen') else ''}</td>"
             f"<td class=n>{miles(p['libre']['valor']) if p.get('libre') else '—'}</td>"
             f"<td class=n>{miles(p['discapacidad']['valor']) if p.get('discapacidad') else '—'}</td>"
             f"<td>{e(g['valor']) if g else '—'} {sello(g) if g else ''}</td>"
@@ -405,7 +440,8 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
     for nombre, d in [("Plazas de turno libre", p.get("libre")) for p in f["puestos"]] + \
             [("Grupo", p.get("grupo")) for p in f["puestos"]] + [("Titulación", p.get("titulacion")) for p in f["puestos"]] + \
             [("Plazo de inscripción", f["plazo"]), ("Fecha límite", fl), ("Tasa", f["tasa"]),
-             ("Dónde inscribirse", f.get("inscripcion")), ("Fecha del primer examen", f.get("fecha_examen"))]:
+             ("Dónde inscribirse", f.get("inscripcion")), ("Fecha del primer examen", f.get("fecha_examen")),
+             ("Idioma", f.get("idioma"))]:
         if d and d.get("cita") and d["cita"] not in vistos and d.get("confianza") == "verificado":
             vistos.add(d["cita"])
             fuente = NOMBRE_FUENTE.get(d.get("fuente", ""), d.get("fuente", ""))
@@ -414,6 +450,11 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
     if nota:
         pruebas.append(f"<div><b>Tasa</b><small> las bases publicadas en el {e(NOMBRE_FUENTE.get(nota['fuente'], nota['fuente']))} "
                        f"no mencionan tasa ni derechos de examen.</small></div>")
+    for nombre, d in (("Plazas en total", f.get("plazas_total")), ("Plazas de turno libre", f.get("plazas_libre"))):
+        notas = [n for n in (d or {}).get("nota", []) if n != "suma de los puestos"]
+        if d and d.get("confianza") != "verificado" and notas:
+            cita = f"<q>{e(d['cita'])}</q>" if d.get("cita") else ""
+            pruebas.append(f"<div><b>{nombre}</b><small> {e('; '.join(notas))}.</small>{cita}</div>")
     if fl and fl["confianza"] == "calculado":
         pruebas.append("<div><b>Fecha límite</b><small> calculada desde la fecha de publicación con los festivos "
                        "nacionales; un festivo local o autonómico puede moverla un día.</small></div>")
@@ -437,13 +478,13 @@ def pagina_ficha(f: dict, hoy: datetime.date) -> str:
              'anuncios de la derecha.</p>') if f["avisos"] else ""
     tags = f'<span class="tag amb">{e(f["ambito"])}</span>' + (f'<span class="tag">{e(lugar)}</span>' if lugar else "") + \
         (f'<span class="tag">{e(f["regimen"])}</span>' if f["regimen"] else "") + \
-        ('<span class="tag">Plazo cerrado</span>' if r["x"] else "")
+        ('<span class="tag">Plazo cerrado</span>' if r["x"] else "") + etiqueta_idioma(f.get("idioma"))
 
     return cabecera(f"{titulo} · {f['organismo']} | OPORADAR", desc, "../") + f"""
 <main><a class="back" href="../index.html">← Todas las convocatorias</a>
 <section class="dhead {clase_ambito(f['ambito'])}"><div class="meta">{tags}</div><h2>{e(titulo)}</h2><div class="org">{e(f['organismo'])}</div>{aviso}
 <div class="kpis">
-<div class="kpi hot"><span class="v">{miles(r['l'])}</span><span class="l">Plazas de turno libre {sello(f['plazas_libre'])}{reserva}</span></div>
+{kpi_plazas(f, r, reserva)}
 <div class="kpi"><span class="v">{cierre}</span><span class="l"><span id="queda" data-f="{e(fl['valor']) if fl else ''}">{cierre_l}</span> {sello(fl, calculada=True)}</span></div>
 <div class="kpi"><span class="v">{tasa}</span><span class="l">Tasa de examen {sello(f['tasa']) if not nota else '<span class="c ori">Las bases no la mencionan</span>'}</span></div>
 <div class="kpi"><span class="v">{sueldo}</span><span class="l">{sueldo_l} {sello({'confianza': 'orientativo'} if r['su'] else None)}</span></div>
@@ -557,7 +598,7 @@ const PRUEBA={
  prov:(x,v)=>!v||x.p===v,
  // Con F.inc también pasan las convocatorias cuyo boletín no da ese dato (no se sabe si cumplen).
  grp:(x,v)=>!v.length||((x.g||[]).length?x.g.some(g=>v.includes(g)):F.inc),
- plz:(x,v)=>v==="0"||(x.l!=null?x.l>=+v:F.inc),
+ plz:(x,v)=>v==="0"||((x.l??x.lt)!=null?(x.l??x.lt)>=+v:F.inc),
  sal:(x,v)=>v==="0"||(x.su!=null?x.su>=+v:F.inc),
  tasa:(x,v)=>v===""||(x.ta!=null?x.ta<=+v:(x.tn===1||F.inc)),
  tem:(x,v)=>v==="0"||(x.temas!=null?x.temas<=+v:F.inc),
@@ -640,7 +681,7 @@ function pintaControles(){
 }
 
 // Filtros que dejan fuera las convocatorias sin ese dato: se dice cuántas son y se pueden incluir.
-const CON_DATO=[["grp",x=>(x.g||[]).length,"el grupo"],["plz",x=>x.l!=null,"las plazas de turno libre"],["sal",x=>x.su!=null,"el salario"],["tasa",x=>x.ta!=null||x.tn===1,"la tasa"],["tem",x=>x.temas!=null,"el número de temas"]];
+const CON_DATO=[["grp",x=>(x.g||[]).length,"el grupo"],["plz",x=>x.l!=null||x.lt!=null,"las plazas"],["sal",x=>x.su!=null,"el salario"],["tasa",x=>x.ta!=null||x.tn===1,"la tasa"],["tem",x=>x.temas!=null,"el número de temas"]];
 function avisoSinDato(){const act=CON_DATO.filter(([k])=>JSON.stringify(F[k])!==JSON.stringify(DEF[k]));
  if(!act.length){$("sin").hidden=true;return;}
  const g=F.inc;F.inc=true;const con=D.filter(x=>pasa(x));F.inc=g;
@@ -659,7 +700,7 @@ function cierre(x){if(!x.f)return x.x?['—','Sin fecha publicada; plazo probabl
 function tarjeta(x){const [cv,cl,ch]=cierre(x);
  return `<a class="card ${cls(x.a)}${x.x?' closed':''}" href="o/${x.s}.html"><div><div class="meta"><span class="tag amb">${esc(x.a)}</span>${x.p?`<span class="tag">${esc(x.p)}</span>`:''}${(x.g||[]).length?`<span class="tag">${x.g.join(" · ")}</span>`:''}</div>
  <h3 style="margin-top:8px">${esc(x.n)}</h3><div class="org">${esc(x.o)}</div></div>
- <div class="big"><div class="pl"><div class="v">${x.l==null?'—':x.l.toLocaleString("es-ES")}</div><div class="l">plazas libres</div></div><div class="${ch}"><div class="v">${cv}</div><div class="l">${cl}</div></div></div>
+ <div class="big"><div class="pl"><div class="v">${x.l!=null?x.l.toLocaleString("es-ES"):x.lt!=null?x.lt.toLocaleString("es-ES"):'—'}</div><div class="l">${x.l==null&&x.lt!=null?'plazas en total':x.l==null?'plazas: ver bases':'plazas libres'}</div></div><div class="${ch}"><div class="v">${cv}</div><div class="l">${cl}</div></div></div>
  ${datos(x)}</a>`;}
 function datos(x){const d=[],f=[];
  if(x.t)d.push(['Titulación',esc(x.t)+(x.tc?' <span class="c ver">BOE</span>':' <span class="c ori">Orientativo</span>')]);else f.push('titulación');

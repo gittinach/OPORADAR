@@ -107,7 +107,9 @@ class TestExtractorBOE(unittest.TestCase):
     def test_conflicto_con_las_notas_va_a_revision(self):
         raw = xml("BOE-A-2026-23040").replace("Turno libre 10 plazas", "Turno libre 15 plazas")
         res = boe.extraer(raw)
-        self.assertEqual(res.plazas_libre.confianza, "sin_dato")
+        # Se da lo que dicen los párrafos de la convocatoria, se avisa en la ficha y va a revisión.
+        self.assertEqual((res.plazas_libre.valor, res.plazas_libre.confianza), (10, "calculado"))
+        self.assertTrue(any("resumen del BOE dice 15" in n for n in res.plazas_libre.notas))
         self.assertTrue(res.revision)
 
     def test_conjunto_de_prueba_sin_errores(self):

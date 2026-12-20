@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="UTF-8"?><documento fecha_actualizacion="20261218082601">
+  <metadatos>
+    <identificador>BOE-A-2026-26512</identificador>
+    <origen_legislativo codigo="2">Autonómico</origen_legislativo>
+    <departamento codigo="8162">Comunitat Valenciana</departamento>
+    <rango codigo="1370">Resolución</rango>
+    <fecha_disposicion>20261214</fecha_disposicion>
+    <numero_oficial/>
+    <titulo>Resolución de 14 de diciembre de 2026, de la Dirección General de Personal Docente, de la Conselleria de Educación, Cultura y Universidades, por la que se publica la convocatoria del procedimiento selectivo de concurso-oposición para ingreso, y procedimiento para la adquisición de nuevas especialidades, en los cuerpos de Profesores de Enseñanza Secundaria, Profesores Especialistas en Sectores Singulares de Formación Profesional, Profesores de Escuelas Oficiales de Idiomas, Catedráticos de Música y Artes Escénicas, Profesores de Música y Artes Escénicas y Profesores de Artes Plásticas y Diseño.</titulo>
+    <diario codigo="BOE">Boletín Oficial del Estado</diario>
+    <fecha_publicacion>20261218</fecha_publicacion>
+    <diario_numero>313</diario_numero>
+    <seccion>2</seccion>
+    <subseccion>B</subseccion>
+    <pagina_inicial>171804</pagina_inicial>
+    <pagina_final>171807</pagina_final>
+    <suplemento_pagina_inicial/>
+    <suplemento_pagina_final/>
+    <url_pdf>https://www.boe.es/boe/dias/2026/12/18/pdfs/BOE-A-2026-26512.pdf</url_pdf>
+    <url_epub/>
+    <url_pdf_catalan/>
+    <url_pdf_euskera/>
+    <url_pdf_gallego/>
+    <url_pdf_valenciano/>
+    <estatus_legislativo/>
+    <fecha_vigencia/>
+    <estatus_derogacion>N</estatus_derogacion>
+    <fecha_derogacion/>
+    <judicialmente_anulada>N</judicialmente_anulada>
+    <fecha_anulacion/>
+    <vigencia_agotada>N</vigencia_agotada>
+    <estado_consolidacion codigo="0"/>
+    <letra_imagen>A</letra_imagen>
+    <suplemento_letra_imagen/>
+  </metadatos>
+  <analisis>
+    <materias/>
+    <notas>
+      <nota codigo="0" orden="999">Convocatoria. Turno libre: Varias plazas</nota>
+    </notas>
+    <referencias>
+      <anteriores/>
+      <posteriores/>
+    </referencias>
+    <alertas>
+      <alerta codigo="140" orden="1">Oposiciones</alerta>
+    </alertas>
+  </analisis>
+  <texto>
+    <p class="parrafo">De acuerdo con lo previsto en el artículo 9 del reglamento de ingreso, accesos y adquisición de nuevas especialidades en los cuerpos docentes a que se refiere la Ley Orgánica 2/2006, de 3 de mayo, de Educación, aprobado por Real Decreto 276/2007, de 23 de febrero,</p>
+    <p class="parrafo">Esta Dirección General ha resuelto anunciar:</p>
+    <p class="articulo">Primero.</p>
+    <p class="parrafo">Que en el «Diari Oficial de la Generalitat Valenciana» de fecha 14 de diciembre de 2026, se publica la Orden 30/2026, de 4 de diciembre, de la Conselleria de Educación, Cultura y Universidades, por la que se convoca el procedimiento selectivo de concu<span class="no_partir">rso-op</span>osición de ingreso y procedimiento para la adquisición de nuevas especialidades en los cuerpos de profesores de enseñanza secundaria, profesores especialistas en sectores singulares de formación profesional, profesores de escuelas oficiales de idiomas, catedráticos de música y artes escénicas, profesores de música y artes escénicas y profesores de artes plásticas y diseño.</p>
+    <p class="articulo">Segundo.</p>
+    <p class="parrafo">Que el número de plazas convocadas queda distribuido de la siguiente manera:</p>
+    <p class="parrafo_2">A. Cuerpo de profesores de Enseñanza Secundaria (0590):</p>
+    <table class="tabla">
+      <colgroup>
+        <col width="9%"/>
+        <col width="51%"/>
+        <col width="8%"/>
+        <col width="7%"/>
+        <col width="8%"/>
+        <col width="9%"/>
+        <col width="8%"/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th class="cabeza_tabla" rowspan="2">Código</th>
+          <th class="cabeza_tabla" rowspan="2">Especialidad</th>
+          <th class="cabeza_tabla" rowspan="2">Libres</th>
+          <th class="cabeza_tabla" colspan="3">Reserva discapacidad</th>
+          <th class="cabeza_tabla" rowspan="2">Plazas</th>
+        </tr>
+        <tr>
+          <th class="cabeza_tabla">Tipo I</th>
+          <th class="cabeza_tabla">Tipo II</th>
+          <th class="cabeza_tabla">Tipo III</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_centro">201</td>
+          <td class="cuerpo_tabla_izq">Filosofía.</td>
+          <td class="cuerpo_tabla_coma">31</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">34</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">202</td>
+          <td class="cuerpo_tabla_izq">Griego.</td>
+          <td class="cuerpo_tabla_coma">5</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">203</td>
+          <td class="cuerpo_tabla_izq">Latín.</td>
+          <td class="cuerpo_tabla_coma">9</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">10</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">204</td>
+          <td class="cuerpo_tabla_izq">Lengua Castellana y Literatura.</td>
+          <td class="cuerpo_tabla_coma">129</td>
+          <td class="cuerpo_tabla_coma">4</td>
+          <td class="cuerpo_tabla_coma">3</td>
+          <td class="cuerpo_tabla_coma">7</td>
+          <td class="cuerpo_tabla_coma">143</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">205</td>
+          <td class="cuerpo_tabla_izq">Geografía e Historia.</td>
+          <td class="cuerpo_tabla_coma">103</td>
+          <td class="cuerpo_tabla_coma">4</td>
+          <td class="cuerpo_tabla_coma">2</td>
+          <td class="cuerpo_tabla_coma">6</td>
+          <td class="cuerpo_tabla_coma">115</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">206</td>
+          <td class="cuerpo_tabla_izq">Matemáticas.</td>
+          <td class="cuerpo_tabla_coma">141</td>
+          <td class="cuerpo_tabla_coma">5</td>
+          <td class="cuerpo_tabla_coma">3</td>
+          <td class="cuerpo_tabla_coma">8</td>
+          <td class="cuerpo_tabla_coma">157</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">207</td>
+          <td class="cuerpo_tabla_izq">Física y Química.</td>
+          <td class="cuerpo_tabla_coma">65</td>
+          <td class="cuerpo_tabla_coma">2</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">4</td>
+          <td class="cuerpo_tabla_coma">72</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">208</td>
+          <td class="cuerpo_tabla_izq">Biología y Geología.</td>
+          <td class="cuerpo_tabla_coma">70</td>
+          <td class="cuerpo_tabla_coma">2</td>
+          <td class="cuerpo_tabla_coma">2</td>
+          <td class="cuerpo_tabla_coma">4</td>
+          <td class="cuerpo_tabla_coma">78</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">209</td>
+          <td class="cuerpo_tabla_izq">Dibujo.</td>
+          <td class="cuerpo_tabla_coma">46</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">3</td>
+          <td class="cuerpo_tabla_coma">51</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">210</td>
+          <td class="cuerpo_tabla_izq">Francés.</td>
+          <td class="cuerpo_tabla_coma">20</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">22</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">211</td>
+          <td class="cuerpo_tabla_izq">Inglés.</td>
+          <td class="cuerpo_tabla_coma">133</td>
+          <td class="cuerpo_tabla_coma">4</td>
+          <td class="cuerpo_tabla_coma">3</td>
+          <td class="cuerpo_tabla_coma">8</td>
+          <td class="cuerpo_tabla_coma">148</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">216</td>
+          <td class="cuerpo_tabla_izq">Música.</td>
+          <td class="cuerpo_tabla_coma">41</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">3</td>
+          <td class="cuerpo_tabla_coma">46</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">217</td>
+          <td class="cuerpo_tabla_izq">Educación Física.</td>
+          <td class="cuerpo_tabla_coma">74</td>
+          <td class="cuerpo_tabla_coma">2</td>
+          <td class="cuerpo_tabla_coma">2</td>
+          <td class="cuerpo_tabla_coma">4</td>
+          <td class="cuerpo_tabla_coma">82</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">218</td>
+          <td class="cuerpo_tabla_izq">Orientación Educativa.</td>
+          <td class="cuerpo_tabla_coma">108</td>
+          <td class="cuerpo_tabla_coma">4</td>
+          <td class="cuerpo_tabla_coma">2</td>
+          <td class="cuerpo_tabla_coma">6</td>
+          <td class="cuerpo_tabla_coma">120</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">219</td>
+          <td class="cuerpo_tabla_izq">Tecnología.</td>
+          <td class="cuerpo_tabla_coma">49</td>
+          <td class="cuerpo_tabla_coma">2</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">3</td>
+          <td class="cuerpo_tabla_coma">55</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">222</td>
+          <td class="cuerpo_tabla_izq">Formación y Orientación Laboral.</td>
+          <td class="cuerpo_tabla_coma">45</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">3</td>
+          <td class="cuerpo_tabla_coma">50</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">224</td>
+          <td class="cuerpo_tabla_izq">Organización y Proyectos de Fabricación Mecánica.</td>
+          <td class="cuerpo_tabla_coma">8</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">9</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">226</td>
+          <td class="cuerpo_tabla_izq">Sistemas Electrónicos.</td>
+          <td class="cuerpo_tabla_coma">5</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">227</td>
+          <td class="cuerpo_tabla_izq">Organización y Procesos de Mantenimiento de Vehículos.</td>
+          <td class="cuerpo_tabla_coma">7</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">8</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">236</td>
+          <td class="cuerpo_tabla_izq">Asesoría y Procesos de Imagen Personal.</td>
+          <td class="cuerpo_tabla_coma">4</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">5</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">242</td>
+          <td class="cuerpo_tabla_izq">Intervención Sociocomunitaria.</td>
+          <td class="cuerpo_tabla_coma">18</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">20</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">243</td>
+          <td class="cuerpo_tabla_izq">Hostelería y Turismo.</td>
+          <td class="cuerpo_tabla_coma">6</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">7</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">254</td>
+          <td class="cuerpo_tabla_izq">Informática.</td>
+          <td class="cuerpo_tabla_coma">81</td>
+          <td class="cuerpo_tabla_coma">3</td>
+          <td class="cuerpo_tabla_coma">2</td>
+          <td class="cuerpo_tabla_coma">4</td>
+          <td class="cuerpo_tabla_coma">90</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">256</td>
+          <td class="cuerpo_tabla_izq">Lengua y Literatura Valenciana.</td>
+          <td class="cuerpo_tabla_coma">129</td>
+          <td class="cuerpo_tabla_coma">4</td>
+          <td class="cuerpo_tabla_coma">3</td>
+          <td class="cuerpo_tabla_coma">7</td>
+          <td class="cuerpo_tabla_coma">143</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">261</td>
+          <td class="cuerpo_tabla_izq">Economía.</td>
+          <td class="cuerpo_tabla_coma">27</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">30</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">263</td>
+          <td class="cuerpo_tabla_izq">Administración de Empresas.</td>
+          <td class="cuerpo_tabla_coma">22</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">25</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">264</td>
+          <td class="cuerpo_tabla_izq">Análisis y Química Industrial.</td>
+          <td class="cuerpo_tabla_coma">4</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">4</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">265</td>
+          <td class="cuerpo_tabla_izq">Organización y Gestión Comercial.</td>
+          <td class="cuerpo_tabla_coma">13</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">14</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">268</td>
+          <td class="cuerpo_tabla_izq">Procesos de Producción Agraria.</td>
+          <td class="cuerpo_tabla_coma">4</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">5</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">270</td>
+          <td class="cuerpo_tabla_izq">Procesos Diagnósticos Clínicos y Productos Ortoprotésicos.</td>
+          <td class="cuerpo_tabla_coma">9</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">10</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">271</td>
+          <td class="cuerpo_tabla_izq">Procesos Sanitarios.</td>
+          <td class="cuerpo_tabla_coma">16</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">18</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">274</td>
+          <td class="cuerpo_tabla_izq">Sistemas Electrotécnicos y Automáticos.</td>
+          <td class="cuerpo_tabla_coma">13</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">15</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2A1</td>
+          <td class="cuerpo_tabla_izq">Instalación y Mantenimiento de Equipos Térmicos y de Fluidos.</td>
+          <td class="cuerpo_tabla_coma">5</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2A2</td>
+          <td class="cuerpo_tabla_izq">Instalaciones Electrotécnicas.</td>
+          <td class="cuerpo_tabla_coma">27</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">30</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2B1</td>
+          <td class="cuerpo_tabla_izq">Operaciones y Equipos de Producción Agraria.</td>
+          <td class="cuerpo_tabla_coma">13</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">15</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2B2</td>
+          <td class="cuerpo_tabla_izq">Procedimientos de Diagnóstico Clínico y Ortoprotésico.</td>
+          <td class="cuerpo_tabla_coma">8</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">9</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2B3</td>
+          <td class="cuerpo_tabla_izq">Procedimientos Sanitarios y Asistenciales.</td>
+          <td class="cuerpo_tabla_coma">31</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">2</td>
+          <td class="cuerpo_tabla_coma">35</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2B4</td>
+          <td class="cuerpo_tabla_izq">Procesos Comerciales.</td>
+          <td class="cuerpo_tabla_coma">18</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">20</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2B5</td>
+          <td class="cuerpo_tabla_izq">Procesos de Gestión Administrativa.</td>
+          <td class="cuerpo_tabla_coma">28</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">31</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2B7</td>
+          <td class="cuerpo_tabla_izq">Servicios a la Comunidad.</td>
+          <td class="cuerpo_tabla_coma">27</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">30</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2B8</td>
+          <td class="cuerpo_tabla_izq">Sistemas y Aplicaciones Informáticas.</td>
+          <td class="cuerpo_tabla_coma">58</td>
+          <td class="cuerpo_tabla_coma">2</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">4</td>
+          <td class="cuerpo_tabla_coma">65</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2B9</td>
+          <td class="cuerpo_tabla_izq">Técnicas y Procedimientos de Imagen y Sonido.</td>
+          <td class="cuerpo_tabla_coma">5</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">6</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_centro">2C1</td>
+          <td class="cuerpo_tabla_izq">Equipos Electrónicos.</td>
+          <td class="cuerpo_tabla_coma">9</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">0</td>
+          <td class="cuerpo_tabla_coma">1</td>
+          <td class="cuerpo_tabla_coma">10</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq" colspan="2" rowspan="2"> Total.</td>
+          <td class="cuerpo_tabla_coma" rowspan="2">1.664</td>
+          <td class="cuerpo_tabla_coma">54</td>
+          <td class="cuerpo_tabla_coma">35</td>
+          <td class="cuerpo_tabla_coma">102</td>
+          <td class="cuerpo_tabla_coma" rowspan="2">1.855</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_coma" colspan="3">191</td>
+        </tr>
+      </tbody>
+    </table>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  <!-- recortado: primeros 8 bloques del texto --></texto>
+</documento>
