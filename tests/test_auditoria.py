@@ -126,5 +126,39 @@ class TestSinAnalisis(unittest.TestCase):
         self.assertEqual(conn.execute("SELECT COUNT(*) FROM proceso").fetchone()[0], 1)  # la ficha se queda
 
 
+class TestNombresYOrganismo(unittest.TestCase):
+    def test_nombre_de_la_ficha_desde_el_titulo(self):
+        n = exportar.nombre_desde_titulo
+        self.assertEqual(n("Resolución de 2 de noviembre de 2026, de la Universitat de València, por la que se convocan pruebas "
+                           "selectivas de acceso, por el sistema general de acceso libre, a la Escala Técnica Superior de "
+                           "Ingeniería, Infraestructuras e Instalaciones."),
+                         "Escala Técnica Superior de Ingeniería, Infraestructuras e Instalaciones")
+        self.assertEqual(n("Resolución de 27 de noviembre de 2026, de la Universidad de Salamanca, por la que se convoca proceso "
+                           "selectivo para la provisión, por el sistema general de acceso libre, con reserva de plazas para "
+                           "personas con discapacidad, de plazas de personal laboral del Grupo IVA."),
+                         "Personal laboral del Grupo IVA")
+        self.assertEqual(n("Resolución 430/38471/2026, de 19 de noviembre, de la Subsecretaría, por la que se convoca el proceso "
+                           "selectivo para ingreso, por el sistema general de acceso libre, a la condición de personal "
+                           "estatutario fijo en plazas de las categorías de Calefactor/a, de Carpintero/a, de Electricista."),
+                         "Personal estatutario: Calefactor/a y otras categorías")
+
+    def test_organismo_del_estado_con_su_ministerio(self):
+        doc = {"titulo": "Resolución 400/38493/2026, de 4 de diciembre, de la Subsecretaría, por la que se convoca proceso selectivo.",
+               "departamento": "MINISTERIO DE DEFENSA", "notas": [], "parrafos": [], "origen": "Estatal"}
+        self.assertEqual(diario.organismo_y_lugar(doc)[0], "Ministerio de Defensa. Subsecretaría")
+        doc = {"titulo": "Resolución de 3 de diciembre de 2026, del Ayuntamiento de Arico (Santa Cruz de Tenerife), referente a "
+                         "la convocatoria para proveer una plaza.",
+               "departamento": "ADMINISTRACIÓN LOCAL", "notas": [], "parrafos": [], "origen": "Local"}
+        self.assertEqual(diario.organismo_y_lugar(doc)[0], "Ayuntamiento de Arico (Santa Cruz de Tenerife)")
+
+
+class TestEstadoSinFecha(unittest.TestCase):
+    def test_sin_fecha_limite_se_da_por_cerrada_a_los_45_dias(self):
+        hoy = datetime.date(2026, 12, 20)
+        self.assertEqual(exportar.estado(None, hoy, "2026-12-01"), "abierto_sin_fecha")
+        self.assertEqual(exportar.estado(None, hoy, "2026-11-01"), "cerrado")
+        self.assertEqual(exportar.estado({"valor": "2026-12-28"}, hoy, "2026-09-01"), "abierto")
+
+
 if __name__ == "__main__":
     unittest.main()

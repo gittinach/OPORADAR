@@ -45,13 +45,23 @@ def _nota_tasa(conn, pid: int) -> dict | None:
 
 NOMBRE_TITULO_RX = (
     re.compile(r"\ben\s+(?:la|el)\s+((?:Escala|Cuerpo)\s+[^,.]+)", re.I),
+    # «pruebas selectivas de acceso, por el sistema general de acceso libre, a la Escala Técnica Superior de X»
+    re.compile(r"\ba\s+(?:la|las)\s+(Escalas?\s+[^.]{3,120}?)(?:\.|,\s+(?:por|mediante|convocad|en\s+el\s+marco|de\s+la\s+Universi)|$)", re.I),
     re.compile(r"personal\s+laboral\s+fijo,?\s+(?:en\s+(?:la|el)\s+)?([^,.]{4,80})\.?$", re.I),
     re.compile(r"\b(?:ingreso|acceso)\s+(?:y\s+acceso\s+)?a\s+la\s+(funci[oó]n\s+p[uú]blica\s+docente)", re.I),
+    re.compile(r"\ben\s+los\s+(Cuerpos\s+de\s+[^.]{4,120}?)(?:\.|,\s+(?:y|as[ií])\b|$)", re.I),
+    # «...de plazas de personal laboral del Grupo IVA.» / «como personal laboral fijo en los grupos profesionales M1, E2 y E1, sujetos al...»
+    re.compile(r"\b(personal\s+laboral(?:\s+fijo)?(?:\s+(?:del?|de\s+la|en\s+los?)\s+[^.]{2,70}?)?)(?:,\s+sujet|,\s+Grupo|\.?$)", re.I),
 )
+VARIAS_CATEGORIAS_RX = re.compile(r"^Las\s+categor[ií]as\s+de\s+", re.I)
 
 
 def nombre_desde_titulo(titulo: str) -> str:
     n = sync_boe.puesto_desde_titulo(titulo)
+    if n and VARIAS_CATEGORIAS_RX.match(n):
+        # «plazas de las categorías de Calefactor/a, de Carpintero/a, de Electricista...»: son varias.
+        estatutario = "Personal estatutario: " if re.search(r"personal\s+estatutario", titulo, re.I) else ""
+        return f"{estatutario}{VARIAS_CATEGORIAS_RX.sub('', n)} y otras categorías"
     if n:
         return n
     for rx in NOMBRE_TITULO_RX:
