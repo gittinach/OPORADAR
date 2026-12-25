@@ -37,24 +37,24 @@
    "fecha": "2026-12-25"
   },
   {
-   "estado": "ok",
-   "detalle": "2026-12-24: 32 anuncios",
+   "estado": "fallo",
+   "detalle": "2026-12-16: URLError(TimeoutError('timed out'))",
    "fuente": "BOP Granada",
-   "dias_fallando": 0,
+   "dias_fallando": 1,
    "fecha": "2026-12-25"
   },
   {
-   "estado": "ok",
-   "detalle": "2026-12-24: 21 anuncios",
+   "estado": "fallo",
+   "detalle": "2026-12-16: URLError(TimeoutError('timed out'))",
    "fuente": "BOP A Coruña",
-   "dias_fallando": 0,
+   "dias_fallando": 1,
    "fecha": "2026-12-25"
   },
   {
-   "estado": "ok",
-   "detalle": "2026-12-24: 23 anuncios",
+   "estado": "fallo",
+   "detalle": "2026-12-16: URLError(TimeoutError('timed out'))",
    "fuente": "BOP Toledo",
-   "dias_fallando": 0,
+   "dias_fallando": 1,
    "fecha": "2026-12-25"
   },
   {
