@@ -1,22 +1,7 @@
 {
 "schemaVersion": 3,
-"updatedAt": "2026-12-25T21:32:40.657460+00:00",
+"updatedAt": "2026-12-26T14:26:28.760680+00:00",
 "descartadas": {
-"boe-a-2026-23615": "provisión de puestos",
-"boe-a-2026-23616": "acto posterior (MODIFICA)",
-"boe-a-2026-23617": "provisión de puestos (concurso de personal público)",
-"boe-a-2026-23618": "acto posterior (PUBLICA)",
-"boe-a-2026-23619": "provisión de puestos (concurso de personal público)",
-"boe-a-2026-23620": "provisión de puestos",
-"boe-a-2026-23621": "acto posterior (PUBLICA)",
-"boe-a-2026-23622": "provisión de puestos",
-"boe-a-2026-23623": "provisión de puestos (concurso de personal público)",
-"boe-a-2026-23624": "provisión de puestos (concurso de personal público)",
-"boe-a-2026-23636": "acto posterior (CORRIGE errores)",
-"boe-a-2026-23637": "acto posterior (CORRIGE errores)",
-"boe-a-2026-23643": "solo promoción interna, movilidad o turno restringido",
-"boe-a-2026-23646": "solo promoción interna, movilidad o turno restringido",
-"boe-a-2026-23649": "excluida por título",
 "boe-a-2026-23689": "provisión de puestos (concurso de personal público)",
 "boe-a-2026-23690": "provisión de puestos",
 "boe-a-2026-23692": "acto posterior (CORRIGE errores)",
@@ -677,6 +662,12 @@
 "boe-a-2026-27167": "solo promoción interna, movilidad o turno restringido",
 "boe-a-2026-27172": "excluida por título",
 "boe-a-2026-27173": "excluida por título",
-"boe-a-2026-27175": "solo promoción interna, movilidad o turno restringido"
+"boe-a-2026-27175": "solo promoción interna, movilidad o turno restringido",
+"boe-a-2026-27244": "provisión de puestos",
+"boe-a-2026-27245": "provisión de puestos",
+"boe-a-2026-27257": "excluida por título",
+"boe-a-2026-27258": "excluida por título",
+"boe-a-2026-27260": "solo promoción interna, movilidad o turno restringido",
+"boe-a-2026-27261": "solo promoción interna, movilidad o turno restringido"
 }
 }
