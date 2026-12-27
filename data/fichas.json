@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-26",
+ "generado": "2026-12-27",
  "fuente_sueldo": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
  "fichas": [
   {
@@ -101712,7 +101712,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto_sin_fecha",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-23645",
@@ -102443,7 +102443,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto_sin_fecha",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-23638",
