@@ -1,15 +1,7 @@
 {
 "schemaVersion": 3,
-"updatedAt": "2026-12-28T18:08:07.769383+00:00",
+"updatedAt": "2026-12-29T15:56:30.687841+00:00",
 "descartadas": {
-"boe-a-2026-23846": "provisión de puestos",
-"boe-a-2026-23847": "acto posterior (APRUEBA)",
-"boe-a-2026-23848": "provisión de puestos (concurso de personal público)",
-"boe-a-2026-23849": "provisión de puestos (concurso de personal público)",
-"boe-a-2026-23867": "acto posterior (CORRIGE errores)",
-"boe-a-2026-23868": "excluida por título",
-"boe-a-2026-23869": "excluida por título",
-"boe-a-2026-23870": "excluida por título",
 "boe-a-2026-23914": "provisión de puestos (concurso de personal público)",
 "boe-a-2026-23915": "provisión de puestos",
 "boe-a-2026-23916": "provisión de puestos",
@@ -657,6 +649,8 @@
 "boe-a-2026-27381": "excluida por título",
 "boe-a-2026-27382": "acto posterior (MODIFICA)",
 "boe-a-2026-27383": "solo promoción interna, movilidad o turno restringido",
-"boe-a-2026-27391": "acto posterior (CORRIGE errores)"
+"boe-a-2026-27391": "acto posterior (CORRIGE errores)",
+"boe-a-2026-27436": "provisión de puestos",
+"boe-a-2026-27447": "acto posterior (CORRIGE errores)"
 }
 }
