@@ -1,8 +1,3094 @@
 {
  "version": 1,
- "generado": "2026-12-29",
+ "generado": "2026-12-30",
  "fuente_sueldo": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
  "fichas": [
+  {
+   "slug": "administrativo-a-ayuntamiento-de-quart-de-poblet-valencia-valencia-2026",
+   "nombre": "Administrativo/a",
+   "organismo": "Ayuntamiento de Quart de Poblet (Valencia/València)",
+   "ambito": "Local",
+   "provincia": "Valencia",
+   "ccaa": "Comunitat Valenciana",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Resolución de 23 de diciembre de 2026, del Ayuntamiento de Quart de Poblet (Valencia/València), referente a la convocatoria para proveer varias plazas.",
+   "publicado": "2026-12-30",
+   "puestos": [
+    {
+     "denominacion": "Administrativo/a",
+     "cuerpo": "Administrativo/a",
+     "area": "Administración general",
+     "libre": {
+      "valor": 7,
+      "confianza": "verificado",
+      "cita": "Siete plazas de Administrativo/a, pertenecientes a la escala de Administración General, subescala Administrativa y clase Media, por el sistema de concurso, en turno libre.",
+      "documento": "BOE-A-2026-27581",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27581"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "nota": [
+       "sin reserva en el texto"
+      ],
+      "documento": "BOE-A-2026-27581",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27581"
+     },
+     "grupo": {
+      "valor": "C1",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Bachiller o Técnico de FP",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 12364.4,
+      "confianza": "orientativo"
+     },
+     "regimen": "Funcionario",
+     "salario": {
+      "valor": 16525.76,
+      "sueldo": 12364.4,
+      "destino": 4161.36,
+      "nivel": 11,
+      "grupo": "C1",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": {
+    "valor": 7,
+    "confianza": "calculado",
+    "nota": [
+     "suma de los puestos"
+    ],
+    "documento": "BOE-A-2026-27581",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27581"
+   },
+   "plazas_discapacidad": null,
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27581",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27581"
+   },
+   "fecha_limite": {
+    "valor": "2027-01-29",
+    "confianza": "calculado",
+    "nota": [
+     "calculada con festivos nacionales"
+    ],
+    "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27581",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27581"
+   },
+   "tasa": {
+    "valor": 51.0,
+    "confianza": "verificado",
+    "cita": "tasa por derechos de examen que\nse fija en la cantidad de 51 euros",
+    "documento": "BOPV-2026/14104",
+    "fuente": "BOP Valencia",
+    "url": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/14104&lang=es"
+   },
+   "tasa_nota": null,
+   "temas": {
+    "valor": {
+     "temas": 40,
+     "bloques": 1
+    },
+    "confianza": "calculado",
+    "nota": [
+     "contados en el temario de las bases"
+    ],
+    "documento": "BOPV-2026/14104",
+    "fuente": "BOP Valencia",
+    "url": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/14104&lang=es"
+   },
+   "examen": {
+    "valor": [
+     "Primer ejercicio: Consistirá en la realización de un cuestionario tipo test de 50 preguntas basado en las materias que figuran en el programa que figura como anexo I de la presente convocatoria.",
+     "Segundo ejercicio: consistirá en contestar por escrito, ciñéndose al espacio facilitado al efecto, un máximo de diez cuestiones teórico prácticas relacionadas con las materias correspondientes al programa que figura como anexo I. El ejercicio será valorado de forma anónima y deberá escribirse de tal modo que permita su lectura, evitando la utilización de abreviaturas o signos no usuales en el lenguaje escrito.",
+     "Tercer ejercicio: Consistirá en la resolución de un supuesto práctico relacionado con las materias incluidas en el temario que figura en el anexo I. El tiempo de duración de Verificable en"
+    ],
+    "confianza": "verificado",
+    "cita": "Primer ejercicio: Consistirá en la realización de un cuestionario tipo test de 50 preguntas basado en las materias que figuran en el programa que figura como anexo I de la presente convocatoria.",
+    "documento": "BOPV-2026/14104",
+    "fuente": "BOP Valencia",
+    "url": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/14104&lang=es"
+   },
+   "inscripcion": null,
+   "bases": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/14104&lang=es",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOPV-2026/14104",
+     "fuente": "BOP Valencia",
+     "fecha_pub": "2026-11-19",
+     "titulo": "Anuncio del Ayuntamiento de Quart de Poblet sobre la aprobación de las bases para la cobertura en propiedad, como personal funcionario/a de carrera, de siete plazas de administrativo/a, subgrupo C1, por turno libre mediante el sistema de oposición, dentro del marco de ejecución de las ofertas de empleo de los años 2025 y 2026.",
+     "url": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/14104&lang=es",
+     "papel": "bases"
+    },
+    {
+     "referencia": "BOE-A-2026-27581",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Resolución de 23 de diciembre de 2026, del Ayuntamiento de Quart de Poblet (Valencia/València), referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27581",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": {
+    "valor": {
+     "lengua": "valenciano",
+     "tipo": "posible"
+    },
+    "confianza": "orientativo",
+    "nota": [
+     "en Comunitat Valenciana las bases suelen exigir o valorar el valenciano; el anuncio no lo dice"
+    ]
+   },
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "tecnico-a-medio-servicios-sociales-educadores-sociales-diputacion-prov-2026",
+   "nombre": "Técnico/a Medio Servicios Sociales (Educadores Sociales)",
+   "organismo": "Diputación Provincial de Palencia",
+   "ambito": "Local",
+   "provincia": "Palencia",
+   "ccaa": "Castilla y León",
+   "regimen": "Laboral",
+   "regimenes": [
+    "Laboral"
+   ],
+   "titulo": "Resolución de 23 de diciembre de 2026, de la Diputación Provincial de Palencia, referente a la convocatoria para proveer varias plazas.",
+   "publicado": "2026-12-30",
+   "puestos": [
+    {
+     "denominacion": "Técnico/a Medio Servicios Sociales (Educadores Sociales)",
+     "cuerpo": "Técnico/a Medio/a",
+     "area": "Técnico",
+     "libre": {
+      "valor": 3,
+      "confianza": "verificado",
+      "cita": "Tres plazas de Técnico/a Medio Servicios Sociales (Educadores Sociales) de la plantilla de personal laboral fijo, por el sistema de oposición, en turno libre.",
+      "documento": "BOE-A-2026-27580",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27580"
+     },
+     "discapacidad": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Técnico/a Medio Servicios Sociales (Educadores Sociales) de la plantilla de personal laboral fijo, por el sistema de oposición, en turno reservado a personas con discapacidad.",
+      "documento": "BOE-A-2026-27580",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27580"
+     },
+     "grupo": {
+      "valor": "A2",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 16143.9,
+      "confianza": "orientativo"
+     },
+     "regimen": "Laboral",
+     "salario": null
+    }
+   ],
+   "plazas_libre": {
+    "valor": 3,
+    "confianza": "calculado",
+    "nota": [
+     "suma de los puestos"
+    ],
+    "documento": "BOE-A-2026-27580",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27580"
+   },
+   "plazas_discapacidad": {
+    "valor": 1,
+    "confianza": "calculado",
+    "nota": [
+     "suma de los puestos"
+    ],
+    "documento": "BOE-A-2026-27580",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27580"
+   },
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27580",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27580"
+   },
+   "fecha_limite": {
+    "valor": "2027-01-29",
+    "confianza": "calculado",
+    "nota": [
+     "calculada con festivos nacionales"
+    ],
+    "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27580",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27580"
+   },
+   "tasa": null,
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": null,
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27580",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Resolución de 23 de diciembre de 2026, de la Diputación Provincial de Palencia, referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27580",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": null,
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "tecnico-a-coordinador-a-ayuntamiento-de-portbou-girona-2026",
+   "nombre": "Técnico/a Coordinador/a",
+   "organismo": "Ayuntamiento de Portbou (Girona)",
+   "ambito": "Local",
+   "provincia": "Girona",
+   "ccaa": "Cataluña",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Resolución de 23 de diciembre de 2026, del Ayuntamiento de Portbou (Girona), referente a la convocatoria para proveer una plaza.",
+   "publicado": "2026-12-30",
+   "puestos": [
+    {
+     "denominacion": "Técnico/a Coordinador/a",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Técnico/a Coordinador/a, perteneciente a la escala de Administración General, subescala Técnica y clase Superior, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-27579",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27579"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "nota": [
+       "sin reserva en el texto"
+      ],
+      "documento": "BOE-A-2026-27579",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27579"
+     },
+     "grupo": {
+      "valor": "A1",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 18358.98,
+      "confianza": "orientativo"
+     },
+     "regimen": "Funcionario",
+     "salario": {
+      "valor": 26059.12,
+      "sueldo": 18358.98,
+      "destino": 7700.14,
+      "nivel": 20,
+      "grupo": "A1",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": {
+    "valor": 1,
+    "confianza": "calculado",
+    "nota": [
+     "suma de los puestos"
+    ],
+    "documento": "BOE-A-2026-27579",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27579"
+   },
+   "plazas_discapacidad": null,
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27579",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27579"
+   },
+   "fecha_limite": {
+    "valor": "2027-01-29",
+    "confianza": "calculado",
+    "nota": [
+     "calculada con festivos nacionales"
+    ],
+    "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27579",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27579"
+   },
+   "tasa": null,
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": null,
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27579",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Resolución de 23 de diciembre de 2026, del Ayuntamiento de Portbou (Girona), referente a la convocatoria para proveer una plaza.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27579",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": {
+    "valor": 90,
+    "grupo": "A1",
+    "confianza": "orientativo",
+    "norma": "Real Decreto 896/1991, art. 8.3",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1991-15126"
+   },
+   "idioma": {
+    "valor": {
+     "lengua": "catalán",
+     "tipo": "posible"
+    },
+    "confianza": "orientativo",
+    "nota": [
+     "en Cataluña las bases suelen exigir o valorar el catalán; el anuncio no lo dice"
+    ]
+   },
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "auxiliar-tecnico-a-de-turismo-y-6-mas-ayuntamiento-de-cartagena-murcia-2026",
+   "nombre": "Auxiliar Técnico/a de Turismo · Auxiliar Técnico/a de Laboratorio · Auxiliar Técnico/a de Juventud y 4 más",
+   "organismo": "Ayuntamiento de Cartagena (Murcia)",
+   "ambito": "Local",
+   "provincia": "Murcia",
+   "ccaa": "Región de Murcia",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Resolución de 23 de diciembre de 2026, del Ayuntamiento de Cartagena (Murcia), referente a la convocatoria para proveer varias plazas.",
+   "publicado": "2026-12-30",
+   "puestos": [
+    {
+     "denominacion": "Auxiliar Técnico/a de Turismo",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 4,
+      "confianza": "verificado",
+      "cita": "Cuatro plazas de Auxiliar Técnico/a de Turismo, pertenecientes a la escala de Administración Especial, subescala Servicios especiales y clase Cometidos especiales, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-27577",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27577"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "nota": [
+       "sin reserva en el texto"
+      ],
+      "documento": "BOE-A-2026-27577",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27577"
+     },
+     "grupo": null,
+     "titulacion": null,
+     "sueldo_base": null,
+     "regimen": "Funcionario",
+     "salario": null
+    },
+    {
+     "denominacion": "Auxiliar Técnico/a de Laboratorio",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Auxiliar Técnico/a de Laboratorio, perteneciente a la escala de Administración Especial, subescala Servicios especiales y clase Cometidos especiales, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-27577",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27577"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "nota": [
+       "sin reserva en el texto"
+      ],
+      "documento": "BOE-A-2026-27577",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27577"
+     },
+     "grupo": null,
+     "titulacion": null,
+     "sueldo_base": null,
+     "regimen": "Funcionario",
+     "salario": null
+    },
+    {
+     "denominacion": "Auxiliar Técnico/a de Juventud",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 3,
+      "confianza": "verificado",
+      "cita": "Tres plazas de Auxiliar Técnico/a de Juventud, pertenecientes a la escala de Administración Especial, subescala Servicios especiales y clase Cometidos especiales, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-27577",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27577"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "nota": [
+       "sin reserva en el texto"
+      ],
+      "documento": "BOE-A-2026-27577",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27577"
+     },
+     "grupo": null,
+     "titulacion": null,
+     "sueldo_base": null,
+     "regimen": "Funcionario",
+     "salario": null
+    },
+    {
+     "denominacion": "Educador/a Social",
+     "cuerpo": "Educador/a Social",
+     "area": "Educación",
+     "libre": {
+      "valor": 8,
+      "confianza": "verificado",
+      "cita": "Ocho plazas de Educador/a Social, pertenecientes a la escala de Administración Especial, subescala Técnica y clase Media, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-27577",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27577"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "nota": [
+       "sin reserva en el texto"
+      ],
+      "documento": "BOE-A-2026-27577",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27577"
+     },
+     "grupo": {
+      "valor": "A2",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 16143.9,
+      "confianza": "orientativo"
+     },
+     "regimen": "Funcionario",
+     "salario": {
+      "valor": 22272.12,
+      "sueldo": 16143.9,
+      "destino": 6128.22,
+      "nivel": 16,
+      "grupo": "A2",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    },
+    {
+     "denominacion": "Trabajador/a Social",
+     "cuerpo": "Trabajador/a Social",
+     "area": "Servicios sociales",
+     "libre": {
+      "valor": 9,
+      "confianza": "verificado",
+      "cita": "Nueve plazas de Trabajador/a Social, pertenecientes a la escala de Administración Especial, subescala Técnica y clase Media, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-27577",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27577"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "nota": [
+       "sin reserva en el texto"
+      ],
+      "documento": "BOE-A-2026-27577",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27577"
+     },
+     "grupo": {
+      "valor": "A2",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 16143.9,
+      "confianza": "orientativo"
+     },
+     "regimen": "Funcionario",
+     "salario": {
+      "valor": 22272.12,
+      "sueldo": 16143.9,
+      "destino": 6128.22,
+      "nivel": 16,
+      "grupo": "A2",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    },
+    {
+     "denominacion": "Técnico/a de Orientación Laboral",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 2,
+      "confianza": "verificado",
+      "cita": "Dos plazas de Técnico/a de Orientación Laboral, pertenecientes a la escala de Administración Especial, subescala Servicios especiales y clase Cometidos especiales, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-27577",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27577"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "nota": [
+       "sin reserva en el texto"
+      ],
+      "documento": "BOE-A-2026-27577",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27577"
+     },
+     "grupo": null,
+     "titulacion": null,
+     "sueldo_base": null,
+     "regimen": "Funcionario",
+     "salario": null
+    },
+    {
+     "denominacion": "Técnico/a Superior de Laboratorio",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 1,
+      "confianza": "verificado",
+      "cita": "Una plaza de Técnico/a Superior de Laboratorio, perteneciente a la escala de Administración Especial, subescala Técnica y clase Superior, por el sistema de concurso-oposición, en turno libre.",
+      "documento": "BOE-A-2026-27577",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27577"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "nota": [
+       "sin reserva en el texto"
+      ],
+      "documento": "BOE-A-2026-27577",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27577"
+     },
+     "grupo": {
+      "valor": "A1",
+      "confianza": "orientativo"
+     },
+     "titulacion": {
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 18358.98,
+      "confianza": "orientativo"
+     },
+     "regimen": "Funcionario",
+     "salario": {
+      "valor": 26059.12,
+      "sueldo": 18358.98,
+      "destino": 7700.14,
+      "nivel": 20,
+      "grupo": "A1",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": {
+    "valor": 28,
+    "confianza": "calculado",
+    "nota": [
+     "suma de los puestos"
+    ],
+    "documento": "BOE-A-2026-27577",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27577"
+   },
+   "plazas_discapacidad": null,
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27577",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27577"
+   },
+   "fecha_limite": {
+    "valor": "2027-01-29",
+    "confianza": "calculado",
+    "nota": [
+     "calculada con festivos nacionales"
+    ],
+    "cita": "plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27577",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27577"
+   },
+   "tasa": null,
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": null,
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27577",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Resolución de 23 de diciembre de 2026, del Ayuntamiento de Cartagena (Murcia), referente a la convocatoria para proveer varias plazas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27577",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": null,
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "cuerpo-tecnico-de-auditoria-y-control-externo-del-tribunal-de-cuentas-2026",
+   "nombre": "Cuerpo Técnico de Auditoría y Control Externo del Tribunal de Cuentas",
+   "organismo": "Presidencia del Tribunal de Cuentas",
+   "ambito": "Estatal",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Resolución de 21 de diciembre de 2026, de la Presidencia del Tribunal de Cuentas, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en el Cuerpo Técnico de Auditoría y Control Externo del Tribunal de Cuentas.",
+   "publicado": "2026-12-30",
+   "puestos": [
+    {
+     "denominacion": "Cuerpo Técnico de Auditoría y Control Externo del Tribunal de Cuentas",
+     "cuerpo": "",
+     "area": "",
+     "libre": null,
+     "discapacidad": null,
+     "grupo": null,
+     "titulacion": null,
+     "sueldo_base": null,
+     "regimen": "Funcionario",
+     "salario": null
+    }
+   ],
+   "plazas_libre": null,
+   "plazas_discapacidad": null,
+   "plazas_total": {
+    "valor": 29,
+    "confianza": "calculado",
+    "nota": [
+     "total del resumen oficial del BOE: incluye la reserva para personas con discapacidad y el BOE no dice cuántas son de turno libre"
+    ],
+    "cita": "Convocatoria 29 plazas.",
+    "documento": "BOE-A-2026-27572",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27572"
+   },
+   "plazas_motivo": "el BOE da el total sin separar turnos",
+   "plazo": null,
+   "fecha_limite": null,
+   "tasa": {
+    "valor": 23.33,
+    "confianza": "verificado",
+    "cita": "La tasa por derechos de examen será de 23,33 euros",
+    "documento": "BOE-A-2026-27572",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27572"
+   },
+   "tasa_nota": null,
+   "temas": null,
+   "examen": {
+    "valor": [
+     "2.1 El proceso selectivo se realizará mediante el sistema de oposición, con las valoraciones, ejercicios y calificaciones que se especifican en las bases generales."
+    ],
+    "confianza": "verificado",
+    "cita": "2.1 El proceso selectivo se realizará mediante el sistema de oposición, con las valoraciones, ejercicios y calificaciones que se especifican en las bases generales.",
+    "documento": "BOE-A-2026-27572",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27572"
+   },
+   "inscripcion": {
+    "valor": "https://sede.tcu.es",
+    "confianza": "verificado",
+    "cita": "6.1 De conformidad con lo establecido en el artículo 14.3 de la Ley 39/2015, de 1 de octubre, y en la disposición adicional primera del Reglamento de actuación y funcionamiento del sector público por medios electrónicos, aprobado por el Real Decreto 203/2021, de 30 de marzo, de aplicación al Tribunal de Cuentas conforme a los artículos 37.1 de la Ley Orgánica 2/1982, de 12 de mayo, del Tribunal de Cuentas, y 93 de la Ley 7/1988, de 5 de abril, de Funcionamiento del Tribunal, las personas aspirantes deberán realizar la presentación de las solicitudes y documentación anexa por medios electrónicos, a través del procedimiento habilitado en la sede electrónica del Tribunal de Cuentas (https://sede.tcu.es), en el plazo de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado».",
+    "documento": "BOE-A-2026-27572",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27572"
+   },
+   "bases": "",
+   "estado": "abierto_sin_fecha",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27572",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Resolución de 21 de diciembre de 2026, de la Presidencia del Tribunal de Cuentas, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en el Cuerpo Técnico de Auditoría y Control Externo del Tribunal de Cuentas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27572",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": null,
+   "fecha_examen": null,
+   "prevision_examen": {
+    "mes": "2027-05",
+    "meses": 4,
+    "segun": [
+     {
+      "convocatoria": "BOE-A-2025-26267",
+      "publicado": "2025-12-22",
+      "examen": "2026-04-25",
+      "anuncio": "BOE-A-2026-4131",
+      "meses": 4
+     },
+     {
+      "convocatoria": "BOE-A-2024-27181",
+      "publicado": "2024-12-27",
+      "examen": "2025-04-09",
+      "anuncio": "BOE-A-2025-4106",
+      "meses": 3
+     },
+     {
+      "convocatoria": "BOE-A-2023-25659",
+      "publicado": "2023-12-19",
+      "examen": "2024-04-24",
+      "anuncio": "BOE-A-2024-2983",
+      "meses": 4
+     }
+    ],
+    "confianza": "orientativo"
+   },
+   "temas_aprox": null
+  },
+  {
+   "slug": "cuerpo-superior-de-letrados-del-tribunal-de-cuentas-presidencia-del-tr-2026",
+   "nombre": "Cuerpo Superior de Letrados del Tribunal de Cuentas",
+   "organismo": "Presidencia del Tribunal de Cuentas",
+   "ambito": "Estatal",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Resolución de 21 de diciembre de 2026, de la Presidencia del Tribunal de Cuentas, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en el Cuerpo Superior de Letrados del Tribunal de Cuentas.",
+   "publicado": "2026-12-30",
+   "puestos": [
+    {
+     "denominacion": "Cuerpo Superior de Letrados del Tribunal de Cuentas",
+     "cuerpo": "",
+     "area": "",
+     "libre": null,
+     "discapacidad": null,
+     "grupo": null,
+     "titulacion": null,
+     "sueldo_base": null,
+     "regimen": "Funcionario",
+     "salario": null
+    }
+   ],
+   "plazas_libre": null,
+   "plazas_discapacidad": null,
+   "plazas_total": {
+    "valor": 4,
+    "confianza": "calculado",
+    "nota": [
+     "total del resumen oficial del BOE: incluye la reserva para personas con discapacidad y el BOE no dice cuántas son de turno libre"
+    ],
+    "cita": "Convocatoria 4 plazas.",
+    "documento": "BOE-A-2026-27571",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27571"
+   },
+   "plazas_motivo": "el BOE da el total sin separar turnos",
+   "plazo": null,
+   "fecha_limite": null,
+   "tasa": {
+    "valor": 31.1,
+    "confianza": "verificado",
+    "cita": "La tasa por derechos de examen será de 31,10 euros",
+    "documento": "BOE-A-2026-27571",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27571"
+   },
+   "tasa_nota": null,
+   "temas": null,
+   "examen": {
+    "valor": [
+     "2.1 El proceso selectivo se realizará mediante el sistema de oposición, con las valoraciones, ejercicios y calificaciones que se especifican en las bases generales."
+    ],
+    "confianza": "verificado",
+    "cita": "2.1 El proceso selectivo se realizará mediante el sistema de oposición, con las valoraciones, ejercicios y calificaciones que se especifican en las bases generales.",
+    "documento": "BOE-A-2026-27571",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27571"
+   },
+   "inscripcion": {
+    "valor": "https://sede.tcu.es",
+    "confianza": "verificado",
+    "cita": "6.1 De conformidad con lo establecido en el artículo 14.3 de la Ley 39/2015, de 1 de octubre, y en la disposición adicional primera del Reglamento de actuación y funcionamiento del sector público por medios electrónicos, aprobado por el Real Decreto 203/2021, de 30 de marzo, de aplicación al Tribunal de Cuentas conforme a los artículos 37.1 de la Ley Orgánica 2/1982, de 12 de mayo, del Tribunal de Cuentas, y 93 de la Ley 7/1988, de 5 de abril, de Funcionamiento del Tribunal, las personas aspirantes deberán realizar la presentación de las solicitudes y documentación anexa por medios electrónicos, a través del procedimiento habilitado en la sede electrónica del Tribunal de Cuentas (https://sede.tcu.es), en el plazo de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado».",
+    "documento": "BOE-A-2026-27571",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27571"
+   },
+   "bases": "",
+   "estado": "abierto_sin_fecha",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27571",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Resolución de 21 de diciembre de 2026, de la Presidencia del Tribunal de Cuentas, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en el Cuerpo Superior de Letrados del Tribunal de Cuentas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27571",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": null,
+   "fecha_examen": null,
+   "prevision_examen": {
+    "mes": "2027-03",
+    "meses": 3,
+    "segun": [
+     {
+      "convocatoria": "BOE-A-2025-26266",
+      "publicado": "2025-12-22",
+      "examen": "2026-03-17",
+      "anuncio": "BOE-A-2026-4130",
+      "meses": 3
+     }
+    ],
+    "confianza": "orientativo"
+   },
+   "temas_aprox": null
+  },
+  {
+   "slug": "cuerpo-superior-de-auditores-del-tribunal-de-cuentas-presidencia-del-t-2026",
+   "nombre": "Cuerpo Superior de Auditores del Tribunal de Cuentas",
+   "organismo": "Presidencia del Tribunal de Cuentas",
+   "ambito": "Estatal",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Resolución de 21 de diciembre de 2026, de la Presidencia del Tribunal de Cuentas, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo Superior de Auditores del Tribunal de Cuentas.",
+   "publicado": "2026-12-30",
+   "puestos": [
+    {
+     "denominacion": "Cuerpo Superior de Auditores del Tribunal de Cuentas",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 4,
+      "confianza": "calculado",
+      "nota": [
+       "según el resumen del BOE; puede incluir la reserva para personas con discapacidad"
+      ],
+      "cita": "Convocatoria. Turno libre 4 plazas. Promoción interna: 4 plazas.",
+      "documento": "BOE-A-2026-27570",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27570"
+     },
+     "discapacidad": null,
+     "grupo": null,
+     "titulacion": null,
+     "sueldo_base": null,
+     "regimen": "Funcionario",
+     "salario": null
+    }
+   ],
+   "plazas_libre": {
+    "valor": 4,
+    "confianza": "calculado",
+    "nota": [
+     "según el resumen del BOE; puede incluir la reserva para personas con discapacidad"
+    ],
+    "cita": "Convocatoria. Turno libre 4 plazas. Promoción interna: 4 plazas.",
+    "documento": "BOE-A-2026-27570",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27570"
+   },
+   "plazas_discapacidad": null,
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": null,
+   "fecha_limite": null,
+   "tasa": {
+    "valor": 31.1,
+    "confianza": "verificado",
+    "cita": "La tasa por derechos de examen será de 31,10 euros",
+    "documento": "BOE-A-2026-27570",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27570"
+   },
+   "tasa_nota": null,
+   "temas": null,
+   "examen": {
+    "valor": [
+     "2.1 El proceso selectivo se realizará mediante el sistema de oposición, con las valoraciones, ejercicios y calificaciones que se especifican en las bases generales."
+    ],
+    "confianza": "verificado",
+    "cita": "2.1 El proceso selectivo se realizará mediante el sistema de oposición, con las valoraciones, ejercicios y calificaciones que se especifican en las bases generales.",
+    "documento": "BOE-A-2026-27570",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27570"
+   },
+   "inscripcion": {
+    "valor": "https://sede.tcu.es",
+    "confianza": "verificado",
+    "cita": "6.1 De conformidad con lo establecido en el artículo 14.3 de la Ley 39/2015, de 1 de octubre, y en la disposición adicional primera del Reglamento de actuación y funcionamiento del sector público por medios electrónicos, aprobado por el Real Decreto 203/2021, de 30 de marzo, de aplicación al Tribunal de Cuentas conforme a los artículos 37.1 de la Ley Orgánica 2/1982, de 12 de mayo, del Tribunal de Cuentas, y 93 de la Ley 7/1988, de 5 de abril, de Funcionamiento del Tribunal, las personas aspirantes deberán realizar la presentación de las solicitudes y documentación anexa por medios electrónicos, a través del procedimiento habilitado en la sede electrónica del Tribunal de Cuentas (https://sede.tcu.es), en el plazo de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado».",
+    "documento": "BOE-A-2026-27570",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27570"
+   },
+   "bases": "",
+   "estado": "abierto_sin_fecha",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27570",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Resolución de 21 de diciembre de 2026, de la Presidencia del Tribunal de Cuentas, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo Superior de Auditores del Tribunal de Cuentas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27570",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": null,
+   "fecha_examen": null,
+   "prevision_examen": {
+    "mes": "2027-05",
+    "meses": 5,
+    "segun": [
+     {
+      "convocatoria": "BOE-A-2025-26265",
+      "publicado": "2025-12-22",
+      "examen": "2026-05-06",
+      "anuncio": "BOE-A-2026-4129",
+      "meses": 4
+     },
+     {
+      "convocatoria": "BOE-A-2024-27179",
+      "publicado": "2024-12-27",
+      "examen": "2025-05-19",
+      "anuncio": "BOE-A-2025-3736",
+      "meses": 5
+     },
+     {
+      "convocatoria": "BOE-A-2023-25657",
+      "publicado": "2023-12-19",
+      "examen": "2024-06-04",
+      "anuncio": "BOE-A-2024-2982",
+      "meses": 6
+     }
+    ],
+    "confianza": "orientativo"
+   },
+   "temas_aprox": null
+  },
+  {
+   "slug": "cuerpo-superior-de-tecnicos-de-la-administracion-de-la-seguridad-socia-2026",
+   "nombre": "Cuerpo Superior de Técnicos de la Administración de la Seguridad Social",
+   "organismo": "Ministerio de Inclusión, Seguridad Social y Migraciones. Subsecretaría",
+   "ambito": "Estatal",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Resolución de 16 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo Superior de Técnicos de la Administración de la Seguridad Social.",
+   "publicado": "2026-12-30",
+   "puestos": [
+    {
+     "denominacion": "Cuerpo Superior de Técnicos de la Administración de la Seguridad Social",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 100,
+      "confianza": "verificado",
+      "cita": "Acceso general | Discapacidad | Total 100 | 12 | 112",
+      "documento": "BOE-A-2026-27569",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27569"
+     },
+     "discapacidad": {
+      "valor": 12,
+      "confianza": "verificado",
+      "cita": "Acceso general | Discapacidad | Total 100 | 12 | 112",
+      "documento": "BOE-A-2026-27569",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27569"
+     },
+     "grupo": {
+      "valor": "A2",
+      "confianza": "verificado",
+      "cita": "subgrupo A2",
+      "documento": "BOE-A-2026-27569",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27569"
+     },
+     "titulacion": {
+      "valor": "Licenciado, Ingeniero, Arquitecto o Grado",
+      "confianza": "verificado",
+      "cita": "estar en posesión o en condiciones de obtener el título de Licenciado, Ingeniero, Arquitecto o Grado",
+      "documento": "BOE-A-2026-27569",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27569"
+     },
+     "sueldo_base": {
+      "valor": 16143.9,
+      "confianza": "orientativo"
+     },
+     "regimen": "Funcionario",
+     "salario": {
+      "valor": 22272.12,
+      "sueldo": 16143.9,
+      "destino": 6128.22,
+      "nivel": 16,
+      "grupo": "A2",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": {
+    "valor": 100,
+    "confianza": "verificado",
+    "cita": "Acceso general | Discapacidad | Total 100 | 12 | 112",
+    "documento": "BOE-A-2026-27569",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27569"
+   },
+   "plazas_discapacidad": {
+    "valor": 12,
+    "confianza": "verificado",
+    "cita": "Acceso general | Discapacidad | Total 100 | 12 | 112",
+    "documento": "BOE-A-2026-27569",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27569"
+   },
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27569",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27569"
+   },
+   "fecha_limite": {
+    "valor": "2027-01-29",
+    "confianza": "calculado",
+    "nota": [
+     "calculada con festivos nacionales"
+    ],
+    "cita": "4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27569",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27569"
+   },
+   "tasa": {
+    "valor": 31.1,
+    "confianza": "verificado",
+    "cita": "El importe de la tasa por derechos de examen será de 31,10 euros",
+    "documento": "BOE-A-2026-27569",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27569"
+   },
+   "tasa_nota": null,
+   "temas": {
+    "valor": {
+     "temas": 160,
+     "bloques": 2
+    },
+    "confianza": "calculado",
+    "nota": [
+     "160 temas numerados en 2 bloques"
+    ],
+    "documento": "BOE-A-2026-27569",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27569"
+   },
+   "examen": {
+    "valor": [
+     "6.1 El proceso selectivo se realizará mediante el sistema de oposición para las personas aspirantes que se presenten por el turno de acceso libre, y mediante el sistema de concurso-oposición para aquellas que lo hagan por el turno de acceso por promoción interna, con las valoraciones, ejercicios y calificaciones que se especifican en este apartado.",
+     "Fase de oposición, primera fase del proceso selectivo: constará de los siguientes ejercicios obligatorios y eliminatorios.",
+     "Constará de dos partes.",
+     "El tiempo para la realización del ejercicio será de un máximo de cuatro horas.",
+     "La modalidad presencial consistirá en realizar, por escrito, una traducción directa, sin diccionario, durante el tiempo máximo de cuarenta minutos, de un texto determinado por el órgano de selección, así como en la elaboración de un resumen, en castellano, de un texto que les será leído, en el idioma elegido, durante un máximo de veinte minutos.",
+     "Consistirá en la resolución por escrito de un supuesto práctico, entre dos propuestos por el órgano de selección, relacionado con el grupo de materias de la parte específica (Temas 1 a 87) contenidas en el anexo I."
+    ],
+    "confianza": "verificado",
+    "cita": "6.1 El proceso selectivo se realizará mediante el sistema de oposición para las personas aspirantes que se presenten por el turno de acceso libre, y mediante el sistema de concurso-oposición para aquellas que lo hagan por el turno de acceso por promoción interna, con las valoraciones, ejercicios y calificaciones que se especifican en este apartado.",
+    "documento": "BOE-A-2026-27569",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27569"
+   },
+   "inscripcion": {
+    "valor": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
+    "confianza": "verificado",
+    "cita": "4.2 Para participar en estas pruebas selectivas se deberá cumplimentar y presentar electrónicamente la solicitud de admisión en el modelo oficial 790, en el Punto de Acceso General (https://ips.redsara.es/IPSC/secure/buscarConvocatorias).",
+    "documento": "BOE-A-2026-27569",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27569"
+   },
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27569",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Resolución de 16 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo Superior de Técnicos de la Administración de la Seguridad Social.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27569",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": null,
+   "fecha_examen": null,
+   "prevision_examen": {
+    "mes": "2027-04",
+    "meses": 3,
+    "segun": [
+     {
+      "convocatoria": "BOE-A-2025-27070",
+      "publicado": "2025-12-30",
+      "examen": "2026-04-11",
+      "anuncio": "BOE-A-2026-5580",
+      "meses": 3
+     },
+     {
+      "convocatoria": "BOE-A-2024-25362",
+      "publicado": "2024-12-05",
+      "examen": "2025-03-08",
+      "anuncio": "BOE-A-2025-3145",
+      "meses": 3
+     },
+     {
+      "convocatoria": "BOE-A-2023-9435",
+      "publicado": "2023-04-18",
+      "examen": "2023-07-15",
+      "anuncio": "BOE-A-2023-14748",
+      "meses": 3
+     }
+    ],
+    "confianza": "orientativo"
+   },
+   "temas_aprox": null
+  },
+  {
+   "slug": "escala-tecnica-de-gestion-de-organismos-autonomos-ministerio-de-sanida-2026",
+   "nombre": "Escala Técnica de Gestión de Organismos Autónomos",
+   "organismo": "Ministerio de Sanidad. Subsecretaría",
+   "ambito": "Estatal",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Resolución de 18 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en la Escala Técnica de Gestión de Organismos Autónomos, especialidad Sanidad y Consumo.",
+   "publicado": "2026-12-30",
+   "puestos": [
+    {
+     "denominacion": "Escala Técnica de Gestión de Organismos Autónomos",
+     "cuerpo": "Técnico/a de Gestión",
+     "area": "Administración general",
+     "libre": {
+      "valor": 55,
+      "confianza": "verificado",
+      "cita": "Acceso general | Discapacidad | Total 55 | 10 | 65",
+      "documento": "BOE-A-2026-27568",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27568"
+     },
+     "discapacidad": {
+      "valor": 10,
+      "confianza": "verificado",
+      "cita": "Acceso general | Discapacidad | Total 55 | 10 | 65",
+      "documento": "BOE-A-2026-27568",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27568"
+     },
+     "grupo": {
+      "valor": "A2",
+      "confianza": "verificado",
+      "cita": "subgrupo A2",
+      "documento": "BOE-A-2026-27568",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27568"
+     },
+     "titulacion": {
+      "valor": "Licenciatura, Grado, Ingeniero/a o Arquitecto/a",
+      "confianza": "verificado",
+      "cita": "estar en posesión o en condiciones de obtener el título de Licenciatura, Grado, Ingeniero/a o Arquitecto/a",
+      "documento": "BOE-A-2026-27568",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27568"
+     },
+     "sueldo_base": {
+      "valor": 16143.9,
+      "confianza": "orientativo"
+     },
+     "regimen": "Funcionario",
+     "salario": {
+      "valor": 22272.12,
+      "sueldo": 16143.9,
+      "destino": 6128.22,
+      "nivel": 16,
+      "grupo": "A2",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": {
+    "valor": 55,
+    "confianza": "verificado",
+    "cita": "Acceso general | Discapacidad | Total 55 | 10 | 65",
+    "documento": "BOE-A-2026-27568",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27568"
+   },
+   "plazas_discapacidad": {
+    "valor": 10,
+    "confianza": "verificado",
+    "cita": "Acceso general | Discapacidad | Total 55 | 10 | 65",
+    "documento": "BOE-A-2026-27568",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27568"
+   },
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27568",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27568"
+   },
+   "fecha_limite": {
+    "valor": "2027-01-29",
+    "confianza": "calculado",
+    "nota": [
+     "calculada con festivos nacionales"
+    ],
+    "cita": "4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27568",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27568"
+   },
+   "tasa": {
+    "valor": 31.1,
+    "confianza": "verificado",
+    "cita": "El importe de la tasa por derechos de examen será de 31,10 euros",
+    "documento": "BOE-A-2026-27568",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27568"
+   },
+   "tasa_nota": null,
+   "temas": {
+    "valor": {
+     "temas": 380,
+     "bloques": 5
+    },
+    "confianza": "calculado",
+    "nota": [
+     "380 temas numerados en 5 bloques"
+    ],
+    "documento": "BOE-A-2026-27568",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27568"
+   },
+   "examen": {
+    "valor": [
+     "6.1 El proceso selectivo se realizará mediante el sistema de oposición para las personas aspirantes que se presenten por el turno de acceso libre, y mediante el sistema de concurso-oposición para aquellas que lo hagan por el turno de acceso por promoción interna, con las valoraciones, ejercicios y calificaciones que se especifican en este apartado.",
+     "La fase de oposición del turno de acceso libre constará de tres ejercicios, mientras que la promoción interna constará de dos ejercicios.",
+     "Este ejercicio, de carácter eliminatorio, consistirá en la contestación por escrito, en un tiempo máximo de 150 minutos, de un cuestionario de 120 preguntas, más diez de reserva, con cuatro respuestas alternativas, siendo sólo una de ellas la correcta, que versará sobre el contenido de todo el temario de la oposición."
+    ],
+    "confianza": "verificado",
+    "cita": "6.1 El proceso selectivo se realizará mediante el sistema de oposición para las personas aspirantes que se presenten por el turno de acceso libre, y mediante el sistema de concurso-oposición para aquellas que lo hagan por el turno de acceso por promoción interna, con las valoraciones, ejercicios y calificaciones que se especifican en este apartado.",
+    "documento": "BOE-A-2026-27568",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27568"
+   },
+   "inscripcion": {
+    "valor": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
+    "confianza": "verificado",
+    "cita": "4.2 Para participar en estas pruebas selectivas se deberá cumplimentar y presentar electrónicamente la solicitud de admisión en el modelo oficial 790, en el Punto de Acceso General (https://ips.redsara.es/IPSC/secure/buscarConvocatorias).",
+    "documento": "BOE-A-2026-27568",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27568"
+   },
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27568",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Resolución de 18 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en la Escala Técnica de Gestión de Organismos Autónomos, especialidad Sanidad y Consumo.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27568",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": null,
+   "fecha_examen": null,
+   "prevision_examen": {
+    "mes": "2027-03",
+    "meses": 3,
+    "segun": [
+     {
+      "convocatoria": "BOE-A-2025-26903",
+      "publicado": "2025-12-29",
+      "examen": "2026-05-24",
+      "anuncio": "BOE-A-2026-4696",
+      "meses": 5
+     },
+     {
+      "convocatoria": "BOE-A-2024-27092",
+      "publicado": "2024-12-26",
+      "examen": "2025-03-22",
+      "anuncio": "BOE-A-2025-3563",
+      "meses": 3
+     },
+     {
+      "convocatoria": "BOE-A-2023-26362",
+      "publicado": "2023-12-27",
+      "examen": "2024-03-16",
+      "anuncio": "BOE-A-2024-3390",
+      "meses": 3
+     }
+    ],
+    "confianza": "orientativo"
+   },
+   "temas_aprox": null
+  },
+  {
+   "slug": "escala-de-agentes-medioambientales-de-organismos-autonomos-del-ministe-2026",
+   "nombre": "Escala de Agentes Medioambientales de Organismos Autónomos del Ministerio de Medio Ambiente",
+   "organismo": "Ministerio para la Transición Ecológica y el Reto Demográfico. Subsecretaría",
+   "ambito": "Estatal",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "Laboral",
+   "regimenes": [
+    "Laboral"
+   ],
+   "titulo": "Resolución de 18 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para el ingreso en la Escala de Agentes Medioambientales de Organismos Autónomos del Ministerio de Medio Ambiente por el sistema general de acceso libre, promoción interna y para el cambio de régimen jurídico del personal laboral fijo incluido en el anexo II del IV Convenio Único para el personal laboral de la Administración General del Estado.",
+   "publicado": "2026-12-30",
+   "puestos": [
+    {
+     "denominacion": "Escala de Agentes Medioambientales de Organismos Autónomos del Ministerio de Medio Ambiente",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 156,
+      "confianza": "verificado",
+      "cita": "Acceso general | Discapacidad | Total 156 | 0 | 156",
+      "documento": "BOE-A-2026-27565",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27565"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "nota": [
+       "sin reserva en el cuadro"
+      ],
+      "documento": "BOE-A-2026-27565",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27565"
+     },
+     "grupo": {
+      "valor": "C2",
+      "confianza": "verificado",
+      "cita": "subgrupo C2",
+      "documento": "BOE-A-2026-27565",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27565"
+     },
+     "titulacion": {
+      "valor": "Bachiller o Técnico",
+      "confianza": "verificado",
+      "cita": "estar en posesión o en condiciones de obtener el título de Bachiller o Técnico",
+      "documento": "BOE-A-2026-27565",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27565"
+     },
+     "sueldo_base": {
+      "valor": 10480.46,
+      "confianza": "orientativo"
+     },
+     "regimen": "Laboral",
+     "salario": null
+    }
+   ],
+   "plazas_libre": {
+    "valor": 156,
+    "confianza": "verificado",
+    "cita": "Acceso general | Discapacidad | Total 156 | 0 | 156",
+    "documento": "BOE-A-2026-27565",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27565"
+   },
+   "plazas_discapacidad": {
+    "valor": 0,
+    "confianza": "calculado",
+    "nota": [
+     "sin reserva en el cuadro"
+    ],
+    "documento": "BOE-A-2026-27565",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27565"
+   },
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "5.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27565",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27565"
+   },
+   "fecha_limite": {
+    "valor": "2027-01-29",
+    "confianza": "calculado",
+    "nota": [
+     "calculada con festivos nacionales"
+    ],
+    "cita": "5.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27565",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27565"
+   },
+   "tasa": {
+    "valor": 15.57,
+    "confianza": "verificado",
+    "cita": "El importe de la tasa por derechos de examen será de 15,57 euros",
+    "documento": "BOE-A-2026-27565",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27565"
+   },
+   "tasa_nota": null,
+   "temas": {
+    "valor": {
+     "temas": 44,
+     "bloques": 3
+    },
+    "confianza": "calculado",
+    "nota": [
+     "44 temas numerados en 3 bloques"
+    ],
+    "documento": "BOE-A-2026-27565",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27565"
+   },
+   "examen": {
+    "valor": [
+     "7.1 El proceso selectivo se realizará mediante el sistema de oposición para las personas aspirantes que se presenten por el turno de acceso libre, y mediante el sistema de concurso–oposición para aquellas que lo hagan por el turno de acceso por promoción interna y para el cambio de régimen jurídico, con las valoraciones, ejercicios y calificaciones que se especifican en este apartado.",
+     "La fase de oposición consistirá, para el sistema general de acceso libre y por promoción interna, en dos ejercicios, un examen tipo test y una prueba de aptitud física, de carácter obligatorio y eliminatorio, y para el cambio de régimen jurídico en la resolución de una prueba tipo test.",
+     "El tiempo máximo de realización de este ejercicio será de 2 horas.",
+     "El cuestionario de ambas partes estará compuesto por preguntas con 4 respuestas alternativas, de las cuales sólo una de ellas es correcta.",
+     "La prueba física de resistencia y de carácter eliminatorio consistirá en cubrir una distancia de 4 kilómetros, en pista y por calle libre, partiendo de la posición de parado, en un tiempo de 25 minutos para los hombres y de 30 minutos para las mujeres.",
+     "Todas las preguntas tendrán el mismo valor y cada contestación errónea se penalizará descontando un cuarto del valor de una respuesta correcta."
+    ],
+    "confianza": "verificado",
+    "cita": "7.1 El proceso selectivo se realizará mediante el sistema de oposición para las personas aspirantes que se presenten por el turno de acceso libre, y mediante el sistema de concurso–oposición para aquellas que lo hagan por el turno de acceso por promoción interna y para el cambio de régimen jurídico, con las valoraciones, ejercicios y calificaciones que se especifican en este apartado.",
+    "documento": "BOE-A-2026-27565",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27565"
+   },
+   "inscripcion": {
+    "valor": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
+    "confianza": "verificado",
+    "cita": "5.2 Para participar en estas pruebas selectivas se deberá cumplimentar y presentar electrónicamente la solicitud de admisión en el modelo oficial 790, en el Punto de Acceso General (https://ips.redsara.es/IPSC/secure/buscarConvocatorias).",
+    "documento": "BOE-A-2026-27565",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27565"
+   },
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27565",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Resolución de 18 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para el ingreso en la Escala de Agentes Medioambientales de Organismos Autónomos del Ministerio de Medio Ambiente por el sistema general de acceso libre, promoción interna y para el cambio de régimen jurídico del personal laboral fijo incluido en el anexo II del IV Convenio Único para el personal laboral de la Administración General del Estado.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27565",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": null,
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "convocatoria-ministerio-de-hacienda-presidencia-de-la-agencia-estatal-2026-2",
+   "nombre": "Cuerpo Técnico de Hacienda",
+   "organismo": "Ministerio de Hacienda. Presidencia de la Agencia Estatal de Administración Tributaria",
+   "ambito": "Estatal",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Resolución de 22 de diciembre de 2026, de la Presidencia de la Agencia Estatal de Administración Tributaria, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo Técnico de Hacienda.",
+   "publicado": "2026-12-30",
+   "puestos": [],
+   "plazas_libre": {
+    "valor": 481,
+    "confianza": "calculado",
+    "nota": [
+     "según el resumen del BOE; puede incluir la reserva para personas con discapacidad"
+    ],
+    "cita": "Convocatoria. Turno libre: 481 plazas. Promoción interna: 440 plazas,",
+    "documento": "BOE-A-2026-27562",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27562"
+   },
+   "plazas_discapacidad": null,
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27562",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27562"
+   },
+   "fecha_limite": {
+    "valor": "2027-01-29",
+    "confianza": "calculado",
+    "nota": [
+     "calculada con festivos nacionales"
+    ],
+    "cita": "4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27562",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27562"
+   },
+   "tasa": {
+    "valor": 23.33,
+    "confianza": "verificado",
+    "cita": "El importe de la tasa por derechos de examen será de 23,33 euros",
+    "documento": "BOE-A-2026-27562",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27562"
+   },
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": {
+    "valor": "https://ips.redsara.es/IPSC/secure/tablaComunidades",
+    "confianza": "verificado",
+    "cita": "No será necesario presentar este certificado cuando la condición de discapacidad haya sido reconocida en alguna de las comunidades autónomas que figuran en la dirección https://ips.redsara.es/IPSC/secure/tablaComunidades.",
+    "documento": "BOE-A-2026-27562",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27562"
+   },
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27562",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Resolución de 22 de diciembre de 2026, de la Presidencia de la Agencia Estatal de Administración Tributaria, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo Técnico de Hacienda.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27562",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": null,
+   "fecha_examen": null,
+   "prevision_examen": {
+    "mes": "2027-03",
+    "meses": 3,
+    "segun": [
+     {
+      "convocatoria": "BOE-A-2025-27149",
+      "publicado": "2025-12-31",
+      "examen": "2026-04-11",
+      "anuncio": "BOE-A-2026-5457",
+      "meses": 3
+     },
+     {
+      "convocatoria": "BOE-A-2024-27301",
+      "publicado": "2024-12-28",
+      "examen": "2025-03-22",
+      "anuncio": "BOE-A-2025-3987",
+      "meses": 3
+     },
+     {
+      "convocatoria": "BOE-A-2024-403",
+      "publicado": "2024-01-08",
+      "examen": "2024-03-23",
+      "anuncio": "BOE-A-2024-3617",
+      "meses": 2
+     }
+    ],
+    "confianza": "orientativo"
+   },
+   "temas_aprox": null
+  },
+  {
+   "slug": "cuerpo-superior-de-vigilancia-aduanera-ministerio-de-hacienda-presiden-2026",
+   "nombre": "Cuerpo Superior de Vigilancia Aduanera",
+   "organismo": "Ministerio de Hacienda. Presidencia de la Agencia Estatal de Administración Tributaria",
+   "ambito": "Estatal",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Resolución de 21 de diciembre de 2026, de la Presidencia de la Agencia Estatal de Administración Tributaria, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo Superior de Vigilancia Aduanera, especialidades de Investigación, Navegación, Propulsión y Comunicaciones.",
+   "publicado": "2026-12-30",
+   "puestos": [
+    {
+     "denominacion": "Cuerpo Superior de Vigilancia Aduanera",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 33,
+      "confianza": "calculado",
+      "nota": [
+       "según el resumen del BOE; puede incluir la reserva para personas con discapacidad"
+      ],
+      "cita": "Convocatoria. Turno libre: 33 plazas. Promoción interna: 43 plazas.",
+      "documento": "BOE-A-2026-27560",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27560"
+     },
+     "discapacidad": null,
+     "grupo": {
+      "valor": "A2",
+      "confianza": "verificado",
+      "cita": "subgrupo A2",
+      "documento": "BOE-A-2026-27560",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27560"
+     },
+     "titulacion": {
+      "valor": "Grado universitario",
+      "confianza": "orientativo"
+     },
+     "sueldo_base": {
+      "valor": 16143.9,
+      "confianza": "orientativo"
+     },
+     "regimen": "Funcionario",
+     "salario": {
+      "valor": 22272.12,
+      "sueldo": 16143.9,
+      "destino": 6128.22,
+      "nivel": 16,
+      "grupo": "A2",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": {
+    "valor": 33,
+    "confianza": "calculado",
+    "nota": [
+     "según el resumen del BOE; puede incluir la reserva para personas con discapacidad"
+    ],
+    "cita": "Convocatoria. Turno libre: 33 plazas. Promoción interna: 43 plazas.",
+    "documento": "BOE-A-2026-27560",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27560"
+   },
+   "plazas_discapacidad": null,
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27560",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27560"
+   },
+   "fecha_limite": {
+    "valor": "2027-01-29",
+    "confianza": "calculado",
+    "nota": [
+     "calculada con festivos nacionales"
+    ],
+    "cita": "4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27560",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27560"
+   },
+   "tasa": {
+    "valor": 31.1,
+    "confianza": "verificado",
+    "cita": "El importe de la tasa por derechos de examen será de 31,10 euros",
+    "documento": "BOE-A-2026-27560",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27560"
+   },
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": {
+    "valor": "https://ips.redsara.es/IPSC/secure/tablaComunidades",
+    "confianza": "verificado",
+    "cita": "No será necesario presentar este certificado cuando la condición de discapacidad haya sido reconocida en alguna de las comunidades autónomas que figuran en la dirección https://ips.redsara.es/IPSC/secure/tablaComunidades.",
+    "documento": "BOE-A-2026-27560",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27560"
+   },
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27560",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Resolución de 21 de diciembre de 2026, de la Presidencia de la Agencia Estatal de Administración Tributaria, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo Superior de Vigilancia Aduanera, especialidades de Investigación, Navegación, Propulsión y Comunicaciones.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27560",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": null,
+   "fecha_examen": null,
+   "prevision_examen": {
+    "mes": "2027-03",
+    "meses": 2,
+    "segun": [
+     {
+      "convocatoria": "BOE-A-2025-27148",
+      "publicado": "2025-12-31",
+      "examen": "2026-03-06",
+      "anuncio": "BOE-A-2026-3250",
+      "meses": 2
+     },
+     {
+      "convocatoria": "BOE-A-2024-27300",
+      "publicado": "2024-12-28",
+      "examen": "2025-03-15",
+      "anuncio": "BOE-A-2025-3341",
+      "meses": 3
+     },
+     {
+      "convocatoria": "BOE-A-2024-1801",
+      "publicado": "2024-01-31",
+      "examen": "2024-04-12",
+      "anuncio": "BOE-A-2024-4988",
+      "meses": 2
+     }
+    ],
+    "confianza": "orientativo"
+   },
+   "temas_aprox": null
+  },
+  {
+   "slug": "convocatoria-ministerio-de-hacienda-presidencia-de-la-agencia-estatal-2026",
+   "nombre": "Cuerpo Ejecutivo del Servicio de Vigilancia Aduanera",
+   "organismo": "Ministerio de Hacienda. Presidencia de la Agencia Estatal de Administración Tributaria",
+   "ambito": "Estatal",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Resolución de 21 de diciembre de 2026, de la Presidencia de la Agencia Estatal de Administración Tributaria, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo Ejecutivo del Servicio de Vigilancia Aduanera, especialidades de Investigación, Navegación, Propulsión y Comunicaciones.",
+   "publicado": "2026-12-30",
+   "puestos": [],
+   "plazas_libre": {
+    "valor": 73,
+    "confianza": "calculado",
+    "nota": [
+     "según el resumen del BOE; puede incluir la reserva para personas con discapacidad"
+    ],
+    "cita": "Convocatoria. Turno libre: 73 plazas. Promoción interna: 54 plazas.",
+    "documento": "BOE-A-2026-27559",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27559"
+   },
+   "plazas_discapacidad": null,
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27559",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27559"
+   },
+   "fecha_limite": {
+    "valor": "2027-01-29",
+    "confianza": "calculado",
+    "nota": [
+     "calculada con festivos nacionales"
+    ],
+    "cita": "4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27559",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27559"
+   },
+   "tasa": {
+    "valor": 23.33,
+    "confianza": "verificado",
+    "cita": "El importe de la tasa por derechos de examen será de 23,33 euros",
+    "documento": "BOE-A-2026-27559",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27559"
+   },
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": {
+    "valor": "https://ips.redsara.es/IPSC/secure/tablaComunidades",
+    "confianza": "verificado",
+    "cita": "No será necesario presentar este certificado cuando la condición de discapacidad haya sido reconocida en alguna de las Comunidades Autónomas que figuran en la dirección https://ips.redsara.es/IPSC/secure/tablaComunidades.",
+    "documento": "BOE-A-2026-27559",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27559"
+   },
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27559",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Resolución de 21 de diciembre de 2026, de la Presidencia de la Agencia Estatal de Administración Tributaria, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo Ejecutivo del Servicio de Vigilancia Aduanera, especialidades de Investigación, Navegación, Propulsión y Comunicaciones.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27559",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": null,
+   "fecha_examen": null,
+   "prevision_examen": {
+    "mes": "2027-04",
+    "meses": 3,
+    "segun": [
+     {
+      "convocatoria": "BOE-A-2025-27146",
+      "publicado": "2025-12-31",
+      "examen": "2026-04-18",
+      "anuncio": "BOE-A-2026-5455",
+      "meses": 4
+     },
+     {
+      "convocatoria": "BOE-A-2024-27417",
+      "publicado": "2024-12-30",
+      "examen": "2025-04-05",
+      "anuncio": "BOE-A-2025-4273",
+      "meses": 3
+     },
+     {
+      "convocatoria": "BOE-A-2024-1800",
+      "publicado": "2024-01-31",
+      "examen": "2024-04-20",
+      "anuncio": "BOE-A-2024-5750",
+      "meses": 3
+     }
+    ],
+    "confianza": "orientativo"
+   },
+   "temas_aprox": null
+  },
+  {
+   "slug": "cuerpo-de-profesores-quimicos-de-laboratorio-de-aduanas-ministerio-de-2026",
+   "nombre": "Cuerpo de Profesores Químicos de Laboratorio de Aduanas",
+   "organismo": "Ministerio de Hacienda. Presidencia de la Agencia Estatal de Administración Tributaria",
+   "ambito": "Estatal",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Resolución de 21 de diciembre de 2026, de la Presidencia de la Agencia Estatal de Administración Tributaria, por la que se convoca proceso selectivo para ingreso, por el sistema de acceso libre, en el Cuerpo de Profesores Químicos de Laboratorio de Aduanas.",
+   "publicado": "2026-12-30",
+   "puestos": [
+    {
+     "denominacion": "Cuerpo de Profesores Químicos de Laboratorio de Aduanas",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 4,
+      "confianza": "verificado",
+      "cita": "Acceso general | Discapacidad | Total 4 | 0 | 4",
+      "documento": "BOE-A-2026-27558",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27558"
+     },
+     "discapacidad": {
+      "valor": 0,
+      "confianza": "calculado",
+      "nota": [
+       "sin reserva en el cuadro"
+      ],
+      "documento": "BOE-A-2026-27558",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27558"
+     },
+     "grupo": null,
+     "titulacion": {
+      "valor": "Licenciatura, Ingeniería, Arquitectura o Grado",
+      "confianza": "verificado",
+      "cita": "estar en posesión o en condiciones de obtener, a la fecha de fin del plazo de presentación de solicitudes, el título de Licenciatura, Ingeniería, Arquitectura o Grado",
+      "documento": "BOE-A-2026-27558",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27558"
+     },
+     "sueldo_base": null,
+     "regimen": "Funcionario",
+     "salario": null
+    }
+   ],
+   "plazas_libre": {
+    "valor": 4,
+    "confianza": "verificado",
+    "cita": "Acceso general | Discapacidad | Total 4 | 0 | 4",
+    "documento": "BOE-A-2026-27558",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27558"
+   },
+   "plazas_discapacidad": {
+    "valor": 0,
+    "confianza": "calculado",
+    "nota": [
+     "sin reserva en el cuadro"
+    ],
+    "documento": "BOE-A-2026-27558",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27558"
+   },
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27558",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27558"
+   },
+   "fecha_limite": {
+    "valor": "2027-01-29",
+    "confianza": "calculado",
+    "nota": [
+     "calculada con festivos nacionales"
+    ],
+    "cita": "4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27558",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27558"
+   },
+   "tasa": {
+    "valor": 31.1,
+    "confianza": "verificado",
+    "cita": "El importe de la tasa por derechos de examen será de 31,10 euros",
+    "documento": "BOE-A-2026-27558",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27558"
+   },
+   "tasa_nota": null,
+   "temas": {
+    "valor": {
+     "temas": 180,
+     "bloques": 4
+    },
+    "confianza": "calculado",
+    "nota": [
+     "180 temas numerados en 4 bloques"
+    ],
+    "documento": "BOE-A-2026-27558",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27558"
+   },
+   "examen": {
+    "valor": [
+     "6.1 El proceso selectivo se realizará mediante el sistema de oposición, con las valoraciones, ejercicios y calificaciones que se especifican en este apartado.",
+     "6.4 La fase de oposición constará de cuatro ejercicios todos ellos obligatorios y eliminatorios.",
+     "Consistirá en la resolución por escrito de problemas numéricos y cuestiones sobre el temario que figura en el anexo I primer ejercicio.",
+     "El tiempo máximo para realizar este ejercicio será de cuatro horas.",
+     "Constará de dos partes a realizar en una misma sesión, siendo ambas eliminatorias.",
+     "En la modalidad presencial, el ejercicio será contestado por escrito y consistirá en la traducción directa por escrito al castellano, sin ayuda de diccionario, de un texto de carácter técnico, en inglés, francés o alemán."
+    ],
+    "confianza": "verificado",
+    "cita": "6.1 El proceso selectivo se realizará mediante el sistema de oposición, con las valoraciones, ejercicios y calificaciones que se especifican en este apartado.",
+    "documento": "BOE-A-2026-27558",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27558"
+   },
+   "inscripcion": {
+    "valor": "https://ips.redsara.es/IPSC/secure/tablaComunidades",
+    "confianza": "verificado",
+    "cita": "No será necesario presentar este certificado cuando la condición de discapacidad haya sido reconocida en alguna de las comunidades autónomas que figuran en la dirección https://ips.redsara.es/IPSC/secure/tablaComunidades.",
+    "documento": "BOE-A-2026-27558",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27558"
+   },
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27558",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Resolución de 21 de diciembre de 2026, de la Presidencia de la Agencia Estatal de Administración Tributaria, por la que se convoca proceso selectivo para ingreso, por el sistema de acceso libre, en el Cuerpo de Profesores Químicos de Laboratorio de Aduanas.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27558",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": null,
+   "fecha_examen": null,
+   "prevision_examen": {
+    "mes": "2027-05",
+    "meses": 4,
+    "segun": [
+     {
+      "convocatoria": "BOE-A-2025-27145",
+      "publicado": "2025-12-31",
+      "examen": "2026-05-09",
+      "anuncio": "BOE-A-2026-5068",
+      "meses": 4
+     }
+    ],
+    "confianza": "orientativo"
+   },
+   "temas_aprox": null
+  },
+  {
+   "slug": "convocatoria-ministerio-de-hacienda-subsecretaria-2026",
+   "nombre": "Cuerpo de Arquitectos Técnicos al Servicio de la Hacienda Pública",
+   "organismo": "Ministerio de Hacienda. Subsecretaría",
+   "ambito": "Estatal",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Resolución de 23 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo de Arquitectos Técnicos al Servicio de la Hacienda Pública.",
+   "publicado": "2026-12-30",
+   "puestos": [],
+   "plazas_libre": {
+    "valor": 49,
+    "confianza": "verificado",
+    "cita": "Acceso general | Discapacidad | Total 49 | 4 | 53",
+    "documento": "BOE-A-2026-27557",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27557"
+   },
+   "plazas_discapacidad": {
+    "valor": 4,
+    "confianza": "verificado",
+    "cita": "Acceso general | Discapacidad | Total 49 | 4 | 53",
+    "documento": "BOE-A-2026-27557",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27557"
+   },
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27557",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27557"
+   },
+   "fecha_limite": {
+    "valor": "2027-01-29",
+    "confianza": "calculado",
+    "nota": [
+     "calculada con festivos nacionales"
+    ],
+    "cita": "4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27557",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27557"
+   },
+   "tasa": {
+    "valor": 23.33,
+    "confianza": "verificado",
+    "cita": "El importe de la tasa por derechos de examen será de 23,33 euros",
+    "documento": "BOE-A-2026-27557",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27557"
+   },
+   "tasa_nota": null,
+   "temas": {
+    "valor": {
+     "temas": 70,
+     "bloques": 4
+    },
+    "confianza": "calculado",
+    "nota": [
+     "70 temas numerados en 4 bloques"
+    ],
+    "documento": "BOE-A-2026-27557",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27557"
+   },
+   "examen": {
+    "valor": [
+     "6.1 El proceso selectivo se realizará mediante el sistema de oposición para las personas aspirantes que se presenten por el turno de acceso libre, y mediante el sistema de concurso–oposición para aquellas que lo hagan por el turno de acceso por promoción interna, con las valoraciones, ejercicios y calificaciones que se especifican en este apartado.",
+     "El cuestionario estará compuesto por preguntas tipo test con respuestas alternativas, de las cuales sólo una de ellas es la correcta.",
+     "Todas las preguntas del cuestionario de preguntas alternativas tendrán el mismo valor y cada contestación errónea se penalizará descontando un tercio del valor de una respuesta correcta.",
+     "Consistirá en la resolución por escrito de dos supuestos prácticos, durante un tiempo máximo de cuatro horas.",
+     "No se valorarán los cursos pertenecientes a una carrera universitaria, los de doctorado, los derivados de procesos selectivos y los diplomas relativos a jornadas, seminarios, simposios, máster y similares, así como aquellos que no acrediten una duración mínima de quince horas.",
+     "– Para cursos de formación con una duración de quince a veinticinco horas: 1 punto."
+    ],
+    "confianza": "verificado",
+    "cita": "6.1 El proceso selectivo se realizará mediante el sistema de oposición para las personas aspirantes que se presenten por el turno de acceso libre, y mediante el sistema de concurso–oposición para aquellas que lo hagan por el turno de acceso por promoción interna, con las valoraciones, ejercicios y calificaciones que se especifican en este apartado.",
+    "documento": "BOE-A-2026-27557",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27557"
+   },
+   "inscripcion": {
+    "valor": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
+    "confianza": "verificado",
+    "cita": "4.2 Para participar en estas pruebas selectivas se deberá cumplimentar y presentar electrónicamente la solicitud de admisión en el modelo oficial 790, en el Punto de Acceso General (https://ips.redsara.es/IPSC/secure/buscarConvocatorias).",
+    "documento": "BOE-A-2026-27557",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27557"
+   },
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27557",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Resolución de 23 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo de Arquitectos Técnicos al Servicio de la Hacienda Pública.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27557",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": null,
+   "fecha_examen": null,
+   "prevision_examen": {
+    "mes": "2027-05",
+    "meses": 5,
+    "segun": [
+     {
+      "convocatoria": "BOE-A-2025-27055",
+      "publicado": "2025-12-30",
+      "examen": "2026-07-10",
+      "anuncio": "BOE-A-2026-12625",
+      "meses": 6
+     },
+     {
+      "convocatoria": "BOE-A-2024-27416",
+      "publicado": "2024-12-30",
+      "examen": "2025-05-24",
+      "anuncio": "BOE-A-2025-8592",
+      "meses": 5
+     },
+     {
+      "convocatoria": "BOE-A-2024-12732",
+      "publicado": "2024-06-24",
+      "examen": "2024-10-19",
+      "anuncio": "BOE-A-2024-17660",
+      "meses": 4
+     }
+    ],
+    "confianza": "orientativo"
+   },
+   "temas_aprox": null
+  },
+  {
+   "slug": "cuerpo-de-arquitectos-de-la-hacienda-publica-ministerio-de-hacienda-su-2026",
+   "nombre": "Cuerpo de Arquitectos de la Hacienda Pública",
+   "organismo": "Ministerio de Hacienda. Subsecretaría",
+   "ambito": "Estatal",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Resolución de 23 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo de Arquitectos de la Hacienda Pública.",
+   "publicado": "2026-12-30",
+   "puestos": [
+    {
+     "denominacion": "Cuerpo de Arquitectos de la Hacienda Pública",
+     "cuerpo": "Arquitecto/a",
+     "area": "Técnico",
+     "libre": {
+      "valor": 62,
+      "confianza": "calculado",
+      "nota": [
+       "según el resumen del BOE; puede incluir la reserva para personas con discapacidad"
+      ],
+      "cita": "Convocatoria. Turno libre: 62 plazas. Promoción interna: 5 plazas.",
+      "documento": "BOE-A-2026-27556",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27556"
+     },
+     "discapacidad": null,
+     "grupo": {
+      "valor": "A2",
+      "confianza": "verificado",
+      "cita": "subgrupo A2",
+      "documento": "BOE-A-2026-27556",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27556"
+     },
+     "titulacion": {
+      "valor": "Arquitecto/Arquitecta",
+      "confianza": "verificado",
+      "cita": "estar en posesión o en condiciones de obtener el título de Arquitecto/Arquitecta",
+      "documento": "BOE-A-2026-27556",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27556"
+     },
+     "sueldo_base": {
+      "valor": 16143.9,
+      "confianza": "orientativo"
+     },
+     "regimen": "Funcionario",
+     "salario": {
+      "valor": 22272.12,
+      "sueldo": 16143.9,
+      "destino": 6128.22,
+      "nivel": 16,
+      "grupo": "A2",
+      "confianza": "orientativo",
+      "url": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
+      "url_niveles": "https://www.boe.es/buscar/act.php?id=BOE-A-1995-8729#a71"
+     }
+    }
+   ],
+   "plazas_libre": {
+    "valor": 62,
+    "confianza": "calculado",
+    "nota": [
+     "según el resumen del BOE; puede incluir la reserva para personas con discapacidad"
+    ],
+    "cita": "Convocatoria. Turno libre: 62 plazas. Promoción interna: 5 plazas.",
+    "documento": "BOE-A-2026-27556",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27556"
+   },
+   "plazas_discapacidad": null,
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27556",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27556"
+   },
+   "fecha_limite": {
+    "valor": "2027-01-29",
+    "confianza": "calculado",
+    "nota": [
+     "calculada con festivos nacionales"
+    ],
+    "cita": "4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27556",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27556"
+   },
+   "tasa": {
+    "valor": 31.1,
+    "confianza": "verificado",
+    "cita": "El importe de la tasa por derechos de examen será de 31,10 euros",
+    "documento": "BOE-A-2026-27556",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27556"
+   },
+   "tasa_nota": null,
+   "temas": {
+    "valor": {
+     "temas": 115,
+     "bloques": 5
+    },
+    "confianza": "calculado",
+    "nota": [
+     "115 temas numerados en 5 bloques"
+    ],
+    "documento": "BOE-A-2026-27556",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27556"
+   },
+   "examen": {
+    "valor": [
+     "6.1 El proceso selectivo se realizará mediante el sistema de oposición para las personas aspirantes que se presenten por el turno de acceso libre, y mediante el sistema de concurso–oposición para aquellas que lo hagan por el turno de acceso por promoción interna, con las valoraciones, ejercicios y calificaciones que se especifican en este apartado.",
+     "En la modalidad presencial, consistirá en una traducción directa al castellano, por escrito y sin diccionario, durante un tiempo máximo de una hora, de un texto en inglés o francés, a elección de la persona aspirante según opción que deberá hacerse constar en la solicitud.",
+     "Este ejercicio podrá realizarse en una o varias sesiones que, en cualquier caso, constituirán una unidad de acto, no computándose el tiempo invertido en los desplazamientos, si los hubiera, en el tiempo máximo previsto de duración del ejercicio.",
+     "Consistirá en la resolución por escrito de dos supuestos prácticos, durante un tiempo máximo de cuatro horas.",
+     "No se valorarán los cursos pertenecientes a una carrera universitaria, los de doctorado, los derivados de procesos selectivos y los diplomas relativos a jornadas, seminarios, simposios, máster y similares, así como aquellos que no acrediten una duración mínima de quince horas.",
+     "– Para cursos de formación con una duración de quince a veinticinco horas: 1 puntos."
+    ],
+    "confianza": "verificado",
+    "cita": "6.1 El proceso selectivo se realizará mediante el sistema de oposición para las personas aspirantes que se presenten por el turno de acceso libre, y mediante el sistema de concurso–oposición para aquellas que lo hagan por el turno de acceso por promoción interna, con las valoraciones, ejercicios y calificaciones que se especifican en este apartado.",
+    "documento": "BOE-A-2026-27556",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27556"
+   },
+   "inscripcion": {
+    "valor": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
+    "confianza": "verificado",
+    "cita": "4.2 Para participar en estas pruebas selectivas se deberá cumplimentar y presentar electrónicamente la solicitud de admisión en el modelo oficial 790, en el Punto de Acceso General (https://ips.redsara.es/IPSC/secure/buscarConvocatorias).",
+    "documento": "BOE-A-2026-27556",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27556"
+   },
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27556",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Resolución de 23 de diciembre de 2026, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en el Cuerpo de Arquitectos de la Hacienda Pública.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27556",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": null,
+   "fecha_examen": null,
+   "prevision_examen": {
+    "mes": "2027-05",
+    "meses": 5,
+    "segun": [
+     {
+      "convocatoria": "BOE-A-2025-27144",
+      "publicado": "2025-12-31",
+      "examen": "2026-07-10",
+      "anuncio": "BOE-A-2026-12624",
+      "meses": 6
+     },
+     {
+      "convocatoria": "BOE-A-2024-27415",
+      "publicado": "2024-12-30",
+      "examen": "2025-05-24",
+      "anuncio": "BOE-A-2025-8591",
+      "meses": 5
+     },
+     {
+      "convocatoria": "BOE-A-2024-12731",
+      "publicado": "2024-06-24",
+      "examen": "2024-10-05",
+      "anuncio": "BOE-A-2024-17659",
+      "meses": 3
+     }
+    ],
+    "confianza": "orientativo"
+   },
+   "temas_aprox": null
+  },
+  {
+   "slug": "cuerpo-de-agentes-del-servicio-de-vigilancia-aduanera-ministerio-de-ha-2026",
+   "nombre": "Cuerpo de Agentes del Servicio de Vigilancia Aduanera",
+   "organismo": "Ministerio de Hacienda. Presidencia de la Agencia Estatal de Administración Tributaria",
+   "ambito": "Estatal",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Resolución de 21 de diciembre de 2026, de la Presidencia de la Agencia Estatal de Administración Tributaria, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en el Cuerpo de Agentes del Servicio de Vigilancia Aduanera, especialidades de Investigación y Marítima.",
+   "publicado": "2026-12-30",
+   "puestos": [
+    {
+     "denominacion": "Cuerpo de Agentes del Servicio de Vigilancia Aduanera",
+     "cuerpo": "",
+     "area": "",
+     "libre": {
+      "valor": 202,
+      "confianza": "calculado",
+      "nota": [
+       "según el resumen del BOE; puede incluir la reserva para personas con discapacidad"
+      ],
+      "cita": "Convocatoria. Turno libre: 202 plazas.",
+      "documento": "BOE-A-2026-27555",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27555"
+     },
+     "discapacidad": null,
+     "grupo": null,
+     "titulacion": {
+      "valor": "Bachiller o Técnico",
+      "confianza": "verificado",
+      "cita": "estar en posesión o en condiciones de obtener el título de Bachiller o Técnico",
+      "documento": "BOE-A-2026-27555",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27555"
+     },
+     "sueldo_base": null,
+     "regimen": "Funcionario",
+     "salario": null
+    }
+   ],
+   "plazas_libre": {
+    "valor": 202,
+    "confianza": "calculado",
+    "nota": [
+     "según el resumen del BOE; puede incluir la reserva para personas con discapacidad"
+    ],
+    "cita": "Convocatoria. Turno libre: 202 plazas.",
+    "documento": "BOE-A-2026-27555",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27555"
+   },
+   "plazas_discapacidad": null,
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27555",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27555"
+   },
+   "fecha_limite": {
+    "valor": "2027-01-29",
+    "confianza": "calculado",
+    "nota": [
+     "calculada con festivos nacionales"
+    ],
+    "cita": "4.6 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27555",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27555"
+   },
+   "tasa": {
+    "valor": 15.57,
+    "confianza": "verificado",
+    "cita": "El importe de la tasa por derechos de examen será de 15,57 euros",
+    "documento": "BOE-A-2026-27555",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27555"
+   },
+   "tasa_nota": null,
+   "temas": null,
+   "examen": {
+    "valor": [
+     "6.1 El proceso selectivo se realizará mediante el sistema de oposición, con las valoraciones, ejercicios y calificaciones que se especifican en este apartado.",
+     "La fase de oposición constará de los ejercicios que a continuación se detallan, siendo todos ellos obligatorios y eliminatorios.",
+     "a) 20 preguntas sobre la materia de «Organización del Estado y de la Administración pública y Derecho Administrativo».",
+     "b) 40 preguntas sobre la materia de «Legislación Aduanera».",
+     "c) 20 preguntas, que para la especialidad de investigación versarán sobre la materia «Derecho Financiero y Tributario, Impuestos Especiales y Medioambientales» y para la especialidad marítima sobre la materia «Derecho Marítimo y Seguridad Marítima».",
+     "El cuestionario estará compuesto por preguntas con cuatro respuestas alternativas, de las cuales sólo una de ellas es la correcta.",
+     "Todas las preguntas tendrán el mismo valor y cada contestación errónea se penalizará descontando un cuarto del valor de una respuesta correcta."
+    ],
+    "confianza": "verificado",
+    "cita": "6.1 El proceso selectivo se realizará mediante el sistema de oposición, con las valoraciones, ejercicios y calificaciones que se especifican en este apartado.",
+    "documento": "BOE-A-2026-27555",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27555"
+   },
+   "inscripcion": {
+    "valor": "https://ips.redsara.es/IPSC/secure/tablaComunidades",
+    "confianza": "verificado",
+    "cita": "No será necesario presentar este certificado cuando la condición de discapacidad haya sido reconocida en alguna de las comunidades autónomas que figuran en la dirección https://ips.redsara.es/IPSC/secure/tablaComunidades.",
+    "documento": "BOE-A-2026-27555",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27555"
+   },
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27555",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Resolución de 21 de diciembre de 2026, de la Presidencia de la Agencia Estatal de Administración Tributaria, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en el Cuerpo de Agentes del Servicio de Vigilancia Aduanera, especialidades de Investigación y Marítima.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27555",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": null,
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "convocatoria-ministerio-de-la-presidencia-justicia-y-relaciones-con-la-2026-4",
+   "nombre": "Proceso selectivo",
+   "organismo": "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes",
+   "ambito": "Justicia",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Orden PJC/1411/2026, de 21 de diciembre, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, a los Cuerpos de Gestión Procesal y Administrativa, Tramitación Procesal y Administrativa y Auxilio Judicial de la Administración de Justicia.",
+   "publicado": "2026-12-30",
+   "puestos": [],
+   "plazas_libre": {
+    "valor": 2003,
+    "confianza": "calculado",
+    "nota": [
+     "según el resumen del BOE; puede incluir la reserva para personas con discapacidad"
+    ],
+    "cita": "Convocatoria. Turno libre: Cuerpo de Gestión Procesal y Administrativa 658 plazas. Cuerpo de Tramitación Procesal y Administrativa 1010 plazas. Cuerpo de Auxilio Judicial 335 plazas.",
+    "documento": "BOE-A-2026-27553",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27553"
+   },
+   "plazas_discapacidad": null,
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "4.7 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27553",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27553"
+   },
+   "fecha_limite": {
+    "valor": "2027-01-29",
+    "confianza": "calculado",
+    "nota": [
+     "calculada con festivos nacionales"
+    ],
+    "cita": "4.7 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27553",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27553"
+   },
+   "tasa": null,
+   "tasa_nota": null,
+   "temas": {
+    "valor": {
+     "temas": 131,
+     "bloques": 3
+    },
+    "confianza": "calculado",
+    "nota": [
+     "131 temas numerados en 3 bloques"
+    ],
+    "documento": "BOE-A-2026-27553",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27553"
+   },
+   "examen": null,
+   "inscripcion": {
+    "valor": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
+    "confianza": "verificado",
+    "cita": "4.2 Para participar en estas pruebas selectivas se deberá cumplimentar y presentar electrónicamente la solicitud de admisión en el modelo oficial 790, en el Punto de Acceso General (https://ips.redsara.es/IPSC/secure/buscarConvocatorias).",
+    "documento": "BOE-A-2026-27553",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27553"
+   },
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27553",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Orden PJC/1411/2026, de 21 de diciembre, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, a los Cuerpos de Gestión Procesal y Administrativa, Tramitación Procesal y Administrativa y Auxilio Judicial de la Administración de Justicia.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27553",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": {
+    "valor": {
+     "lengua": "lengua cooficial",
+     "tipo": "mérito"
+    },
+    "confianza": "verificado",
+    "cita": "8.4 Valoración del conocimiento de las lenguas oficiales propias de las comunidades autónomas y del Derecho Civil Vasco.",
+    "documento": "BOE-A-2026-27553",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27553"
+   },
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "convocatoria-ministerio-de-la-presidencia-justicia-y-relaciones-con-la-2026-3",
+   "nombre": "Proceso selectivo",
+   "organismo": "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes",
+   "ambito": "Justicia",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Orden PJC/1410/2026, de 21 de diciembre, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, al Cuerpo Especial de Técnicos Especialistas del Instituto Nacional de Toxicología y Ciencias Forenses.",
+   "publicado": "2026-12-30",
+   "puestos": [],
+   "plazas_libre": {
+    "valor": 18,
+    "confianza": "calculado",
+    "nota": [
+     "según el resumen del BOE; puede incluir la reserva para personas con discapacidad"
+    ],
+    "cita": "Convocatoria. Turno libre: 18 plazas. Promoción interna: 18 plazas.",
+    "documento": "BOE-A-2026-27552",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27552"
+   },
+   "plazas_discapacidad": null,
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "4.7 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27552",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27552"
+   },
+   "fecha_limite": {
+    "valor": "2027-01-29",
+    "confianza": "calculado",
+    "nota": [
+     "calculada con festivos nacionales"
+    ],
+    "cita": "4.7 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27552",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27552"
+   },
+   "tasa": {
+    "valor": 15.57,
+    "confianza": "verificado",
+    "cita": "derechos de examen será:\n– Para el turno libre, 15,57 euros",
+    "documento": "BOE-A-2026-27552",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27552"
+   },
+   "tasa_nota": null,
+   "temas": {
+    "valor": {
+     "temas": 47,
+     "bloques": 2
+    },
+    "confianza": "calculado",
+    "nota": [
+     "47 temas numerados en 2 bloques"
+    ],
+    "documento": "BOE-A-2026-27552",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27552"
+   },
+   "examen": null,
+   "inscripcion": {
+    "valor": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
+    "confianza": "verificado",
+    "cita": "4.2 Para participar en estas pruebas selectivas se deberá cumplimentar y presentar electrónicamente la solicitud de admisión en el modelo oficial 790, en el Punto de Acceso General (https://ips.redsara.es/IPSC/secure/buscarConvocatorias).",
+    "documento": "BOE-A-2026-27552",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27552"
+   },
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27552",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Orden PJC/1410/2026, de 21 de diciembre, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, al Cuerpo Especial de Técnicos Especialistas del Instituto Nacional de Toxicología y Ciencias Forenses.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27552",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": null,
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "convocatoria-ministerio-de-la-presidencia-justicia-y-relaciones-con-la-2026-2",
+   "nombre": "Proceso selectivo",
+   "organismo": "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes",
+   "ambito": "Justicia",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Orden PJC/1409/2026, de 21 de diciembre, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, al Cuerpo Especial de Facultativos del Instituto Nacional de Toxicología y Ciencias Forenses.",
+   "publicado": "2026-12-30",
+   "puestos": [],
+   "plazas_libre": {
+    "valor": 12,
+    "confianza": "calculado",
+    "nota": [
+     "según el resumen del BOE; puede incluir la reserva para personas con discapacidad"
+    ],
+    "cita": "Convocatoria. Turno libre: 12 plazas. Promoción interna: 6 plazas.",
+    "documento": "BOE-A-2026-27551",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27551"
+   },
+   "plazas_discapacidad": null,
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "4.7 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27551",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27551"
+   },
+   "fecha_limite": {
+    "valor": "2027-01-29",
+    "confianza": "calculado",
+    "nota": [
+     "calculada con festivos nacionales"
+    ],
+    "cita": "4.7 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27551",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27551"
+   },
+   "tasa": {
+    "valor": 31.1,
+    "confianza": "verificado",
+    "cita": "derechos de examen será:\n– Para el turno libre, 31,10 euros",
+    "documento": "BOE-A-2026-27551",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27551"
+   },
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": {
+    "valor": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
+    "confianza": "verificado",
+    "cita": "4.2 Para participar en estas pruebas selectivas se deberá cumplimentar y presentar electrónicamente la solicitud de admisión en el modelo oficial 790, en el Punto de Acceso General (https://ips.redsara.es/IPSC/secure/buscarConvocatorias).",
+    "documento": "BOE-A-2026-27551",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27551"
+   },
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27551",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Orden PJC/1409/2026, de 21 de diciembre, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, al Cuerpo Especial de Facultativos del Instituto Nacional de Toxicología y Ciencias Forenses.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27551",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": null,
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
+  {
+   "slug": "convocatoria-ministerio-de-la-presidencia-justicia-y-relaciones-con-la-2026",
+   "nombre": "Proceso selectivo",
+   "organismo": "Ministerio de la Presidencia, Justicia y Relaciones con las Cortes",
+   "ambito": "Justicia",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Orden PJC/1408/2026, de 21 de diciembre, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, al Cuerpo Especial de Ayudantes de Laboratorio del Instituto Nacional de Toxicología y Ciencias Forenses.",
+   "publicado": "2026-12-30",
+   "puestos": [],
+   "plazas_libre": {
+    "valor": 13,
+    "confianza": "calculado",
+    "nota": [
+     "según el resumen del BOE; puede incluir la reserva para personas con discapacidad"
+    ],
+    "cita": "Convocatoria. Turno libre: 13 plazas.",
+    "documento": "BOE-A-2026-27550",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27550"
+   },
+   "plazas_discapacidad": null,
+   "plazas_total": null,
+   "plazas_motivo": "",
+   "plazo": {
+    "valor": {
+     "dias": 20,
+     "tipo": "hábiles",
+     "desde": "BOE"
+    },
+    "confianza": "verificado",
+    "cita": "4.7 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27550",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27550"
+   },
+   "fecha_limite": {
+    "valor": "2027-01-29",
+    "confianza": "calculado",
+    "nota": [
+     "calculada con festivos nacionales"
+    ],
+    "cita": "4.7 Las personas interesadas dispondrán de un plazo de presentación de solicitudes de veinte días hábiles contados a partir del día siguiente al de la fecha de publicación de esta convocatoria en el «Boletín Oficial del Estado»",
+    "documento": "BOE-A-2026-27550",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27550"
+   },
+   "tasa": {
+    "valor": 11.66,
+    "confianza": "verificado",
+    "cita": "El importe de la tasa por derechos de examen será de 11,66 euros",
+    "documento": "BOE-A-2026-27550",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27550"
+   },
+   "tasa_nota": null,
+   "temas": {
+    "valor": {
+     "temas": 28,
+     "bloques": 2
+    },
+    "confianza": "calculado",
+    "nota": [
+     "28 temas numerados en 2 bloques"
+    ],
+    "documento": "BOE-A-2026-27550",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27550"
+   },
+   "examen": null,
+   "inscripcion": {
+    "valor": "https://ips.redsara.es/IPSC/secure/buscarConvocatorias",
+    "confianza": "verificado",
+    "cita": "4.2 Para participar en estas pruebas selectivas se deberá cumplimentar y presentar electrónicamente la solicitud de admisión en el modelo oficial 790, en el Punto de Acceso General (https://ips.redsara.es/IPSC/secure/buscarConvocatorias).",
+    "documento": "BOE-A-2026-27550",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27550"
+   },
+   "bases": "",
+   "estado": "abierto",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27550",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Orden PJC/1408/2026, de 21 de diciembre, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, al Cuerpo Especial de Ayudantes de Laboratorio del Instituto Nacional de Toxicología y Ciencias Forenses.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27550",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 0,
+   "temas_minimo": null,
+   "idioma": null,
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
+  },
   {
    "slug": "tecnico-especialista-universidad-de-oviedo-2026-4",
    "nombre": "Técnico Especialista",
@@ -32444,7 +35530,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "https://www.caib.es/eboibfront/pdf/es/2026/157/1234784",
@@ -32568,7 +35654,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "https://www.caib.es/eboibfront/pdf/es/2026/157/1234784",
@@ -32692,7 +35778,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "https://www.caib.es/eboibfront/pdf/es/2026/157/1234784",
@@ -32812,7 +35898,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "https://www.caib.es/eboibfront/pdf/es/2026/157/1234784",
@@ -32936,7 +36022,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "https://www.caib.es/eboibfront/pdf/es/2026/157/1234784",
@@ -42446,7 +45532,7 @@
    },
    "inscripcion": null,
    "bases": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/12430&lang=es",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOPV-2026/12430",
@@ -42600,7 +45686,7 @@
    },
    "inscripcion": null,
    "bases": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/12427&lang=es",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOPV-2026/12427",
@@ -47384,7 +50470,7 @@
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25890"
    },
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-25890",
@@ -50274,7 +53360,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-25861",
@@ -59876,7 +62962,7 @@
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25528"
    },
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-25528",
@@ -70662,7 +73748,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "https://www.bocm.es/bocm-20261119-42",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOCM-20261119-42",
@@ -70950,7 +74036,7 @@
    },
    "inscripcion": null,
    "bases": "https://bop.dipgra.es/publica/buscador-anuncios/anuncio/BASES-ESPECIFICAS-PARA-LA-PROVISION-DE-UNA-PLAZA-DE-INGENIERO-A-TECNICO-A-INDUSTRIAL/",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOP-GRA-2026-227008",
@@ -71101,7 +74187,7 @@
    },
    "inscripcion": null,
    "bases": "https://bop.diputoledo.es/webEbop/DocGet?id=26104930;0&insert_number=4944&insert_year=2026",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOP-TO-2026-4944",
@@ -71342,7 +74428,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-25050",
@@ -71609,7 +74695,7 @@
    },
    "inscripcion": null,
    "bases": "https://bopsevilla.dipusevilla.es/publica/buscador-anuncios/anuncio/Bases-de-la-convocatoria-para-la-provision-en-turno-libre-de-dos-plazas-de-Auxiliar-Administrativo-vacantes-en-la-plantilla-de-personal-funcionario-OEP-2023/",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOP-SE-2026-203012",
@@ -71729,7 +74815,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-25047",
@@ -71925,7 +75011,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-25046",
@@ -72057,7 +75143,7 @@
    },
    "inscripcion": null,
    "bases": "https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7874477",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOPCR-2026-3642",
@@ -72657,7 +75743,7 @@
    },
    "inscripcion": null,
    "bases": "https://www.caib.es/eboibfront/es/2026/12324/719549/aprobacion-de-la-convocatoria-y-de-las-bases-que-t",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOIB-12324-719549",
@@ -72803,7 +75889,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-24970",
@@ -72946,7 +76032,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-24969",
@@ -73073,7 +76159,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026/14275&lang=es",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOPV-2026/14275",
@@ -73353,7 +76439,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-24966",
@@ -73607,7 +76693,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-24964",
@@ -73734,7 +76820,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-24963",
@@ -73883,7 +76969,7 @@
    },
    "inscripcion": null,
    "bases": "https://www.dip-alicante.es/bop2/pdftotal/2026/11/13_217/bop.pdf#page=50",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOPA-8814/2026",
@@ -74021,7 +77107,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-24960",
@@ -74157,7 +77243,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-24959",
@@ -74330,7 +77416,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-24958",
@@ -74768,7 +77854,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-24954",
@@ -74973,7 +78059,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-24952",
@@ -87016,9 +90102,17 @@
      "titulo": "Resolución de 10 de diciembre de 2026, de la Subsecretaría, por la que se modifica la composición del órgano de selección del proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en la Escala Auxiliar de Archivos, Bibliotecas y Museos de Organismos Autónomos del Ministerio de Cultura, y para el cambio de régimen jurídico del personal laboral fijo incluido en el anexo II del IV Convenio Único para el personal laboral de la Administración General del Estado, convocado por Resolución de 17 de noviembre de 2026.",
      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26509",
      "papel": "correccion"
+    },
+    {
+     "referencia": "BOE-A-2026-27566",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-30",
+     "titulo": "Resolución de 28 de diciembre de 2026, de la Subsecretaría, por la que se modifica la composición del órgano de selección del proceso selectivo para ingreso, por el sistema general de acceso libre y promoción interna, en la Escala Auxiliar de Archivos, Bibliotecas y Museos de Organismos Autónomos del Ministerio de Cultura, y para el cambio de régimen jurídico del personal laboral fijo incluido en el anexo II del IV Convenio Único para el personal laboral de la Administración General del Estado, convocado por Resolución de 17 de noviembre de 2026.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27566",
+     "papel": "correccion"
     }
    ],
-   "avisos": 1,
+   "avisos": 2,
    "temas_minimo": null,
    "idioma": null,
    "fecha_examen": null,
@@ -104324,7 +107418,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto_sin_fecha",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-23852",
@@ -104553,7 +107647,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto_sin_fecha",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-23850",
