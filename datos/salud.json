@@ -16,10 +16,10 @@
    "fecha": "2026-12-31"
   },
   {
-   "estado": "fallo",
-   "detalle": "2026-12-31: no se pudo leer un anuncio (TimeoutError('The read operation timed out'))",
+   "estado": "ok",
+   "detalle": "2026-12-31: 51 anuncios",
    "fuente": "BOCM",
-   "dias_fallando": 1,
+   "dias_fallando": 0,
    "fecha": "2026-12-31"
   },
   {
