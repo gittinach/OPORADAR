@@ -1,80 +1,8 @@
 {
  "version": 1,
- "generado": "2026-12-31",
+ "generado": "2027-01-01",
  "fuente_sueldo": "https://www.sepg.pap.hacienda.gob.es/sitios/sepg/es-ES/CostesPersonal/EstadisticasInformes/Documents/A%c3%91O%202026/Retribuciones%20del%20personal%20funcionario%202026.%20Real%20Decreto-ley%2014%202025%2c%20de%202%20de%20diciembre..pdf",
  "fichas": [
-  {
-   "slug": "convocatoria-universitat-politecnica-de-valencia-2026-3",
-   "nombre": "Proceso selectivo",
-   "organismo": "Universitat Politècnica de València",
-   "ambito": "Universidades",
-   "provincia": "",
-   "ccaa": "",
-   "regimen": "Funcionario",
-   "regimenes": [
-    "Funcionario"
-   ],
-   "titulo": "Resolución de 3 de diciembre de 2026, de la Universitat Politècnica de València, por la que se convocan pruebas selectivas de acceso, por el sistema general de acceso libre, de la Escala de Arquitecto.",
-   "publicado": "2026-12-31",
-   "puestos": [],
-   "plazas_libre": null,
-   "plazas_discapacidad": null,
-   "plazas_total": null,
-   "plazas_motivo": "sin plantilla reconocible",
-   "plazo": {
-    "valor": {
-     "dias": 10,
-     "tipo": "hábiles",
-     "desde": "otra publicación"
-    },
-    "confianza": "verificado",
-    "cita": "4.1 El plazo de presentación de solicitudes será de diez días hábiles contados a partir del siguiente al de la publicación de esta convocatoria en el «Diari Oficial de la Generalitat Valenciana»",
-    "documento": "BOE-A-2026-27652",
-    "fuente": "BOE",
-    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27652"
-   },
-   "fecha_limite": null,
-   "tasa": null,
-   "tasa_nota": null,
-   "temas": null,
-   "examen": null,
-   "inscripcion": {
-    "valor": "https://sede.upv.es",
-    "confianza": "verificado",
-    "cita": "4.2 Las solicitudes se cumplimentarán y presentarán exclusivamente por vía electrónica, accediendo al formulario «Solicitud de admisión a pruebas selectivas en la Universitat Politècnica de València (PTGAS)» disponible en la Sede electrónica de la Universitat Politècnica de València en la siguiente dirección web https://sede.upv.es.",
-    "documento": "BOE-A-2026-27652",
-    "fuente": "BOE",
-    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27652"
-   },
-   "bases": "",
-   "estado": "abierto_sin_fecha",
-   "documentos": [
-    {
-     "referencia": "BOE-A-2026-27652",
-     "fuente": "BOE",
-     "fecha_pub": "2026-12-31",
-     "titulo": "Resolución de 3 de diciembre de 2026, de la Universitat Politècnica de València, por la que se convocan pruebas selectivas de acceso, por el sistema general de acceso libre, de la Escala de Arquitecto.",
-     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27652",
-     "papel": "extracto"
-    }
-   ],
-   "avisos": 1,
-   "temas_minimo": null,
-   "idioma": {
-    "valor": {
-     "lengua": "valenciano",
-     "tipo": "requisito"
-    },
-    "confianza": "verificado",
-    "cita": "10.1 Hasta tanto en cuanto se determine el nivel de competencia lingüística en los conocimientos de valenciano de conformidad con lo dispuesto en el apartado 62.1 g) de la Ley 4/2021, de 16 de abril, de la Función Pública Valenciana, el nivel exigible de dichos conocimientos será el Grau Elemental o certificado equivalente.",
-    "documento": "BOE-A-2026-27652",
-    "fuente": "BOE",
-    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27652"
-   },
-   "fecha_examen": null,
-   "prevision_examen": null,
-   "temas_aprox": null
-  },
   {
    "slug": "arquitecto-ayuntamiento-de-la-nou-de-gaia-tarragona-2026",
    "nombre": "Arquitecto",
@@ -1223,8 +1151,18 @@
    ],
    "plazas_libre": null,
    "plazas_discapacidad": null,
-   "plazas_total": null,
-   "plazas_motivo": "sin plantilla reconocible",
+   "plazas_total": {
+    "valor": 26,
+    "confianza": "calculado",
+    "nota": [
+     "total del resumen oficial del BOE: incluye la reserva para personas con discapacidad y el BOE no dice cuántas son de turno libre"
+    ],
+    "cita": "Convocatoria. Turno general 26 plazas",
+    "documento": "BOE-A-2026-27640",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27640"
+   },
+   "plazas_motivo": "el BOE da el total sin separar turnos",
    "plazo": {
     "valor": {
      "meses": 1,
@@ -1264,7 +1202,7 @@
      "papel": "extracto"
     }
    ],
-   "avisos": 1,
+   "avisos": 0,
    "temas_minimo": null,
    "idioma": null,
    "fecha_examen": null,
@@ -1284,24 +1222,21 @@
    ],
    "titulo": "Resolución de 22 de diciembre de 2026, de la Comisión Nacional de los Mercados y la Competencia, por la que se convoca proceso selectivo para la provisión de plazas de personal laboral.",
    "publicado": "2026-12-31",
-   "puestos": [
-    {
-     "denominacion": "Personal laboral",
-     "cuerpo": "",
-     "area": "",
-     "libre": null,
-     "discapacidad": null,
-     "grupo": null,
-     "titulacion": null,
-     "sueldo_base": null,
-     "regimen": "Laboral",
-     "salario": null
-    }
-   ],
+   "puestos": [],
    "plazas_libre": null,
    "plazas_discapacidad": null,
-   "plazas_total": null,
-   "plazas_motivo": "sin plantilla reconocible",
+   "plazas_total": {
+    "valor": 2,
+    "confianza": "calculado",
+    "nota": [
+     "total del resumen oficial del BOE: incluye la reserva para personas con discapacidad y el BOE no dice cuántas son de turno libre"
+    ],
+    "cita": "Convocatoria. Turno con discapacidad: Administrativo 1 plaza. Personal de apoyo 1 plaza",
+    "documento": "BOE-A-2026-27639",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27639"
+   },
+   "plazas_motivo": "el BOE da el total sin separar turnos",
    "plazo": {
     "valor": {
      "meses": 1,
@@ -1341,7 +1276,7 @@
      "papel": "extracto"
     }
    ],
-   "avisos": 1,
+   "avisos": 0,
    "temas_minimo": null,
    "idioma": null,
    "fecha_examen": null,
@@ -2376,7 +2311,17 @@
      "denominacion": "Cuerpo Superior de Interventores y Auditores del Estado",
      "cuerpo": "",
      "area": "",
-     "libre": null,
+     "libre": {
+      "valor": 16,
+      "confianza": "calculado",
+      "nota": [
+       "según el resumen del BOE; puede incluir la reserva para personas con discapacidad"
+      ],
+      "cita": "Convocatoria. Turno libre 16 plazas. Promoción interna 15 plazas",
+      "documento": "BOE-A-2026-27628",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27628"
+     },
      "discapacidad": null,
      "grupo": {
       "valor": "A2",
@@ -2411,10 +2356,20 @@
      }
     }
    ],
-   "plazas_libre": null,
+   "plazas_libre": {
+    "valor": 16,
+    "confianza": "calculado",
+    "nota": [
+     "según el resumen del BOE; puede incluir la reserva para personas con discapacidad"
+    ],
+    "cita": "Convocatoria. Turno libre 16 plazas. Promoción interna 15 plazas",
+    "documento": "BOE-A-2026-27628",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27628"
+   },
    "plazas_discapacidad": null,
    "plazas_total": null,
-   "plazas_motivo": "sin plantilla reconocible",
+   "plazas_motivo": "",
    "plazo": {
     "valor": {
      "dias": 20,
@@ -2469,7 +2424,7 @@
      "papel": "extracto"
     }
    ],
-   "avisos": 1,
+   "avisos": 0,
    "temas_minimo": null,
    "idioma": null,
    "fecha_examen": null,
@@ -2514,7 +2469,17 @@
      "denominacion": "Cuerpo Superior de Gestión Catastral",
      "cuerpo": "",
      "area": "",
-     "libre": null,
+     "libre": {
+      "valor": 36,
+      "confianza": "calculado",
+      "nota": [
+       "según el resumen del BOE; puede incluir la reserva para personas con discapacidad"
+      ],
+      "cita": "Convocatoria. Turno libre 36 plazas. Promoción interna 24 plazas",
+      "documento": "BOE-A-2026-27627",
+      "fuente": "BOE",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27627"
+     },
      "discapacidad": null,
      "grupo": {
       "valor": "A2",
@@ -2549,10 +2514,20 @@
      }
     }
    ],
-   "plazas_libre": null,
+   "plazas_libre": {
+    "valor": 36,
+    "confianza": "calculado",
+    "nota": [
+     "según el resumen del BOE; puede incluir la reserva para personas con discapacidad"
+    ],
+    "cita": "Convocatoria. Turno libre 36 plazas. Promoción interna 24 plazas",
+    "documento": "BOE-A-2026-27627",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27627"
+   },
    "plazas_discapacidad": null,
    "plazas_total": null,
-   "plazas_motivo": "sin plantilla reconocible",
+   "plazas_motivo": "",
    "plazo": {
     "valor": {
      "dias": 20,
@@ -2621,7 +2596,7 @@
      "papel": "extracto"
     }
    ],
-   "avisos": 1,
+   "avisos": 0,
    "temas_minimo": null,
    "idioma": null,
    "fecha_examen": null,
@@ -2660,6 +2635,78 @@
     "publicado": "2024-02-19",
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3113"
    }
+  },
+  {
+   "slug": "convocatoria-universitat-politecnica-de-valencia-2026-3",
+   "nombre": "Proceso selectivo",
+   "organismo": "Universitat Politècnica de València",
+   "ambito": "Universidades",
+   "provincia": "",
+   "ccaa": "",
+   "regimen": "Funcionario",
+   "regimenes": [
+    "Funcionario"
+   ],
+   "titulo": "Resolución de 3 de diciembre de 2026, de la Universitat Politècnica de València, por la que se convocan pruebas selectivas de acceso, por el sistema general de acceso libre, de la Escala de Arquitecto.",
+   "publicado": "2026-12-31",
+   "puestos": [],
+   "plazas_libre": null,
+   "plazas_discapacidad": null,
+   "plazas_total": null,
+   "plazas_motivo": "sin plantilla reconocible",
+   "plazo": {
+    "valor": {
+     "dias": 10,
+     "tipo": "hábiles",
+     "desde": "otra publicación"
+    },
+    "confianza": "verificado",
+    "cita": "4.1 El plazo de presentación de solicitudes será de diez días hábiles contados a partir del siguiente al de la publicación de esta convocatoria en el «Diari Oficial de la Generalitat Valenciana»",
+    "documento": "BOE-A-2026-27652",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27652"
+   },
+   "fecha_limite": null,
+   "tasa": null,
+   "tasa_nota": null,
+   "temas": null,
+   "examen": null,
+   "inscripcion": {
+    "valor": "https://sede.upv.es",
+    "confianza": "verificado",
+    "cita": "4.2 Las solicitudes se cumplimentarán y presentarán exclusivamente por vía electrónica, accediendo al formulario «Solicitud de admisión a pruebas selectivas en la Universitat Politècnica de València (PTGAS)» disponible en la Sede electrónica de la Universitat Politècnica de València en la siguiente dirección web https://sede.upv.es.",
+    "documento": "BOE-A-2026-27652",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27652"
+   },
+   "bases": "",
+   "estado": "abierto_sin_fecha",
+   "documentos": [
+    {
+     "referencia": "BOE-A-2026-27652",
+     "fuente": "BOE",
+     "fecha_pub": "2026-12-31",
+     "titulo": "Resolución de 3 de diciembre de 2026, de la Universitat Politècnica de València, por la que se convocan pruebas selectivas de acceso, por el sistema general de acceso libre, de la Escala de Arquitecto.",
+     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27652",
+     "papel": "extracto"
+    }
+   ],
+   "avisos": 1,
+   "temas_minimo": null,
+   "idioma": {
+    "valor": {
+     "lengua": "valenciano",
+     "tipo": "requisito"
+    },
+    "confianza": "verificado",
+    "cita": "10.1 Hasta tanto en cuanto se determine el nivel de competencia lingüística en los conocimientos de valenciano de conformidad con lo dispuesto en el apartado 62.1 g) de la Ley 4/2021, de 16 de abril, de la Función Pública Valenciana, el nivel exigible de dichos conocimientos será el Grau Elemental o certificado equivalente.",
+    "documento": "BOE-A-2026-27652",
+    "fuente": "BOE",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27652"
+   },
+   "fecha_examen": null,
+   "prevision_examen": null,
+   "temas_aprox": null
   },
   {
    "slug": "administrativo-a-ayuntamiento-de-quart-de-poblet-valencia-valencia-2026",
@@ -29064,7 +29111,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-26727",
@@ -37658,7 +37705,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/30/BOCM-20261130-2.PDF",
@@ -44007,7 +44054,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-26395",
@@ -44281,7 +44328,7 @@
    },
    "inscripcion": null,
    "bases": "https://bop.dipcas.es/PortalBOP/api/descargarAnuncio/es/9ovfgQyxzw",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOPCS-9ovfgQyxzw",
@@ -50618,7 +50665,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-26067",
@@ -50783,7 +50830,7 @@
    },
    "inscripcion": null,
    "bases": "https://www.caib.es/eboibfront/es/2026/12369/722915/bases-del-proceso-selectivo-para-cubrir-mediante-e",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOIB-12369-722915",
@@ -72231,7 +72278,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-25268",
@@ -72386,7 +72433,7 @@
    },
    "inscripcion": null,
    "bases": "https://s2.diphuelva.es/portalweb/bope/anuncios/Anuncio_384779_BOP-222_2026.pdf",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOPH-11732",
@@ -72515,7 +72562,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-25266",
@@ -72903,7 +72950,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-25260",
@@ -73216,7 +73263,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/11/24/c2607548.htm",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOG-c2607548",
@@ -73401,7 +73448,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-25257",
@@ -73531,7 +73578,7 @@
    "examen": null,
    "inscripcion": null,
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-25256",
@@ -73619,7 +73666,7 @@
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25213"
    },
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-25213",
@@ -73701,7 +73748,7 @@
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25209"
    },
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-25209",
@@ -73783,7 +73830,7 @@
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25208"
    },
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-25208",
@@ -73865,7 +73912,7 @@
     "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25207"
    },
    "bases": "",
-   "estado": "abierto",
+   "estado": "cerrado",
    "documentos": [
     {
      "referencia": "BOE-A-2026-25207",
